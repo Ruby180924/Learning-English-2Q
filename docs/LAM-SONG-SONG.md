@@ -8,11 +8,38 @@ Dành cho Claude ở các phiên khác nhau, mỗi phiên làm trọn một tậ
 |---|---|---|---|---|---|
 | ep01 | The Boy Who Grew, Thánh Gióng | can / can't | past simple | xong | xong |
 | ep02 | Mountain and Water, Sơn Tinh, Thủy Tinh | present continuous | comparatives | phiên chính đang làm | các bạn ăn bánh chưng, hỏi ai làm chiếc bánh đầu tiên |
-| ep03 | Two Small Cakes, Bánh chưng, bánh giầy | have got / has got | be going to | nối từ câu hỏi về chiếc bánh | thấy một quả lạ trôi vào bờ |
+| ep03 | Two Small Cakes, Bánh chưng, bánh giầy | have / has, don't have, Do you have…? | be going to | nối từ câu hỏi về chiếc bánh | thấy một quả lạ trôi vào bờ |
 | ep04 | The Island Fruit, Sự tích dưa hấu | there is / there are | past continuous | nối từ quả lạ trôi vào bờ | Quy nghe tiếng ai gọi từ một cái hồ |
 | ep05 | The Turtle and the Sword, Sự tích Hồ Gươm | Where is…? in / on / under | must / have to | nối từ tiếng gọi ở cái hồ, Quy gặp Rùa Vàng | mở sang chủ đề Lịch sử, tập Hai Bà Trưng |
 
 Không dùng lại trọng tâm của tập khác. Được nhắc lại điều đã học ở tập trước. Mỗi tập có 8 từ khoá riêng cho từng mức, tránh trùng với tập đã có.
+
+## Nguyên tắc số một: đây là app học tiếng Anh
+
+Phim phải hay, liền mạch, nhưng phim sinh ra để dạy tiếng Anh. Dựng xong câu chuyện mà bài học mỏng thì coi như chưa xong.
+
+**Ba bạn dẫn chuyện của mọi tập:** Quân, Queenie và rùa thời gian Quy. Ba bạn đi từ chuyện này sang chuyện khác nhờ Quy, tập nào cũng có mặt từ câu đầu tới câu cuối và tham gia vào chuyện, không đứng ngoài xem. Mạch chung cả tuyến: Hush nuốt chữ và âm trong các câu chuyện, ba bạn đi lấy lại.
+
+**Ngữ pháp là xương sống:**
+
+1. Mỗi tập mỗi mức dạy **một điểm ngữ pháp mới**, đúng bảng chia tập, và khó hơn tập trước.
+2. Điểm mới phải nằm trong lời thoại: mức a ít nhất 8 câu, mức b ít nhất 10 câu trong phim, trải đều các cảnh, dùng tự nhiên theo tình huống. Cảnh gay cấn nhất phải có điểm ngữ pháp này. Nên để chính nó là thứ Hush nuốt mất.
+3. Cùng điểm đó chạy qua cả nghe, nói, đọc, viết, bài ôn cuối và bài hát, không chỉ nằm ở mục ngữ pháp.
+4. Mỗi tập **gọi lại ít nhất hai điểm cũ**: có trong phim, và có trong ít nhất hai câu của bài ôn cuối.
+5. Câu có ngữ pháp chưa học thì được phép nhưng ít, và phải hiểu được nhờ hình.
+
+**Nội dung dày dần:**
+
+| | ep01 | ep02 | ep03 | ep04 | ep05 |
+|---|---|---|---|---|---|
+| Bài đọc mức a (số từ) | 62 | 68 | khoảng 75 | khoảng 80 | khoảng 85 |
+| Bài đọc mức b (số từ) | 108 | 137 | khoảng 145 | khoảng 155 | khoảng 165 |
+| Ôn lại mức a | | can | can, -ing | have / has, can | there is / are, -ing |
+| Ôn lại mức b | | past simple | past simple, so sánh hơn | past simple, be going to | past continuous, so sánh hơn |
+
+Bài đọc đổi kiểu theo tập, không kể lại phim: đã có truyện kể (ep01), lời con gà và nhật ký (ep02). Gợi ý: công thức nấu bánh (ep03), thư trong chai hoặc nhật ký trên đảo (ep04), biển chỉ dẫn và nội quy quanh hồ (ep05). Câu hỏi đọc hiểu cũng khó dần: tìm ý, đoán nghĩa của từ, rồi vì sao và ý chính.
+
+Khung ngữ pháp cho cả tuyến Truyền thuyết và Lịch sử nằm ở `docs/KHUNG-CHUONG-TRINH.md` (đang lập, có thì theo tệp đó).
 
 ## Mỗi phiên làm gì
 
