@@ -3,7 +3,15 @@
 App học tiếng Anh cho học sinh Việt Nam 6 đến 15 tuổi, giáo viên, phụ huynh. Trang tĩnh, mô-đun ES, không bước dựng, không thư viện ngoài (trừ `js/vendor/three.module.min.js`). Chạy được trong artifact Claude (khung cách ly) và GitHub Pages.
 
 ## Cây thư mục
-`index.html` · `css/` · `js/app.js` (điều hướng `#hash`, khung bài học, bản đồ) · `js/ui.js` (đồ dùng chung) · `js/three3d.js` (`T3`: một khung vẽ 3D duy nhất) · `js/stage/*` (bộ máy 3D: `film.js` chiếu phim, `quick.js` phim từ bản kê của giáo viên) · `js/steps/<bước>.js` · `js/screens/<màn>.js` · `content/ep01.json` (kịch bản) · `content/ep01.lesson.json` (bài học 2 mức `a`, `b`) · `audio/ep01/*` · `img/ep01/NN.webp` (ảnh 34 câu, đánh số từ 00).
+`index.html` · `css/` · `js/app.js` (điều hướng `#hash`, khung bài học, Hành trình) · `js/ui.js` (đồ dùng chung) · `js/caiapp.js` (nút cài app) · `js/three3d.js` (`T3`: một khung vẽ 3D duy nhất) · `js/stage/*` (bộ máy 3D: `film.js` chiếu phim, `sets.js` bối cảnh, `life.js` cảnh vật sống: con vật, khói, sương, cờ, tia nắng; `quick.js` phim từ bản kê của giáo viên) · `js/steps/<bước>.js` · `js/screens/<màn>.js` · `sw.js` (mở khi mất mạng).
+Nội dung: `content/catalog.json` (độ tuổi, chủ đề, danh sách tập) · `content/<tập>.json` (kịch bản) · `content/<tập>.lesson.json` (bài học từng mức) · `content/<tập>.words.json` · `audio/<tập>/*` · `img/<tập>/NN.webp` (ảnh từng câu, đánh số từ 00). Thêm tập, thêm chủ đề, thêm độ tuổi: `docs/LAM-TAP-MOI.md`, không phải sửa mã.
+
+## Tập phim và danh mục (trong `js/ui.js`)
+`loadCat`, `levels`, `topics`, `readyEps`, `epOf(id)`, `epNow`, `lvOf`, `doneOf`, `still(tập, số câu)`, `cover`, `artOf`. `me.ep`, `me.topic` = tập và chủ đề đang mở. `app.data(id)` chuyển sang tập khác, `app.pack(id)` đọc một tập mà không chuyển. Link vào bài: `#lesson-<bước>?ep=<tập>&lv=<mức>`.
+Trong bước bài học: `ctx.epId`, `ctx.teen` (dùng `ctx.teen`, KHÔNG so `lv === 'b'`). Ô tuỳ chọn của bài học: `taps`, `names`, `parent`, `speak.call.set`, `grammar.kind`, `grammar.reel`, `sound.tips`.
+
+## Bối cảnh 3D
+Mỗi bối cảnh là một hàm trong `SETS` (`js/stage/sets.js`). Cảnh vật sống: `const life = new Life(S, g, H)`, trả về trong `life`, gọi `life.tick(t)` ở `update`. Mỗi bối cảnh giữ dưới khoảng 430 nghìn tam giác, 125 lượt vẽ; máy yếu tự giảm chi tiết.
 
 ## Đồ dùng chung (`js/ui.js`)
 `$`, `$$`, `h(html)` ⇒ phần tử, `esc(chữ)` (bắt buộc với chữ không do mình viết), `ic('tên')` biểu tượng SVG (xem bảng `P`), `ring(k, nhãn, số_răng)`, `me` (hồ sơ trên máy: `lv` 'a'|'b', `name`, `hero`, `rice`, `xp`, `week`, `done`, `words`, `look`) + `save()`, `store.get/set`, `toast()`, `sheet(html)` ⇒ `{el, close}` (nút có `data-x` tự đóng), `sfx('ok'|'no'|'tap'|'star'|'win'|'coin'|'gong'|'sparkle')`, `sayWord(từ, {rate})`, `sayX(mã x.., chữ dự phòng)`, `sayBeat(beat, lv)`, `speak(chữ)` (giọng máy), `viOf(từ)`, `wordCard(từ, hộp)`, `gain(điểm, gạo)`, `norm`, `shuffle`, `wait`, `url('img/..')` (LUÔN dùng `url()` cho tệp).
@@ -28,4 +36,4 @@ Từ đời thường, đọc một lần hiểu ngay. Tiêu đề 1 đến 5 t�
 Không mạng sống, không năng lượng, không trừ điểm. Sai thì gợi ý rồi làm lại, cuối bài ôn lại câu sai. Điểm theo độ đúng, không theo tốc độ. Bảng xếp hạng: mục tiêu chung của lớp trước, chỉ hiện nhóm đầu và tiến bộ của chính mình, không hiện ai đứng cuối. Chấm nói bằng 3 mức (Rất rõ, Gần được, Nghe lại), sau hai lần thử luôn được đi tiếp. Không lưu tiếng nói. Trẻ chỉ dùng biệt danh. Không có ô nhắn tin tự do giữa học sinh.
 
 ## Thử
-Máy chủ đã chạy ở http://localhost:8931/ (gốc kho). Chụp: `node /tmp/claude-0/s/987299219811/scratchpad/eng/app.cjs '[{"o":"/đường/dẫn/ra.png","h":"lesson-listen","w":390,"v":844,"wait":6000,"me":{"lv":"b"},"act":[">button.opt","đoạn js",1500]}]'` (`act`: chuỗi bắt đầu bằng `>` là bấm theo CSS, số là chờ ms, còn lại là JS chạy trong trang). Máy này vẽ 3D bằng CPU nên chậm: mỗi lần chụp tối đa 2 màn, đừng chạy vòng lặp dài. Kiểm cú pháp: `cp tệp.js /tmp/x_<tên>.mjs && node --check /tmp/x_<tên>.mjs`.
+`python3 -m http.server 8931` ở gốc kho rồi mở http://localhost:8931/. `python3 tools/check_ep.py <tập>` soát kịch bản, bài học, tiếng, ảnh của một tập. `node tools/anh_canh.cjs <tập>` chụp lại ảnh từng câu sau khi đổi kịch bản hoặc bối cảnh. Đổi mã ⇒ tăng số `CODE`, đổi tiếng hoặc ảnh ⇒ tăng số `MEDIA` trong `sw.js`.

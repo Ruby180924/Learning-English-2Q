@@ -23,12 +23,12 @@ export const filmTime = f => f.scenes.reduce((t, s) => t + sceneTime(s), 0);
 export const mmss = s => `${s / 60 | 0}:${String(Math.round(s % 60)).padStart(2, '0')}`;
 export const lineN = f => f.scenes.reduce((n, s) => n + s.lines.length, 0);
 // tập 1: giữ nguyên lời, đổi máy quay và cử động sang bộ đơn giản của phòng soạn
-export function fromEp1(ep, lv) {
+export function fromFilm(ep, lv) {
   const scenes = ep.scenes.map(s => {
     const has = Object.keys(s.cast).filter(k => C.has(k)), say = [...new Set(s.beats.map(b => b.w).filter(w => C.has(w)))];
     return { set: S.has(s.set) ? s.set : 'village', cast: [...new Set([...say, ...has])].slice(0, MAXCAST), lines: s.beats.map(b => { const who = C.has(b.w) ? b.w : 'nar', a = (b.do || []).find(d => d.o === b.w && A.has(d.act))?.act || (who === 'nar' ? 'idle' : 'talk'), c = b.cam?.[0], d = c ? Math.hypot(c[0] - c[3], c[1] - c[4], c[2] - c[5]) : 4; return { who, en: b[lv][0], vi: b[lv][1], act: a === 'idle' && who !== 'nar' ? 'talk' : a, cam: d < 2.6 ? 'close' : c && c[1] < .62 && c[4] > c[1] + .1 ? 'low' : d < 4.3 ? 'mid' : 'wide' }; }) };
   });
-  return { title: [ep.title[0], ep.title[1]], names: { giongkid: 'Giong', giong: 'Giong', mother: 'Mother', foe: 'Invader', envoy: 'Messenger', smith: 'Blacksmith', farmer: 'Farmer' }, scenes };
+  return { title: [ep.title[0], ep.title[1]], names: ep.names || { giongkid: 'Giong', giong: 'Giong', mother: 'Mother', foe: 'Invader', envoy: 'Messenger', smith: 'Blacksmith', farmer: 'Farmer' }, scenes };
 }
 // ---- kiểm và sửa bản nháp nhận từ AI: mã lạ đổi về mã gần nghĩa, câu trống bỏ, quá dài cắt cảnh
 const LIKE = { who: { narrator: 'nar', narration: 'nar', boy: 'quan', girl: 'queenie', turtle: 'quy', baby: 'giongkid', hero: 'giong', giant: 'giong', mom: 'mother', mum: 'mother', woman: 'mother', man: 'farmer', messenger: 'envoy', blacksmith: 'smith', soldier: 'foe', invader: 'foe', enemy: 'foe', cloud: 'hush', cow: 'buffalo', ox: 'buffalo' }, set: { school: 'museum', palace: 'feast', house: 'village', home: 'village', market: 'feast', battle: 'field', war: 'field', mountain: 'peak', sky: 'peak', forest: 'dawn', river: 'village', sea: 'peak' }, act: { say: 'talk', speak: 'talk', stand: 'idle', hello: 'wave', happy: 'cheer', laugh: 'cheer', surprised: 'shock', afraid: 'scared', run: 'march', walk: 'march', fight: 'strike', hit: 'strike', clapping: 'clap' }, cam: { medium: 'mid', full: 'wide', closeup: 'close', 'close-up': 'close' } };

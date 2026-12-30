@@ -3,6 +3,8 @@
 //  - Tiếng, mô hình 3D, ảnh, phông chữ (audio/ models/ img/ fonts/): dùng bản đã lưu, chưa có mới tải.
 //    ĐỔI một tệp trong 4 thư mục này thì TĂNG SỐ ở MEDIA, nếu không máy đã mở app vẫn dùng tệp cũ.
 //    (audio/*.json là mốc thời gian đi kèm tệp tiếng, nên lưu cùng kiểu với tệp tiếng.)
+//  - Phim: máy chỉ giữ trọn bộ (tiếng, ảnh, nhân vật) của phim đầu tiên trong content/catalog.json và các phim em đã mở. Thêm phim mới không phải sửa tệp này.
+//    Sửa mã trong js/ hoặc css/ thì tăng số ở CODE để máy đã cài lấy lại đủ bộ mã.
 //
 // GỠ BỎ khi cần: thay toàn bộ tệp này bằng 5 dòng dưới rồi đăng lên. Mỗi máy tự gỡ ở lần mở kế tiếp.
 //   self.addEventListener('install', () => self.skipWaiting());
@@ -10,29 +12,43 @@
 //     for (const k of await caches.keys()) if (k.startsWith('2q-')) await caches.delete(k);
 //     await self.registration.unregister(); for (const c of await self.clients.matchAll()) c.navigate(c.url);
 //   })()));
-const CODE = '2q-code-3', MEDIA = '2q-media-3', SLOW = 4000;
+const CODE = '2q-code-4', MEDIA = '2q-media-4', SLOW = 4000;
 const ROOT = new URL('./', self.location).href, at = p => new URL(p, ROOT).href;
 const STEPS = ['watch', 'words', 'listen', 'sound', 'speak', 'read', 'grammar', 'write', 'quiz'].map(s => `js/steps/${s}.js`); // app.js mở các tệp này theo tên ghép
+const COMMON = ['props', 'quan', 'queenie', 'quy', 'hush', 'buffalo', 'king', 'horse', 'giong', 'giongkid', 'foe', 'smith']; // nhân vật dùng ở Sổ từ, Đấu trường, tủ đồ, thẻ từ của mọi phim (T3.build)
 const isMedia = u => /^(audio|models|img|fonts)\//.test(u.href.slice(ROOT.length));
 
 // lần đầu: đọc index.html rồi lần theo các dòng import để lưu đủ mã, không phải kê tay từng tệp
 async function crawl() {
-  const c = await caches.open(CODE), seen = new Set(), todo = [ROOT, at('manifest.webmanifest'), at('content/ep01.json'), at('content/ep01.lesson.json'), at('content/class.json'), ...STEPS.map(at)];
+  const c = await caches.open(CODE), seen = new Set(), todo = [ROOT, at('manifest.webmanifest'), at('content/catalog.json'), at('content/class.json'), ...STEPS.map(at)];
   while (todo.length) {
     const batch = todo.splice(0, 8).map(u => u.split('#')[0]).filter(u => u.startsWith(ROOT) && !seen.has(u) && seen.add(u));
     await Promise.allSettled(batch.map(async u => {
-      const m = isMedia(new URL(u)), r = await fetch(u, m ? {} : { cache: 'no-cache' }); if (!r.ok) return; await (m ? await caches.open(MEDIA) : c).put(u, r.clone()); if (m || +r.headers.get('content-length') > 3e5 || !/html|javascript|css/.test(r.headers.get('content-type') || '')) return;
+      const m = isMedia(new URL(u)), r = await fetch(u, m ? {} : { cache: 'no-cache' }); if (!r.ok) return; await (m ? await caches.open(MEDIA) : c).put(u, r.clone()); if (m || +r.headers.get('content-length') > 3e5 || !/html|javascript|css|json/.test(r.headers.get('content-type') || '')) return;
       const t = await r.text(), find = re => { for (const x of t.matchAll(re)) todo.push(new URL(x[1], u).href); };
-      if (/html/.test(r.headers.get('content-type'))) find(/(?:src|href)="([^"#:]+)"/g); else if (/css/.test(r.headers.get('content-type'))) find(/url\(['"]?([^'")]+\.woff2)['"]?\)/g); else find(/(?:from|import)\s*\(?\s*['"](\.{1,2}\/[^'"]+\.js)['"]/g);
+      if (u === at('content/catalog.json')) return void todo.push(...[...t.matchAll(/"(img\/[\w./-]+)"/g)].filter(x => /\.\w+$/.test(x[1])).map(x => at(x[1]))); // ảnh bìa, ảnh chọn độ tuổi: vài chục KB, có sẵn thì mất mạng vẫn đủ hình
+      if (/html/.test(r.headers.get('content-type'))) find(/(?:src|href)="([^"#:]+)"/g); else if (/css/.test(r.headers.get('content-type'))) find(/url\(['"]?([^'")]+\.woff2)['"]?\)/g); else if (/javascript/.test(r.headers.get('content-type'))) find(/(?:from|import)\s*\(?\s*['"](\.{1,2}\/[^'"]+\.js)['"]/g);
     }));
   }
 }
+// ---- giữ trọn bộ một phim để xem khi mất mạng: kịch bản, bài học, tiếng các mức, ảnh từng câu, nhân vật có trong phim
+const json = async (p, o) => { const r = await fetch(at(p), o); if (!r.ok) throw Error(p); await (await caches.open(CODE)).put(at(p), r.clone()); return r.json(); };
+const busy = {}; async function film(id) {
+  const cat = await json('content/catalog.json', { cache: 'no-cache' }).catch(() => ({})), all = (Array.isArray(cat.episodes) ? cat.episodes : []).filter(e => e?.ready && e.id), e = id ? all.find(e => e.id === id) : all[0]; if (!e || busy[e.id] || navigator.connection?.saveData && !id) return; busy[e.id] = 1;
+  try {
+    const [ep] = await Promise.all([json(`content/${e.id}.json`), json(`content/${e.id}.lesson.json`)]), lv = e.levels || (cat.levels || []).map(l => l.id), n = ep.scenes.reduce((s, x) => s + x.beats.length, 0), m = new Set(ep.scenes.flatMap(s => Object.entries(s.cast || {}).map(([k, c]) => c.m || k))), c = await caches.open(MEDIA);
+    const L = [...lv.flatMap(l => [`${l}.json`, `${l}.mp3`, `${l}-v.mp3`]), 'dict.json', 'words.mp3', 'extra.mp3'].map(f => `audio/${e.id}/${f}`).concat(Array.from({ length: n }, (_, i) => `${e.stills || 'img/' + e.id}/${String(i).padStart(2, '0')}.webp`), [...new Set([...COMMON, ...m])].map(k => `models/${k}.json`), e.cover || []);
+    while (L.length) await Promise.allSettled(L.splice(0, 3).map(async p => { if (await c.match(at(p))) return; const r = await fetch(at(p)); if (r.status === 200) await c.put(at(p), r); }));
+  } finally { delete busy[e.id]; }
+}
+// cài chỉ lưu mã cho nhanh; phim (vài MB) lưu sau, khi app nhắn: '' là phim đầu tiên, còn lại là phim em vừa mở. Tải dở thì lần sau tải tiếp
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(crawl().catch(() => { })); });
+self.addEventListener('message', e => { if (typeof e.data?.film === 'string') e.waitUntil(film(e.data.film).catch(() => { })); });
 self.addEventListener('activate', e => e.waitUntil((async () => { for (const k of await caches.keys()) if (k.startsWith('2q-') && k !== CODE && k !== MEDIA) await caches.delete(k); await self.clients.claim(); })()));
 
 async function fresh(req, ev) {
-  const c = await caches.open(CODE), key = [ROOT, at('index.html')].includes(req.url.split(/[?#]/)[0]) ? ROOT : req, net = fetch(req).then(r => { if (r.ok && r.type === 'basic') ev.waitUntil(c.put(key, r.clone())); return r; }); net.catch(() => { });
-  const old = await c.match(key, { ignoreSearch: true }); if (!old) return net;
+  const c = await caches.open(CODE), key = [ROOT, at('index.html')].includes(req.url.split(/[?#]/)[0]) ? ROOT : req, net = fetch(req).then(r => { if (r.ok && r.type === 'basic') ev.waitUntil(c.put(key, r.clone())); if (r.status >= 500) throw r; return r; }); net.catch(() => { });
+  const old = await c.match(key, { ignoreSearch: true }); if (!old) return net.catch(x => { if (x instanceof Response) return x; throw x; });
   return Promise.race([net.catch(() => old), new Promise(r => setTimeout(() => r(old), SLOW))]);
 }
 // thẻ <audio> xin từng đoạn (Range): cắt đoạn đó từ bản đã lưu đủ

@@ -1,10 +1,9 @@
 // Nghe: chọn đúng cảnh, xếp cảnh theo truyện, đúng hay sai, chọn đúng câu.
 // Sai lần đầu thì gợi ý rồi chọn lại, sai lần hai mới hiện đáp án; câu nào chưa đúng ngay thì quay lại ở cuối
-import { $, $$, h, ic, esc, url, dict, shuffle, sfx, wait } from '../ui.js';
+import { $, $$, h, ic, esc, still, artOf, epOf, shuffle, sfx, wait } from '../ui.js';
 import { T3 } from '../three3d.js';
 import { soundBar, say, hush, level, clipOf, round, praise, hint } from '../speech.js';
-const still = i => url(`img/${dict.ep}/${String(i).padStart(2, '0')}.webp`);
-const FOCUS = { 2: 30, 14: 46, 16: 34, 21: 10, 23: 10, 24: 10, 26: 46, 28: 6 }; // chỗ cần thấy trong ảnh khi điện thoại cắt ảnh thành dải ngang (phần trăm từ trên xuống)
+const focus = (ctx, i) => epOf(ctx.epId)?.focus?.[i] ?? 24; // chỗ cần thấy trong ảnh khi điện thoại cắt ảnh thành dải ngang (phần trăm từ trên xuống), ghi ở ô "focus" của danh mục phim
 export async function run(ctx) {
   const { el, lv, beats: B } = ctx, Q = ctx.L.listen.map(it => ({ it })), N = Q.length; let miss = 0; ctx.onleave(hush); Q.forEach(({ it }) => clipOf(it.k === 'pic' ? { beat: B[it.b], lv } : { x: it.x }));
   for (let i = 0; i < Q.length; i++) {
@@ -24,7 +23,7 @@ const pick = (ctx, r, S, right, replay, onno) => new Promise(res => {
 const KIND = {
   // nghe một câu trong phim, chọn cảnh có câu đó
   async pic(ctx, it, again, r) {
-    const { el, lv, beats: B } = ctx, b = B[it.b], bar = soundBar({ beat: b, lv }), O = shuffle(it.o); el.innerHTML = `${head('Nghe rồi chọn cảnh', '', again)}<div class="ls-bar"></div><div class="ls-pics">${O.map((x, j) => `<button class="k-shot" data-j="${j}" style="--i:${j};--y:${FOCUS[x] ?? 24}%" aria-label="Cảnh ${j + 1}"><img src="${still(x)}" alt="" draggable="false"><b class="k-mk"></b></button>`).join('')}</div>`; $('.ls-bar', el).append(bar.el); const S = $$('.k-shot', el), X = b => $('.k-mk', b).innerHTML = ic('x'); r.after(380, () => bar.go());
+    const { el, lv, beats: B } = ctx, b = B[it.b], bar = soundBar({ beat: b, lv }), O = shuffle(it.o); el.innerHTML = `${head('Nghe rồi chọn cảnh', '', again)}<div class="ls-bar"></div><div class="ls-pics">${O.map((x, j) => `<button class="k-shot" data-j="${j}" style="--i:${j};--y:${focus(ctx, x)}%" aria-label="Cảnh ${j + 1}"><img src="${still(x)}" alt="" draggable="false"><b class="k-mk"></b></button>`).join('')}</div>`; $('.ls-bar', el).append(bar.el); const S = $$('.k-shot', el), X = b => $('.k-mk', b).innerHTML = ic('x'); r.after(380, () => bar.go());
     const a = await pick(ctx, r, S, O.indexOf(it.b), () => bar.go(.75), X); S.forEach((s, k) => { s.disabled = true; const w = O[k] === it.b; s.classList.add(w ? 'ok' : k === a.k ? 'no' : 'k-dim'); if (w) $('.k-mk', s).innerHTML = ic('check'); else if (k === a.k) X(s); }); a.ok ? r.after(250, () => praise(ctx)) : r.after(500, () => bar.go());
     await ctx.verdict(a.ok, `<span lang="en">${esc(b.en)}</span>`, esc(b.vi)); return a.first;
   },
@@ -63,6 +62,6 @@ const KIND = {
 };
 // Quy trong ô cửa mặt trống: tia trống dài ngắn theo tiếng nói thật
 async function quy(ctx, host, r) {
-  host.innerHTML = `<div class="k-dwin"><svg viewBox="0 0 200 200" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<g transform="rotate(${(i * 360 / 14).toFixed(2)} 100 100)"><path d="M100 1 115 38h-30z"/></g>`).join('')}</svg><div class="view3d"></div></div>`; const w = $('.k-dwin', host); let A = null, k = 0, raf; const f = () => { if (!w.isConnected) return; raf = requestAnimationFrame(f); k += (level() - k) * .4; w.style.setProperty('--k', k.toFixed(3)); if (A) { A.talk = k > .05 ? Math.min(1, k * 1.15) : 0; } }; f(); ctx.onleave(() => cancelAnimationFrame(raf)); if (!T3.init()) { $('.view3d', host).innerHTML = `<img src="${still(32)}" alt="">`; return { act() { }, spark() { } }; }
+  host.innerHTML = `<div class="k-dwin"><svg viewBox="0 0 200 200" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<g transform="rotate(${(i * 360 / 14).toFixed(2)} 100 100)"><path d="M100 1 115 38h-30z"/></g>`).join('')}</svg><div class="view3d"></div></div>`; const w = $('.k-dwin', host); let A = null, k = 0, raf; const f = () => { if (!w.isConnected) return; raf = requestAnimationFrame(f); k += (level() - k) * .4; w.style.setProperty('--k', k.toFixed(3)); if (A) { A.talk = k > .05 ? Math.min(1, k * 1.15) : 0; } }; f(); ctx.onleave(() => cancelAnimationFrame(raf)); if (!T3.init()) { $('.view3d', host).innerHTML = `<img src="${artOf('quy')}" alt="">`; return { act() { }, spark() { } }; }
   T3.clear(); T3.mount($('.view3d', host)); const g = await T3.show('quy', { act: 'wave', spin: false, bg: '#c9eefb', bg2: '#eefaff', cam: [0, .60, 1.86, 0, .50, 0, 27] }); A = g?.userData.actor; const rim = T3.S.set?.g?.children[1]; if (rim && r.on) { rim.visible = false; r.onend(() => rim.visible = true); } const { FX } = await import('../stage/fx.js'); return { act: a => A?.action(a), spark: () => { FX.spark(T3.S.fx, [0, .9, .5], 26, '#ffe07a', 1.5); } };
 }

@@ -1,5 +1,5 @@
 // Thử thách: Hush giữ các chữ của câu chuyện. Mỗi câu đúng gọi được một chữ về, Hush nhỏ lại và sáng dần
-import { $, $$, h, esc, sfx, url, wait } from '../ui.js';
+import { $, $$, h, esc, sfx, artOf, wait } from '../ui.js';
 import { T3 } from '../three3d.js';
 import { FX } from '../stage/fx.js';
 import { runSet, stage3d, world, camOf, park, burst, burstAt, fly, warm, calm, pick } from './kit.js';
@@ -9,7 +9,7 @@ export async function run(ctx) {
   // chữ là đáp án của câu nào thì xếp sau câu đó, để giá chữ không lộ đáp án
   const late = w => Math.max(-1, ...Q.map((q, i) => (q.w || q.o?.[q.a] || '') + '' === w || new RegExp(`\\b${w}\\b`, 'i').test(q.k === 'mc' ? q.o[q.a] : '') ? i : -1)), W = ctx.L.words.slice(0, Q.length).map((w, i) => ({ w, i, k: late(w.w) })).sort((a, b) => a.k - b.k || a.i - b.i).map(x => x.w);
   el.innerHTML = `<div class="bo"><div class="bo-l"><div class="view3d bo-v"></div><ol class="bo-ws" lang="en">${W.map(w => `<li><b>${esc(w.w)}</b></li>`).join('')}</ol></div><div class="bo-p"></div></div>`;
-  const box = $('.bo', el), V = $('.bo-v', el), P = $('.bo-p', el), L = $$('.bo-ws li', el), got = new Set(); const B = await boss(ctx, V); if (!ctx.alive) return; if (!B.on) { box.classList.add('flat'); V.style.backgroundImage = `url("${url('img/ep01/04.webp')}")`; }
+  const box = $('.bo', el), V = $('.bo-v', el), P = $('.bo-p', el), L = $$('.bo-ws li', el), got = new Set(); const B = await boss(ctx, V); if (!ctx.alive) return; if (!B.on) { box.classList.add('flat'); V.style.backgroundImage = `url("${artOf('hush')}")`; }
   P.innerHTML = `<div class="bo-in"><h2>Hush đang giữ ${W.length} chữ</h2><p>Trả lời đúng để gọi từng chữ về với câu chuyện.</p></div>`; await new Promise(r => ctx.cta('Gọi chữ về', () => { sfx('gong', .4); r(); }, { c: 'red' })); if (!ctx.alive) return;
   // một chữ bay từ người Hush về giá chữ
   const free = async it => {

@@ -2,12 +2,14 @@
 import * as THREE from '../vendor/three.module.min.js';
 const memo = {};
 export const TIME = { value: 0 };
+// gió chung: x, z = chỗ vật vừa phóng qua; y = nó rẽ cỏ mạnh tới đâu; w = giông (0 đến 1)
+export const WIND = { value: new THREE.Vector4() };
 export const BASE = new URL('../../models/', import.meta.url).href;
 export function loadPack(name) {
   return memo[name] ||= fetch(BASE + name + '.json').then(r => r.json()).then(j => {
     const s = atob(j.b64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); delete j.b64;
     j.geo = {}; for (const k in j.parts) j.geo[k] = geom(j.parts[k], u.buffer); if (name === 'props') { j.geo['grass.a'] = blades([[0, .012, .13], [.018, -.01, .10], [-.02, 0, .11], [.004, -.022, .09]].map(([x, z, h]) => [[x, 0, z], [x * 1.5, h * .6, z * 1.5], [x * 2.9, h, z * 2.9], .0165])); j.geo['riceplant.a'] = blades([0, 1, 2, 3, 4, 5, 6].map(i => { const a = i * .8976, c = Math.cos(a), n = Math.sin(a); return [[.012 * c, 0, .012 * n], [.05 * c, .17, .05 * n], [.115 * c, .18 + .05 * (i % 2), .115 * n], .0135]; })); } return j;
-  });
+  }).catch(e => { delete memo[name]; throw e; }); // rớt mạng một lần thì lần sau tải lại
 }
 // Cỏ, lúa: mỗi lá 15 tam giác, dựng thẳng bằng công thức cho nhẹ máy (một cảnh có hàng trăm khóm)
 function blades(L) {
@@ -33,22 +35,24 @@ export function clay(color, kind = 'clay', o = {}) {
   const [r, m, rim] = KIND[kind] || KIND.clay;
   const mat = new THREE.MeshStandardMaterial({ color, roughness: o.rough ?? r, metalness: o.metal ?? m, envMapIntensity: m ? 1.25 : .5, ...(o.vc ? { vertexColors: true } : {}), ...(o.map ? { map: o.map } : {}), ...(o.side ? { side: o.side } : {}) });
   if (kind === 'glow') { mat.emissive = new THREE.Color(color); mat.emissiveIntensity = o.glow ?? .5; }
-  mat.userData.u = { uRim: { value: o.rim ?? rim }, uCheek: { value: o.cheek ?? 0 }, uR: { value: o.r ?? 1 }, uWob: { value: kind === 'leaf' ? (o.wob ?? 1) : 0 }, uT: TIME };
+  mat.userData.u = { uRim: { value: o.rim ?? rim }, uCheek: { value: o.cheek ?? 0 }, uR: { value: o.r ?? 1 }, uWob: { value: kind === 'leaf' ? (o.wob ?? 1) : 0 }, uWave: { value: o.wave ?? 0 }, uT: TIME, uWind: WIND };
   mat.onBeforeCompile = s => {
     Object.assign(s.uniforms, mat.userData.u);
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float ao; varying float vAo; varying vec3 vObj; uniform float uWob, uT;').replace('#include <begin_vertex>', `#include <begin_vertex>
-      vAo = ao; vObj = position;
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float ao; varying float vAo; varying vec3 vObj; varying float vWv; uniform float uWob, uT, uWave; uniform vec4 uWind;').replace('#include <begin_vertex>', `#include <begin_vertex>
+      vAo = ao; vObj = position; vWv = 0.;
       if (uWob > 0.) { vec3 w0 = vec3(0.);
         #ifdef USE_INSTANCING
           w0 = instanceMatrix[3].xyz;
         #endif
-        float h = max(position.y, 0.); transformed.x += (sin(uT * 1.7 + w0.x * 1.3 + position.z * 2.) * .022 + sin(uT * 3.1 + position.x * 6. + w0.z) * .006) * h * uWob; transformed.z += sin(uT * 1.3 + w0.z * 1.7 + position.x * 2.) * .014 * h * uWob; }`);
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vAo; varying vec3 vObj; uniform float uRim, uCheek, uR;')
+        float h = max(position.y, 0.), gl = 1. + uWind.w * 2.2, gs = sin(uT * 1.15 - w0.x * .8 + w0.z * .45); gs *= gs * gs; transformed.x += (sin(uT * 1.7 + w0.x * 1.3 + position.z * 2.) * .022 * gl + sin(uT * (3.1 + uWind.w * 5.) + position.x * 6. + w0.z) * .006 * gl + max(gs, 0.) * .016 + uWind.w * .05) * h * uWob; transformed.z += sin(uT * 1.3 + w0.z * 1.7 + position.x * 2.) * .014 * h * uWob;
+        if (uWave > 0.) { float wv = sin(uT * 1.5 - w0.x * 1.25 + w0.z * .7 + sin(w0.z * 1.9) * .5); vWv = wv * .5 + .5; transformed.x += (wv * .5 + .3) * h * uWave; }
+        if (uWind.y > 0.) { vec2 d = w0.xz + transformed.xz - uWind.xz; transformed.xz += normalize(d + .001) * uWind.y * exp(-dot(d, d) * 1.6) * min(h, .3) * 1.5; } }`);
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vAo, vWv; varying vec3 vObj; uniform float uRim, uCheek, uR;')
       .replace('#include <color_fragment>', `#include <color_fragment>
         if (uCheek > 0.) { vec3 c = vec3(abs(vObj.x) - .150 * uR, vObj.y + .088 * uR, (vObj.z - .19 * uR) * .5); float b = exp(-dot(c, c) / (.0021 * uR * uR)); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1., .36, .33), b * uCheek); }`)
       .replace('#include <opaque_fragment>', `
         vec3 tint = mix(diffuse * diffuse, vec3(dot(diffuse, vec3(.33))), .15); outgoingLight *= mix(tint * .75 + .18, vec3(1.), smoothstep(.15, 1., vAo));
-        float fr = pow(1. - clamp(dot(normalize(vNormal), normalize(vViewPosition)), 0., 1.), 2.6); outgoingLight += fr * uRim * (diffuseColor.rgb * .55 + .12) * (.55 + .45 * normalize(vNormal).y);
+        float fr = pow(1. - clamp(dot(normalize(vNormal), normalize(vViewPosition)), 0., 1.), 2.6); outgoingLight += fr * uRim * (diffuseColor.rgb * .55 + .12) * (.55 + .45 * normalize(vNormal).y); outgoingLight *= 1. + vWv * vWv * .30;
         #include <opaque_fragment>`);
   };
   mat.customProgramCacheKey = () => 'clay'; return mat;

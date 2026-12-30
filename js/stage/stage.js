@@ -1,6 +1,6 @@
 // Sân khấu: khung vẽ, ánh sáng, bầu trời, máy quay, chạm vào vật
 import * as THREE from '../vendor/three.module.min.js';
-import { TIME } from './pack.js';
+import { TIME, WIND } from './pack.js';
 import { Chibi } from './chibi.js';
 import { Beast } from './beast.js';
 import { Particles } from './fx.js';
@@ -23,9 +23,9 @@ export class Stage {
   resize() { const w = this.canvas.clientWidth || 300, h = this.canvas.clientHeight || 200; if (w === this._w && h === this._h) return; this._w = w; this._h = h; this.dpr = Math.min(devicePixelRatio || 1, this.maxDpr); this.r.setPixelRatio(this.dpr); this.r.setSize(w, h, false); this.cam.aspect = w / h; this.fit(); const s = h * this.dpr / (2 * Math.tan(this.cam.fov * Math.PI / 360)); this.fx.add.material.uniforms.uS.value = this.fx.nor.material.uniforms.uS.value = s; }
   // màn dọc (điện thoại): lùi góc nhìn để vẫn thấy đủ nhân vật
   fit() { const a = this.cam.aspect, base = this.baseFov || 30; this.cam.fov = a >= 1.45 ? base : Math.min(62, 2 * Math.atan(Math.tan(base * Math.PI / 360) * Math.min(1.45 / a, 2.1)) * 180 / Math.PI); this.cam.updateProjectionMatrix(); }
-  async load(name) { return this.sets[name] ||= Promise.resolve(SETS[name](this)); }
+  async load(name) { return this.sets[name] ||= Promise.resolve(SETS[name](this)).catch(e => { delete this.sets[name]; throw e; }); }
   async use(name) {
-    const S = await this.load(name); if (this.set === S) return S; this.setGroup.clear(); this.setGroup.add(S.g); this.set = S; this.setName = name; this.lightFor(S.sky); this.thin(); return S;
+    const S = await this.load(name); if (this.moody) { this.moody = 0; WIND.value.set(0, 0, 0, 0); if (this.rain) this.rain.visible = false; this.set?.life?.storm(0); if (this.set === S) this.lightFor(S.sky); } if (this.set === S) return S; this.setGroup.clear(); this.setGroup.add(S.g); this.set = S; this.setName = name; this.lightFor(S.sky); this.thin(); return S;
   }
   lightFor(k) {
     const u = this.skyU; u.a.value.set(k.a); u.b.value.set(k.b); u.c.value.set(k.c); u.s.value.set(...k.sun); u.sc.value.set(k.sunCol || '#ffe6b8').multiplyScalar(k.glow ?? .6); u.st.value = k.stars || 0; this.sun.position.set(...k.sun).normalize().multiplyScalar(9); this.sunDir = this.sun.position.clone(); this.sun.color.set(k.sunCol || '#fff1d6'); this.sun.intensity = k.int ?? 2.4; this.hemi.color.set(k.hemi?.[0] || k.b); this.hemi.groundColor.set(k.hemi?.[1] || '#d8b58a'); this.hemi.intensity = k.hi ?? .95; this.scene.fog = k.fog ? new THREE.Fog(k.c, k.fog[0], k.fog[1]) : null; this.r.toneMappingExposure = k.exp ?? 1;
@@ -46,8 +46,8 @@ export class Stage {
   // máy chậm: giảm dần độ nét ⇒ tính bóng thưa hơn ⇒ bớt cỏ, lúa ⇒ bỏ bóng đổ
   easier() {
     if (this.maxDpr > 1) { this.maxDpr = Math.max(1, this.maxDpr - .35); this._w = 0; return; } const q = this.low = (this.low || 0) + 1, sm = this.r.shadowMap;
-    if (q === 1) sm.autoUpdate = false; else if (q === 2) { this.thin(); this.sun.shadow.mapSize.set(512, 512); this.sun.shadow.map?.dispose(); this.sun.shadow.map = null; } else if (q === 3) { this.maxDpr = .8; this._w = 0; } else if (q === 4) { this.sun.castShadow = false; }
+    this.set?.life?.ease(q); if (q === 1) sm.autoUpdate = false; else if (q === 2) { this.thin(); this.sun.shadow.mapSize.set(512, 512); this.sun.shadow.map?.dispose(); this.sun.shadow.map = null; } else if (q === 3) { this.maxDpr = .8; this._w = 0; } else if (q === 4) { this.sun.castShadow = false; }
   }
-  thin() { if (this.low >= 2) this.setGroup.traverse(o => { if (o.isInstancedMesh && !o._thin && o.count > 60) { o._thin = 1; o.count = Math.ceil(o.count * .5); } }); }
+  thin() { this.set?.life?.ease(this.low || 0); if (this.low >= 2) this.setGroup.traverse(o => { if (o.isInstancedMesh && !o._thin && o.count > 60) { o._thin = 1; o.count = Math.ceil(o.count * .5); } }); }
   stop() { this.on = 0; cancelAnimationFrame(this.raf); }
 }

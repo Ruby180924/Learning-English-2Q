@@ -1,8 +1,8 @@
 // Tai và miệng của app: cắt tiếng thu sẵn, đọc chậm giữ nguyên giọng, nghe em nói, chấm rộng tay, thu tiếng để tự nghe (chỉ nằm trong bộ nhớ)
-import { audioOn, url, dict, stopSound, speak, norm, wait, h, ic, sfx } from './ui.js';
+import { audioOn, url, dict, dictOf, artOf, stopSound, speak, norm, wait, h, ic, sfx } from './ui.js';
 
 /* ---------- 1. Tiếng thu sẵn: lấy đúng đoạn cần dùng, có cả đường bao âm lượng ---------- */
-const files = {}, clips = new Map();
+const files = {}, clips = new Map(); addEventListener('ep', () => { clips.clear(); for (const k in files) delete files[k]; }); // sang tập khác: bỏ tiếng của tập cũ
 function frame(u, i) { // đầu khung MP3
   if (u[i] !== 255 || (u[i + 1] & 224) !== 224) return null; const v = u[i + 1] >> 3 & 3, l = u[i + 1] >> 1 & 3, br = u[i + 2] >> 4, s = u[i + 2] >> 2 & 3; if (l !== 1 || !br || br === 15 || s === 3 || v === 1) return null;
   const R = [44100, 48000, 32000][s] / (v === 3 ? 1 : v === 2 ? 2 : 4), B = (v === 3 ? [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320] : [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160])[br], n = v === 3 ? 1152 : 576; return { R, n, len: Math.floor(n / 8 * B * 1000 / R) + (u[i + 2] >> 1 & 1) };
@@ -21,7 +21,7 @@ export function analyse(buf) {
   const d = buf.getChannelData(0), w = Math.round(buf.sampleRate / 100), n = Math.floor(d.length / w), env = new Float32Array(n), his = new Float32Array(n); let mx = 1e-4;
   for (let i = 0; i < n; i++) { let s = 0, q = 0; for (let j = i * w + 1; j < (i + 1) * w; j++) { s += d[j] * d[j]; const k = d[j] - d[j - 1]; q += k * k; } env[i] = Math.sqrt(s / w); his[i] = s > 1e-7 ? q / s : 0; mx = Math.max(mx, env[i]); } for (let i = 0; i < n; i++) env[i] = Math.min(1, env[i] / mx); return { buf, env, his, dur: buf.duration, peak: mx };
 }
-const place = s => { if (s.beat) return [`audio/${dict.ep}/${s.lv}-v.mp3`, Math.max(0, s.beat.q - .04), s.beat.d + .14]; const a = s.x != null ? dict.x[s.x] : s.w ? dict.w[norm(s.w).replace(/^'|'$/g, '')] : null; return a ? [`audio/${dict.ep}/${s.x != null ? 'extra' : 'words'}.mp3`, a[0], a[1]] : null; };
+const place = s => { if (s.beat) return [`audio/${dict.ep}/${s.lv}-v.mp3`, Math.max(0, s.beat.q - .04), s.beat.d + .14]; const k = s.w && norm(s.w).replace(/^'|'$/g, ''), D = k ? dictOf('w', k) : dict, a = s.x != null ? D.x[s.x] : k ? D.w[k] : null; return a ? [`audio/${D.ep}/${s.x != null ? 'extra' : 'words'}.mp3`, a[0], a[1]] : null; };
 export const has = s => !!place(s);
 export async function clipOf(s) { const p = place(s); if (!p) return null; const k = p.join('|'); if (!clips.has(k)) { if (clips.size > 60) clips.delete(clips.keys().next().value); clips.set(k, cut(...p).then(analyse).catch(e => { clips.delete(k); console.warn('Không cắt được tiếng', e); return null; })); } return clips.get(k); }
 // kéo dài mà không đổi giọng: ghép các mẩu 40 ms ở chỗ khớp sóng nhất
@@ -149,9 +149,9 @@ export function round(ctx) {
   }; ctx.onleave(r.end); return r;
 }
 // lời khen của Quy, cắt đúng câu trong tệp tiếng nên dừng được ngay
-export const praise = ctx => { const id = ctx.lesson.praise['p' + (1 + Math.random() * 4 | 0)]; return say({ x: id, t: 'Great job!' }); };
+export const praise = ctx => { const id = ctx.lesson.praise?.['p' + (1 + Math.random() * 4 | 0)]; return say({ x: id, t: 'Great job!' }); };
 // gợi ý của Quy ở chân trang
-export const hint = (ctx, t) => { ctx.foot.className = 'l-foot'; ctx.foot.innerHTML = `<div class="k-hint" role="status"><span aria-hidden="true" style="background-image:url('${url('img/ep01/03.webp')}')"></span><p>${t}</p></div>`; };
+export const hint = (ctx, t) => { ctx.foot.className = 'l-foot'; ctx.foot.innerHTML = `<div class="k-hint" role="status"><span aria-hidden="true" style="background-image:url('${artOf('quy')}')"></span><p>${t}</p></div>`; };
 
 /* ---------- 6. Thanh nghe: nút phát to, sóng thật của câu, nút đọc chậm ---------- */
 export function soundBar(src, o = {}) { // o.n số cột, o.onword, o.after; trả { el, go(rate), src }

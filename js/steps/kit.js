@@ -1,6 +1,6 @@
 // Bộ câu hỏi dùng chung cho mọi bước: ask() hỏi một câu, runSet() chạy cả nhóm rồi ôn lại câu sai.
 // Sai lần đầu thì Quy gợi ý, sai lần hai thì hiện đáp án kèm lời giải.
-import { $, $$, h, ic, esc, sfx, sayWord, sayX, sayBeat, shuffle, norm, wait, url, dict } from '../ui.js';
+import { $, $$, h, ic, esc, sfx, sayWord, sayX, sayBeat, shuffle, norm, wait, still, artOf, dict } from '../ui.js';
 import { T3 } from '../three3d.js';
 export const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
 const VN = /[ăâđêôơưàáạảãằắặẳẵầấậẩẫèéẹẻẽềếệểễìíịỉĩòóọỏõồốộổỗờớợởỡùúụủũừứựửữỳýỵỷỹ]/i, lang = t => VN.test(t) ? 'vi' : 'en';
@@ -51,7 +51,7 @@ export const warm = () => { const k = Object.keys(dict.x)[0]; if (k) sayX(k, '',
 
 // ---- lời gợi ý của Quy ở chân trang
 export function hint(ctx, html) { let b = $('.dz-hint', ctx.foot); if (!b) { b = h('<div class="dz-hint" role="status"><span class="dz-quy" aria-hidden="true"></span><p></p></div>'); ctx.foot.prepend(b); } $('p', b).innerHTML = html; b.style.visibility = ''; b.style.animation = 'none'; void b.offsetWidth; b.style.animation = ''; }
-export const quyBg = () => `url("${url('img/ep01/03.webp')}")`;
+export const quyBg = () => `url("${artOf('quy')}")`;
 document.documentElement.style.setProperty('--quy', quyBg());
 const keys = (q, f) => { const k = e => { if (e.target.closest?.('input,textarea,.sheet') || e.metaKey || e.ctrlKey || e.altKey) return; f(e); }, off = () => removeEventListener('keydown', k); addEventListener('keydown', k); q.ctx.onleave(off); return off; };
 
@@ -85,7 +85,7 @@ function choose(q, L, wrongTip, onright) { // dùng chung cho mc, hear, pic, tf
   });
 }
 async function mc(q) {
-  const { it, ctx } = q, gap = /_{2,}/.test(it.q), late = ctx.lv === 'b' && gap && it.vi, L = mixOpts(it), ans = it.o[it.a], T = esc(it.q).replace(/^(&#34;.+?[.!?]&#34;) /, '$1<br>').replace(/ (gì|nào|đâu|không)\?$/, '&nbsp;$1?').replace(/_{2,}(?:\s*([.,!?]+))?/, (_, p) => `<span class="nb"><span class="dq-gap"><i></i></span>${p || ''}</span>`);
+  const { it, ctx } = q, gap = /_{2,}/.test(it.q), late = ctx.teen && gap && it.vi, L = mixOpts(it), ans = it.o[it.a], T = esc(it.q).replace(/^(&#34;.+?[.!?]&#34;) /, '$1<br>').replace(/ (gì|nào|đâu|không)\?$/, '&nbsp;$1?').replace(/_{2,}(?:\s*([.,!?]+))?/, (_, p) => `<span class="nb"><span class="dq-gap"><i></i></span>${p || ''}</span>`);
   q.add(`<h2 class="dq-t" lang="${lang(it.q)}">${T}</h2>${it.vi ? `<p class="dq-vi" ${late ? 'hidden' : ''}>${esc(it.vi)}</p>` : ''}${choices(L)}`); const vi = $('.dq-vi', q.box), G = $('.dq-gap', q.box);
   const cut = (it.why || '').split(':')[0].replace(/\.$/, ''), clue = cut.length > 12 && !new RegExp(`\\b${norm(ans).replace(/[^a-z ]/g, '.')}\\b`).test(norm(cut)) ? esc(cut) + '.' : L.length === 2 && it.why ? esc(it.why) : late ? 'Xem nghĩa tiếng Việt ở dưới câu nhé.' : vi ? 'Gần đúng rồi. Xem lại dòng tiếng Việt nhé.' : 'Gần đúng rồi. Em đọc lại câu hỏi nhé.';
   return choose(q, L, () => { if (vi) { vi.hidden = false; vi.classList.add('wink'); } return clue; }, async (b, ok) => { if (G) { await fly($('span', b), G); G.classList.add('full', ok ? 'good' : 'tell'); G.innerHTML = `<b>${esc(ans)}</b>`; if (ok) burstAt(G, 10); } if (!ctx.alive) return { ok, first: false }; if (lang(ans) === 'en' && ans.split(' ').length < 3) sayWord(ans).catch(() => { }); else if (ok) ctx.praise('ok')?.catch?.(() => { }); return ok ? q.right('', it.why || (late ? it.vi : '')) : q.tell(`Đáp án: ${esc(ans)}`, it.why || it.vi); });
@@ -97,7 +97,7 @@ async function hear(q) {
   return choose(q, L, () => { say(.78); if (vn) $('.dq-vi', q.box).hidden = false; return vn ? 'Đọc câu tiếng Anh rồi nghe lại nhé.' : 'Quy đọc chậm lại. Em nghe từng từ nhé.'; }, async (b, ok) => { say(1); return ok ? q.right(`<span lang="en">${esc(it.t)}</span>`, it.why || (vn ? it.o[it.a] : '')) : q.tell(`<span lang="en">${esc(it.t)}</span>`, it.why || it.o[it.a]); });
 }
 async function pic(q) {
-  const { it, ctx } = q, b = ctx.beats[it.b], L = shuffle(it.o).map(i => ({ i, ok: i === it.b })); q.add(`<h2 class="dq-t sm">Nghe rồi chọn đúng tranh</h2>${EAR}<p class="dq-vi" lang="en" hidden>${esc(b.en)}</p><div class="dq-pics">${L.map((x, i) => `<button class="dq-p" data-i="${i}" aria-label="Tranh ${i + 1}"><img src="${url(`img/ep01/${String(x.i).padStart(2, '0')}.webp`)}" alt=""><kbd aria-hidden="true">${i + 1}</kbd></button>`).join('')}</div>`); const say = ears(q, r => sayBeat(b, ctx.lv, { rate: r }));
+  const { it, ctx } = q, b = ctx.beats[it.b], L = shuffle(it.o).map(i => ({ i, ok: i === it.b })); q.add(`<h2 class="dq-t sm">Nghe rồi chọn đúng tranh</h2>${EAR}<p class="dq-vi" lang="en" hidden>${esc(b.en)}</p><div class="dq-pics">${L.map((x, i) => `<button class="dq-p" data-i="${i}" aria-label="Tranh ${i + 1}"><img src="${still(x.i)}" alt=""><kbd aria-hidden="true">${i + 1}</kbd></button>`).join('')}</div>`); const say = ears(q, r => sayBeat(b, ctx.lv, { rate: r }));
   return choose(q, L, () => { say(.82); $('.dq-vi', q.box).hidden = false; return 'Đọc câu ở trên rồi nghe lại nhé.'; }, (x, ok) => ok ? q.right(`<span lang="en">${esc(b.en)}</span>`, b.vi) : q.tell(`<span lang="en">${esc(b.en)}</span>`, b.vi));
 }
 async function tf(q) {
@@ -127,7 +127,7 @@ async function build(q) {
 
 // ---- đánh vần: chữ cái rơi vào ô, mức lớn gõ bàn phím được
 async function spell(q) {
-  const { it, ctx, box, o } = q, w = it.w.toLowerCase(), N = w.length, ab = 'aeiourstlnmdbg', more = shuffle([...ab].filter(c => !w.includes(c))).slice(0, ctx.lv === 'a' ? 2 : 3), own = it.m && !o.show; let mix; do mix = shuffle([...w, ...more]); while (mix.slice(0, N).join('') === w);
+  const { it, ctx, box, o } = q, w = it.w.toLowerCase(), N = w.length, ab = 'aeiourstlnmdbg', more = shuffle([...ab].filter(c => !w.includes(c))).slice(0, ctx.teen ? 3 : 2), own = it.m && !o.show; let mix; do mix = shuffle([...w, ...more]); while (mix.slice(0, N).join('') === w);
   q.add(`${own ? '<div class="view3d dq-3d"></div>' : ''}<div class="dq-sp"><h2 class="dq-t sm">${esc(it.vi)}</h2><div class="dq-ear row"><button class="btn sky" data-s>${ic('sound')}Nghe từ</button><button class="btn paper round sm" data-l aria-label="Nghe chậm">${ic('slow')}</button></div><div class="dq-cells" style="--n:${N}" lang="en">${[...w].map(() => '<span class="dq-c"></span>').join('')}</div><div class="dq-abc" lang="en" style="--n:${mix.length}">${mix.map(c => `<span class="dz-hm"><button class="tile ch">${c}</button></span>`).join('')}</div>${matchMedia('(hover:hover) and (pointer:fine)').matches ? `<p class="dq-kb">Gõ bàn phím cũng được</p>` : ''}</div>`);
   const wide = /^(village|rice|bamboo|mountain|tent)$/.test(it.m); if (own && stage3d($('.dq-3d', box))) T3.show(it.m, { bg: '#43aee0', bg2: '#bfe8f7', ry: .2, spin: wide || /^(drum|house|rod|gong|cloud|horse)$/.test(it.m), cam: camOf($('.dq-3d', box), { h: 1.7, w: wide ? 2.5 : 2.0, y: .58, up: .5 }) }); else if (own) $('.dq-3d', box).remove(); else o.show?.(it.m);
   const C = $$('.dq-c', box), T = $$('.ch', box).map((el, i) => ({ el, c: mix[i], home: el.parentNode })), S = Array(N).fill(null), lock = Array(N).fill(false); let over = false; const say = r => sayWord(w, { rate: r }).catch(() => { }); say(1); $('[data-s]', box).onclick = () => say(1); $('[data-l]', box).onclick = () => say(.7);

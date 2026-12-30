@@ -1,0 +1,17 @@
+{
+ "nar": {"mac_dinh": "diu", "ten": "Ông kể chuyện",
+  "diu": {"tep": "ke-diu.flac", "loi": "Long ago, the Hoong Kings ruled the land. There was a village called Foo Dong."},
+  "ngac_nhien": {"tep": "ke-ngac-nhien.flac", "loi": "Suddenly, Zong opened his mouth and spoke for the very first time."},
+  "hao_hung": {"tep": "ke-hao-hung.flac", "loi": "Zong jumped onto the horse. It breathed fire. They raced across the fields like the wind."},
+  "xuc_dong": {"tep": "ke-xuc-dong.flac", "loi": "The iron horse rose into the sky. Zong and his horse disappeared into the clouds."}},
+ "mother": {"mac_dinh": "thuong", "ten": "Mẹ", "thuong": {"tep": "me.flac", "loi": "Please, my little one. Just say one word to me."}, "vui": {"tep": "me-vui.flac", "chi_giong": 1, "loi": ""}},
+ "envoy": {"mac_dinh": "hoi_ha", "ten": "Sứ giả", "hoi_ha": {"tep": "su-gia.flac", "loi": "Listen, everyone! The invaders are here! The king needs a hero!"}},
+ "giongkid": {"mac_dinh": "thuong", "ten": "Bé trai nhỏ", "thuong": {"tep": "giong-nho.flac", "loi": "Tell the king I can help. I need an iron horse, an iron rod, and iron armor."}},
+ "giong": {"mac_dinh": "diu", "ten": "Chàng trai", "diu": {"tep": "giong-lon.flac", "loi": "Goodbye, Mother. Thank you for everything."}, "manh": {"tep": "giong-manh.flac", "chi_giong": 1, "loi": ""}},
+ "quan": {"mac_dinh": "thuong", "ten": "Quân", "thuong": {"tep": "quan.flac", "loi": "Look at this bronze drum! It's about two thousand years old. Wow, I can be a hero, too!"}},
+ "queenie": {"mac_dinh": "thuong", "ten": "Queenie", "thuong": {"tep": "queenie.flac", "loi": "There's a star in the middle. Look at the birds around it! Wow! So even a small boy can become a great hero."}},
+ "quy": {"mac_dinh": "thuong", "ten": "Rùa Quy", "thuong": {"tep": "quy.flac", "loi": "Hello! I'm Kwee, the time turtle. I'm awake at last! Oh no! Can you help me? Hold on to my shell. Jump into the drum!"}},
+ "smith": {"mac_dinh": "thuong", "ten": "Thợ rèn", "thuong": {"tep": "tho-ren.flac", "loi": "Ha ha! What a huge horse! It is big. It is strong! Can the boy ride it?"}},
+ "farmer": {"mac_dinh": "thuong", "ten": "Bác nông dân", "thuong": {"tep": "nong-dan.flac", "loi": "Here you are! Take mine! We all want to help you, my boy."}},
+ "foe": {"mac_dinh": "so", "ten": "Giặc", "so": {"tep": "giac.flac", "loi": "Oh no! That horse breathes fire! Run! Run for your lives!"}}
+}

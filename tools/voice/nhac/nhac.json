@@ -1,0 +1,9 @@
+{
+ "wonder": {"loi": "cinematic film score for a magical museum scene, soft celesta and harp glissando, warm strings, airy bamboo flute, mysterious and full of wonder, light and curious, orchestral, instrumental", "bpm": 88, "dai": 40},
+ "village": {"loi": "Vietnamese traditional folk film score, dan tranh zither, sao truc bamboo flute, light strings and hand percussion, peaceful countryside morning, warm fairy tale, gently moving, instrumental", "bpm": 92, "dai": 55},
+ "forge": {"loi": "cinematic Asian adventure score, taiko drums, low strings ostinato, bamboo flute accents, determined heroic build up, instrumental", "bpm": 104, "dai": 24},
+ "happy": {"loi": "playful cheerful Asian folk tune, plucked dan tranh, wooden xylophone, pizzicato strings, bamboo flute, light hand percussion, funny and warm children film score, instrumental", "bpm": 112, "dai": 40},
+ "battle": {"loi": "epic orchestral battle music for a children adventure film, thundering taiko drums, brass fanfare, fast strings, bamboo flute melody, heroic, thrilling galloping rhythm, instrumental", "bpm": 140, "dai": 40},
+ "peak": {"loi": "emotional orchestral farewell theme, solo bamboo flute, soaring strings, soft choir, majestic mountains above the clouds, moving and hopeful, instrumental", "bpm": 72, "dai": 36},
+ "dawn": {"loi": "warm hopeful orchestral ending for a children fairy tale film, dan tranh zither, strings, soft horns, sunrise over a village, bright and gentle, instrumental", "bpm": 88, "dai": 40}
+}

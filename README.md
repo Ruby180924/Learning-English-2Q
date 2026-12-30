@@ -1,12 +1,12 @@
 # 2Q English
 
-App học tiếng Anh cho học sinh Việt Nam 6 đến 15 tuổi. Mỗi tập là một phim hoạt hình 3D về truyền thuyết hoặc lịch sử nước ta, kèm 9 phần học: xem phim, từ mới, nghe, phát âm, nói, đọc, ngữ pháp, viết, thử thách.
+App học tiếng Anh cho học sinh Việt Nam 6 đến 15 tuổi. Mỗi tập là một phim hoạt hình 3D, xếp theo chủ đề (truyền thuyết, lịch sử, thêm được chủ đề khác), kèm 9 phần học: xem phim, từ mới, nghe, phát âm, nói, đọc, ngữ pháp, viết, thử thách.
 
 Tập 1: **The Boy Who Grew** (Thánh Gióng), 34 câu thoại, hai mức: 6 đến 10 tuổi và 11 đến 15 tuổi.
 
 | Vai | Vào bằng | Có gì |
 |---|---|---|
-| Học sinh | `#home` | Bản đồ các tập, 9 phần học, sổ từ, đấu trường, tủ đồ nhân vật |
+| Học sinh | `#home` | Bản đồ phim theo chủ đề, 9 phần học, sổ từ, đấu trường, tủ đồ nhân vật |
 | Giáo viên | `#teacher` | Lớp học, soạn phim, giao bài, câu đố, báo cáo, nhắn phụ huynh |
 | Phụ huynh | `#parent` | Tuần này con nói được gì, cùng nghe 1 phút, ba câu hỏi tối nay, giới hạn học |
 
@@ -28,12 +28,15 @@ js/stage/               bộ máy 3D: nhân vật, cử động, bối cảnh, c
 js/steps/               9 phần của một tập, mỗi phần một tệp
 js/screens/             các màn: sổ từ, đấu trường, nhân vật, giáo viên, phụ huynh
 js/vendor/              three.js
-content/                kịch bản, bài học, dữ liệu lớp mẫu
-audio/ep01/             phim đã trộn nhạc, bản chỉ có giọng, từ đơn, câu lẻ, mốc thời gian
+content/catalog.json    danh mục: độ tuổi, chủ đề, các phim. Thêm phim chỉ cần sửa tệp này
+content/                kịch bản và bài học của từng tập, dữ liệu lớp mẫu
+audio/<mã tập>/         phim đã trộn nhạc, bản chỉ có giọng, từ đơn, câu lẻ, mốc thời gian
 audio/fx/               tiếng động
 models/                 nhân vật, đồ vật 3D
-img/  fonts/            ảnh, phông chữ
+img/<mã tập>/           ảnh từng câu của tập
+img/  fonts/            ảnh bìa, biểu tượng, phông chữ
 tools/                  công cụ tạo nội dung, không cần khi chạy app
+docs/LAM-TAP-MOI.md     cách làm phim mới, viết cho người không lập trình
 docs/DEV.md             quy ước cho người viết mã
 ```
 
@@ -49,45 +52,61 @@ Mở <http://localhost:8931/>. Không mở thẳng `index.html` từ thư mục,
 
 ## Thêm một tập mới
 
-Cần Python 3 và `ffmpeg`:
+Bản tóm tắt cho người không lập trình: [docs/LAM-TAP-MOI.md](docs/LAM-TAP-MOI.md).
 
-```bash
-pip install numpy scipy scikit-image fast-simplification kokoro-onnx faster-whisper
-```
-
-Tải hai tệp của Kokoro, đặt vào một thư mục với tên `kokoro.onnx` và `voices.bin`, rồi chỉ đường dẫn:
-
-```bash
-export KOKORO=/đường/dẫn/kokoro
-```
-
-1. **Kịch bản.** Chép `tools/content/ep01.py` thành `ep02.py`, đổi `id`, tên tập và chỗ ghi tệp ở cuối. Mỗi nhịp có lời cho hai mức `a`, `b`, góc máy và cử động.
+1. **Mở tập.** Máy tạo sẵn kịch bản, bài học có ghi chú từng ô và một dòng "sắp có" trong danh mục.
+   ```bash
+   python3 tools/new_ep.py ep02 "The River Trap" "Ngô Quyền trên sông Bạch Đằng" history
+   ```
+2. **Kịch bản.** Sửa `tools/content/ep02.py`: mỗi câu có lời cho từng mức, góc máy, cử động. Chạy xong, máy in số thứ tự các câu để dùng trong bài học.
    ```bash
    python3 tools/content/ep02.py        # ra content/ep02.json
    ```
-2. **Bài học.** Chép `tools/content/lesson01.py` thành `lesson02.py`, đổi các chỗ ghi `ep01`. Máy in ra từ nào còn thiếu nghĩa tiếng Việt, bổ sung cho hết.
+3. **Bài học.** Sửa `tools/content/ep02_bai.py`. Máy in ra từ nào còn thiếu nghĩa tiếng Việt, bổ sung cho hết. Tập đã làm đủ để xem theo: `tools/content/lesson01.py`.
    ```bash
-   python3 tools/content/lesson02.py    # ra ep02.lesson.json, ep02.words.json
+   python3 tools/content/ep02_bai.py    # ra ep02.lesson.json, ep02.words.json
    ```
-3. **Nhân vật, đồ vật mới (nếu có).** Nặn bằng công thức trong `tools/sculpt/`, kết quả nằm ở `models/`.
+4. **Nhân vật, đồ vật mới (nếu có).** Nặn bằng công thức trong `tools/sculpt/` (cần `numpy scipy scikit-image fast-simplification`), kết quả nằm ở `models/`.
    ```bash
    python3 tools/sculpt/people.py king  # một nhân vật; bỏ tên để làm lại tất cả
    python3 tools/sculpt/props.py        # đồ vật
    python3 tools/sculpt/beasts.py       # ngựa, trâu
    ```
    Bối cảnh mới viết trong `js/stage/sets.js`, cử động mới trong `js/stage/actions.js`.
-4. **Giọng đọc, nhạc.** Mỗi nhân vật có một giọng, khai báo ở `VOICE` trong `tools/voice/build_ep.py`.
+5. **Tiếng.** Mỗi vai có một đoạn giọng gốc trong `tools/voice/giong/`, nên tập nào cũng nghe giống nhau. Cần `ffmpeg`, thư mục mô hình Qwen3-TTS (biến `QWEN`), hai tệp `kokoro.onnx`, `voices.bin` cho từ đơn (biến `KOKORO`) và một chỗ để bản thu (biến `TAKES`).
    ```bash
-   python3 tools/voice/build_ep.py ep02 a        # phim mức 6 đến 10 tuổi
-   python3 tools/voice/build_ep.py ep02 b        # phim mức 11 đến 15 tuổi
-   python3 tools/voice/build_ep.py ep02 lesson   # từ đơn và câu trong bài
+   cd tools/voice
+   python3 thu.py ep02 phim             # thu lời thoại
+   python3 thu.py ep02 bai              # thu câu luyện tập
+   python3 tron.py ep02 phim a          # ghép lời, nhạc, tiếng động: mức 6 đến 10 tuổi
+   python3 tron.py ep02 phim b          # mức 11 đến 15 tuổi
+   python3 tron.py ep02 bai             # từ đơn và câu trong bài
    ```
    Máy nghe lại từng câu và in ra câu đọc lệch chữ. Nghe thử các câu đó trước khi dùng.
-5. **Ảnh từng câu.** Đặt ở `img/ep02/00.webp`, `01.webp`… theo thứ tự câu trong phim.
-6. **Mở tập trong app.** Trong `js/app.js`, sửa danh sách `SERIES` cho tập đó `id` và `ready: 1`. Hiện `data()`, `progress()` và một số tệp trong `js/` còn ghi thẳng `ep01`, nên khi làm tập 2 phải cho các chỗ này nhận mã tập.
-7. **Phần phụ huynh.** Trong `js/screens/parent.js`, các bảng `CAN`, `TRACK`, `TONIGHT`, `HORSE` đang viết riêng cho Thánh Gióng. Mỗi tập cần một bộ riêng. Từ mới thì thêm mẹo đọc vào bảng `TIP`. Mã `x..` lấy ở mục `lines` của bài học. Số giây đi kèm là chỗ cắt trong câu thu sẵn, thu lại tiếng thì phải nghe và chỉnh lại.
+6. **Ảnh.** Ảnh từng câu đặt ở `img/ep02/00.webp`, `01.webp`… theo số thứ tự câu. Ảnh bìa ghi ở ô `cover` trong danh mục.
+7. **Soát rồi mở.** Hết mục SAI thì đổi `ready` của tập thành `true` trong `content/catalog.json`.
+   ```bash
+   python3 tools/check_ep.py ep02
+   ```
 
-Đổi tiếng, mô hình, ảnh hoặc phông đã đăng: tăng số ở `MEDIA` trong `sw.js`.
+Không phải sửa mã trong `js/` khi thêm phim, chủ đề hay độ tuổi.
+
+### Các ô trong `content/catalog.json`
+
+| Ô | Ý nghĩa |
+|---|---|
+| `levels` | Độ tuổi, xếp từ dễ đến khó. `teen: true`: dùng giao diện dành cho em lớn |
+| `topics` | Chủ đề: tên, màu, biểu tượng (tên trong bảng `P` của `js/ui.js`). Chủ đề chưa có phim thì không hiện |
+| `episodes` | Phim, thứ tự trong cùng chủ đề là thứ tự đảo trên bản đồ |
+| `ready` | `false`: hiện "sắp có". `true`: em học được |
+| `levels` của phim | Các mức phim đã có. Em ở mức khác thì học mức gần nhất |
+| `cover`, `stills` | Ảnh bìa, thư mục ảnh từng câu |
+| `isle` | Cảnh trên đảo: `village mount rice beach camp bamboo lake home` |
+| `focus` | Câu nào cần thấy phần nào của ảnh khi điện thoại cắt ảnh thành dải ngang, phần trăm tính từ trên xuống |
+
+### Bộ nhớ của `sw.js`
+
+Máy của em giữ trọn bộ phim đầu tiên và các phim em đã mở, để xem được khi mất mạng. Phim khác chưa mở thì chưa tải. Sửa mã trong `js/`, `css/` thì tăng số ở `CODE`. Đổi tiếng, mô hình, ảnh, phông đã đăng thì tăng số ở `MEDIA`.
 
 ## Đăng lên GitHub Pages
 
@@ -111,9 +130,12 @@ Cài lên máy: Chrome, Edge và Android có nút cài ở thanh địa chỉ ho
 | Thành phần | Dùng cho | Giấy phép |
 |---|---|---|
 | [three.js](https://threejs.org) | Vẽ 3D | MIT, xem `js/vendor/three.LICENSE` |
-| [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) | Giọng đọc tiếng Anh | Apache 2.0 |
+| [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) | Giọng các nhân vật | Apache 2.0 |
+| [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) | Giọng đọc từ đơn | Apache 2.0 |
 | [Baloo 2](https://fonts.google.com/specimen/Baloo+2), [Nunito](https://fonts.google.com/specimen/Nunito) | Phông chữ | SIL Open Font License 1.1 |
-| Nhạc, tiếng động | Cả app | Tự tổng hợp bằng `tools/voice/synth.py` |
+| [ACE-Step 1.5](https://github.com/ace-step/ACE-Step-1.5) | Nhạc nền | MIT |
+| [BigSoundBank](https://bigsoundbank.com) | Tiếng thật quanh cảnh: gió, suối, chim, ngựa | CC0 |
+| Tiếng báo đúng, sai, chạm nút | Cả app | Tự tổng hợp bằng `tools/voice/synth.py` |
 | Nhân vật, bối cảnh, ảnh | Cả app | Tự nặn bằng `tools/sculpt/` và `js/stage/` |
 
 Whisper (MIT) chỉ dùng lúc tạo nội dung để lấy mốc thời gian từng từ, không đi kèm app.

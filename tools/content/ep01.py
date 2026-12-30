@@ -52,6 +52,11 @@ S.append(dict(set='dawn', music='village', cast={'quan': dict(p=[-.78, .85], r=.
   B('quy', ['Oh! Heavy rain! Who can stop it?', 'Ôi! Mưa to quá! Ai có thể làm mưa ngừng lại?'], ['Wait! Can you hear that thunder? Why is the river so high?', 'Khoan đã! Các cậu nghe tiếng sấm kia không? Sao nước sông dâng cao thế?'], [[0, 1.0, 3.7, 0, .75, .8, 32], [0, .75, 3.2, 0, 1.1, .6, 36]], [O('hush', show=0), O('quy', act='point', turn=.4, face=['wow', 'o']), O('quan', act='shock', turn=.5, at=.2), O('queenie', act='shock', turn=.2, at=.2), dict(dark=1, at=.1), dict(rain=1, at=.15), dict(shake=.8, at=.12)], sfx='thunder', post=1.4),
 ]))
 EP = dict(id='ep01', no=1, title=['The Boy Who Grew', 'Thánh Gióng'], origin='Truyền thuyết Thánh Gióng, làng Phù Đổng, Hà Nội', badge='say', scenes=S)
+# sắc thái giọng (tools/voice/giong/giong.json): [cảnh][câu] ⇒ tone; không ghi thì dùng giọng mặc định của vai
+TONE = {1: {2: 'xuc_dong', 5: 'ngac_nhien', 7: 'vui'}, 2: {0: 'hao_hung'}, 3: {3: 'ngac_nhien', 4: 'manh'}, 4: {0: 'hao_hung', 2: 'ngac_nhien', 3: 'manh', 4: 'hao_hung'}, 5: {0: 'xuc_dong', 2: 'xuc_dong'}}
+for i, d in TONE.items():
+    for j, t in d.items(): S[i]['beats'][j]['tone'] = t
+S[0]['beats'][0]['pre'] = .45; S[1]['beats'][0]['pre'] = .5; S[0]['beats'][3]['pre'] = .7  # vào chuyện nhanh, không để khoảng trống dài
 if __name__ == '__main__':
     p = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../content/ep01.json'); json.dump(EP, open(p, 'w'), ensure_ascii=False, separators=(',', ':'))
     n = [b for s in S for b in s['beats']]; print(len(n), 'nhịp; từ mức A', sum(len(b['a'][0].split()) for b in n), '; mức B', sum(len(b['b'][0].split()) for b in n))
