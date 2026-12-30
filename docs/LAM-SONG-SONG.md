@@ -52,7 +52,7 @@ Khung ngữ pháp cho cả tuyến Truyền thuyết và Lịch sử nằm ở `
 ## Bảo khí, kho báu, khoá tập
 
 - **Mỗi tập có một bảo khí**: món đồ có thật trong truyện, nhìn là nhớ ra truyện, minh chứng ba bạn đã đi qua câu chuyện đó. Gần cuối phim có 1 đến 2 câu ba bạn được trao bảo khí, một nhân vật trong truyện trao, có lý do. Bảo khí mang theo "phép" là điểm ngữ pháp của tập.
-- ep01 là **khóm tre vàng** của Thánh Gióng, phép can. ep02 là **ngọn núi nhỏ có sóng vây quanh**, phép -ing.
+- ep01 là **khóm tre vàng** của Thánh Gióng, phép can. ep02 là **con gà vàng chín cựa** biết gáy (người dùng chọn), phép -ing.
 - Hoạt ảnh trao bảo khí sau bài kiểm tra và tủ bảo khí do phiên chính làm, dùng chung cho mọi tập. Phiên làm tập chỉ cần câu thoại trao trong phim, và tả bảo khí trong tệp bàn giao: hình dáng, chất liệu, màu.
 - Tạm chọn: ep03 chiếc bánh chưng nhỏ buộc lạt, ep04 hạt dưa hấu đen lấp lánh, ep05 một chiếc vảy vàng của Rùa Vàng (gươm phải trả lại hồ nên không giữ). Khung chương trình chốt khác thì theo khung.
 - Đủ bảo khí của một tuyến thì mở được **kho báu** của tuyến đó. Tuyến Truyền thuyết, cổ tích một kho báu, tuyến Lịch sử một kho báu khác. Sau này thêm Cổ tích phương Tây, Lịch sử phương Tây.
