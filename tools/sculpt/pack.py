@@ -1,5 +1,5 @@
-"""Gói lưới + trọng số xương thành models/<tên>.json + .bin"""
-import json, struct, os, numpy as np
+"""Gói lưới + trọng số xương thành models/<tên>.json (lưới nén số nguyên, chuỗi base64)"""
+import json, base64, os, numpy as np
 from sdf import *
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'models')
 
@@ -29,5 +29,5 @@ class Pack:
         s.parts[key] = d; return s
     def save(s):
         os.makedirs(OUT, exist_ok=True)
-        json.dump(dict(parts=s.parts, **s.meta), open(f'{OUT}/{s.name}.json', 'w'), separators=(',', ':')); open(f'{OUT}/{s.name}.bin', 'wb').write(s.bin)
+        json.dump(dict(parts=s.parts, **s.meta, b64=base64.b64encode(bytes(s.bin)).decode()), open(f'{OUT}/{s.name}.json', 'w'), separators=(',', ':'))
         print(s.name, len(s.bin) // 1024, 'KB', sum(p['t'] for p in s.parts.values()), 'tam giác')

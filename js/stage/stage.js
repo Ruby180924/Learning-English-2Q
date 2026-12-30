@@ -25,7 +25,7 @@ export class Stage {
   fit() { const a = this.cam.aspect, base = this.baseFov || 30; this.cam.fov = a >= 1.45 ? base : Math.min(62, 2 * Math.atan(Math.tan(base * Math.PI / 360) * Math.min(1.45 / a, 2.1)) * 180 / Math.PI); this.cam.updateProjectionMatrix(); }
   async load(name) { return this.sets[name] ||= Promise.resolve(SETS[name](this)); }
   async use(name) {
-    const S = await this.load(name); if (this.set === S) return S; this.setGroup.clear(); this.setGroup.add(S.g); this.set = S; this.setName = name; this.lightFor(S.sky); return S;
+    const S = await this.load(name); if (this.set === S) return S; this.setGroup.clear(); this.setGroup.add(S.g); this.set = S; this.setName = name; this.lightFor(S.sky); this.thin(); return S;
   }
   lightFor(k) {
     const u = this.skyU; u.a.value.set(k.a); u.b.value.set(k.b); u.c.value.set(k.c); u.s.value.set(...k.sun); u.sc.value.set(k.sunCol || '#ffe6b8').multiplyScalar(k.glow ?? .6); u.st.value = k.stars || 0; this.sun.position.set(...k.sun).normalize().multiplyScalar(9); this.sunDir = this.sun.position.clone(); this.sun.color.set(k.sunCol || '#fff1d6'); this.sun.intensity = k.int ?? 2.4; this.hemi.color.set(k.hemi?.[0] || k.b); this.hemi.groundColor.set(k.hemi?.[1] || '#d8b58a'); this.hemi.intensity = k.hi ?? .95; this.scene.fog = k.fog ? new THREE.Fog(k.c, k.fog[0], k.fog[1]) : null; this.r.toneMappingExposure = k.exp ?? 1;
@@ -38,10 +38,16 @@ export class Stage {
   frame(dt) {
     dt = Math.min(dt, .1); this.t += dt; TIME.value = this.t; this.resize(); this.set?.update?.(dt, this.t); this.onframe?.(dt); for (const f of [this.fx.add, this.fx.nor]) f.update(dt);
     const s = this.shake > .001 ? this.shake : 0; this.shake *= Math.pow(.02, dt); const c = this.cam, P = c.position; if (s) { P.x += Math.sin(this.t * 61) * s * .05; P.y += Math.sin(this.t * 73) * s * .05; } c.lookAt(this.look);
-    this.sun.target.position.set(this.look.x, 0, this.look.z); this.sun.position.copy(this.sunDir || V3(1, 2, 1)).add(this.sun.target.position); this.sky.position.copy(P); this.r.render(this.scene, c); if (s) { P.x -= Math.sin(this.t * 61) * s * .05; P.y -= Math.sin(this.t * 73) * s * .05; }
+    this.sun.target.position.set(this.look.x, 0, this.look.z); this.sun.position.copy(this.sunDir || V3(1, 2, 1)).add(this.sun.target.position); this.sky.position.copy(P); if (this.low && !this.r.shadowMap.autoUpdate) this.r.shadowMap.needsUpdate = (this._sf = (this._sf || 0) + 1) % 3 === 0; this.r.render(this.scene, c); if (s) { P.x -= Math.sin(this.t * 61) * s * .05; P.y -= Math.sin(this.t * 73) * s * .05; }
   }
   pick(x, y, list) { const b = this.canvas.getBoundingClientRect(); this.ray.setFromCamera(new THREE.Vector2((x - b.left) / b.width * 2 - 1, 1 - (y - b.top) / b.height * 2), this.cam); const h = this.ray.intersectObjects(list, true); return h[0]; }
   // chỉ chạy khi đang nhìn thấy
-  run() { if (this.on) return; this.on = 1; let l = performance.now(), slow = 0, n = 0; const f = n1 => { if (!this.on) return; this.raf = requestAnimationFrame(f); if (window.__fps && n1 - l < 1000 / window.__fps) return; const dt = (n1 - l) / 1000; l = n1; if (document.hidden) return; this.frame(dt); n++; if (n > 30 && dt > .042 && !window.__fps) { if (++slow > 40 && this.maxDpr > 1) { this.maxDpr = Math.max(1, this.maxDpr - .35); this._w = 0; slow = 0; } } else slow = Math.max(0, slow - .3); }; this.raf = requestAnimationFrame(f); }
+  run() { if (this.on) return; this.on = 1; let l = performance.now(), slow = 0, n = 0; const f = n1 => { if (!this.on) return; this.raf = requestAnimationFrame(f); if (n1 - l < (window.__fps ? 1000 / window.__fps : this.lite ? 30 : 0)) return; const dt = (n1 - l) / 1000; l = n1; if (document.hidden) return; this.frame(dt); n++; if (n > 30 && dt > .042 && !window.__fps) { if (++slow > 32) { slow = 0; this.easier(); } } else slow = Math.max(0, slow - .3); }; this.raf = requestAnimationFrame(f); }
+  // máy chậm: giảm dần độ nét ⇒ tính bóng thưa hơn ⇒ bớt cỏ, lúa ⇒ bỏ bóng đổ
+  easier() {
+    if (this.maxDpr > 1) { this.maxDpr = Math.max(1, this.maxDpr - .35); this._w = 0; return; } const q = this.low = (this.low || 0) + 1, sm = this.r.shadowMap;
+    if (q === 1) sm.autoUpdate = false; else if (q === 2) { this.thin(); this.sun.shadow.mapSize.set(512, 512); this.sun.shadow.map?.dispose(); this.sun.shadow.map = null; } else if (q === 3) { this.maxDpr = .8; this._w = 0; } else if (q === 4) { this.sun.castShadow = false; }
+  }
+  thin() { if (this.low >= 2) this.setGroup.traverse(o => { if (o.isInstancedMesh && !o._thin && o.count > 60) { o._thin = 1; o.count = Math.ceil(o.count * .5); } }); }
   stop() { this.on = 0; cancelAnimationFrame(this.raf); }
 }

@@ -33,7 +33,7 @@ export class Chibi extends THREE.Group {
     this.t = opt.seed ?? Math.random() * 9; this.act = 'idle'; this.prev = null; this.mix = 1; this.speed = 1; this.mood = opt.mood || 'open'; this.mouthRest = opt.mouth || 'smile'; this.blinkAt = 1 + Math.random() * 3; this.talk = 0; this.look = new THREE.Vector2(); this._look = new THREE.Vector2(); this.cur = {}; for (const k in bone) this.cur[k] = [0, 0, 0]; this.off = { y: 0, rx: 0, ry: 0, rz: 0, sy: 1 };
     if (opt.scale) this.scale.setScalar(opt.scale); this.update(0);
   }
-  action(name, o = {}) { if (!ACTIONS[name]) name = 'idle'; if (name === this.act && !o.restart) return this; this.prev = this.act; this.prevT = this.at || 0; this.act = name; this.at = 0; this.mix = o.snap ? 1 : 0; this.fade = o.fade ?? .28; this.speed = o.speed ?? 1; return this; }
+  action(name, o = {}) { if (!ACTIONS[name]) name = 'idle'; if (name === this.act && !o.restart) return this; this.prev = ACTIONS[this.act] ? this.act : null; this.prevT = this.at || 0; this.act = name; this.at = 0; this.mix = o.snap ? 1 : 0; this.fade = o.fade ?? .28; this.speed = o.speed ?? 1; return this; }
   face(eyes, mouth) { if (eyes) this.mood = eyes; if (mouth) this.mouthRest = mouth; return this; }
   hold(slot, obj) { const s = this.slots[slot]; s.clear(); if (obj) s.add(obj); return this; }
   worldHead(out = V) { return this.slots.head.getWorldPosition(out); }
@@ -44,7 +44,7 @@ export class Chibi extends THREE.Group {
     this._look.lerp(this.look, Math.min(1, dt * 6)); this.bone.head.rotation.y += this._look.x; this.bone.head.rotation.x += this._look.y;
     const g = n => { const a = A[n] || 0, p = P ? P[n] || 0 : a; return p + (a - p) * k; }; const sq = g('sq'); this.rig.position.set(g('x'), g('y'), g('z')); this.rig.rotation.set(g('rx'), g('ry'), g('rz')); this.rig.scale.set(1 - sq * .5, 1 + sq, 1 - sq * .5);
     if (!this.eyesT) return;
-    let e = A.eyes || this.mood, m = A.mouth || this.mouthRest; this.blinkAt -= dt; if (this.blinkAt < 0) { if (['open', 'sad', 'wow', 'angry', 'side', 'grump'].includes(e)) e = this.blinkAt > -.05 || this.blinkAt < -.11 ? 'half' : 'shut'; if (this.blinkAt < -.16) this.blinkAt = 1.8 + Math.random() * 3.6; }
+    let e = this.force ? this.mood : A.eyes || this.mood, m = this.force ? this.mouthRest : A.mouth || this.mouthRest; this.blinkAt -= dt; if (this.blinkAt < 0) { if (['open', 'sad', 'wow', 'angry', 'side', 'grump'].includes(e)) e = this.blinkAt > -.05 || this.blinkAt < -.11 ? 'half' : 'shut'; if (this.blinkAt < -.16) this.blinkAt = 1.8 + Math.random() * 3.6; }
     if (this.talk > .06) m = this.talk > .62 ? 'a' : this.talk > .36 ? (this.t * 7 % 2 < 1 ? 'o' : 'e') : this.talk > .16 ? 'e' : 'tiny'; else if (this.speaking) m = 'shut';
     if (e !== this._e) setEyes(this.eyesT, this._e = e); if (m !== this._m && this.mouthT) setMouth(this.mouthT, this._m = m);
   }

@@ -135,6 +135,7 @@ def giong():
     plates = [cap((.128 * w * .82 * np.sin(a), L + .015, .112 * np.cos(a)), (.158 * w * .82 * np.sin(a), L - .115, .140 * np.cos(a)), .038, .034) for a in np.linspace(0, 2 * np.pi, 11, endpoint=False)]
     P.add('skirt', mesh(U(*plates, torus((0, L + .018, 0), .125, .026, 1, 1.12), k=.006), (-.26, L - .18, -.24), (.26, L + .07, .24), .0085, 4200), '#8f9bb0', 'iron', B, LEGS, .05)
     P.add('belt', mesh(U(torus((0, L + .03, 0), .134, .021, 1, 1.12), ell((0, L + .03, .145), (.036, .036, .016)), k=.008), (-.24, L - .03, -.2), (.24, L + .09, .2), .0072, 1800), '#e0a526', 'gold', B, ['hips', 'spine'])
+    shirt(P, B, g, '#c78a4e', r0=.138, r1=.078, y0=L - .03, sleeve=.35, sr=.047, tris=2200)
     P.add('under', mesh(mirror(cap((.056 * w, L * .92, 0), (.062 * w, .12, 0), .066, .056)), (-.24, .03, -.12), (.24, L + .05, .12), .0085, 1500), '#7c2f2a', 'cloth', B, LEGS)
     x = .064 * w; bt = mirror(U(ell((x, .048, .03), (.060, .046, .092), (0, 8, 0)), cap((x, .06, -.01), (x, .165, -.01), .056, .062), torus((x, .172, -.01), .055, .016), k=.018)); P.add('boots', mesh(I(bt, half(1, .004), .008), (-.24, -.02, -.12), (.24, .24, .18), .008, 3000), '#8f9bb0', 'iron', B, ['leg2L', 'leg2R'])
     el, wr = g['el'], g['wr']; br = mirror(U(cap(tuple(el[i] * .75 + wr[i] * .25 for i in range(3)), wr, .046, .043), torus(wr, .037, .012, rot=(0, 0, 28)), k=.01)); P.add('bracers', mesh(br, (-.42, .2, -.1), (.42, sy, .12), .0072, 1800), '#a9b4c6', 'iron', B, ARMS)

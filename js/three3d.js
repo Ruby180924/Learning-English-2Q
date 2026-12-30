@@ -12,7 +12,7 @@ SETS.studio = async S => { const g = new THREE.Group(), c = clay('#fff6dc', 'clo
 let S, film; export const canvas = () => document.getElementById('stage3d');
 export const T3 = {
   ok: true, mode: '', get S() { return S; }, get film() { return film; },
-  init() { if (S) return true; try { const low = /Android [4-9]\b/.test(navigator.userAgent) || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 3; S = new Stage(canvas(), { lite: low, keep: true }); film = new Film(S); S.run(); return true; } catch (e) { console.warn('Máy không có 3D', e); this.ok = false; document.body.classList.add('no3d'); return false; } },
+  init() { if (S) return true; try { const low = /Android [4-9]\b/.test(navigator.userAgent) || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 3; S = new Stage(canvas(), { lite: low }); film = new Film(S); S.run(); return true; } catch (e) { console.warn('Máy không có 3D', e); this.ok = false; document.body.classList.add('no3d'); return false; } },
   // đặt khung vẽ vào một ô trên màn hình; null = nền toàn màn hình
   mount(el) { const c = canvas(), to = el || document.getElementById('app'); if (c.parentNode !== to) to.prepend(c); c.style.display = ''; if (S) S._w = 0; },
   hide() { canvas().style.display = 'none'; S?.stop(); }, clear() { if (!S) return; S.onframe = null; for (const k in S.actors) S.actors[k].removeFromParent?.(); if (this.obj) { this.obj.removeFromParent(); this.obj = null; } film.portal.removeFromParent(); film.scene = -1; S.shake = 0; this.mode = ''; S.run(); },
@@ -40,5 +40,5 @@ export const T3 = {
       case 'hush': await act('hush', 'idle', 1.5); break; case 'gong': P('gong', 3.2, [0, .62, 0]); break; default: await act(n, o.act || 'idle', o.s || 1.05, [0, 0], 0, o.face ? { face: o.face } : {});
     } return g;
   },
-  snap(w = 480) { const c = canvas(); return c.toDataURL('image/jpeg', .85); },
+  snap(w = 480) { const c = canvas(); S?.frame(0); return c.toDataURL('image/jpeg', .85); },
 };

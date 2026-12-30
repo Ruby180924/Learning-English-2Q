@@ -1,12 +1,23 @@
-// Đọc lưới đã nặn (models/*.json + .bin)
+// Đọc lưới đã nặn (models/*.json, phần lưới là chuỗi base64)
 import * as THREE from '../vendor/three.module.min.js';
 const memo = {};
 export const TIME = { value: 0 };
 export const BASE = new URL('../../models/', import.meta.url).href;
 export function loadPack(name) {
-  return memo[name] ||= Promise.all([fetch(BASE + name + '.json').then(r => r.json()), fetch(BASE + name + '.bin').then(r => r.arrayBuffer())]).then(([j, b]) => {
-    j.geo = {}; for (const k in j.parts) j.geo[k] = geom(j.parts[k], b); return j;
+  return memo[name] ||= fetch(BASE + name + '.json').then(r => r.json()).then(j => {
+    const s = atob(j.b64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); delete j.b64;
+    j.geo = {}; for (const k in j.parts) j.geo[k] = geom(j.parts[k], u.buffer); if (name === 'props') { j.geo['grass.a'] = blades([[0, .012, .13], [.018, -.01, .10], [-.02, 0, .11], [.004, -.022, .09]].map(([x, z, h]) => [[x, 0, z], [x * 1.5, h * .6, z * 1.5], [x * 2.9, h, z * 2.9], .0165])); j.geo['riceplant.a'] = blades([0, 1, 2, 3, 4, 5, 6].map(i => { const a = i * .8976, c = Math.cos(a), n = Math.sin(a); return [[.012 * c, 0, .012 * n], [.05 * c, .17, .05 * n], [.115 * c, .18 + .05 * (i % 2), .115 * n], .0135]; })); } return j;
   });
+}
+// Cỏ, lúa: mỗi lá 15 tam giác, dựng thẳng bằng công thức cho nhẹ máy (một cảnh có hàng trăm khóm)
+function blades(L) {
+  const P = [], N = [], A = [], I = [];
+  for (const [a, b, c, w] of L) {
+    const o = P.length / 3;
+    for (let k = 0; k <= 3; k++) { const t = k / 3, q = i => a[i] * (1 - t) ** 2 + 2 * b[i] * t * (1 - t) + c[i] * t * t, r = w * (1 - t ** 1.6 * .97); for (let j = 0; j < (k < 3 ? 3 : 1); j++) { const g = j * 2.0944 + a[0] * 90, x = Math.cos(g), z = Math.sin(g); P.push(q(0) + (k < 3 ? x * r : 0), q(1), q(2) + (k < 3 ? z * r : 0)); const n = Math.hypot(x, .55, z); N.push(k < 3 ? x / n : 0, k < 3 ? .55 / n : 1, k < 3 ? z / n : 0); A.push(.45 + .55 * t ** .7); } }
+    for (let k = 0; k < 3; k++) for (let j = 0; j < 3; j++) { const p = o + k * 3 + j, q = o + k * 3 + (j + 1) % 3; if (k < 2) I.push(p, p + 3, q, q, p + 3, q + 3); else I.push(p, o + 9, q); }
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('ao', new THREE.Float32BufferAttribute(A, 1)); g.setIndex(I); return g;
 }
 function geom(d, b) {
   const g = new THREE.BufferGeometry(), src = new Uint16Array(b, d.p, d.n * 3), pos = new Float32Array(d.n * 3);
@@ -21,7 +32,7 @@ const KIND = { clay: [.62, 0, .5], skin: [.55, 0, .75], cloth: [.86, 0, .55], ha
 export function clay(color, kind = 'clay', o = {}) {
   const [r, m, rim] = KIND[kind] || KIND.clay;
   const mat = new THREE.MeshStandardMaterial({ color, roughness: o.rough ?? r, metalness: o.metal ?? m, envMapIntensity: m ? 1.25 : .5, ...(o.vc ? { vertexColors: true } : {}), ...(o.map ? { map: o.map } : {}), ...(o.side ? { side: o.side } : {}) });
-  if (kind === 'glow') { mat.emissive = new THREE.Color(color); mat.emissiveIntensity = o.glow ?? .9; }
+  if (kind === 'glow') { mat.emissive = new THREE.Color(color); mat.emissiveIntensity = o.glow ?? .5; }
   mat.userData.u = { uRim: { value: o.rim ?? rim }, uCheek: { value: o.cheek ?? 0 }, uR: { value: o.r ?? 1 }, uWob: { value: kind === 'leaf' ? (o.wob ?? 1) : 0 }, uT: TIME };
   mat.onBeforeCompile = s => {
     Object.assign(s.uniforms, mat.userData.u);
