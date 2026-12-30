@@ -1,0 +1,45 @@
+// Thử thách: Hush giữ các chữ của câu chuyện. Mỗi câu đúng gọi được một chữ về, Hush nhỏ lại và sáng dần
+import { $, $$, h, esc, sfx, url, wait } from '../ui.js';
+import { T3 } from '../three3d.js';
+import { FX } from '../stage/fx.js';
+import { runSet, stage3d, world, camOf, park, burst, burstAt, fly, warm, calm, pick } from './kit.js';
+const lp = (a, b, k) => a + (b - a) * k, DARK = [.23, .20, .33], LIGHT = [.96, .97, 1];
+export async function run(ctx) {
+  const Q = ctx.L.quiz, { el } = ctx; warm(); ctx.onleave(() => { T3.mode = ''; });
+  // chữ là đáp án của câu nào thì xếp sau câu đó, để giá chữ không lộ đáp án
+  const late = w => Math.max(-1, ...Q.map((q, i) => (q.w || q.o?.[q.a] || '') + '' === w || new RegExp(`\\b${w}\\b`, 'i').test(q.k === 'mc' ? q.o[q.a] : '') ? i : -1)), W = ctx.L.words.slice(0, Q.length).map((w, i) => ({ w, i, k: late(w.w) })).sort((a, b) => a.k - b.k || a.i - b.i).map(x => x.w);
+  el.innerHTML = `<div class="bo"><div class="bo-l"><div class="view3d bo-v"></div><ol class="bo-ws" lang="en">${W.map(w => `<li><b>${esc(w.w)}</b></li>`).join('')}</ol></div><div class="bo-p"></div></div>`;
+  const box = $('.bo', el), V = $('.bo-v', el), P = $('.bo-p', el), L = $$('.bo-ws li', el), got = new Set(); const B = await boss(ctx, V); if (!ctx.alive) return; if (!B.on) { box.classList.add('flat'); V.style.backgroundImage = `url("${url('img/ep01/04.webp')}")`; }
+  P.innerHTML = `<div class="bo-in"><h2>Hush đang giữ ${W.length} chữ</h2><p>Trả lời đúng để gọi từng chữ về với câu chuyện.</p></div>`; await new Promise(r => ctx.cta('Gọi chữ về', () => { sfx('gong', .4); r(); }, { c: 'red' })); if (!ctx.alive) return;
+  // một chữ bay từ người Hush về giá chữ
+  const free = async it => {
+    if (got.has(it)) return; const i = got.size; got.add(it); if (!L[i]) return; B.hit(got.size / Q.length);
+    const p = B.at(), r = V.getBoundingClientRect(), c = h(`<span class="bo-fly" lang="en">${esc(W[i].w)}</span>`); c.style.left = r.left + p.x + 'px'; c.style.top = r.top + p.y + 'px'; document.body.append(c); sfx('sparkle'); burst(r.left + p.x, r.top + p.y, 14, ['#ffc02e', '#fff', '#c9b9ee'], 80);
+    await wait(320); const f = fly(c, L[i], { ms: 560, arc: 70, mid: 1.4, k: .6 }); c.style.visibility = 'hidden'; await f; c.remove(); L[i].classList.add('on'); burstAt(L[i], 9, ['#ffc02e', '#fff'], 46);
+  };
+  const first = await runSet(ctx, Q, { host: P, next(it) { box.dataset.k = it.k; B.prop(null); }, show: m => B.prop(m), on: { ok: it => { free(it); }, no: () => B.miss() } }); if (!ctx.alive) return;
+  // chữ nào còn sót thì Quy gọi nốt, câu chuyện luôn trọn vẹn
+  box.dataset.k = 'end'; B.prop(null); const left = Q.length - got.size; ctx.clear();
+  P.innerHTML = `<div class="bo-in end"><h2>Các chữ đã về!</h2><p>${left ? 'Quy giúp em gọi nốt các chữ còn lại.' : 'Hush không còn đói chữ nữa.'}</p><p class="bo-sc"><b>${first}</b>/${Q.length}<small>câu đúng ngay lần đầu</small></p></div>`; B.win(); sfx('win'); for (const x of L) { x.classList.add('on', 'hop'); await wait(calm() ? 0 : 110); } burstAt(V, 26, undefined, 220);
+  await new Promise(r => ctx.cta('Nhận sao', r, { c: '' })); if (!ctx.alive) return; park(); ctx.done(first >= 7 ? 3 : first >= 5 ? 2 : 1, 30);
+}
+async function boss(ctx, V) {
+  const no = { on: false, at: () => ({ x: V.clientWidth / 2, y: V.clientHeight / 2 }), hit() { }, miss() { }, win() { }, prop() { } }; if (!stage3d(V)) return no; await world('peak', ctx); if (!ctx.alive) return no;
+  const cam = camOf(V, { h: 2.5, w: 3.05, y: .98, up: .05 }), g = await T3.show('hush', { spin: false, cam }); if (!g || !ctx.alive) return no; const H = g.userData.actor, base = g.userData.tick, S = T3.S; H.position.set(.42, .1, -.45);
+  const me = await T3.hero('hero'), quy = await S.actor('bo_quy', { m: 'quy', seed: 2 }); if (!ctx.alive) return no; me.position.set(-.9, .02, .5); me.rotation.y = .8; me.scale.setScalar(.95); quy.position.set(-.42, .02, .95); quy.rotation.y = .55; quy.scale.setScalar(.72); g.add(me, quy); me.action('point', { snap: 1 }); quy.action('scared', { snap: 1 });
+  let k = 0, kk = 0, bump = 0, fog = 0, end = false, thing = null, tm = 0; const later = (ms, f) => { clearTimeout(tm); tm = setTimeout(f, ms); };
+  const rest = () => { if (end) return; me.action('point'); quy.action(k > .5 ? 'idle' : 'scared'); H.face(k > .6 ? 'sad' : 'grump', k > .6 ? 'wavy' : 'grin'); }; rest(); ctx.onleave(() => clearTimeout(tm));
+  g.userData.tick = (dt, t) => {
+    base(dt, t); me.update(dt); quy.update(dt); thing?.userData.tick?.(dt, t); kk += (k - kk) * Math.min(1, dt * 2.6); bump *= Math.pow(.03, dt);
+    const s = lp(3.0, .85, kk) * (1 + Math.sin(t * 1.7) * .03 + bump * Math.sin(t * 24) * .25); H.scale.set(s * (1 - bump * .1), s * (1 + bump * .12), s); H.position.y = lp(.16, end ? .75 : .5, kk) + Math.sin(t * 1.9) * .06; H.position.x = .42 + Math.sin(t * .8) * .07; H.rotation.y = -.22 + Math.sin(t * .6) * .1;
+    H.mats.head.color.setRGB(lp(DARK[0], LIGHT[0], kk), lp(DARK[1], LIGHT[1], kk), lp(DARK[2], LIGHT[2], kk)); T3.film._dk = -1; T3.film.dim((1 - kk) * .92); // trời tối khi Hush to, sáng dần khi chữ về
+    if ((fog += dt) > .1 && kk < .85) { fog = 0; const a = Math.random() * 6.28, r = .32 * s; S.fx.nor.emit({ p: [H.position.x + Math.cos(a) * r, H.position.y + .3 * s + Math.sin(a) * r * .5, H.position.z + .1], v: [Math.cos(a) * .25, .22, .1], c: [.36, .33, .5], s: .14 * s, s2: .42 * s, life: 1.7, a: .34 * (1 - kk), wob: .03 }); }
+  };
+  return {
+    on: true, at() { return T3.project([H.position.x, H.position.y + .32 * H.scale.y, H.position.z]); },
+    hit(v) { k = Math.max(k, v); bump = .8; S.shake = .25; H.face('wow', 'o'); me.action(pick(['cheer', 'jump']), { restart: 1 }); quy.action('cheer'); FX.spark(S.fx, [H.position.x, H.position.y + .4, 0], 26, '#ffe07a', 2); later(1900, rest); },
+    miss() { bump = 1; H.face('happy', 'laugh'); me.action('think', { restart: 1 }); quy.action('shock', { restart: 1 }); later(2100, rest); },
+    win() { end = true; clearTimeout(tm); k = 1; H.face('happy', 'smile'); me.action('cheer'); quy.action('cheer'); FX.spark(S.fx, [0, 1, 0], 40, '#ffe07a', 2.4); },
+    async prop(m) { const o = thing; thing = null; o?.removeFromParent(); if (!m) return; const q = await T3.build(m); if (!ctx.alive) return; thing = q; q.position.set(.86, .02, .8); q.scale.setScalar(.5); g.add(q); FX.spark(S.fx, [.86, .4, .9], 14); },
+  };
+}

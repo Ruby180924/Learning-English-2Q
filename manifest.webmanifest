@@ -1,0 +1,24 @@
+{
+  "id": "/Learning-English-2Q/",
+  "start_url": "/Learning-English-2Q/",
+  "scope": "/Learning-English-2Q/",
+  "name": "2Q English",
+  "short_name": "2Q English",
+  "description": "Học tiếng Anh qua phim hoạt hình 3D về truyền thuyết và lịch sử Việt Nam, cho học sinh 6 đến 15 tuổi.",
+  "lang": "vi",
+  "dir": "ltr",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#12998a",
+  "background_color": "#12998a",
+  "categories": ["education", "kids"],
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Hành trình", "url": "/Learning-English-2Q/#home", "icons": [{ "src": "img/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Phụ huynh", "url": "/Learning-English-2Q/#parent", "icons": [{ "src": "img/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
