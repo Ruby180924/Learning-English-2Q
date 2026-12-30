@@ -4,14 +4,22 @@ const UA = navigator.userAgent, WEB = 'https://ruby180924.github.io/Learning-Eng
 export const ios = /iPhone|iPad|iPod/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), android = /Android/.test(UA), phone = ios || android;
 const inApp = /FBAN|FBAV|FB_IAB|Messenger|Zalo|Instagram|Line\/|TikTok|musical_ly|Bytedance|; wv\)/.test(UA); // trang mở trong Zalo, Facebook…: không cài được, phải mở bằng trình duyệt
 const home = location.pathname.startsWith('/Learning-English-2Q/'); // chỉ cài được khi đang ở đúng địa chỉ của app
-const LIVE = false; // đổi thành true khi trang github.io đã bật: lúc đó bản mẫu trong Claude mới hiện nút dẫn sang trang cài
+const LIVE = true; // đổi thành true khi trang github.io đã bật: lúc đó bản mẫu trong Claude mới hiện nút dẫn sang trang cài
 const usable = home || LIVE || /^(localhost|127\.)/.test(location.hostname);
 export const installed = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 let ask = null; const upd = () => dispatchEvent(new CustomEvent('caiapp'));
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; upd(); });
 addEventListener('appinstalled', () => { ask = null; store.set('cai', 1); toast('Đã cài xong. Mở 2Q English từ màn hình chính.', 4200); upd(); });
 export const btn = (cls = 'btn sm paper', t = 'Cài app') => installed() || !usable ? '' : `<button class="${cls} cai" data-cai aria-label="Cài app lên máy">${ic('getapp')}<span>${t}</span></button>`;
-export const bind = (root = document) => root.querySelectorAll('[data-cai]').forEach(b => b.onclick = () => { sfx('tap'); open(); });
+// Android đã cho phép cài: chạm nút là hiện ngay khung cài của máy, không qua bước nào nữa
+const cai = async () => { const a = ask; ask = null; a.prompt(); const { outcome } = await a.userChoice; if (outcome !== 'accepted') toast('Chưa cài. Để cài, chạm Cài app.'); };
+export const bind = (root = document) => root.querySelectorAll('[data-cai]').forEach(b => b.onclick = () => { sfx('tap'); ask ? cai() : open(); });
+// dải mời cài dưới thanh trên cùng ở Hành trình, chỉ trên điện thoại chưa cài; đóng thì 3 ngày sau mới hiện lại
+export function moi(e) {
+  if (!phone || installed() || !usable || Date.now() - store.get('caiDong', 0) < 3 * 864e5) return;
+  const b = h(`<div class="cai-bar"><img src="${url('img/icon-192.png')}" alt="" width="44" height="44"><span><b>Cài app lên máy</b><small>Mở nhanh từ màn hình chính</small></span><button class="btn sm" data-cai>Cài app</button><button class="x" data-dong aria-label="Đóng">${ic('x')}</button></div>`), off = () => { b.remove(); e.classList.remove('co-cai'); };
+  $('.hud', e)?.after(b); e.classList.add('co-cai'); bind(b); $('[data-dong]', b).onclick = () => { store.set('caiDong', Date.now()); off(); }; addEventListener('appinstalled', off, { once: true });
+}
 
 // ba hình nhỏ vẽ lại đúng chỗ cần chạm trên iPhone
 const SHARE = '<path d="M12 15V3.600M8.200 7 12 3.200 15.800 7M8 10.500H6.500a1.500 1.500 0 0 0-1.500 1.500v7a1.500 1.500 0 0 0 1.500 1.500h11a1.500 1.500 0 0 0 1.500-1.500v-7a1.500 1.500 0 0 0-1.500-1.500H16" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"/>';
@@ -32,7 +40,7 @@ export async function open() {
   }
   if (ask) { // Android, Chrome, Edge: cài thẳng
     const s = sheet(`${head('Cài 2Q English', 'Mở nhanh từ màn hình chính, xem lại bài khi mất mạng.')}<button class="btn big wide" data-ok>${ic('getapp')}Cài app</button>`);
-    $('[data-ok]', s.el).onclick = async () => { const a = ask; ask = null; a.prompt(); const { outcome } = await a.userChoice; s.close(); if (outcome !== 'accepted') toast('Chưa cài. Để cài, chạm Cài app.'); }; return;
+    $('[data-ok]', s.el).onclick = () => { s.close(); cai(); }; return;
   }
   if (inApp) { // mở trong Zalo, Facebook, Messenger…
     const u = WEB + '?cai=1', s = sheet(`${head(`Mở bằng ${ios ? 'Safari' : 'Chrome'} để cài`, 'Trang đang mở trong một app khác nên chưa cài được.')}${android ? `<a class="btn big wide" href="intent://${u.slice(8)}#Intent;scheme=https;package=com.android.chrome;end">Mở bằng Chrome</a>` : ''}<button class="btn ${android ? 'paper' : 'big'} wide" data-cp style="margin-top:10px">${ic('copy')}Chép địa chỉ</button>`);
