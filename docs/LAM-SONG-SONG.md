@@ -67,6 +67,7 @@ Trước khi gửi duyệt, đếm lại từng mục:
 - Câu mở có nối đúng cảnh cuối của tập trước chưa? Cuối ep02, ba bạn ngồi trên đê ăn bánh chưng, hỏi ai làm chiếc bánh đầu tiên, Quy mời đi gặp "the poorest prince in the land".
 - Ba bạn có làm việc gì giúp nhân vật trong truyện chưa, hay chỉ đứng xem?
 - Có câu trao bảo khí chưa?
+- **Phim chạy liền một mạch.** Không dùng ô `tap`, không dừng phim để mời em chạm vào nhân vật hay đồ vật (người dùng bỏ ngày 30/12/2026, app cũng không còn chức năng này). Muốn em tham gia thì để nhân vật hỏi thẳng người xem rồi chừa 1 đến 2 giây, phim vẫn chạy.
 
 ## Mỗi phiên làm gì
 
