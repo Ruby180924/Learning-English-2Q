@@ -1,0 +1,38 @@
+# Nhiều tài khoản cùng làm phim
+
+Dành cho Claude ở các phiên khác nhau, mỗi phiên làm trọn một tập. Đọc hết tệp này trước, rồi đọc `docs/DEV.md`, `docs/LAM-TAP-MOI.md`, `README.md`, `tools/content/ep01.py`, `tools/content/lesson01.py`, `content/ep01.json`, `content/ep01.lesson.json`.
+
+## Chia tập
+
+| Mã | Tập | Trọng tâm mức a (6 đến 10 tuổi) | Trọng tâm mức b (11 đến 15 tuổi) | Mở đầu | Kết thúc |
+|---|---|---|---|---|---|
+| ep01 | The Boy Who Grew, Thánh Gióng | can / can't | past simple | xong | xong |
+| ep02 | Mountain and Water, Sơn Tinh, Thủy Tinh | present continuous | comparatives | phiên chính đang làm | các bạn ăn bánh chưng, hỏi ai làm chiếc bánh đầu tiên |
+| ep03 | Two Small Cakes, Bánh chưng, bánh giầy | have got / has got | be going to | nối từ câu hỏi về chiếc bánh | thấy một quả lạ trôi vào bờ |
+| ep04 | The Island Fruit, Sự tích dưa hấu | there is / there are | past continuous | nối từ quả lạ trôi vào bờ | Quy nghe tiếng ai gọi từ một cái hồ |
+| ep05 | The Turtle and the Sword, Sự tích Hồ Gươm | Where is…? in / on / under | must / have to | nối từ tiếng gọi ở cái hồ, Quy gặp Rùa Vàng | mở sang chủ đề Lịch sử, tập Hai Bà Trưng |
+
+Không dùng lại trọng tâm của tập khác. Được nhắc lại điều đã học ở tập trước. Mỗi tập có 8 từ khoá riêng cho từng mức, tránh trùng với tập đã có.
+
+## Mỗi phiên làm gì
+
+1. Tra truyện từ ít nhất hai nguồn, ghi nguồn. Đây là truyền thuyết, nhãn "Truyền thuyết". Gọi quân địch là "invaders", tiếng Việt là "giặc", không gọi tên nước.
+2. Viết `tools/content/epNN.py` ra `content/epNN.json`: 32 đến 38 câu, 6 đến 7 cảnh, 2 đến 3 phút, mỗi câu có bản mức a và mức b kèm phụ đề tiếng Việt. Lời phải như người thật nói chuyện: rút gọn (it's, I'm), tiếng kêu ngắn, hỏi, ngắt lời, đùa. Không viết kiểu sách giáo khoa "It is big. It is strong!". Mỗi câu thêm ô `dien`: lời dặn diễn xuất ngắn bằng tiếng Anh (cảm xúc, to nhỏ, nhanh chậm).
+3. **Gửi kịch bản tiếng Việt cho người dùng duyệt** rồi mới làm tiếp.
+4. Viết `tools/content/lessonNN.py` ra `content/epNN.lesson.json` và `content/epNN.words.json`: đủ 9 phần học cho hai mức và phần cho phụ huynh.
+5. Dựng cảnh, góc máy bằng nhân vật và bối cảnh có sẵn. Thiếu mới tạo thêm.
+6. Chạy `python3 tools/check_ep.py epNN`. Chưa có tiếng và ảnh là bình thường ở chặng này.
+
+## Để không giẫm chân nhau
+
+- Làm trên nhánh riêng của phiên mình. **Không đẩy, không gộp vào nhánh mặc định** `claude/eager-tesla-n0pqu5`: đó là trang app đang chạy. Không xoá nhánh này.
+- Chỉ tạo tệp mới mang mã tập của mình (`ep03…`, `ep04…`, `ep05…`).
+- **Không sửa** `content/catalog.json`, `sw.js`, `tools/voice/**`, `audio/**`, `models/props.json`, `content/ep01*`, `content/ep02*`. Cần đổi gì ở đây thì ghi vào phần bàn giao.
+- Phải thêm nhân vật, bối cảnh, cử động thì đặt trong tệp mới, chỉ nối vào `js/stage/**` bằng vài dòng ở cuối danh sách. Phiên chính đang sửa thư mục này cho tập 2 nên sửa càng ít càng dễ gộp.
+- **Chưa thu giọng.** Bộ thu giọng mới đang làm ở phiên chính, tập 2 lên trang mới dùng được.
+- Không mở tập trong danh mục (`ready` giữ nguyên `false`).
+- Kho công khai: không đưa tên thật, email, khoá, dữ liệu học sinh vào kho. Chỉ dùng ảnh, tiếng, mô hình có giấy phép cho dùng thương mại, ghi nguồn. Không dùng ElevenLabs, Gemini: điều khoản của họ không cho dùng trong app dành cho người dưới 18 tuổi.
+
+## Bàn giao
+
+Xong thì viết `docs/ban-giao/epNN.md`: đã làm gì, chưa làm gì, nhân vật, bối cảnh, tiếng động, nhạc cần thêm, tệp dùng chung nào đã sửa và vì sao, nguồn truyện. Đẩy nhánh lên GitHub rồi báo người dùng tên nhánh. Phiên chính gộp từng tập, cho ChatGPT soát tiếng Việt, thu giọng, kiểm tra rồi mới đưa lên app.
