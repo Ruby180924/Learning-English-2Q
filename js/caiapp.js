@@ -4,11 +4,13 @@ const UA = navigator.userAgent, WEB = 'https://ruby180924.github.io/Learning-Eng
 export const ios = /iPhone|iPad|iPod/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), android = /Android/.test(UA), phone = ios || android;
 const inApp = /FBAN|FBAV|FB_IAB|Messenger|Zalo|Instagram|Line\/|TikTok|musical_ly|Bytedance|; wv\)/.test(UA); // trang mở trong Zalo, Facebook…: không cài được, phải mở bằng trình duyệt
 const home = location.pathname.startsWith('/Learning-English-2Q/'); // chỉ cài được khi đang ở đúng địa chỉ của app
+const LIVE = false; // đổi thành true khi trang github.io đã bật: lúc đó bản mẫu trong Claude mới hiện nút dẫn sang trang cài
+const usable = home || LIVE || /^(localhost|127\.)/.test(location.hostname);
 export const installed = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 let ask = null; const upd = () => dispatchEvent(new CustomEvent('caiapp'));
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; upd(); });
 addEventListener('appinstalled', () => { ask = null; store.set('cai', 1); toast('Đã cài xong. Mở 2Q English từ màn hình chính.', 4200); upd(); });
-export const btn = (cls = 'btn sm paper', t = 'Cài app') => installed() ? '' : `<button class="${cls} cai" data-cai aria-label="Cài app lên máy">${ic('getapp')}<span>${t}</span></button>`;
+export const btn = (cls = 'btn sm paper', t = 'Cài app') => installed() || !usable ? '' : `<button class="${cls} cai" data-cai aria-label="Cài app lên máy">${ic('getapp')}<span>${t}</span></button>`;
 export const bind = (root = document) => root.querySelectorAll('[data-cai]').forEach(b => b.onclick = () => { sfx('tap'); open(); });
 
 // ba hình nhỏ vẽ lại đúng chỗ cần chạm trên iPhone
