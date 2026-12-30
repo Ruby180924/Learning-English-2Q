@@ -28,6 +28,14 @@ Phim phải hay, liền mạch, nhưng phim sinh ra để dạy tiếng Anh. D�
 4. Mỗi tập **gọi lại ít nhất hai điểm cũ**: có trong phim, và có trong ít nhất hai câu của bài ôn cuối.
 5. Câu có ngữ pháp chưa học thì được phép nhưng ít, và phải hiểu được nhờ hình.
 
+**Ngữ pháp là đường ray, mọi kỹ năng cùng chạy trên đó.** Từ vựng, phát âm, nghe, nói, đọc, viết được làm kỹ ngang ngữ pháp. Trong một tập, cả bảy phần xoay quanh cùng câu chuyện, cùng chùm từ, cùng điểm ngữ pháp, và mỗi phần đều khó hơn tập trước một chút:
+
+- Từ vựng: 8 từ khoá theo một chùm nghĩa, có từ dùng hằng ngày, không chỉ từ trong truyện xưa. Từ của tập trước quay lại trong phim và bài đọc.
+- Phát âm: chọn âm người Việt hay sai và có sẵn trong lời thoại của tập.
+- Nghe: từ câu đơn chọn hình tới đoạn hội thoại ngắn tìm chi tiết.
+- Nói: từ nhắc lại tới tự trả lời, hỏi lại, nhập vai. Có ít nhất một tình huống em dùng được ngay ở nhà, ở trường.
+- Viết: từ ghép câu, điền khung tới tự viết 2 câu (mức a), 5 câu trở lên (mức b).
+
 **Nội dung dày dần:**
 
 | | ep01 | ep02 | ep03 | ep04 | ep05 |
