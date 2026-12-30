@@ -12,7 +12,7 @@
 //     for (const k of await caches.keys()) if (k.startsWith('2q-')) await caches.delete(k);
 //     await self.registration.unregister(); for (const c of await self.clients.matchAll()) c.navigate(c.url);
 //   })()));
-const CODE = '2q-code-4', MEDIA = '2q-media-4', SLOW = 4000;
+const CODE = '2q-code-5', MEDIA = '2q-media-5', SLOW = 4000;
 const ROOT = new URL('./', self.location).href, at = p => new URL(p, ROOT).href;
 const STEPS = ['watch', 'words', 'listen', 'sound', 'speak', 'read', 'grammar', 'write', 'quiz'].map(s => `js/steps/${s}.js`); // app.js mở các tệp này theo tên ghép
 const COMMON = ['props', 'quan', 'queenie', 'quy', 'hush', 'buffalo', 'king', 'horse', 'giong', 'giongkid', 'foe', 'smith']; // nhân vật dùng ở Sổ từ, Đấu trường, tủ đồ, thẻ từ của mọi phim (T3.build)
