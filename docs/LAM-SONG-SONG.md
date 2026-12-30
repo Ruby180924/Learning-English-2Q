@@ -52,9 +52,21 @@ Khung ngữ pháp cho cả tuyến Truyền thuyết và Lịch sử nằm ở `
 ## Bảo khí, kho báu, khoá tập
 
 - **Mỗi tập có một bảo khí**: món đồ có thật trong truyện, nhìn là nhớ ra truyện, minh chứng ba bạn đã đi qua câu chuyện đó. Gần cuối phim có 1 đến 2 câu ba bạn được trao bảo khí, một nhân vật trong truyện trao, có lý do. Bảo khí mang theo "phép" là điểm ngữ pháp của tập.
+- ep01 là **khóm tre vàng** của Thánh Gióng, phép can. ep02 là **ngọn núi nhỏ có sóng vây quanh**, phép -ing.
+- Hoạt ảnh trao bảo khí sau bài kiểm tra và tủ bảo khí do phiên chính làm, dùng chung cho mọi tập. Phiên làm tập chỉ cần câu thoại trao trong phim, và tả bảo khí trong tệp bàn giao: hình dáng, chất liệu, màu.
 - Tạm chọn: ep03 chiếc bánh chưng nhỏ buộc lạt, ep04 hạt dưa hấu đen lấp lánh, ep05 một chiếc vảy vàng của Rùa Vàng (gươm phải trả lại hồ nên không giữ). Khung chương trình chốt khác thì theo khung.
 - Đủ bảo khí của một tuyến thì mở được **kho báu** của tuyến đó. Tuyến Truyền thuyết, cổ tích một kho báu, tuyến Lịch sử một kho báu khác. Sau này thêm Cổ tích phương Tây, Lịch sử phương Tây.
 - **Em phải học xong tập trước và đạt bài kiểm tra cuối tập mới xem được tập sau**, đạt thì nhận bảo khí. Vì em được làm lại nhiều lần nên mỗi mức viết **16 câu kiểm tra**: 8 câu trong `quiz`, 8 câu dự trữ cùng dạng trong `quiz2`. Mỗi nhóm 8 câu có 3 đến 4 câu về điểm ngữ pháp mới và 2 câu về điểm cũ.
+
+## Lỗi hay gặp khi viết kịch bản
+
+Trước khi gửi duyệt, đếm lại từng mục:
+
+- Mức b có đủ 10 câu dùng điểm ngữ pháp mới chưa? Rất dễ quên, vì kể chuyện thì tay cứ viết past simple.
+- Hush có quấy phá ngay trong truyện chưa, hay chỉ được nhắc ở câu cuối?
+- Câu mở có nối đúng cảnh cuối của tập trước chưa? Cuối ep02, ba bạn ngồi trên đê ăn bánh chưng, hỏi ai làm chiếc bánh đầu tiên, Quy mời đi gặp "the poorest prince in the land".
+- Ba bạn có làm việc gì giúp nhân vật trong truyện chưa, hay chỉ đứng xem?
+- Có câu trao bảo khí chưa?
 
 ## Mỗi phiên làm gì
 
