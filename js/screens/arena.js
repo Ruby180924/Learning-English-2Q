@@ -62,7 +62,7 @@ const flat = () => `<div class="ar-flat" aria-hidden="true"><svg viewBox="0 0 40
 // ---------- câu hỏi: gom từ bài học, đưa về một dạng
 const swap = (a, i) => { a = [...a];[a[i], a[i + 1]] = [a[i + 1], a[i]]; return a; }, cap = s => s[0].toUpperCase() + s.slice(1);
 const SEE = { drum: 'What is this?', village: 'What is this?', horse: 'What is this?', rice: 'What is this?', fire: 'What is this?', bamboo: 'What is this?', mountain: 'What is this?', blacksmith: 'What can you see?', invader: 'What can you see?' };
-const VERB = /^(breathe|disappear|grow|ride|fly|break)$/, BARE = /^(rice|fire|bamboo|armour|iron)$/, VN = /[À-ỹ]/;
+const VERB = /^(breathe|disappear|grow|ride|fly|break)$/, BARE = /^(rice|fire|bamboo|armor|armour|iron)$/, VN = /[À-ỹ]/;
 const withA = w => VERB.test(w) || BARE.test(w) ? w : (/^[aeiou]/.test(w) ? 'an ' : 'a ') + w; // a drum, an invader, rice
 const typo = w => { const o = new Set(); for (let i = 1; i < w.length - 1; i++) if (w[i] !== w[i + 1]) o.add(swap([...w], i).join('')); for (let i = 1; i < w.length; i++) o.add(w.slice(0, i) + w[i] + w.slice(i)); o.delete(w); return [...o].filter(x => !dict.w[x]); };
 const modelFor = s => /\bhorse\b/i.test(s) ? ['horse'] : /\beats?\b|\bate\b/i.test(s) ? ['giong', 'eat'] : /\bking\b/i.test(s) ? ['king'] : /giong|\bhe\b|\bhis\b/i.test(s) ? ['giong', 'idle'] : ['quy', 'think'];

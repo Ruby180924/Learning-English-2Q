@@ -1,7 +1,7 @@
 // Từ bản kê đơn giản của giáo viên (cảnh, nhân vật, lời thoại) ⇒ tập phim chạy được với Film
 // spec: { title:[en,vi], scenes:[{ set, cast:['quan',…], lines:[{ who, en, vi, act, cam }] }] }
 export const SETLIST = [['museum', 'Bảo tàng'], ['village', 'Làng quê'], ['feast', 'Sân làng ngày hội'], ['forge', 'Lò rèn'], ['field', 'Chiến trường'], ['peak', 'Đỉnh núi'], ['dawn', 'Làng tre vàng']];
-export const CASTLIST = [['quan', 'Quân'], ['queenie', 'Queenie'], ['quy', 'Rùa Quy'], ['giongkid', 'Gióng nhỏ'], ['giong', 'Gióng lớn'], ['mother', 'Người mẹ'], ['farmer', 'Bác nông dân'], ['envoy', 'Sứ giả'], ['king', 'Nhà vua'], ['smith', 'Thợ rèn'], ['foe', 'Lính giặc'], ['hush', 'Màn Sương Lặng'], ['horse', 'Ngựa sắt'], ['buffalo', 'Con trâu']];
+export const CASTLIST = [['quan', 'Quân'], ['queenie', 'Queenie'], ['quy', 'Rùa Quy'], ['giongkid', 'Gióng nhỏ'], ['giong', 'Gióng lớn'], ['mother', 'Người mẹ'], ['farmer', 'Bác nông dân'], ['envoy', 'Sứ giả'], ['king', 'Nhà vua'], ['smith', 'Thợ rèn'], ['foe', 'Lính giặc'], ['hush', 'Hush'], ['horse', 'Ngựa sắt'], ['buffalo', 'Con trâu']];
 export const ACTLIST = [['talk', 'Nói chuyện'], ['idle', 'Đứng yên'], ['wave', 'Vẫy tay'], ['cheer', 'Reo mừng'], ['jump', 'Nhảy'], ['point', 'Chỉ tay'], ['think', 'Suy nghĩ'], ['shock', 'Ngạc nhiên'], ['scared', 'Sợ hãi'], ['bow', 'Cúi chào'], ['clap', 'Vỗ tay'], ['give', 'Đưa đồ'], ['eat', 'Ăn'], ['march', 'Dậm chân'], ['strike', 'Vung tay'], ['sit', 'Ngồi'], ['sleep', 'Ngủ']];
 export const CAMLIST = [['mid', 'Vừa'], ['close', 'Cận mặt'], ['wide', 'Toàn cảnh'], ['low', 'Từ dưới lên']];
 const TALL = { giong: 1.12, king: 1.12, smith: 1.02, mother: .98, farmer: 1, envoy: 1, foe: .92, quan: .9, queenie: .92, quy: .72, giongkid: .78, hush: .8, horse: 1.1, buffalo: 1.05 };
