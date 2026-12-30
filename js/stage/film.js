@@ -19,7 +19,7 @@ export class Film {
     for (const id in T) for (const k of ['act', 'turn', 'vis', 'hold', 'face', 'look', 'sc', 'ride', 'y']) T[id][k].sort((a, b) => a.t - b.t); X.sort((a, b) => a.t - b.t); return { T, X, t: z.t, e: z.e, set: s.set, sky: s.sky };
   }
   async prep(i) { const s = this.tracks[i]; if (!s || s.ready) return s?.ready; return s.ready = (async () => { await this.S.load(s.set); await Promise.all(Object.entries(s.T).map(async ([id, k]) => { this.pool[id] ||= this.S.actor(id, { m: k.m, seed: id.length * 1.3 }); this.pool[id] = await this.pool[id]; })); })(); }
-  async enter(i) { if (i === this.scene) return; await this.prep(i); this.prep(i + 1); for (const id in this.pool) { const a = this.pool[id]; if (a.isObject3D) a.removeFromParent(); } const s = this.tracks[i]; await this.S.use(s.set); this.scene = i; this.cur = {}; for (const id in s.T) { const a = this.pool[id]; a.visible = false; this.S.scene.add(a); a.act = '__'; if (a._off) { a._off = null; for (const p in a.partMesh) a.partMesh[p].visible = true; } } this.S.scene.add(this.portal); this.portal.set(0, 0); this.S.fx.add.L.length = this.S.fx.nor.L.length = 0; this.dim(0); }
+  async enter(i) { if (i === this.scene) return; await this.prep(i); this.prep(i + 1); for (const id in this.pool) { const a = this.pool[id]; if (a.isObject3D) a.removeFromParent(); } const s = this.tracks[i]; await this.S.use(s.set); if (this.S.set.win) this.S.set.win.visible = true; this.scene = i; this.cur = {}; for (const id in s.T) { const a = this.pool[id]; a.visible = false; this.S.scene.add(a); a.act = '__'; if (a._off) { a._off = null; for (const p in a.partMesh) a.partMesh[p].visible = true; } } this.S.scene.add(this.portal); this.portal.set(0, 0); this.S.fx.add.L.length = this.S.fx.nor.L.length = 0; this.dim(0); }
   at(a, t) { let r = a[0]; for (const c of a) { if (c.t <= t) r = c; else break; } return r; }
   beatAt(t) { let r = this.beats[0]; for (const b of this.beats) { if (b.t <= t + .001) r = b; else break; } return r; }
   item(n) { const g = prop(this.pk, n); return g; }
@@ -41,7 +41,10 @@ export class Film {
       a.update(live ? dt : .0001);
     }
     // máy quay
-    const [c0, c1] = b.cam || [[0, 1.1, 5, 0, .65, 0, 32], [0, 1.1, 4.7, 0, .65, 0, 32]], u = ez((t - b.t) / (b.e - b.t)) * .75 + .25 * Math.min(1, (t - b.t) / (b.e - b.t)); S.shot(c0.map((v, i) => lp(v, (c1 || c0)[i], u)), 1);
+    const [c0, c1] = b.cam || [[0, 1.1, 5, 0, .65, 0, 32], [0, 1.1, 4.7, 0, .65, 0, 32]], u = ez((t - b.t) / (b.e - b.t)) * .75 + .25 * Math.min(1, (t - b.t) / (b.e - b.t)); const cm = c0.map((v, i) => lp(v, (c1 || c0)[i], u));
+    // màn dọc: lia về phía người đang nói (và vật sắp phải chạm) để không bị cắt mất
+    if (S.cam.aspect < 1) { const L = [b.who && this.pool[b.who], b.tap && this.pool[b.tap]].filter(a => a?.isObject3D && a.visible && a.parent === S.scene && Math.abs(a.position.x - cm[3]) < .42 * Math.hypot(cm[0] - cm[3], cm[1] - cm[4], cm[2] - cm[5])), to = L.length ? Math.max(-1.3, Math.min(1.3, L.reduce((q, a) => q + a.position.x, 0) / L.length - cm[3])) * .8 : 0; this._px = live && this._px != null ? this._px + (to - this._px) * Math.min(1, dt * 3) : to; cm[0] += this._px; cm[3] += this._px; }
+    S.shot(cm, 1);
     // hiệu ứng
     let dk = 0, pt = 0; for (const x of s.X) { if (t < x.t) break; const u2 = (t - x.t) / x.d, inn = u2 <= 1, first = live && t - dt < x.t; const P = x.on ? this.pool[x.on] : null;
       if (x.fx === 'spark' && first) FX.spark(S.fx, x.p, x.n || 18); if (x.fx === 'dust' && first) FX.dust(S.fx, x.p, x.n || 10); if (x.shake && first) S.shake = x.shake; if (x.portal && inn) { this.portal.position.set(...x.portal); this.portal.set(t, ez(u2 * 1.6)); pt = 1; } if (x.drum && inn && S.set.drum) S.set.drum.top.rotation.z = u2 * x.drum * 4;
