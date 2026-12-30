@@ -41,6 +41,13 @@ Bài đọc đổi kiểu theo tập, không kể lại phim: đã có truyện 
 
 Khung ngữ pháp cho cả tuyến Truyền thuyết và Lịch sử nằm ở `docs/KHUNG-CHUONG-TRINH.md` (đang lập, có thì theo tệp đó).
 
+## Bảo khí, kho báu, khoá tập
+
+- **Mỗi tập có một bảo khí**: món đồ có thật trong truyện, nhìn là nhớ ra truyện, minh chứng ba bạn đã đi qua câu chuyện đó. Gần cuối phim có 1 đến 2 câu ba bạn được trao bảo khí, một nhân vật trong truyện trao, có lý do. Bảo khí mang theo "phép" là điểm ngữ pháp của tập.
+- Tạm chọn: ep03 chiếc bánh chưng nhỏ buộc lạt, ep04 hạt dưa hấu đen lấp lánh, ep05 một chiếc vảy vàng của Rùa Vàng (gươm phải trả lại hồ nên không giữ). Khung chương trình chốt khác thì theo khung.
+- Đủ bảo khí của một tuyến thì mở được **kho báu** của tuyến đó. Tuyến Truyền thuyết, cổ tích một kho báu, tuyến Lịch sử một kho báu khác. Sau này thêm Cổ tích phương Tây, Lịch sử phương Tây.
+- **Em phải học xong tập trước và đạt bài kiểm tra cuối tập mới xem được tập sau**, đạt thì nhận bảo khí. Vì em được làm lại nhiều lần nên mỗi mức viết **16 câu kiểm tra**: 8 câu trong `quiz`, 8 câu dự trữ cùng dạng trong `quiz2`. Mỗi nhóm 8 câu có 3 đến 4 câu về điểm ngữ pháp mới và 2 câu về điểm cũ.
+
 ## Mỗi phiên làm gì
 
 1. Tra truyện từ ít nhất hai nguồn, ghi nguồn. Đây là truyền thuyết, nhãn "Truyền thuyết". Gọi quân địch là "invaders", tiếng Việt là "giặc", không gọi tên nước.
