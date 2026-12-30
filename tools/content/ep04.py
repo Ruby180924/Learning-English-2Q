@@ -8,9 +8,9 @@ import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(
 from new_ep import B, O, phim
 S = []
 BA = dict(quan=dict(p=[-1.0, .85], r=.4), queenie=dict(p=[.95, .85], r=-.4), quy=dict(p=[0, 1.05], r=0))
-# 1. Bờ biển: quả dưa có tên và mặt cười trôi vào chân Quân (nối cảnh cuối tập 3)
-S.append(dict(set='shore', music='wonder', cast={**BA}, beats=[
-  B('quan', ["Ouch! There's a big green ball on my foot!", 'Ui da! Có quả bóng xanh to đùng trên chân mình!'], ['Ouch! I was watching the waves when this hit my foot!', 'Ui da! Mình đang ngắm sóng thì cái này va vào chân!'], dien='yelps, hops on one foot, more surprised than hurt'),
+# 1. Bờ sông dưới con đê, nối câu cuối ep03 "What's that big green ball?": quả dưa có tên và mặt cười trôi vào chân Quân. Bối cảnh đê do phiên chính làm, trong lúc chờ dùng tạm 'dawn'
+S.append(dict(set='dawn', music='wonder', cast={**BA}, beats=[
+  B('quan', ["Ouch! There's a big green ball on my foot!", 'Ui da! Có quả bóng xanh to đùng trên chân mình!'], ['Ouch! I was running to catch it when it hit my foot!', 'Ui da! Mình đang chạy ra bắt thì nó va vào chân mình!'], dien='yelps, hops on one foot, more surprised than hurt'),
   B('queenie', ["It's not a ball. It's a watermelon! There's a face on it!", 'Bóng đâu mà bóng. Quả dưa hấu đấy! Có cái mặt trên vỏ này!'], ["It's a watermelon! And look, somebody carved a smiley face on it.", 'Quả dưa hấu mà! Nhìn này, ai đó khắc mặt cười lên vỏ.'], dien='teasing, then leans in, curious'),
   B('quan', ["It's smiling at me! Can I eat it?", 'Nó đang cười với mình này! Mình ăn được không?'], ["It's smiling at me! Can we eat it?", 'Nó đang cười với mình này! Ăn luôn được không?'], dien='giggles, hopeful, already hungry'),
   B('quy', ["Wait! There's a name, too. An Tiem! Let's find him! Jump!", 'Khoan! Có cả tên nữa. An Tiêm! Đi tìm chú ấy đi! Nhảy nào!'], ["Wait! There's a name: An Tiem. He was living on a lonely island when he carved it.", 'Khoan! Có tên này: An Tiêm. Chú ấy khắc quả này khi đang sống trên một hòn đảo vắng.'], sfx='portal', dien='sudden stop, reads slowly, then bursts with excitement'),
@@ -26,7 +26,7 @@ S.append(dict(set='feast', music='village', cast={'king': dict(p=[0, .1], r=0), 
 ]))
 # 3. Đảo hoang: chẳng có gì, chỉ có mười bàn tay
 S.append(dict(set='island', music='peak', cast={**BA, 'antiem': dict(p=[-.35, .35], r=.3), 'mother': dict(p=[.45, .3], r=-.3)}, beats=[
-  B('nar', ["This is the island. There's sand. There are rocks. That's all!", 'Đây là hòn đảo. Có cát. Có đá. Hết!'], ['When they landed, the sun was going down and a cold wind was blowing.', 'Khi họ lên đảo, mặt trời đang lặn và gió lạnh đang thổi.'], dien='slow and quiet, a little lonely; dry humor on the last words for level a'),
+  B('nar', ["This is the island. There's a beach. There are rocks. That's all!", 'Đây là hòn đảo. Có bãi biển. Có đá. Hết!'], ['When they landed, the sun was going down and a cold wind was blowing.', 'Khi họ lên đảo, mặt trời đang lặn và gió lạnh đang thổi.'], dien='slow and quiet, a little lonely; dry humor on the last words for level a'),
   B('mother', ['Is there a house? No. Is there any rice? No!', 'Có nhà không? Không. Có gạo không? Cũng không!'], ['No house, no rice, no people. How are we going to survive?', 'Không nhà, không gạo, không một bóng người. Mình sẽ sống thế nào đây?'], dien='looks around, worry rising'),
   B('antiem', ["There's water. There are fish. We can do it!", 'Có nước. Có cá. Mình làm được!'], ["There's fresh water and plenty of fish. Let's get to work!", 'Có nước ngọt, có nhiều cá. Bắt tay vào việc thôi!'], dien='steady and hopeful, claps his hands at the end'),
   B('quan', ["Aah! There's a crab in my shoe!", 'Á! Có con cua trong giày mình!'], ['Aah! I was carrying wood when a crab climbed into my shoe!', 'Á! Mình đang vác củi thì con cua chui vào giày mình!'], dien='comic panic, hopping'),
@@ -56,7 +56,7 @@ S.append(dict(set='melons', music='battle', cast={**BA, 'antiem': dict(p=[-.35, 
   B('antiem', ["There's a big melon! There's a small melon!", 'Có một quả dưa to! Có một quả dưa nhỏ!'], ['I was carving my name! My wife was watering the plants!', 'Ta đang khắc tên! Vợ ta đang tưới dưa!'], sfx='sparkle', dien='starts unsure, louder as the melons pop back'),
   B('quan', ["There are ten melons! And there's my smile!", 'Có mười quả dưa! Có cả mặt cười của mình!'], ['And I was drawing a smile! Give it back, Hush!', 'Còn mình đang vẽ mặt cười! Trả lại đây, Hush!'], None, [O('hush', show=0, at=.7)], sfx='cheer', dien='full voice, triumphant'),
   B('antiem', ['Go, little melons! Swim! Find my father!', 'Đi nhé, dưa ơi! Bơi đi! Tìm vua cha giúp ta!'], ['Go, little melons! Tell my father I miss him.', 'Đi nhé, dưa ơi! Nhắn vua cha rằng ta nhớ người.'], dien='soft after the storm, waving, a catch in the voice'),
-  B('queenie', ["A name and a smile? Quan! It's our melon from the beach!", 'Có tên, có mặt cười? Quân ơi! Quả dưa ở bãi biển của mình đấy!'], ['A name and a smile? Quan! It was your melon all along!', 'Có tên, có mặt cười? Quân ơi! Hóa ra quả dưa ấy là của cậu!'], dien='slow realization, then an excited burst'),
+  B('queenie', ["A name and a smile? Quan! It's our melon from the river!", 'Có tên, có mặt cười? Quân ơi! Quả dưa mình nhặt ở bờ sông đấy!'], ['A name and a smile? Quan! It was your melon all along!', 'Có tên, có mặt cười? Quân ơi! Hóa ra quả dưa ấy là của cậu!'], dien='slow realization, then an excited burst'),
 ]))
 # 7. Bờ biển: vua nhặt được dưa, làm hòa, trao hạt dưa, tiếng gọi từ hồ
 S.append(dict(set='shore', music='happy', cast={'king': dict(p=[0, .3], r=0), 'antiem': dict(p=[1.2, .5], r=-.7, hide=1), 'mother': dict(p=[1.8, .3], r=-.8, hide=1), 'quan': dict(p=[-1.5, .9], r=.7, hide=1), 'queenie': dict(p=[-.9, 1.15], r=.6, hide=1), 'quy': dict(p=[.45, 1.25], r=-.2, hide=1)}, beats=[
