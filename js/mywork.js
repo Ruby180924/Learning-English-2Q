@@ -10,6 +10,8 @@ export async function myWork() {
   const p = await who(), A = (works() || []).filter(x => !x.sample && there(x) && (!x.to.length || x.to.includes(p.id)));
   const c = store.get('tcomments', {})[p.id]; return { list: A.filter(x => !isDone(x) && x.due >= today()).sort((a, b) => a.due < b.due ? -1 : 1), note: c && !store.get('readnote', {})[c.at] ? c : null };
 }
+// các phần của một tập mà cô đã giao cho em này, kể cả bài đã xong hoặc quá hạn: luôn mở được dù tập còn khoá
+export async function giaoCua(ep, lv) { const W = (works() || []).filter(x => !x.sample && x.ep === ep && (!x.lv || lvOf(ep, x.lv) === lv)); if (!W.length) return []; const p = await who(); return W.filter(x => !x.to.length || x.to.includes(p.id)).flatMap(x => x.steps); }
 export const readNote = c => store.set('readnote', { [c.at]: 1 });
 // học xong một phần: bài nào đủ phần thì báo về danh sách của cô
 export async function report() { const A = works(); if (!A) return; const p = pupil || await who(); let ch = 0; A.forEach(x => { if (!x.sample && (!x.to.length || x.to.includes(p.id)) && isDone(x) && !x.done.includes(p.id)) { x.done.push(p.id); ch = 1; } }); if (ch) store.set('assign', A); }

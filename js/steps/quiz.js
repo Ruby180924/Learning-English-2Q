@@ -2,26 +2,28 @@
 import { $, $$, h, esc, sfx, artOf, wait } from '../ui.js';
 import { T3 } from '../three3d.js';
 import { FX } from '../stage/fx.js';
+import * as KM from '../khoa-man.js';
 import { runSet, stage3d, world, camOf, park, burst, burstAt, fly, warm, calm, pick } from './kit.js';
 const lp = (a, b, k) => a + (b - a) * k, DARK = [.23, .20, .33], LIGHT = [.96, .97, 1];
 export async function run(ctx) {
-  const Q = ctx.L.quiz, { el } = ctx; warm(); ctx.onleave(() => { T3.mode = ''; });
+  const de = KM.soanThi(ctx), { el } = ctx, sai = new Set(); let Q = de.de; /* lần đầu là nhóm quiz, làm lại thì đổi câu; câu của tập trước thêm vào sau */ warm(); ctx.onleave(() => { T3.mode = ''; });
   // chữ là đáp án của câu nào thì xếp sau câu đó, để giá chữ không lộ đáp án
   const late = w => Math.max(-1, ...Q.map((q, i) => (q.w || q.o?.[q.a] || '') + '' === w || new RegExp(`\\b${w}\\b`, 'i').test(q.k === 'mc' ? q.o[q.a] : '') ? i : -1)), W = ctx.L.words.slice(0, Q.length).map((w, i) => ({ w, i, k: late(w.w) })).sort((a, b) => a.k - b.k || a.i - b.i).map(x => x.w);
   el.innerHTML = `<div class="bo"><div class="bo-l"><div class="view3d bo-v"></div><ol class="bo-ws" lang="en">${W.map(w => `<li><b>${esc(w.w)}</b></li>`).join('')}</ol></div><div class="bo-p"></div></div>`;
   const box = $('.bo', el), V = $('.bo-v', el), P = $('.bo-p', el), L = $$('.bo-ws li', el), got = new Set(); const B = await boss(ctx, V); if (!ctx.alive) return; if (!B.on) { box.classList.add('flat'); V.style.backgroundImage = `url("${artOf('hush')}")`; }
-  P.innerHTML = `<div class="bo-in"><h2>Hush đang giữ ${W.length} chữ</h2><p>Trả lời đúng để gọi từng chữ về với câu chuyện.</p></div>`; await new Promise(r => ctx.cta('Gọi chữ về', () => { sfx('gong', .4); r(); }, { c: 'red' })); if (!ctx.alive) return;
+  P.innerHTML = `<div class="bo-in"><h2>Hush đang giữ ${W.length} chữ</h2><p>Trả lời đúng để gọi từng chữ về với câu chuyện.</p></div>`; if (de.cho) ctx.cta('Gọi chữ về', null, { off: 1, c: 'red' }); Q = await de.lay(); if (!ctx.alive) return; const vuot = KM.loiVuot(ctx, Q.length); if (vuot) $('.bo-in', P).append(h(`<p class="kh-vp">${esc(vuot)}</p>`)); await new Promise(r => ctx.cta('Gọi chữ về', () => { sfx('gong', .4); r(); }, { c: 'red' })); if (!ctx.alive) return;
   // một chữ bay từ người Hush về giá chữ
   const free = async it => {
-    if (got.has(it)) return; const i = got.size; got.add(it); if (!L[i]) return; B.hit(got.size / Q.length);
+    if (got.has(it)) return; const i = Q.filter(x => got.has(x) && !x.cu).length; got.add(it); B.hit(got.size / Q.length); if (it.cu || !L[i]) return; // câu ôn tập trước: Hush nhỏ lại, giá chữ giữ nguyên
     const p = B.at(), r = V.getBoundingClientRect(), c = h(`<span class="bo-fly" lang="en">${esc(W[i].w)}</span>`); c.style.left = r.left + p.x + 'px'; c.style.top = r.top + p.y + 'px'; document.body.append(c); sfx('sparkle'); burst(r.left + p.x, r.top + p.y, 14, ['#ffc02e', '#fff', '#c9b9ee'], 80);
     await wait(320); const f = fly(c, L[i], { ms: 560, arc: 70, mid: 1.4, k: .6 }); c.style.visibility = 'hidden'; await f; c.remove(); L[i].classList.add('on'); burstAt(L[i], 9, ['#ffc02e', '#fff'], 46);
   };
-  const first = await runSet(ctx, Q, { host: P, next(it) { box.dataset.k = it.k; B.prop(null); }, show: m => B.prop(m), on: { ok: it => { free(it); }, no: () => B.miss() } }); if (!ctx.alive) return;
+  const first = await runSet(ctx, Q, { host: P, next(it) { box.dataset.k = it.k; P.dataset.on = KM.nhanOn(it); B.prop(null); }, show: m => B.prop(m), on: { ok: it => { free(it); }, no: it => { sai.add(it); B.miss(); } } }); if (!ctx.alive) return;
+  const kq = KM.chamThi(ctx, Q, sai); P.dataset.on = ''; if (kq.kq === 'chua' || kq.kq === 'gan') { box.dataset.k = 'end'; B.prop(null); return ctx.done(kq.sao, 30, () => { sfx('star'); KM.hetThi(ctx, kq, P, ctx.giao); }); }
   // chữ nào còn sót thì Quy gọi nốt, câu chuyện luôn trọn vẹn
   box.dataset.k = 'end'; B.prop(null); const left = Q.length - got.size; ctx.clear();
   P.innerHTML = `<div class="bo-in end"><h2>Các chữ đã về!</h2><p>${left ? 'Quy giúp em gọi nốt các chữ còn lại.' : 'Hush không còn đói chữ nữa.'}</p><p class="bo-sc"><b>${first}</b>/${Q.length}<small>câu đúng ngay lần đầu</small></p></div>`; B.win(); sfx('win'); for (const x of L) { x.classList.add('on', 'hop'); await wait(calm() ? 0 : 110); } burstAt(V, 26, undefined, 220);
-  await new Promise(r => ctx.cta('Nhận sao', r, { c: '' })); if (!ctx.alive) return; park(); ctx.done(first >= 7 ? 3 : first >= 5 ? 2 : 1, 30);
+  await new Promise(r => ctx.cta('Nhận sao', r, { c: '' })); if (!ctx.alive) return; park(); ctx.done(kq.sao, 30);
 }
 async function boss(ctx, V) {
   const no = { on: false, at: () => ({ x: V.clientWidth / 2, y: V.clientHeight / 2 }), hit() { }, miss() { }, win() { }, prop() { } }; if (!stage3d(V)) return no; await world('peak', ctx); if (!ctx.alive) return no;
