@@ -8,7 +8,7 @@ Nội dung: `content/catalog.json` (độ tuổi, chủ đề, danh sách tập)
 
 ## Tập phim và danh mục (trong `js/ui.js`)
 `loadCat`, `levels`, `topics`, `readyEps`, `epOf(id)`, `epNow`, `lvOf`, `doneOf`, `still(tập, số câu)`, `cover`, `artOf`. `me.ep`, `me.topic` = tập và chủ đề đang mở. `app.data(id)` chuyển sang tập khác, `app.pack(id)` đọc một tập mà không chuyển. Link vào bài: `#lesson-<bước>?ep=<tập>&lv=<mức>`.
-Trong bước bài học: `ctx.epId`, `ctx.teen` (dùng `ctx.teen`, KHÔNG so `lv === 'b'`). Ô tuỳ chọn của bài học: `taps`, `names`, `parent`, `speak.call.set`, `grammar.kind`, `grammar.reel`, `sound.tips`.
+Trong bước bài học: `ctx.epId`, `ctx.teen` (dùng `ctx.teen`, KHÔNG so `lv === 'b'`). Ô tuỳ chọn của bài học: `names`, `parent`, `speak.call.set`, `grammar.kind`, `grammar.reel`, `sound.tips`.
 
 ## Bối cảnh 3D
 Mỗi bối cảnh là một hàm trong `SETS` (`js/stage/sets.js`). Cảnh vật sống: `const life = new Life(S, g, H)`, trả về trong `life`, gọi `life.tick(t)` ở `update`. Mỗi bối cảnh giữ dưới khoảng 430 nghìn tam giác, 125 lượt vẽ; máy yếu tự giảm chi tiết.

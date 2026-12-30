@@ -51,7 +51,7 @@ class Soat:
                     t = b.get(l) or []; s.chu(t[0] if t else '', f'{w}, mức {l}, tiếng Anh'); s.chu(t[1] if len(t) > 1 else '', f'{w}, mức {l}, tiếng Việt')
                 if len((b.get('a') or [''])[0].split()) > 14 and 'a' in s.lv: s.nen(f'{w}: câu mức a dài {len(b["a"][0].split())} từ, nên dưới 14.')
                 if b.get('sfx'): s.trong(b['sfx'], N['sfx'], w, 'tiếng động')
-                if b.get('tap'): s.trong(b['tap'], [*K, 'rice', 'bamboo'], w, 'vật để em chạm')
+                if b.get('tap') and s.ma != 'ep01': s.sai(f'{w}: bỏ ô tap. Phim chạy liền một mạch, không dừng mời em chạm nữa.')
                 if b.get('cam') and not all(isinstance(m, list) and len(m) == 7 and all(isinstance(x, (int, float)) for x in m) for m in b['cam']): s.sai(f'{w}: máy quay phải là hai dãy, mỗi dãy 7 số.')
                 for d in b.get('do') or []:
                     x = d.get('o')
@@ -86,9 +86,7 @@ class Soat:
         for k in ('lines', 'vi', 'praise'): isinstance(J.get(k), dict) or s.sai(f'Bài học: thiếu ô "{k}".') or J.update({k: {}})
         for k, v in J['lines'].items(): s.chu(v[0], f'Câu cần thu {k}'); v[1] in N['giong'] or s.nen(f'Câu cần thu {k}: vai "{v[1]}" chưa có giọng riêng.')
         for k in ('p1', 'p2', 'p3', 'p4', 'n1', 'n2', 'hi', 'rec', 'done'): k in J['praise'] and s.ma_cau(f'Lời khen {k}', J['praise'][k]) or s.nen(f'Bài học: thiếu lời của Quy "{k}".')
-        for b in s.B:
-            t = b.get('tap')
-            if t and t not in (J.get('taps') or {}) and t not in ('giongkid', 'horse', 'rice', 'bamboo'): s.sai(f'Phim mời em chạm vào "{t}" nhưng bài học chưa có câu mời: thêm vào ô taps (CHAM).')
+        if J.get('taps') and s.ma != 'ep01': s.sai('Bài học: bỏ ô taps (CHAM). Phim không dừng mời em chạm nữa.')
         for l in s.lv:
             L = J.get(l); q = f'Mức {l}'
             if not isinstance(L, dict): s.sai(f'Bài học: chưa có mức {l}.'); continue

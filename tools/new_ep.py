@@ -40,7 +40,7 @@ class Bai:
     def xep(s, b): return dict(k='order', b=b)                                                           # xếp các câu theo thứ tự truyện
     def mau(s, m, act, t, vi): return dict(m=m, act=act, t=t, vi=vi, x=s.X(t))                           # nhân vật làm mẫu trong phần Ngữ pháp
     def xong(s, ma, muc, nghia='', cham=None, **them):
-        """muc: { 'a': ..., 'b': ... }; nghia: 'từ|nghĩa;từ|nghĩa' cho những từ các tập trước chưa có; cham: { nhân vật: [câu mời chạm, nghĩa] }"""
+        """muc: { 'a': ..., 'b': ... }; nghia: 'từ|nghĩa;từ|nghĩa' cho những từ các tập trước chưa có; cham: ô cũ, không dùng nữa"""
         for l in muc.values():
             for p in l['sound']['pairs']: p['xa'], p['xb'] = s.X(p['a']), s.X(p['b'])
             for q in l['speak']['lines']: q['x'] = s.X(q['t'], q.setdefault('who', l['speak']['role']))
@@ -72,7 +72,8 @@ S = []
 # nhân vật: {CAST}
 #   p = [trái phải, xa gần], r = quay mặt (0 nhìn thẳng ra, .5 quay sang phải, -.5 quay sang trái), hide=1: chưa hiện, hold='rod': cầm đồ, scale: to nhỏ
 #   Cần hai lính giống nhau: 'foe2': dict(m='foe', p=[...])
-# MỘT CÂU: B(ai nói, [câu mức a, nghĩa], [câu mức b, nghĩa], [máy quay lúc đầu, lúc cuối], [việc xảy ra], sfx='tiếng động', tap='nhân vật em phải chạm')
+# MỘT CÂU: B(ai nói, [câu mức a, nghĩa], [câu mức b, nghĩa], [máy quay lúc đầu, lúc cuối], [việc xảy ra], sfx='tiếng động')
+#   Phim chạy liền một mạch: KHÔNG dừng phim mời em chạm vào nhân vật (đã bỏ ô tap)
 #   Người kể chuyện là 'nar'. Máy quay = [x, y, z chỗ đặt máy, x, y, z chỗ nhìn, độ rộng], bỏ trống thì quay toàn cảnh.
 #   Việc xảy ra: O('quan', act='wave', at=.3): đi được 30% câu thì Quân vẫy tay. Thêm face=['happy', 'grin'] nét mặt, to=[x, z], dur=giây để đi tới chỗ khác, show=1 hiện ra.
 #   act    : {ACTS}
@@ -135,9 +136,7 @@ NHA = dict(
 )
 # ---- nghĩa của từ, viết dạng 'từ|nghĩa;từ|nghĩa'. Từ nào các tập trước đã có nghĩa thì khỏi viết. Chạy tệp này, máy in ra những từ còn thiếu
 NGHIA = ''
-# ---- câu mời em chạm vào nhân vật giữa phim (ô tap trong kịch bản): { 'horse': ['Tap the horse!', 'Chạm vào con ngựa'] }
-CHAM = {}
-if __name__ == '__main__': T.xong('{MA}', { {CAC_MUC} }, NGHIA, CHAM, parent=NHA)
+if __name__ == '__main__': T.xong('{MA}', { {CAC_MUC} }, NGHIA, parent=NHA)
 '''
 def ten_co():
     """đọc thẳng từ mã nguồn và thư mục, nên thêm cảnh, nhân vật, cử động mới thì danh sách tự dài ra"""
