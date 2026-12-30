@@ -3,7 +3,12 @@ Theo docs/LAM-SONG-SONG.md. Mức a: have / has, don't have, Do you have...? (ô
 Thứ Hush nuốt mất ở cảnh 5 chính là điểm ngữ pháp của tập: "have" ở mức a, "going to" ở mức b.
 Đang chờ duyệt lời thoại. Máy quay, cử động, tiếng động thêm sau khi duyệt; hiện mọi câu quay toàn cảnh. dien = lời dặn diễn xuất.
 Vai mượn nhân vật có sẵn: Lang Liêu (lang) = farmer, hai hoàng tử anh (prince1, prince2) = envoy, cụ già trong mơ (elder) = king, bỏ mũ khi dựng cảnh.
-Cảnh 1 và 7 là con đê ở cuối ep02. Bối cảnh đê do phiên chính làm, trong lúc chờ thì dùng tạm 'dawn'."""
+Cảnh 1 và 7 là con đê ở cuối ep02. Bối cảnh đê do phiên chính làm, trong lúc chờ thì dùng tạm 'dawn'.
+NỐI SANG EP04, người dùng đã chốt, khi sửa phải giữ:
+- Cảnh cuối ở con đê bên sông, đủ Quân, Queenie, Quy. Giữ nguyên câu cuối của Queenie ở cả hai mức: ep04 mở đầu bằng cách nhắc lại "big green ball" và "hit".
+- Không nói đó là dưa hấu, không nhắc trên vỏ có tên hay mặt cười. Khi dựng cảnh, quả chỉ hiện từ xa, chưa chạm bờ.
+- Trọng tâm mức a là have / has, mức b là be going to: ep04 gọi lại cả hai.
+- 8 từ khoá mỗi mức tránh từ của ep04. a: island beach sand bird seed watermelon sweet ship. b: lonely survive carve fresh plant taste forgive surprise."""
 import os, re, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from new_ep import B, O, phim
 S = []
