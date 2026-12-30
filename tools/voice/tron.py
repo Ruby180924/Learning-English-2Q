@@ -3,7 +3,9 @@
 import sys, os, json, re, hashlib, subprocess, numpy as np
 from scipy.ndimage import uniform_filter1d
 from scipy.signal import butter, sosfilt, fftconvolve, resample_poly
-H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); import thu as TH; import canh as CN
+H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); import canh as CN
+if os.environ.get('GIONG') == 'fish': import fish as TH
+else: import thu as TH
 ROOT = TH.ROOT; SR = 44100; rng = np.random.default_rng(7)
 def rd(p, ch=1, af=None):
     r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', p, *(['-af', af] if af else []), '-f', 'f32le', '-ac', str(ch), '-ar', str(SR), '-'], capture_output=True); assert r.stdout, (p, r.stderr[-200:]); x = np.frombuffer(r.stdout, np.float32).astype(np.float64).copy(); return x if ch == 1 else x.reshape(-1, ch).T
@@ -82,7 +84,7 @@ def film(ep, lv):
             for f, cut, db, at, *o in CN.HIEU_UNG.get(b.get('sfx'), []):
                 y = clip(f, cut, db, *(o or [])); i = max(0, int((c['t'] + at) * SR)); m = min(y.shape[1], n - i); fx[:, i:i + m] += y[:, :m]
     e = uniform_filter1d(np.clip(uniform_filter1d(np.abs(dry), 5000) * 18, 0, 1), 13000); amb *= 10 ** (CN.NEN / 20); fx *= 10 ** (CN.TIENG / 20); x = vo + mu * (1 - .60 * e) + amb * (1 - .25 * e) + fx * (1 - .35 * e); x = master(x, -16); x[:, -int(.8 * SR):] *= np.linspace(1, 0, int(.8 * SR))
-    mp3(x, f'{ROOT}/audio/{ep}/{lv}.mp3', '96k'); mp3(master(dry[None], -17), f'{ROOT}/audio/{ep}/{lv}-v.mp3', '64k'); json.dump(dict(d=round(t + .5, 2), s=sc), open(f'{ROOT}/audio/{ep}/{lv}.json', 'w'), separators=(',', ':'))
+    ra = os.environ.get('RA', f'{ROOT}/audio/{ep}'); mp3(x, f'{ra}/{lv}.mp3', '96k'); mp3(master(dry[None], -17), f'{ra}/{lv}-v.mp3', '64k'); json.dump(dict(d=round(t + .5, 2), s=sc), open(f'{ra}/{lv}.json', 'w'), separators=(',', ':'))
     print(ep, lv, round(t, 1), 'giây'); [print('  ', *l) for l in log]
     for nm, y in (('lời', vo), ('nhạc', mu), ('nền', amb), ('hiệu ứng', fx)): print('  ', nm, round(lufs(y), 1), 'LUFS')
 def lesson(ep):

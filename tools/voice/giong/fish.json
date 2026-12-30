@@ -1,0 +1,13 @@
+{
+  "nar": { "ten": "Naomi", "id": "cbc3add1f54546e6a4a1964bacb8b122", "loi": "[warm storyteller reading to children]", "ngac_nhien": "[amazed, building suspense]", "hao_hung": "[excited, fast-moving adventure]", "xuc_dong": "[soft and touching]" },
+  "quan": { "ten": "Noah", "id": "a3d56467a193409984ce245f8f371c9a", "loi": "[excited]" },
+  "queenie": { "ten": "Aubrey", "id": "029f407da0914eab9469a0edbc23efa8", "loi": "[curious and happy]" },
+  "quy": { "ten": "Stanley", "id": "43ef9f00cf0242c1acc011fdc80a902e", "loi": "[warm and playful]" },
+  "mother": { "ten": "Rachel", "id": "c2c82b7d839d481faefc8ac4cbbf7111", "loi": "[gentle and loving]", "vui": "[overjoyed, almost crying with happiness]" },
+  "envoy": { "ten": "Graham", "id": "d16c5ee7505e4403b1f56b3d4d6aadc3", "loi": "[shouting urgently]" },
+  "giongkid": { "ten": "Noah", "id": "a3d56467a193409984ce245f8f371c9a", "loi": "[brave and determined little boy]", "cao": 2.5 },
+  "giong": { "ten": "Cody", "id": "f663fef9788d4ac0a6bfe36f1b3c871f", "loi": "[gentle and grateful]", "manh": "[strong and determined]" },
+  "smith": { "ten": "Waylon", "id": "389037d7d2824a97a110e54e43942c15", "loi": "[impressed and proud]" },
+  "farmer": { "ten": "Caleb", "id": "274434b3256f4e4cb35f8fc9fd54c1b8", "loi": "[cheerful and kind]" },
+  "foe": { "ten": "Dax", "id": "9fa4b7a1b67446b48208f2f5d4bcd8da", "loi": "[panicking, shouting]" }
+}
