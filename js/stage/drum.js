@@ -1,0 +1,27 @@
+// Trống đồng Đông Sơn: mặt trống ngôi sao 14 cánh, vòng chim bay, vòng tròn tiếp tuyến
+import * as THREE from '../vendor/three.module.min.js';
+import { clay, withAO } from './pack.js';
+export function drumFace(size = 1024, o = {}) {
+  const c = document.createElement('canvas'); c.width = c.height = size; const g = c.getContext('2d'), R = size / 2, k = R / 512, ink = o.ink || '#6e3f0c', hi = o.hi || '#ffdf92', bg = o.bg || '#e3a23b';
+  g.translate(R, R); g.lineJoin = g.lineCap = 'round'; const q = g.createRadialGradient(-120 * k, -160 * k, 20 * k, 0, 0, R); q.addColorStop(0, o.bg2 || '#ffd27a'); q.addColorStop(1, bg); g.fillStyle = q; g.beginPath(); g.arc(0, 0, R, 0, 7); g.fill();
+  const ring = (r, w, col = ink) => { g.strokeStyle = col; g.lineWidth = w * k; g.beginPath(); g.arc(0, 0, r * k, 0, 7); g.stroke(); }, rep = (n, fn, off = 0) => { for (let i = 0; i < n; i++) { g.save(); g.rotate((i + off) / n * Math.PI * 2); fn(i); g.restore(); } };
+  // ngôi sao
+  g.fillStyle = ink; g.beginPath(); for (let i = 0; i < 28; i++) { const r = (i % 2 ? 62 : 168) * k, a = i / 28 * Math.PI * 2; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } g.closePath(); g.fill(); g.fillStyle = hi; g.beginPath(); for (let i = 0; i < 28; i++) { const r = (i % 2 ? 50 : 146) * k, a = i / 28 * Math.PI * 2; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } g.closePath(); g.fill();
+  rep(14, () => { g.strokeStyle = ink; g.lineWidth = 5 * k; for (const y of [0, 16, 32]) { g.beginPath(); g.moveTo(-(9 + y * .55) * k, (112 + y) * k); g.lineTo(0, (92 + y) * k); g.lineTo((9 + y * .55) * k, (112 + y) * k); g.stroke(); } }, .5);
+  for (const [r, w] of [[182, 7], [196, 4], [238, 4], [252, 7], [372, 7], [386, 4], [428, 4], [442, 7], [500, 10]]) ring(r, w);
+  rep(36, () => { g.strokeStyle = ink; g.lineWidth = 4.5 * k; g.beginPath(); g.arc(0, 217 * k, 13 * k, 0, 7); g.stroke(); g.fillStyle = ink; g.beginPath(); g.arc(0, 217 * k, 4 * k, 0, 7); g.fill(); });
+  rep(52, () => { g.strokeStyle = ink; g.lineWidth = 4.5 * k; g.beginPath(); g.arc(0, 407 * k, 14 * k, 0, 7); g.stroke(); g.fillStyle = ink; g.beginPath(); g.arc(0, 407 * k, 4.5 * k, 0, 7); g.fill(); });
+  rep(72, () => { g.fillStyle = ink; g.beginPath(); g.moveTo(-17 * k, 452 * k); g.lineTo(17 * k, 452 * k); g.lineTo(0, 492 * k); g.fill(); });
+  // chim Lạc bay ngược chiều kim đồng hồ
+  rep(10, () => { g.save(); g.translate(0, -312 * k); g.scale(k * .92, k * .92); g.fillStyle = ink; g.beginPath(); g.moveTo(-104, 4); g.quadraticCurveTo(-60, -12, -34, -10); g.quadraticCurveTo(-12, -26, 4, -14); g.quadraticCurveTo(40, -8, 86, 22); g.quadraticCurveTo(40, 22, 8, 14); g.quadraticCurveTo(-24, 14, -40, 2); g.quadraticCurveTo(-70, 6, -104, 4); g.fill(); g.beginPath(); g.moveTo(-8, -10); g.quadraticCurveTo(14, -48, 58, -52); g.quadraticCurveTo(36, -24, 30, -4); g.fill(); g.beginPath(); g.moveTo(-34, -10); g.quadraticCurveTo(-20, -30, 4, -34); g.quadraticCurveTo(-12, -20, -18, -10); g.fill(); g.fillStyle = hi; g.beginPath(); g.arc(-34, -3, 4.5, 0, 7); g.fill(); g.strokeStyle = hi; g.lineWidth = 4; g.beginPath(); g.moveTo(12, -14); g.lineTo(36, -38); g.stroke(); g.restore(); });
+  return c;
+}
+let band;
+function bandTex() { if (band) return band; const c = document.createElement('canvas'); c.width = 1024; c.height = 256; const g = c.getContext('2d'); g.fillStyle = '#d8912a'; g.fillRect(0, 0, 1024, 256); g.strokeStyle = g.fillStyle = '#7a470f'; g.lineWidth = 6; for (const y of [20, 34, 222, 236]) { g.beginPath(); g.moveTo(0, y); g.lineTo(1024, y); g.stroke(); } for (let x = 0; x < 1024; x += 32) { g.beginPath(); g.moveTo(x, 58); g.lineTo(x + 32, 58); g.lineTo(x + 16, 92); g.fill(); g.lineWidth = 5; g.beginPath(); g.arc(x + 16, 128, 12, 0, 7); g.stroke(); g.beginPath(); g.arc(x + 16, 128, 4, 0, 7); g.fill(); g.beginPath(); g.moveTo(x, 200); g.lineTo(x + 32, 200); g.lineTo(x + 16, 166); g.fill(); } band = new THREE.CanvasTexture(c); band.wrapS = THREE.RepeatWrapping; band.repeat.x = 2; band.colorSpace = THREE.SRGBColorSpace; return band; }
+export function drum(o = {}) {
+  const g = new THREE.Group(), pf = [[.0, 0], [.40, 0], [.405, .03], [.36, .10], [.315, .20], [.305, .30], [.33, .37], [.41, .44], [.43, .52], [.415, .60], [.40, .63]], sp = new THREE.CatmullRomCurve3(pf.slice(1).map(p => new THREE.Vector3(p[0], p[1], 0))).getPoints(40).map(p => new THREE.Vector2(p.x, p.y));
+  const side = new THREE.Mesh(withAO(new THREE.LatheGeometry(sp, 72)), clay('#ffffff', 'bronze', { map: bandTex(), rough: .38, metal: .55 })); const t = new THREE.CanvasTexture(drumFace(1024)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  const top = new THREE.Mesh(withAO(new THREE.CircleGeometry(.445, 72)), clay('#ffffff', 'bronze', { map: t, rough: .34, metal: .45 })); top.rotation.x = -Math.PI / 2; top.position.y = .642; const rim = new THREE.Mesh(withAO(new THREE.TorusGeometry(.436, .022, 16, 80)), clay('#e0a13a', 'bronze')); rim.rotation.x = Math.PI / 2; rim.position.y = .632;
+  g.add(side, top, rim); for (const s of [0, 1]) for (const d of [-.12, .12]) { const h = new THREE.Mesh(withAO(new THREE.TorusGeometry(.07, .016, 10, 24, Math.PI)), clay('#c98322', 'bronze')); h.rotation.set(0, 0, -Math.PI / 2); h.position.set(.385, .37, 0); const w = new THREE.Group(); w.rotation.y = s * Math.PI + d * 2.2; w.add(h); g.add(w); }
+  g.traverse(m => { if (m.isMesh) m.castShadow = m.receiveShadow = true; }); g.top = top; g.mats = [side.material, top.material, rim.material]; if (o.s) g.scale.setScalar(o.s); return g;
+}
