@@ -1,64 +1,74 @@
-"""Kịch bản ep03: Bánh chưng, bánh giầy. Sửa xong chạy: python3 tools/content/ep03.py
-Mức a (6 đến 10 tuổi) xoay quanh have / has. Mức b (11 đến 15 tuổi) xoay quanh so sánh nhất: the poorest, the biggest, the most meaningful.
-Đang chờ duyệt lời thoại. Máy quay, cử động, nét mặt thêm sau khi duyệt; hiện mọi câu quay toàn cảnh.
-Vai mượn nhân vật có sẵn: Lang Liêu (lang) = farmer, hai hoàng tử anh (prince1, prince2) = envoy, cụ già trong mơ (elder) = king, bỏ mũ khi dựng cảnh."""
-import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+"""Kịch bản ep03: Bánh chưng, bánh giầy. Sửa xong chạy: python3 tools/content/ep03.py (máy đếm luôn điểm ngữ pháp)
+Theo docs/LAM-SONG-SONG.md. Mức a: have / has, don't have, Do you have...? (ôn can, -ing). Mức b: be going to (ôn past simple, so sánh hơn).
+Thứ Hush nuốt mất ở cảnh 5 chính là điểm ngữ pháp của tập: "have" ở mức a, "going to" ở mức b.
+Đang chờ duyệt lời thoại. Máy quay, cử động, tiếng động thêm sau khi duyệt; hiện mọi câu quay toàn cảnh. dien = lời dặn diễn xuất.
+Vai mượn nhân vật có sẵn: Lang Liêu (lang) = farmer, hai hoàng tử anh (prince1, prince2) = envoy, cụ già trong mơ (elder) = king, bỏ mũ khi dựng cảnh.
+Cảnh 1 và 7 là con đê ở cuối ep02. Bối cảnh đê do phiên chính làm, trong lúc chờ thì dùng tạm 'dawn'."""
+import os, re, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from new_ep import B, O, phim
 S = []
-# 1. Bảo tàng: Quân có cái bánh chưng, Queenie thắc mắc vì sao bánh vuông
-S.append(dict(set='museum', music='wonder', cast={'quan': dict(p=[-1.15, .55], r=.55), 'queenie': dict(p=[1.0, .6], r=-.55), 'quy': dict(p=[0, .35], r=0, hide=1)}, beats=[
-  B('quan', ["I'm hungry! Look, I have a cake!", 'Đói bụng quá! Nhìn này, mình có bánh!'], ["I'm so hungry! Good thing Mom put a banh chung in my bag.", 'Đói quá đi mất! May mà mẹ bỏ vào cặp cho mình cái bánh chưng.']),
-  B('queenie', ["It's green. And it's square!", 'Bánh màu xanh. Lại còn vuông nữa!'], ['Wait, why is it square? Most cakes are round.', 'Khoan, sao bánh này lại vuông nhỉ? Bánh thường tròn mà.']),
-  B('quy', ["Good question! Let's ask a prince!", 'Hỏi hay lắm! Mình đi hỏi một hoàng tử nhé!'], ['Good question! A prince made the first one. He was the poorest prince of all!', 'Hỏi hay lắm! Người làm ra chiếc đầu tiên là một hoàng tử đấy. Hoàng tử nghèo nhất luôn!'], None, [O('quy', show=1, pop=1)]),
-  B('quan', ['A prince? Can he cook?', 'Hoàng tử á? Hoàng tử biết nấu ăn à?'], ['A poor prince? How can a prince be poor?', 'Hoàng tử mà nghèo á? Sao lại thế được?']),
-  B('quy', ['Come and see! Jump!', 'Đi xem là biết! Nhảy nào!'], ['Come and see! Hold on to my shell. Here we go!', 'Đi xem là biết! Bám chắc vào mai tớ nhé. Đi nào!']),
+# 1. Trên đê, nối cảnh cuối ep02: đang ăn bánh chưng, Quy rủ đi gặp hoàng tử nghèo nhất nước
+S.append(dict(set='dawn', music='wonder', cast={'quan': dict(p=[-.78, .85], r=.35), 'queenie': dict(p=[.78, .85], r=-.35), 'quy': dict(p=[0, 1.0], r=0)}, beats=[
+  B('quan', ['Wait, Quy! I have one more bite!', 'Khoan đã Quy! Mình còn một miếng nữa!'], ["Wait, Quy! I'm going to finish my cake first!", 'Khoan đã Quy! Để mình ăn nốt cái bánh đã!'], dien='mouth full, playful panic, quick'),
+  B('queenie', ['A poor prince? Does he have a castle?', 'Hoàng tử nghèo á? Thế anh ấy có lâu đài không?'], ["A prince made the first one? But princes don't cook!", 'Hoàng tử làm ra chiếc đầu tiên á? Hoàng tử có nấu ăn bao giờ!'], dien='curious, half laughing, not convinced'),
+  B('quy', ['No castle! He has a buffalo. Hold on!', 'Không có đâu! Anh ấy có một con trâu thôi. Bám chắc nhé!'], ["This one does! He's the poorest prince in the land, and he's going to need us!", 'Hoàng tử này thì có! Anh ấy nghèo nhất nước, và sắp cần bọn mình giúp đấy!'], dien='cheeky, then excited, ready to leap'),
 ]))
-# 2. Sân hội: vua Hùng ra đề, các anh khoe của
-S.append(dict(set='feast', music='village', cast={'king': dict(p=[0, .1], r=0), 'prince1': dict(m='envoy', p=[-1.5, .8], r=.8), 'prince2': dict(m='envoy', p=[-.75, 1.3], r=.5), 'lang': dict(m='farmer', p=[1.5, .9], r=-.8)}, beats=[
-  B('nar', ['This is the Hung King. He is old. He has many sons.', 'Đây là vua Hùng. Vua đã già. Vua có nhiều con trai.'], ['Long ago, the land was at peace again. The Hung King was old, and he had to choose the next king.', 'Ngày xưa, đất nước đã yên giặc. Vua Hùng tuổi đã cao, phải chọn người nối ngôi.']),
-  B('king', ['Bring me a special gift, and you can be king!', 'Ai mang cho ta món quà đặc biệt, người đó sẽ làm vua!'], ['My sons, bring a gift for our ancestors. The one with the most meaningful gift will be king.', 'Các con, hãy dâng lễ vật cúng tổ tiên. Lễ vật của ai ý nghĩa nhất, người đó sẽ làm vua.']),
-  B('prince1', ["That's easy! I have gold and a big boat!", 'Dễ ợt! Anh có vàng, có cả thuyền to!'], ["That's easy! I'll find the rarest food in the forest and the sea.", 'Dễ ợt! Anh sẽ lên rừng xuống biển tìm món hiếm nhất.']),
-  B('prince2', ['Little brother, what do you have?', 'Em trai, em có gì nào?'], ['What about you, little brother? All you have is a rice field!', 'Còn em thì sao? Em có mỗi ruộng lúa thôi mà!']),
-  B('lang', ["I don't have gold. I have rice.", 'Em không có vàng. Em có gạo.'], ["I know. I'm the poorest one here. But I'll think of something.", 'Em biết. Ở đây em nghèo nhất. Nhưng em sẽ nghĩ ra cách.']),
+# 2. Sân nhà vua: vua ra đề, hai người anh khoe của
+S.append(dict(set='feast', music='village', cast={'king': dict(p=[0, .1], r=0), 'prince1': dict(m='envoy', p=[-1.5, .7], r=.8), 'prince2': dict(m='envoy', p=[-.8, 1.15], r=.5), 'lang': dict(m='farmer', p=[1.2, .85], r=-.8), 'quan': dict(p=[2.5, 1.0], r=-.9), 'queenie': dict(p=[2.0, 1.45], r=-.8), 'quy': dict(p=[2.9, 1.5], r=-.9)}, beats=[
+  B('queenie', ['Look, the Hung King! Wow, he has a lot of sons!', 'Vua Hùng kìa! Ôi, vua có nhiều con trai ghê!'], ["That's the Hung King! He's old now. He's going to choose a new king!", 'Vua Hùng kìa! Vua già rồi. Vua sắp chọn người nối ngôi đấy!'], dien='loud whisper, amazed'),
+  B('king', ['Bring me a special gift, my sons. The winner can be king!', 'Các con, hãy mang cho ta món quà đặc biệt. Ai thắng sẽ được làm vua!'], ['My sons, bring a gift for our ancestors. The winner gets my crown!', 'Các con, hãy dâng lễ vật cúng tổ tiên. Ai thắng, ta sẽ truyền ngôi cho!'], dien='warm old king, slow and grand'),
+  B('prince1', ['Easy! I have gold. I have a big boat, too!', 'Dễ ợt! Anh có vàng. Anh có cả thuyền to nữa!'], ["Easy! I'm going to catch a fish bigger than my boat!", 'Dễ ợt! Anh sẽ bắt con cá to hơn cả thuyền của anh!'], dien='boastful big brother, funny, not mean'),
+  B('prince2', ['Hey, little brother, do you have a gift?', 'Này em trai, em có quà chưa?'], ['What are you going to bring, little brother? More rice?', 'Còn em định mang gì, em trai? Lại gạo à?'], dien='teasing, a small chuckle at the end'),
+  B('lang', ["No. I don't have gold. I just have rice.", 'Chưa ạ. Em không có vàng. Em chỉ có gạo thôi.'], ["Me? I don't have a boat. I just have rice.", 'Em á? Em không có thuyền. Em chỉ có gạo thôi.'], dien='shy, quiet, looking down'),
 ]))
-# 3. Làng quê: Lang Liêu than thở với con trâu
-S.append(dict(set='village', music='village', cast={'lang': dict(m='farmer', p=[-.5, .85], r=.5), 'buffalo': dict(p=[1.1, .3], r=-.7)}, beats=[
-  B('nar', ['This is Lang Lieu. He is a prince, and he grows rice!', 'Đây là Lang Liêu. Chàng là hoàng tử, và chàng trồng lúa!'], ['Lang Lieu lost his mother when he was little. He lived in a small house and worked in the fields all year.', 'Lang Liêu mất mẹ từ nhỏ. Chàng sống trong một căn nhà nhỏ, quanh năm làm ruộng.']),
-  B('lang', ['Hi, Buffalo! What can I make for the king?', 'Trâu ơi! Ta làm món gì cho vua cha đây?'], ['What can I give my father, old friend? I only have rice and sweet potatoes.', 'Trâu ơi, ta biết dâng cha cái gì bây giờ? Nhà ta chỉ có gạo với khoai.']),
-  B('lang', ["Grass? No! The king doesn't eat grass!", 'Cỏ à? Không được! Vua cha có ăn cỏ đâu!'], ["Grass? Very funny. The king can't eat grass!", 'Cỏ à? Trâu đùa vui ghê. Vua cha ăn cỏ sao được!']),
-  B('nar', ['He thinks and thinks. Now he is sleepy.', 'Chàng nghĩ mãi, nghĩ mãi. Giờ chàng buồn ngủ rồi.'], ['He thought about it for days. Then one night, he had the strangest dream of his life.', 'Chàng nghĩ suốt mấy ngày liền. Rồi một đêm, chàng mơ giấc mơ lạ nhất đời mình.']),
+# 3. Làng của Lang Liêu: than thở với con trâu, ba bạn tới làm quen
+S.append(dict(set='village', music='village', cast={'lang': dict(m='farmer', p=[-.4, .85], r=.5), 'buffalo': dict(p=[1.1, .3], r=-.7), 'quan': dict(p=[-2.3, 1.0], r=1.0), 'queenie': dict(p=[-1.75, 1.4], r=.9), 'quy': dict(p=[-2.7, 1.5], r=1.0)}, beats=[
+  B('lang', ['Buffalo, do you have any ideas?', 'Trâu ơi, có ý gì hay không?'], ['I grew all this rice, Buffalo. But what am I going to make?', 'Trâu ơi, ta trồng được ngần này lúa. Mà biết làm món gì đây?'], dien='tired, talking to an old friend'),
+  B('lang', ["Hey! You're eating. You're not listening!", 'Này! Lại ăn rồi. Có nghe ta nói đâu!'], ['Hey! Are you listening, or just eating?', 'Này! Có nghe ta nói không, hay chỉ lo ăn thôi?'], dien='mock annoyed, about to laugh'),
+  B('quan', ['Hi, Lang Lieu! You have three new friends!', 'Chào anh Lang Liêu! Anh có ba người bạn mới đây!'], ["Hi, Lang Lieu! Don't worry. We're going to help you!", 'Chào anh Lang Liêu! Anh đừng lo. Bọn em sẽ giúp anh!'], dien='bright, friendly, popping in'),
+  B('quy', ["Shh! He's sleeping. Look! He has a dream!", 'Suỵt! Anh ấy đang ngủ. Nhìn kìa, anh ấy có một giấc mơ!'], ["Shh, he fell asleep. Look! He's dreaming!", 'Suỵt, anh ấy ngủ mất rồi. Nhìn kìa, anh ấy đang mơ!'], dien='soft whisper, full of wonder'),
 ]))
-# 4. Giấc mơ trên biển mây (dùng cảnh đỉnh núi): cụ già mách cách làm bánh
-S.append(dict(set='peak', music='peak', cast={'lang': dict(m='farmer', p=[-.6, .75], r=.6), 'elder': dict(m='king', p=[.7, .5], r=-.6)}, beats=[
-  B('elder', ["Hello, Lang Lieu! Don't be sad.", 'Chào Lang Liêu! Con đừng buồn.'], ["Don't worry, Lang Lieu. The answer is already in your field.", 'Con đừng lo, Lang Liêu. Câu trả lời ở ngay trong ruộng của con đấy.']),
-  B('lang', ['Who are you? Can you help me?', 'Ông là ai ạ? Ông giúp con được không?'], ["In my field? But it's just rice!", 'Trong ruộng ạ? Nhưng ở đó chỉ có lúa thôi mà!']),
-  B('elder', ["You can't eat gold. But you can eat rice!", 'Vàng thì không ăn được. Nhưng gạo thì ăn được!'], ['Just rice? Nothing is more precious than rice! We eat it every day, and we never get tired of it.', 'Chỉ có lúa thôi ư? Trên đời này không gì quý bằng hạt gạo! Ngày nào ta cũng ăn mà không bao giờ chán.']),
-  B('elder', ['Make a round cake and a square cake!', 'Con hãy làm một chiếc bánh tròn và một chiếc bánh vuông!'], ['Make a round cake like the sky, and a square one like the earth.', 'Con hãy làm một chiếc bánh tròn như bầu trời, và một chiếc vuông như mặt đất.']),
-  B('lang', ['Rice cakes! Of course! Thank you!', 'Bánh làm từ gạo! Đúng rồi! Con cảm ơn ông!'], ["Rice cakes! Why didn't I think of that? Thank you!", 'Bánh làm từ gạo! Sao con không nghĩ ra nhỉ? Con cảm ơn ông!']),
+# 4. Trong giấc mơ, ba bạn đứng trên biển mây (dùng cảnh đỉnh núi)
+S.append(dict(set='peak', music='peak', cast={'lang': dict(m='farmer', p=[-.5, .75], r=.6), 'elder': dict(m='king', p=[.7, .5], r=-.6), 'quan': dict(p=[-1.75, .8], r=.8), 'queenie': dict(p=[-1.3, 1.25], r=.8), 'quy': dict(p=[-2.1, 1.25], r=.8)}, beats=[
+  B('elder', ["Don't be sad, Lang Lieu. You have rice!", 'Đừng buồn, Lang Liêu. Con có gạo mà!'], ["Don't be sad, Lang Lieu. Rice is more precious than gold!", 'Đừng buồn, Lang Liêu. Hạt gạo còn quý hơn vàng!'], dien='gentle grandfather voice, slow, smiling'),
+  B('lang', ['But my brothers have gold!', 'Nhưng các anh con có vàng!'], ['Rice? But everybody has rice!', 'Gạo ạ? Nhưng nhà ai mà chẳng có gạo!'], dien='confused, a little hopeless'),
+  B('elder', ['Can you eat gold? No! You can eat rice!', 'Vàng có ăn được không? Không! Gạo thì ăn được!'], ['Gold never fed anyone. Rice fed your whole family!', 'Vàng có nuôi được ai đâu. Gạo đã nuôi cả nhà con đấy!'], dien='amused, wise, a soft laugh'),
+  B('elder', ['Make a round cake and a square cake. Sky and earth!', 'Con hãy làm một chiếc bánh tròn và một chiếc bánh vuông. Trời và đất!'], ['Make a round cake for the sky, and a square one for the earth.', 'Con hãy làm một chiếc bánh tròn là trời, một chiếc bánh vuông là đất.'], dien='slow and magical, like sharing a secret'),
+  B('lang', ['Two cakes! Yes! I have a plan!', 'Hai chiếc bánh! Đúng rồi! Con có cách rồi!'], ["That's it! I'm going to make two cakes!", 'Đúng rồi! Con sẽ làm hai chiếc bánh!'], dien='sudden joy, louder and faster'),
+  B('quan', ['Two cakes? I like this dream!', 'Hai chiếc bánh á? Mình thích giấc mơ này!'], ['Two cakes? This dream is better than mine!', 'Hai chiếc bánh á? Giấc mơ này hay hơn giấc mơ của mình!'], dien='dreamy, hungry, joking aside'),
 ]))
-# 5. Làm bánh: Quân và Queenie nấp xem
-S.append(dict(set='village', music='happy', cast={'lang': dict(m='farmer', p=[.5, .7], r=-.2), 'quan': dict(p=[-1.7, 1.1], r=1.0), 'queenie': dict(p=[-1.05, 1.35], r=.9)}, beats=[
-  B('nar', ['He cooks the rice. Pound, pound, pound!', 'Chàng nấu xôi rồi giã. Thịch, thịch, thịch!'], ['First, he steamed the rice and pounded it. It became soft, round, and white.', 'Đầu tiên, chàng đồ xôi rồi giã thật nhuyễn. Xôi thành chiếc bánh mềm, tròn và trắng.']),
-  B('quan', ["Look! It's round and white, like the moon!", 'Nhìn kìa! Bánh tròn và trắng như mặt trăng!'], ['It looks like a little full moon. Can I have a bite?', 'Trông như mặt trăng rằm bé xíu ấy. Mình cắn một miếng được không?']),
-  B('queenie', ['Shh! Look! He has big green leaves!', 'Suỵt! Nhìn kìa! Chàng có lá xanh to lắm!'], ["Shh, not now! Look, he's making the square one. It's just like the one in your bag!", 'Suỵt, để sau đi! Nhìn kìa, chàng đang làm chiếc vuông. Giống hệt cái trong cặp cậu đấy!']),
-  B('lang', ['Rice, beans, and pork. Mmm, yummy!', 'Có gạo, có đậu, có thịt. Ôi, ngon quá!'], ['Pork and beans go inside, with rice all around. Then the leaves hug everything together.', 'Thịt với đậu ở giữa, gạo bọc xung quanh. Rồi lá ôm tất cả vào lòng.']),
-  B('nar', ["The cake cooks all night. He doesn't sleep!", 'Bánh nấu suốt đêm. Chàng không ngủ!'], ['The square cake cooked all day and all night. He sat by the fire and never left it.', 'Bánh vuông nấu suốt một ngày một đêm. Chàng ngồi bên bếp lửa, không rời nửa bước.']),
+# 5. Cả nhóm làm bánh. Hush nuốt mất "have" / "going to", Lang Liêu khựng lại, ba bạn nhắc từng việc cho chữ quay về
+S.append(dict(set='village', music='forge', cast={'lang': dict(m='farmer', p=[.35, .7], r=-.2), 'quan': dict(p=[-.65, 1.05], r=.6), 'queenie': dict(p=[1.35, 1.05], r=-.6), 'quy': dict(p=[-1.45, 1.2], r=.7), 'hush': dict(p=[2.2, -.3], y=1.1, r=-.6, hide=1)}, beats=[
+  B('lang', ['Quan, do you have the leaves?', 'Quân ơi, em có lá chưa?'], ["First, I'm going to pound the rice. Quan, did you find the leaves?", 'Đầu tiên, anh sẽ giã xôi. Quân ơi, em tìm được lá chưa?'], dien='busy, cheerful, calling across the yard'),
+  B('quan', ["Yes, I do! They're big and green!", 'Có ạ! Lá to, xanh mướt luôn!'], ["I found them! They're bigger than me!", 'Em tìm được rồi! Lá còn to hơn cả em!'], dien='out of breath, proud'),
+  B('queenie', ["The round cake is ready! It's white like a cloud!", 'Bánh tròn xong rồi! Trắng như mây!'], ['The round one is ready! Now the square one!', 'Chiếc tròn xong rồi! Giờ tới chiếc vuông!'], dien='delighted, clapping'),
+  B('quy', ["Oh no, Hush! He's eating our words!", 'Ôi không, Hush! Nó đang ăn chữ của mình!'], ['Watch out! Hush is going to swallow our words!', 'Cẩn thận! Hush sắp nuốt mất chữ của mình!'], None, [O('hush', show=1, pop=1)], dien='sudden alarm, fast and loud'),
+  B('lang', ["I... rice. I... leaves. Oh no! Where's my word?", 'Anh... gạo. Anh... lá. Ôi không! Chữ của anh đâu rồi?'], ["I'm... wrap. I'm... cook. Oh no! I forgot my plan!", 'Anh... gói. Anh... nấu. Ôi không! Anh quên mất định làm gì rồi!'], dien='stuck, long pauses at the dots, then scared'),
+  B('queenie', ["Hush has the word 'have'! Help him, Quan!", "Hush giữ chữ 'have' rồi! Giúp anh ấy đi, Quân!"], ["Hush ate 'going to'! Now nobody can make a plan!", "Hush nuốt mất chữ 'going to' rồi! Giờ chẳng ai tính được việc gì nữa!"], dien='quick thinking, urgent'),
+  B('quan', ['You have rice! You have beans! You have meat!', 'Anh có gạo! Anh có đậu! Anh có thịt!'], ["You're going to put beans and pork inside!", 'Anh sẽ cho đậu với thịt vào giữa!'], dien='brave, loud and clear, like a coach'),
+  B('queenie', ['And you have us! Come on, say it!', 'Và anh có bọn em nữa! Nào, anh nói đi!'], ["And you're going to cook it all night! Come on, say it!", 'Rồi anh sẽ nấu bánh suốt đêm! Nào, anh nói đi!'], dien='cheering him on, building up'),
+  B('lang', ['I have rice! I have friends! I have a plan!', 'Anh có gạo! Anh có bạn! Anh có cách rồi!'], ["I'm going to make this cake! Hush isn't going to stop me!", 'Anh sẽ làm xong chiếc bánh này! Hush không cản được anh đâu!'], dien='starts shaky, ends strong and happy'),
+  B('quy', ['Yay! Hush is running away!', 'Hoan hô! Hush đang chạy mất kìa!'], ["Ha! Hush ran away! So, who's going to watch the fire all night?", 'Ha! Hush chạy mất rồi! Thế ai trông lửa suốt đêm nay đây?'], None, [O('hush', show=0, at=.4)], dien='triumphant, then a sly joke'),
 ]))
-# 6. Ngày lễ: vua nếm bánh và chọn Lang Liêu
-S.append(dict(set='feast', music='happy', cast={'king': dict(p=[0, .1], r=0), 'prince1': dict(m='envoy', p=[-1.5, .8], r=.8), 'prince2': dict(m='envoy', p=[-.75, 1.3], r=.5), 'lang': dict(m='farmer', p=[1.5, .9], r=-.8)}, beats=[
-  B('prince1', ["It's the big day! Father, I have a big fish!", 'Hôm nay là ngày lễ! Cha ơi, con có con cá to!'], ['The big day is here! Look, Father, I caught the biggest fish in the sea!', 'Đến ngày lễ rồi! Cha xem này, con bắt được con cá to nhất biển!']),
-  B('prince2', ['Two small cakes? Is that all?', 'Hai chiếc bánh nhỏ? Chỉ có thế thôi à?'], ['Two small cakes? Little brother, is that all you brought?', 'Hai chiếc bánh nhỏ? Em trai ơi, em chỉ mang có thế thôi à?']),
-  B('lang', ['Please try my cakes, Father!', 'Mời cha ăn thử bánh của con ạ!'], ['I grew the rice and made them myself. Please try some, Father.', 'Con tự trồng lúa, tự tay làm bánh. Mời cha ăn thử ạ.']),
-  B('king', ['Mmm, so good! What are they, my son?', 'Ừm, ngon quá! Bánh gì thế con?'], ['Mmm, delicious! But why is one round and the other one square?', 'Ừm, ngon lắm! Mà sao chiếc thì tròn, chiếc lại vuông?']),
-  B('lang', ['This one is the sky. This one is the earth.', 'Chiếc này là trời. Chiếc này là đất ạ.'], ['The round one is the sky. The square one is the earth. An old man told me in a dream.', 'Chiếc tròn là trời, chiếc vuông là đất ạ. Một cụ già mách con trong mơ.']),
-  B('king', ['I love them! You are the new king!', 'Ta thích lắm! Con là vua mới!'], ['The leaves hold everything together, just like a family. This is the most meaningful gift. You will be king!', 'Lá ôm lấy tất cả, hệt như một gia đình. Đây là món quà ý nghĩa nhất. Con sẽ làm vua!']),
-  B('prince1', ['Good job, little brother! Can I have one?', 'Giỏi lắm, em trai! Cho anh một cái nhé?'], ['You win, little brother! Now, can I have a piece?', 'Em thắng rồi! Giờ cho anh xin một miếng nhé?']),
+# 6. Ngày lễ: vua nếm bánh, Lang Liêu trao bảo khí (chiếc bánh chưng nhỏ buộc lạt) cho ba bạn
+S.append(dict(set='feast', music='happy', cast={'king': dict(p=[0, .1], r=0), 'prince1': dict(m='envoy', p=[-1.5, .7], r=.8), 'prince2': dict(m='envoy', p=[-.8, 1.15], r=.5), 'lang': dict(m='farmer', p=[1.2, .85], r=-.8), 'quan': dict(p=[2.5, 1.0], r=-.9), 'queenie': dict(p=[2.0, 1.45], r=-.8), 'quy': dict(p=[2.9, 1.5], r=-.9)}, beats=[
+  B('prince1', ['Father, look! I have a big fish!', 'Cha ơi, cha xem này! Con có con cá to!'], ["Look, Father! I caught the fish! It's bigger than my boat!", 'Cha xem này! Con bắt được cá rồi! To hơn cả thuyền của con!'], dien='showing off, very proud'),
+  B('prince2', ['Two small cakes? Is that all you have?', 'Hai chiếc bánh nhỏ? Em chỉ có thế thôi à?'], ['Two small cakes? Are you really going to give him that?', 'Hai chiếc bánh nhỏ? Em định dâng cha cái đó thật à?'], dien='surprised, trying not to laugh'),
+  B('lang', ['This one is the sky. This one is the earth.', 'Chiếc này là trời. Chiếc này là đất ạ.'], ['I made them myself, Father. One is the sky, and one is the earth.', 'Con tự tay làm đấy, thưa cha. Một chiếc là trời, một chiếc là đất ạ.'], dien='calm, sincere, no longer shy'),
+  B('king', ['Mmm, so good! Lang Lieu, you are the new king!', 'Ừm, ngon quá! Lang Liêu, con là vua mới!'], ["Mmm! The leaves hold it together, like a family. Lang Lieu, you're going to be king!", 'Ừm! Lá ôm lấy tất cả, như một gia đình. Lang Liêu, con sẽ làm vua!'], dien='enjoys the bite, moved, then proud and grand'),
+  B('prince1', ['Good job, little brother! Do you have more?', 'Giỏi lắm, em trai! Em còn bánh không?'], ['You won, little brother! Are you going to eat all that?', 'Em thắng rồi, em trai! Em định ăn hết chỗ đó à?'], dien='good loser, mouth watering'),
+  B('lang', ['Thank you, my friends. Now you have a little cake, too!', 'Cảm ơn các em. Giờ các em cũng có một chiếc bánh nhỏ!'], ['You gave me back my words, so this little cake is for you.', 'Các em đã lấy lại chữ cho anh, nên chiếc bánh nhỏ này là của các em.'], dien='tender, grateful, handing over something precious'),
+  B('queenie', ["Wow, it's shining! We have a new treasure!", 'Ôi, nó đang phát sáng! Mình có bảo khí mới rồi!'], ["It's glowing! This treasure is going to help us find more words!", 'Nó phát sáng kìa! Bảo khí này sẽ giúp mình tìm thêm nhiều chữ nữa!'], dien='breathless wonder'),
 ]))
-# 7. Làng tre vàng: chia bánh, Hush lấy chữ, hạt đen mở sang tập dưa hấu
-S.append(dict(set='dawn', music='village', cast={'quan': dict(p=[-.78, .85], r=.35), 'queenie': dict(p=[.78, .85], r=-.35), 'quy': dict(p=[0, 1.0], r=0), 'hush': dict(p=[1.55, .2], y=1.35, r=-.5, hide=1)}, beats=[
-  B('queenie', ['We have these cakes at Tet!', 'Tết nhà mình có bánh này!'], ["So that's why we make these cakes every Tet!", 'Hóa ra vì thế mà Tết nào nhà mình cũng làm bánh này!']),
-  B('quan', ["I have one cake. Let's share it!", 'Mình có một cái bánh. Chia nhau ăn nhé!'], ["So the best gift doesn't have to be the most expensive one. Here, let's share my cake!", 'Vậy là món quà quý nhất đâu cần phải đắt nhất. Đây, chia nhau cái bánh của mình nhé!']),
-  B('quy', ['Oh no! Hush has our words! Can you help?', 'Ôi không! Hush lấy mất chữ rồi! Cậu giúp tớ nhé?'], ['Oh no! Hush stole some words while we were eating! Can you help me get them back?', 'Ôi không! Hush lấy trộm mấy chữ trong lúc mình đang ăn! Cậu giúp tớ lấy lại nhé?'], None, [O('hush', show=1, pop=1)]),
-  B('queenie', ['Look! The bird has little black seeds!', 'Nhìn kìa! Chú chim có mấy hạt đen bé xíu!'], ['Look! That bird dropped some little black seeds. What are they?', 'Nhìn kìa! Chú chim kia vừa thả mấy hạt đen bé xíu. Hạt gì thế nhỉ?'], None, [O('hush', show=0)]),
+# 7. Về lại con đê: quả lạ trôi vào bờ, mở sang ep04
+S.append(dict(set='dawn', music='village', cast={'quan': dict(p=[-.78, .85], r=.35), 'queenie': dict(p=[.78, .85], r=-.35), 'quy': dict(p=[0, 1.0], r=0)}, beats=[
+  B('quan', ['I have a question. Can I eat it?', 'Mình có một câu hỏi. Mình ăn nó được không?'], ['So... nobody is going to eat it? Not even one bite?', 'Thế là... không ai định ăn nó à? Một miếng cũng không?'], dien='innocent, hopeful, tiny voice'),
+  B('quy', ['No, Quan! Hush has our words. My friend, can you help?', 'Không được, Quân! Hush còn giữ mấy chữ. Bạn ơi, giúp bọn tớ nhé?'], ['No, Quan! Hush still has some words. My friend, can you help us?', 'Không được, Quân! Hush vẫn giữ mấy chữ. Bạn ơi, giúp bọn tớ nhé?'], dien='laughs at Quan, then turns warmly to the viewer'),
+  B('queenie', ["Look at the river! What's that big green ball?", 'Nhìn xuống sông kìa! Quả bóng xanh to kia là gì thế?'], ['Look! That big green thing is going to hit the bank! What is it?', 'Nhìn kìa! Cái quả xanh to kia sắp trôi vào bờ! Quả gì thế nhỉ?'], dien='startled, pointing, rising curiosity, stop on a cliffhanger'),
 ]))
-if __name__ == '__main__': phim('ep03', ['Two Small Cakes', 'Bánh chưng, bánh giầy'], S, origin='Truyền thuyết Bánh chưng, bánh giầy, thời Hùng Vương')
+# ---- đếm điểm ngữ pháp trong lời tiếng Anh, theo từng cảnh
+def dem():
+    g = lambda l, r: [(i, j) for i, s in enumerate(S) for j, b in enumerate(s['beats']) if re.search(r, b[l][0], re.I)]
+    for ten, l, r in (('a, have / has', 'a', r"\b(have|has)\b(?!')"), ('a, ôn can', 'a', r"\bcan(?:'t)?\b"), ('a, ôn -ing', 'a', r"(?:'s|'re|'m|\bis|\bare)\s+(?:not\s+)?\w+ing\b"), ('b, be going to', 'b', r"\bgoing to\b(?!')"), ('b, ôn past simple', 'b', r"\b(made|grew|fell|fed|did|found|forgot|ate|ran|caught|won|gave)\b"), ('b, ôn so sánh hơn', 'b', r"\b(bigger|better|more precious) than\b")):
+        L = g(l, r); print(f'  {ten}: {len(L)} câu, theo cảnh', [sum(i == k for i, _ in L) for k in range(len(S))])
+if __name__ == '__main__': phim('ep03', ['Two Small Cakes', 'Bánh chưng, bánh giầy'], S, origin='Truyền thuyết Bánh chưng, bánh giầy, thời Hùng Vương'); dem()
