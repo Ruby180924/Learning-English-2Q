@@ -41,6 +41,7 @@ git fetch origin claude/sharp-hamilton-b9wpfx && git merge --no-edit FETCH_HEAD
 
 - **Không tô đen, đổi màu da hay màu mặt nhân vật**, kể cả để gây cười (người dùng đã bắt sửa). Cũng xem lại cảnh ánh sáng cam, cảnh đêm: da không được sậm thành màu khác.
 - Không che mặt nhân vật đang diễn, không cắt mất đầu, không để chữ đè lên mắt.
+- Người đang nói phải thấy mặt, không quay lưng. Lúc ôm nhau, đứng vòng quanh một vật: xếp người sang hai bên, chừa giữa cho mặt nhân vật chính. Tập 1 mắc lỗi này ba lần, chỉ lộ ra khi xem cả phim.
 - Đồ cầm trên tay phải chạm tay, vật nặng phải có người đỡ, không lơ lửng, không xuyên qua mặt.
 - Tay tròn không ngón, không khóc ra nước mắt. Không tả chết chóc. Trẻ em không làm việc nguy hiểm.
 
