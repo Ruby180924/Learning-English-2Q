@@ -34,12 +34,8 @@ function xeKem() {
   for (const [x, c] of [[-.28, '#ff9db4'], [0, '#fff3c4'], [.28, '#a7dca0']]) L.push([tube(.10, .085, .10, 14), '#c8d3da', [x, .87, .04]], [ball(12, 8), c, [x, .93, .04], [.085, .055, .085]]); g.add(dat(L, 'clay')); g.add(kemOc(1, [0, 1.74, 0])); const b = bien('ICE CREAM', .92, .26); b.position.set(0, .54, .286); g.add(b); return g;
 }
 const kemOc = (s = 1, p = [0, 0, 0]) => { const m = dat([[new THREE.ConeGeometry(.13, .38, 18, 3), (x, y) => (y * 26 | 0) % 2 ? '#e8ad5c' : '#d99845', [0, .19, 0], null, [PI, 0, 0]], [ball(16, 11), '#ff9db4', [-.055, .44, .02], .125], [ball(16, 11), '#fff6dc', [.075, .45, 0], .115], [ball(16, 11), '#a7dca0', [.0, .585, .0], .11], [ball(10, 7), '#e5383b', [.02, .70, .01], .036]], 'clay'); m.scale.setScalar(s); m.position.set(...p); return m; };
-// voi: bốn chân bước theo giờ, có ghế cho hai người ngồi
-export function voi(pk) {
-  const g = new THREE.Group(), than = prop(pk, 'voi'), lop = than.children.filter(m => /voi\.(leg|nail)$/.test(m.name)), chan = []; lop.forEach(m => m.removeFromParent()); g.add(than);
-  for (const [x, z, q] of [[.235, .33, 0], [-.235, .33, PI], [.235, -.46, PI * 1.5], [-.235, -.46, PI * .5]]) { const k = new THREE.Group(), v = new THREE.Group(); k.position.set(x, .70, z); v.position.y = -.70; lop.forEach(m => { const c = m.clone(); v.add(c); }); k.add(v); g.add(k); chan.push([k, q]); }
-  const cho = [new THREE.Group(), new THREE.Group()]; cho[0].position.set(0, 1.62, .10); cho[1].position.set(0, 1.62, -.34); g.add(...cho); g.cho = cho; g.buoc = (t, k) => { chan.forEach(([c, q]) => c.rotation.x = S0(t * 4.2 + q) * .34 * k); than.position.y = Math.abs(S0(t * 4.2)) * .02 * k; than.rotation.z = S0(t * 4.2) * .016 * k; }; return g;
-}
+// mảnh vỏ trứng khổng lồ: nửa vỏ mép răng cưa, ngoài trắng ngà, lòng xanh biển có nét núi và nét sóng
+export const voTrung = (pk, s = 1) => { const g = new THREE.Group(); g.add(prop(pk, 'trung')); g.scale.setScalar(s); return g; };
 
 /* ---------- Trời và nền ---------- */
 const SUONG = { a: '#7fbcd8', b: '#f6dccb', c: '#fdeedd', sun: [.75, .75, .9], sunCol: '#ffe3bd', int: 2.65, hemi: ['#dcecff', '#a9ad80'], hi: 1.0, glow: .7, fog: [6.5, 25] };
@@ -190,7 +186,6 @@ export async function hinh(n, { S, g, P, act }) {
     case 'return': { const a = await act('vualoi', 'give', .92, [-.66, 0], .85), q = await act('kimquy', 'give', .98, [.66, .08], -.85), o = guom(pk); a.face?.('happy', 'smile'); q.face?.('happy', 'smile'); len(o, .30, .56, .26, .80).rotation.set(0, .12, PI / 2 + .05); break; }
     case 'protect': { const a = await act('leloi', 'raise', 1.0, [-.18, 0], .02), q = await act('quy', 'scared', .72, [.62, -.35], -.25), o = guom(pk); a.face?.('open', 'shut'); a.slots.handL.add(o); o.rotation.set(PI / 2, 0, -.42); o.position.z = .02; q.look.x = -.4; break; }
     case 'quiet': { await act('quan', 'shh', 1.08, [-.12, 0], .16); const b = dat([[ball(20, 12), '#ffffff', [0, 0, 0], [.34, .21, .05]], [cone(.07, .20, 10), '#ffffff', [-.20, -.20, 0], [1, 1, .6], [0, 0, 2.5]]], 'cloth', { rim: .1 }), c = bien('Shh!', .50, .27, '#ffffff'); c.position.z = .056; b.add(c); b.position.set(.56, 1.16, .16); b.userData.tick = t => b.position.y = 1.16 + S0(t * 2.2) * .02; g.add(b); break; }
-    case 'elephant': { const v = voi(pk); v.scale.setScalar(.70); v.rotation.y = .55; g.add(v); tick((dt, t) => v.buoc(t, .5)); break; }
   }
 }
 
@@ -218,11 +213,14 @@ const DAO = [
     const o = guom(pk), v = veils([['glow', [0, 0, 0], [2.6, 1.9], [-PI / 2, 0, 0], '#9df0ff', .75, .2], ['glow', [0, 0, 0], [1.1, .8], [-PI / 2, 0, 0], '#ffffff', .8, .4]], { add: 1 }), D = new THREE.PointLight('#a8f0ff', 0, 5, 1.5); g.add(o, v, D);
     return { f(j, u, s, F, t) { const a = F.pool.leloi, q = F.pool.kimquy, k = j === 4 ? (u - .44) / .22 : -1; o.visible = k > 0 && k < 1; if (o.visible) { const e = sst(0, 1, k); a.slots.handR.getWorldPosition(W1); q.slots.head.getWorldPosition(W2); W2.y -= .05; o.position.lerpVectors(W1, W2, e); o.position.y += S0(e * PI) * .55; o.rotation.set(0, lp(-.4, .35, e), lp(-.5, PI / 2, e) + e * 0); o.scale.setScalar(1.05); } const c = j === 5 ? sst(.10, .40, u) * lp(1, .30, sst(.5, 1, u)) : j === 6 ? lp(.30, 0, sst(0, .5, u)) : 0; v.visible = c > .01; v.k.value = c; const n = j === 5 ? lp(1.15, .55, sst(.4, 1, u)) : .55; v.scale.set(n, 1, n); v.position.set(q.position.x, .03, q.position.z); D.position.set(q.position.x, .35, q.position.z); D.intensity = c * 5; } };
   },
-  async (F, pk, g) => { // Hồ Gươm hôm nay: chiếc vảy vàng bay sang tay Quân; cuối cảnh voi bước ra từ cổng thời gian
-    const o = prop(pk, 'scale', { s: 1.0 }), v = voi(pk), ba = await Promise.all([['v_chi', '#ffcf3a', '#d9342f'], ['v_em', '#ff7a5c', '#f2b01e']].map(([id, c, d]) => F.S.actor(id, { m: 'mother', seed: id.length, colors: { shirt: c, skirt: c, sash: d, wrap: '#f2b01e', hair: '#241c22' } }))); g.add(o, v); let was = 0;
-    return { vao() { ba.forEach((a, i) => { v.cho[i].add(a); a.visible = true; a.position.set(0, -.30, 0); a.rotation.set(0, 0, 0); a.scale.setScalar(.86); a.action(i ? 'rideCalm' : 'ride', { snap: 1 }).face('happy', 'grin'); }); }, f(j, u, s, F, t, dt, live) {
+  async (F, pk, g) => { // Hồ Gươm hôm nay: chiếc vảy xanh ngọc bay sang tay Quân; câu cuối vỏ trứng khổng lồ nổi lên giữa hồ
+    const o = prop(pk, 'scale', { s: 1.0 }), v = voTrung(pk, 2.0), X = .50, Z = -3.7; g.add(o, v); let tia = 0;
+    return { f(j, u, s, F, t, dt, live) {
       const S = F.S, q = F.pool.kimquy, a = F.pool.quan, k = j === 0 ? (u - .40) / .28 : -1; o.visible = k > 0 && k < 1; if (o.visible) { const e = sst(0, 1, k); q.slots.handR.getWorldPosition(W1); a.slots.handR.getWorldPosition(W2); o.position.lerpVectors(W1, W2, e); o.position.y += S0(e * PI) * .55 + .06; o.rotation.y = e * PI * 4; if (live) FX.glitter(S.fx, [o.position.x, o.position.y, o.position.z, .12, .12, .1]); }
-      v.visible = j === 3; if (v.visible) { const e = sst(0, .75, u), x = lp(2.75, 1.82, e), z = lp(-.85, .55, e); v.scale.setScalar(.88 * sst(-.05, .12, u)); v.position.set(x, Math.max(S.set.H(x, z), .02), z); v.rotation.y = lp(-.55, -.92, e); v.buoc(t, 1 - sst(.62, .8, u)); if (dt) ba.forEach(b => b.update(dt)); if (live && !was) S.shake = .8; } was = v.visible; } };
+      v.visible = j === 3; S.set.rip?.[1]?.set(v.visible ? X : 0, v.visible ? Z : 99, v.visible ? 1.3 : 0); if (!v.visible) return;
+      const e = sst(.02, .42, u), n = 1 - sst(.40, .62, u); v.position.set(X, lp(-3.1, .66, e) + S0(t * 1.5) * .035 + S0(t * 5) * .05 * n * e, Z); v.rotation.set(lp(.10, .46, e) + S0(t * 1.2) * .03, lp(-.9, -.12, e) + S0(t * .7) * .04, S0(t * 1.05) * .035);
+      if (live && e > .12 && (tia -= dt) < 0) { tia = e < .98 ? .09 : .7; teNuoc(S, X, Z + .5, e < .98 ? 8 : 2, 3.4); }
+    } };
   },
 ];
 // nối vào Film: nạp đồ vật của tập, đổi áo cùng một nhân vật (ao trong cast), đạo cụ theo câu, vật ngậm miệng
@@ -234,7 +232,7 @@ CAM.hilt = ['L', [PI / 2, 0, 0], [0, 0, .02], 1.15];
 CAM.sword = ['L', [PI / 2, 0, -.30], [0, 0, .02], 1];
 CAM.gave = ['R', [PI / 2, 0, .42], [0, 0, .02], 1];
 CAM.ngam = ['R', [0, 0, 0], [0, 0, 0], 1];
-CAM.scale = ['R', [0, 0, 0], [0, .10, .06], 1];
+CAM.scale = ['R', [PI / 2, 0, 0], [-.05, -.05, .13], .88];
 export function noi(Film, HOLD) {
   Object.assign(HOLD, CAM);
   const T = Film.prototype, { load, enter, pose, setHold, item } = T, dung = F => F.ep?.id === 'ep05';
