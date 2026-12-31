@@ -10,7 +10,7 @@ def B(i, cam, *do, cuts=None, camd=None, **k):
     b.update(cam=cam, do=list(do)); cuts and b.update(cuts=cuts); camd and b.update(camd=camd); b.update(k); assert len(S) and i == sum(len(s['beats']) for s in S), i; S[-1]['beats'].append(b)
 def O(o, **k): return dict(o=o, **k)
 def C(cam, **k): return dict(cam=cam, **k)
-ch = lambda n: [n, n]
+ch = lambda n: [n - 1, n - 1]          # từ thứ n, đếm từ 1 (film.js đếm từ 0)
 
 # ------------------------------------------------------------------ 1. Chiếc bánh trở về
 # Hush nhả lại chiếc bánh nguyên lành, còn Quy đưa hai bạn đi gặp hoàng tử Lang Liêu.

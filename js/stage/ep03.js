@@ -402,3 +402,4 @@ VAT.quaxanh = vat((P, g) => { const q = P('quatron', [0, 0, 0], 1.12), W = [1, -
 
 // miếng bánh chưng cắt ngang giữa hai tay: vỏ nếp xanh nhạt, nếp trắng, nhân đậu vàng, chút thịt hồng quay ra phía người xem
 VAT.miengto = theo((P, g) => { g.add(khoi([[vuong(.235, .215, .075, .024), '#8fb04c', [0, 0, 0]], [vuong(.208, .188, .082, .020), '#fffaf0', [0, 0, 0]], [vuong(.206, .088, .090, .020), '#ffd95e', [0, 0, 0]], [ball(14, 10), '#e58f84', [.018, .004, .040], [.056, .022, .012]]])); }, .05, .09);
+export { tay, doi, tho, ez, hat, NGOI, NGHE, QUY, prop0 };   // tập 5 dùng lại
