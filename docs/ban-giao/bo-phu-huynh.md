@@ -9,8 +9,8 @@ Làm trên nhánh `claude/sharp-hamilton-b9wpfx`, gộp vào nhánh app ngày 31
 - Tập đã được ba mẹ mở hộ vẫn mở. Từ nay muốn mở sớm một tập thì cô giao bài của tập đó.
 - Cô vẫn soạn và chép lời nhắn cho gia đình. Bỏ dòng "Lời nhắn hiện ở mục Phụ huynh".
 - `tools/new_ep.py`, `tools/check_ep.py`, `README.md`, `docs/`: bỏ phần phụ huynh.
-- `js/steps/speak.js`: khai cỡ người cho `leloi`, `vualoi`, `kimquy`, `fisher`.
-- `sw.js`: `CODE` 11, `MEDIA` 7. Hai phiên cùng tăng thì lấy số lớn hơn cả hai.
+- `js/steps/speak.js`: khai cỡ người cho `leloi`, `vualoi`, `kimquy`, `fisher` (tập 5) và `antiem` (tập 4).
+- `sw.js`: Hai phiên cùng tăng thì lấy số lớn hơn cả hai.
 
 ## Để lại cho phiên thu giọng
 
@@ -18,4 +18,3 @@ Làm trên nhánh `claude/sharp-hamilton-b9wpfx`, gộp vào nhánh app ngày 31
 - **Tập 2:** `NHA` trong `tools/content/lesson02.py` và ô `parent` trong `content/ep02.lesson.json` không còn chỗ dùng. Để nguyên cũng không ảnh hưởng gì, vì tiếng đã thu theo mã câu hiện có.
 - **Tập 1:** `HOME` và `PARENT` trong `tools/content/lesson01.py` không còn chỗ dùng. Trong 26 câu của phần đó có 4 câu (`x35`, `x92`, `x93`, `x95`) bài học vẫn dùng, nên khi thu lại giọng mới chỉ bỏ được 22 câu.
 - `docs/KHUNG-CHUONG-TRINH.md` còn hai chỗ dặn "ghi cho phụ huynh" (nguyên tắc 9 và mục tham chiếu chương trình). Cần chọn nơi khác để ghi.
-- An Tiêm (tập 4) chưa khai trong `TALL`: búi tóc chạm mép trên khi gọi hình.
