@@ -47,7 +47,7 @@ Phim phải hay, liền mạch, nhưng phim sinh ra để dạy tiếng Anh. D�
 
 Bài đọc đổi kiểu theo tập, không kể lại phim: đã có truyện kể (ep01), lời con gà và nhật ký (ep02). Gợi ý: công thức nấu bánh (ep03), thư trong chai hoặc nhật ký trên đảo (ep04), biển chỉ dẫn và nội quy quanh hồ (ep05). Câu hỏi đọc hiểu cũng khó dần: tìm ý, đoán nghĩa của từ, rồi vì sao và ý chính.
 
-Khung ngữ pháp cho cả tuyến Truyền thuyết và Lịch sử nằm ở `docs/KHUNG-CHUONG-TRINH.md` (đang lập, có thì theo tệp đó).
+Khung 24 tập nằm ở `docs/KHUNG-CHUONG-TRINH.md`, máy soát là `python3 tools/check_khung.py epNN`. Đọc mục "Cho các phiên đang làm tập 3, 4, 5" và mục riêng của tập mình. Khung còn chờ người dùng duyệt: phần nào khung ghi "chờ duyệt" (bí mật của Hush, câu nối cuối tập 5, truyện từ tập 6) thì chưa làm theo.
 
 ## Bảo khí, kho báu, khoá tập
 
