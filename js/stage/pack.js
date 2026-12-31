@@ -1,5 +1,6 @@
 // Đọc lưới đã nặn (models/*.json, phần lưới là chuỗi base64)
 import * as THREE from '../vendor/three.module.min.js';
+import { NAN } from './them.js';
 const memo = {};
 export const TIME = { value: 0 };
 // gió chung: x, z = chỗ vật vừa phóng qua; y = nó rẽ cỏ mạnh tới đâu; w = giông (0 đến 1)
@@ -60,7 +61,7 @@ export function clay(color, kind = 'clay', o = {}) {
 export function part(pack, key, color, kind) { const d = pack.parts[key], m = new THREE.Mesh(pack.geo[key], clay(color || d.c, kind || d.m)); m.castShadow = m.receiveShadow = true; return m; }
 
 // Đồ vật lấy từ gói props: gom mọi mảnh cùng tên
-export const props = () => loadPack('props');
+export const props = () => loadPack('props').then(j => { if (!j.them) { j.them = 1; for (const f of NAN) f(j); } return j; }); // NAN: đồ vật nặn riêng của từng tập
 export function prop(pk, name, o = {}) { const g = new THREE.Group(); g.name = name; for (const k in pk.parts) if (k.startsWith(name + '.')) { const d = pk.parts[k], m = new THREE.Mesh(pk.geo[k], clay(o.colors?.[k.split('.')[1]] || d.c, d.m, o)); m.castShadow = o.cast !== false; m.receiveShadow = true; m.name = k; g.add(m); } if (o.s) g.scale.setScalar(o.s); if (o.p) g.position.set(...o.p); if (o.r) g.rotation.y = o.r; return g; }
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _s = new THREE.Vector3(), _p = new THREE.Vector3(), _c = new THREE.Color();
 // list: [x, y, z, xoay, cỡ, đậm nhạt]
