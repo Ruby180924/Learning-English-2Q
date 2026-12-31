@@ -159,6 +159,13 @@ export const SETS = {
     return { g, win, H: () => 0, drum: D, life: Z, sky: { a: '#1f8f8a', b: '#7fcfc6', c: '#ffe9c4', sun: [.8, 1.3, 1.1], sunCol: '#ffe4ba', int: 2.1, hemi: ['#fff1da', '#d79a5b'], hi: .92, glow: .2 }, update(dt, t) { if (sun.hid === win.visible) { sun.hid = pan.hid = !win.visible; Z.show(); } Z.tick(t); if ((n += dt) > .4) { n = 0; FX.glitter(S.fx, [0, 1.25, -.9, .6, .3, .4]); } } };
   },
 };
+// tập 5
+SETS.lake = async S => (await import('./ep05.js')).lake(S);
+SETS.kingboat = async S => (await import('./ep05.js')).kingboat(S);
+SETS.swordlake = async S => (await import('./ep05.js')).swordlake(S);
+SETS.river = async S => (await import('./ep05.js')).river(S);
+SETS.hut = async S => (await import('./ep05.js')).hut(S);
+SETS.banyan = async S => (await import('./ep05.js')).banyan(S);
 // Bản đồ hành trình: chuỗi đảo nổi trên sông thời gian, mỗi đảo một tập phim. D: kiểu trang trí của từng đảo, 1 đến 12 đảo (danh mục phim chọn ở ô "isle")
 SETS.map = async (S, D = ['village', 'mount', 'rice', 'beach', 'camp', 'bamboo', 'lake', 'home']) => {
   const pk = await props(), g = new THREE.Group(), R = rnd(21), nodes = [], N = D.length; const P = i => [Math.sin(i * 1.15 + .35) * 1.45, 0, -i * 2.75];

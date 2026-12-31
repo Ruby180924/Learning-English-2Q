@@ -67,3 +67,4 @@ export class Film {
   async still(t) { let i = 0; this.tl.s.forEach((s, j) => { if (s.t <= t + .001) i = j; }); await this.enter(i); const n = 34, d = 1 / 30; this.pose(t - n * d, d, false); for (let k = 1; k <= n; k++) { this.S.set.update?.(d, t); this.pose(Math.max(this.tracks[i].t, t - (n - k) * d), d, true); for (const f of [this.S.fx.add, this.S.fx.nor]) f.update(d); } this.S.frame(1 / 60); }
 }
 const V = new THREE.Vector3(), Q = new THREE.Quaternion(), CC = new THREE.Color();
+import { noi } from './ep05.js'; noi(Film, HOLD); // tập 5: đồ vật, đồ cầm tay, đổi áo, đạo cụ theo câu
