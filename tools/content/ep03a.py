@@ -159,7 +159,7 @@ B(24, [[-.55, .96, 3.45, .62, .60, .5, 31], [-.45, .94, 3.20, .62, .60, .5, 31]]
 #   Tiếng: Gió trên núi ngừng một thoáng, tiếng lúa dưới đồng nghe gần hơn.
 B(25, [[.9, 2.3, 4.4, -.15, .55, -2.2, 38], [.6, 2.2, 3.9, -.10, .48, -2.2, 38]],
   O('lang', to=[-.30, -.35], dur=.001, lui=1, s=0, act='idle', turn=2.9), O('elder', to=[.60, .55], dur=.001, lui=1, s=0, act='sit', turn=-2.2), O('queenie', to=[1.55, .15], dur=.001, lui=1, s=0, turn=-2.0), O('quan', to=[1.90, .75], dur=.001, lui=1, s=0), O('quy', to=[2.30, 1.0], dur=.001, lui=1, s=0),
-  O('quan', act='raise', s=1.85, to=[1.42, .92], dur=.45, lui=1, turn=-.55, face=['happy', 'a']), O('quy', to=[1.98, 1.02], dur=.001, lui=1, s=1.8, turn=-.9), O('quy', to=[2.12, 1.05], dur=.3, lui=1, act='pull', s=2.55, turn=-1.15, face=['side', 'o']), O('quan', s=2.75, to=[1.55, .92], dur=.3, lui=1, act='shock', face=['wow', 'o'], turn=.5), O('quy', act='shh', s=3.15, turn=-.8, face=['side', 'o']), O('quan', act='idle', s=3.35, face=['side', 'shut']),
+  O('quan', act='raise', s=1.85, to=[1.42, .92], dur=.45, lui=1, turn=-.55, face=['happy', 'a']), O('quy', to=[1.98, 1.02], dur=.001, lui=1, s=1.85, turn=-.9), O('quy', to=[2.12, 1.05], dur=.3, lui=1, act='pull', s=2.55, turn=-1.15, face=['side', 'o']), O('quan', s=2.75, to=[1.55, .92], dur=.3, lui=1, act='shock', face=['wow', 'o'], turn=.5), O('quy', act='shh', s=3.15, turn=-.8, face=['side', 'o']), O('quan', act='idle', s=3.35, face=['side', 'shut']),
   cuts=[C([[1.45, .90, 3.45, 1.68, .52, .95, 30], [1.50, .88, 3.25, 1.74, .52, .95, 30]], s=1.85, o='quan')])
 # 26 · 3 giây · lang: Rice. We all eat rice!  (Answer slowly, then brighten as the thought grows.)
 #   Hình: Lang Liêu quay lại nhìn cụ già, lần đầu tiên mỉm cười.
@@ -242,7 +242,7 @@ B(39, [[.28, 1.0, 3.30, .10, .50, .75, 31], [.24, .98, 3.00, .20, .46, .85, 31]]
 #   Tiếng: Nước sôi lục bục dưới ba tiếng chày thình, thình, thình.
 B(40, [[.85, 1.02, 3.85, .72, .66, .15, 32], [.70, .98, 3.55, .60, .62, .20, 32]],
   O('goibanh', show=0, s=0), O('banhbe', show=0, s=0), O('laduoi', show=0, s=0), O('dauthit', show=0, s=0), O('coi', show=1, s=0), O('chaygia', show=1, s=0), O('noi', show=1, s=0), O('lang', to=[.12, .30], dur=.001, lui=1, s=0, act='gianhip', speed=1.5, turn=.08), O('queenie', to=[-.85, .42], dur=.001, lui=1, s=0, act='idle', turn=.8, face=['happy', 'smile']), O('quy', to=[3.9, .9], dur=.001, lui=1, s=0), *[dict(shake=.22, s=x) for x in (.5, 1.167, 1.833)], *[dict(fx='smoke', p=[.12, .34, .66], s=x, n=3) for x in (.5, 1.167)],
-  O('banhtron', show=1, s=2.08, to=[.12, .84], y=.0, dur=.001, lui=1), O('banhtron', s=2.08, grow=[1.35, 1.5], dur=.5), O('laduoi', show=1, s=2.08, to=[.12, .84], dur=.001, lui=1), O('coi', show=0, s=2.08), O('chaygia', show=0, s=2.08), O('lang', act='quydo', s=2.08, to=[.12, .36], dur=.001, lui=1, face=['happy', 'smile'], turn=0),
+  O('banhtron', show=1, s=2.06, to=[.12, .84], y=.0, dur=.001, lui=1), O('banhtron', s=2.06, grow=[1.35, 1.5], dur=.5), O('laduoi', show=1, s=2.06, to=[.12, .84], dur=.001, lui=1), O('coi', show=0, s=2.06), O('chaygia', show=0, s=2.06), O('lang', act='quydo', s=2.06, to=[.12, .36], dur=.001, lui=1, face=['happy', 'smile'], turn=0),
   cuts=[C([[.12, 1.0, 2.95, .12, .50, .60, 29], [.12, .98, 2.80, .12, .49, .60, 29]], s=2.06, o='lang')])
 # 41 · 4 giây · KHÔNG LỜI
 #   Hình: Quy ngồi tận ngoài cửa canh nồi từ xa, đầu gật theo tiếng chày. Chày ngừng, đầu Quy vẫn gật thêm hai cái rồi rụt vào mai.
@@ -293,7 +293,7 @@ B(47, [[.92, 1.02, 3.75, 1.28, .86, .3, 31], [1.00, 1.0, 3.40, 1.26, .84, .3, 31
 #   Hình: Một chiếc lá trượt khỏi mâm rồi đứng im giữa không trung, cả gian điện mất màu. Tay vua dừng ngay trước tay con, dòng I ___ have gold. nằm rõ giữa màn hình.
 #   Tiếng: Tiếng lá và nhạc cùng tắt giữa chừng, sau đó im lặng tuyệt đối.
 B(48, [[1.00, .92, 3.20, 1.14, .68, .4, 30], [1.02, .90, 3.05, 1.14, .66, .4, 30]],
-  O('lamo', show=1, act='roi', s=.15), dict(xam=1, tai=[1.1, .5, .9], dur=1.3, s=.72), dict(dung=1, tru=TRU, s=.72), O('hush', to=[2.05, 1.55], y=.60, dur=.001, lui=1, s=1.6, turn=-.35, face=['wow', 'cat']), O('hush', scale=1.35, s=1.6), O('quan', to=[-1.55, 1.75], dur=.001, lui=1, s=1.6, act='idle', turn=.7, face=['wow', 'o']), O('queenie', to=[-.90, 1.95], dur=.001, lui=1, s=1.6, act='idle', turn=.7, face=['wow', 'o']), O('quy', to=[-.30, 1.80], dur=.001, lui=1, s=1.6, act='idle', turn=.8, face=['wow', 'wavy']),
+  O('lamo', show=1, act='roi', s=.15), dict(xam=1, tai=[1.1, .5, .9], dur=1.3, s=.72), dict(dung=1, tru=TRU, s=.72), O('hush', to=[2.05, 1.55], y=.60, dur=.001, lui=1, s=1.62, turn=-.35, face=['wow', 'cat']), O('hush', scale=1.35, s=1.62), O('quan', to=[-1.55, 1.75], dur=.001, lui=1, s=1.62, act='idle', turn=.7, face=['wow', 'o']), O('queenie', to=[-.90, 1.95], dur=.001, lui=1, s=1.62, act='idle', turn=.7, face=['wow', 'o']), O('quy', to=[-.30, 1.80], dur=.001, lui=1, s=1.62, act='idle', turn=.8, face=['wow', 'wavy']),
   *[O(w, show=1, pop=1, s=1.95 + i * .16) for i, w in enumerate(('chuI', 'lo', 'chuHaveA', 'chuGold'))], O('quan', act='shock', s=2.6), O('queenie', s=2.9, look=.3),
   cuts=[C([[.34, 1.08, 5.75, .30, 1.0, .6, 33], [.32, 1.08, 5.55, .28, 1.0, .6, 33]], s=1.62)])
 # 49 · 3 giây · queenie: Wait! He doesn't have gold!  (Study the gap, then whisper with sudden urgency.)

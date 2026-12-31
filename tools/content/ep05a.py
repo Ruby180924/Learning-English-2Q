@@ -3,7 +3,8 @@ Cách dựng: docs/PHIM-MOI.md. Mẫu: tools/content/ep01a.py, tools/content/ep0
 import json, os
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..'); K = json.load(open(f'{R}/docs/kich-ban/ep05-beginner.json'))
 N = [b for s in K['canh'] for b in s['nhip']]; S = []; cau = [0]
-def canh(set, music, cast, noi=None, start=None): S.append(dict(set=set, music=music, **({'noi': noi} if noi else {}), **({'start': start} if start else {}), cast=cast, beats=[]))
+SAU = ('nonla', 'chuoi', 'guomvo')          # đồ cầm, đội: xếp sau mọi nhân vật trong vai, không thì lúc cắt cảnh chậm một khung
+def canh(set, music, cast, noi=None, start=None): cast = {**{k: v for k, v in cast.items() if k not in SAU}, **{k: cast[k] for k in SAU if k in cast}}; S.append(dict(set=set, music=music, **({'noi': noi} if noi else {}), **({'start': start} if start else {}), cast=cast, beats=[]))
 def B(i, cam, *do, cuts=None, camd=None, **k):
     n = N[i]; b = dict(w=n.get('ai') or 'nar', giay=n['giay'])
     if n.get('en'): b['a'] = [n['en'], n['vi']]; b['cau'] = cau[0]; cau[0] += 1
@@ -31,7 +32,7 @@ B(0, [[-1.5, 1.05, 5.0, -1.9, .66, .6, 32], [.30, 1.0, 4.5, -.10, .62, .5, 32]],
 #   Tiếng: Tiếng chân trên cỏ thưa dần, tiếng ù trầm từ dưới nước nghe mỗi lúc một gần.
 B(1, [[.90, 1.0, 5.0, .75, .62, .6, 33], [1.55, 1.0, 4.8, 1.40, .62, .6, 33]],
   O('quy', act='idle', s=0, turn=2.5), O('quan', act='run', to=[2.35, 1.02], dur=1.25, s=.02, face=['wow', 'o'], then='nhinquanh'), O('queenie', act='run', to=[-.85, .82], dur=.8, s=.3), O('queenie', s=1.0, act='idle', turn=.6, look=.4),
-  D('quy', -.38, .60, s=1.72, turn=2.55, act='cuinhin'), O('bongquy', show=1, s=1.72, act='hien'), D('queenie', 3.6, 1.0, s=1.72, turn=-1.2), D('bongbong', 2.1, -1.30, s=1.72), O('bongbong', show=1, s=1.72), O('bongbong', to=[.42, -.45], dur=1.35, lui=1, s=1.75), O('quy', s=3.1, act='nghekho', turn=2.2, face=['wow', 'o']),
+  D('quy', -.38, .60, s=1.7, turn=2.55, act='cuinhin'), O('bongquy', show=1, s=1.7, act='hien'), D('queenie', 3.6, 1.0, s=1.7, turn=-1.2), D('bongbong', 2.1, -1.30, s=1.7), O('bongbong', show=1, s=1.7), O('bongbong', to=[.42, -.45], dur=1.35, lui=1, s=1.75), O('quy', s=3.1, act='nghekho', turn=2.2, face=['wow', 'o']),
   cuts=[C([[.40, 1.60, 2.75, .02, .20, -.10, 34], [.30, 1.55, 2.60, -.02, .18, -.12, 34]], s=1.70)])
 # 2 · 3 giây · queenie: Quy! It's under the water!  (Follow the bubbles and call Quy over in surprise.)
 #   Hình: Queenie chỉ về phía hàng bong bóng đang lớn dần.
@@ -174,7 +175,7 @@ B(26, [[.30, .72, 3.7, .55, .92, -.1, 33], [.34, .70, 3.5, .62, .96, -.1, 33]],
 #   Hình: Lê Lợi với lấy chuôi gươm trên cành thấp. Cận cảnh viên ngọc sáng lên bên khóa thắt lưng ông.
 #   Tiếng: Cành đa bật nhẹ trở lên, ngọc chạm khóa đánh cạch, tiếng bước chân trên cỏ.
 B(27, [[1.30, .92, 3.7, 1.42, .84, .0, 32], [1.36, .94, 3.5, 1.46, .86, .0, 32]],
-  D('leloi', 1.70, .16, turn=.10, act='idle', face=['open', 'smile']), D('queenie', .85, .62, turn=.8, act='idle', face=['wow', 'smile']), D('quan', .40, .42, turn=.9, act='idle', face=['wow', 'o']), D('quy', 2.35, .72, turn=-.7, act='idle', face=['wow', 'smile']), O('leloi', act='voicao', s=.1), O('chuoi', act='leloi', s=.95), O('canhthap', act='bat', s=.98), dict(fx='spark', p=[1.44, 1.15, .1], s=.95, n=14), O('leloi', act='idle', s=1.35, face=['happy', 'smile']), O('chuoi', act='lungleloi', s=2.05), O('leloi', s=2.05, turn=.10), D('quy', 3.6, .9, s=2.0), dict(fx='spark', p=[1.60, .50, .40], s=2.35, n=10), O('leloi', act='walk', to=[1.85, 1.05], dur=1.2, s=3.0),
+  D('leloi', 1.70, .16, turn=.10, act='idle', face=['open', 'smile']), D('queenie', .85, .62, turn=.8, act='idle', face=['wow', 'smile']), D('quan', .40, .42, turn=.9, act='idle', face=['wow', 'o']), D('quy', 2.35, .72, turn=-.7, act='idle', face=['wow', 'smile']), O('leloi', act='voicao', s=.1), O('chuoi', act='leloi', s=.95), O('canhthap', act='bat', s=.98), dict(fx='spark', p=[1.44, 1.15, .1], s=.95, n=14), O('leloi', act='idle', s=1.35, face=['happy', 'smile']), O('chuoi', act='lungleloi', s=2.0), O('leloi', s=2.0, turn=.10), D('quy', 3.6, .9, s=2.0), dict(fx='spark', p=[1.60, .50, .40], s=2.35, n=10), O('leloi', act='walk', to=[1.85, 1.05], dur=1.2, s=3.0),
   cuts=[C([[1.58, .52, 1.22, 1.62, .42, .2, 26], [1.58, .52, 1.12, 1.62, .42, .2, 26]], s=2.0, camd=[[1.54, .46, .86, 1.57, .40, .2, 26], [1.54, .46, .80, 1.57, .40, .2, 26]]), C([[1.95, .80, 3.4, 1.86, .66, .2, 27], [2.0, .80, 4.1, 1.92, .66, .95, 27]], s=3.0)], post=.1)
 
 # ------------------------------------------------------------------ 5. Chú cũng hứa

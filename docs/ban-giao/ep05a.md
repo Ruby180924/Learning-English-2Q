@@ -95,5 +95,6 @@ Không có câu nào cần đổi lời.
 - Chụp và xem đủ 72 nhịp khổ ngang. Nhịp có trò cười chụp 2 đến 4 thời điểm.
 - Chụp và xem đủ 72 nhịp khổ dọc. Các nhịp có hàng chữ (44, 48 đến 54), nhịp 0, 55 và 63 có góc máy dọc riêng.
 - Xem lại phim tập 5 cũ ở 8 nhịp có bác Lê Thận sau khi đổi màu da: không hỏng gì.
-- **Chưa xong:** quay cả phim và xem mỗi giây một khung.
+- Quay cả phim, xem mỗi giây một khung. Đã sửa: Lê Lợi bị cắt đầu ở nhịp 8, 27, 28; nón che Queenie ở nhịp 12; Hush che miệng Quy ở nhịp 50.
+- Dò khung nháy ngay sau từng nhát cắt. Đồ cầm trên tay hay đội trên đầu phải khai **sau** nhân vật trong `vai`, không thì chậm một khung khi nhân vật đổi chỗ. Hàm `canh()` trong `ep05a.py` tự xếp `nonla`, `chuoi`, `guomvo` xuống cuối.
 - Chưa nghe với giọng thật. Cần xem lại chỗ chữ sáng theo lời ở nhịp 44 và 54 sau khi thu.
