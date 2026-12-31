@@ -7,7 +7,7 @@ import { props, prop } from '../stage/pack.js';
 import { HOLD } from '../stage/film.js';
 import { drum } from '../stage/drum.js';
 import { say, play, hush, level, playing, micLevel, clipOf, wordTimes, turn, drumMic, face, STATE, ear, listen, record, stopListening, praise } from '../speech.js';
-const TALL = { giongkid: 1.0, giong: 1.4, quan: 1.1, queenie: 1.1, quy: .95, mother: 1.2, farmer: 1.2, envoy: 1.15, king: 1.4, smith: 1.2, foe: 1.1, hush: .8 }, V = new THREE.Vector3(), Q = new THREE.Quaternion();
+const TALL = { giongkid: 1.0, giong: 1.4, quan: 1.1, queenie: 1.1, quy: .95, mother: 1.2, farmer: 1.2, envoy: 1.15, king: 1.4, smith: 1.2, foe: 1.1, hush: .8, leloi: 1.4, vualoi: 1.45, kimquy: 1.3, fisher: 1.3 }, V = new THREE.Vector3(), Q = new THREE.Quaternion();
 const phone = '<path d="M7.200 3.500 9.800 4c.6.1 1 .6 1.100 1.200l.4 2.600c.1.600-.1 1.100-.600 1.500L9 10.500c1 2 2.500 3.500 4.500 4.500l1.200-1.700c.4-.5.9-.7 1.500-.6l2.600.4c.600.1 1.100.5 1.200 1.100l.5 2.600c.1.900-.5 1.700-1.400 1.700C10.700 18.500 5.500 13.300 5.500 4.900c0-.9.800-1.500 1.700-1.400z"/>', phoneIc = (r = 0) => `<svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="transform:rotate(${r}deg)">${phone}</svg>`;
 const kb = '<svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5 5.500h14A2.500 2.500 0 0 1 21.500 8v8a2.500 2.500 0 0 1-2.500 2.500H5A2.500 2.500 0 0 1 2.500 16V8A2.500 2.500 0 0 1 5 5.500zM6 9v2h2V9zm4 0v2h2V9zm4 0v2h2V9zM7.500 13.500v2h9v-2z"/></svg>';
 

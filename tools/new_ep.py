@@ -128,15 +128,9 @@ import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(
 from new_ep import Bai
 T = Bai()
 {MUC}
-# ---- phần phụ huynh, viết riêng cho phim này. Bỏ trống cũng được: app tự ghép từ phần Nói và lời thoại
-NHA = dict(
-#  a=dict(can=dict(en='I can swim.', vi='Con biết bơi.', s=[T.X('I can swim.')]),                  # câu "Tuần này con nói được"
-#    tonight=[dict(en='Do you like rice?', vi='Con có thích ăn cơm không?', s=[T.X('Do you like rice?')], when='Bữa cơm gia đình', m='rice', o=[['Yes, I do.', 'Có ạ.', [T.X('Yes, I do.')]]], pr=['Great!', 'Hay quá!', [T.X('Great!', 'quy')]])]),
-#  who=dict(farmer='Bác nông dân'), tip=dict(village='Nhấn phần đầu: VIL-lage.'),
-)
 # ---- nghĩa của từ, viết dạng 'từ|nghĩa;từ|nghĩa'. Từ nào các tập trước đã có nghĩa thì khỏi viết. Chạy tệp này, máy in ra những từ còn thiếu
 NGHIA = ''
-if __name__ == '__main__': T.xong('{MA}', { {CAC_MUC} }, NGHIA, parent=NHA)
+if __name__ == '__main__': T.xong('{MA}', { {CAC_MUC} }, NGHIA)
 '''
 def ten_co():
     """đọc thẳng từ mã nguồn và thư mục, nên thêm cảnh, nhân vật, cử động mới thì danh sách tự dài ra"""

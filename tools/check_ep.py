@@ -94,7 +94,7 @@ class Soat:
             if thieu: s.sai(f'{q}: chưa có phần {", ".join(thieu)}.'); continue
             try: s.muc(l, L, q)
             except (KeyError, TypeError, IndexError, AttributeError) as e: s.sai(f'{q}: bài học thiếu ô hoặc sai kiểu dữ liệu ({type(e).__name__} {e}).')
-        s.nghia(); s.nha()
+        s.nghia()
     def muc(s, l, L, q):
         [s.chu(t, f'{q}, mục tiêu {i + 1}') for i, t in enumerate(L['goal'])]; W = L['words']; len(W) >= 4 or s.sai(f'{q}, Từ mới: cần ít nhất 4 từ, nên có 8.'); 4 <= len(W) != 8 and s.nen(f'{q}, Từ mới: có {len(W)} từ, nên có 8.')
         for i, w in enumerate(W): o = f'{q}, từ mới {i + 1}'; [s.chu(w.get(k), f'{o}, {t}') for k, t in (('w', 'từ'), ('vi', 'nghĩa'), ('s', 'câu mẫu'), ('sv', 'nghĩa câu mẫu'))]; s.hinh(o, w.get('m')); s.ma_cau(o, w.get('x'))
@@ -124,17 +124,6 @@ class Soat:
         for l in s.lv: L = J.get(l) or {}; T += [p.get('t') or '' for p in (L.get('read') or {}).get('pages') or []] + [w.get('w') or '' for w in L.get('words') or []] + ((L.get('sound') or {}).get('tail') or {}).get('words', [])
         s.tu = tu_trong(T); m = [w for w in s.tu if not str(J['vi'].get(w) or '').strip() or '???' in J['vi'][w]]; m and s.sai(f'{len(m)} từ chưa có nghĩa tiếng Việt: {", ".join(m)}.')
         w = s.file(f'content/{s.ma}.words.json'); w is not None and set(s.tu) - set(w) and s.sai(f'content/{s.ma}.words.json cũ rồi, thiếu {len(set(s.tu) - set(w))} từ. Chạy lại tệp bài học.')
-    def nha(s):
-        Z = s.J.get('parent') or {}
-        if not any(Z.get(l) for l in s.lv): return s.nen('Phần phụ huynh chưa viết riêng, app sẽ tự ghép từ phần Nói và lời thoại.')
-        co = {**s.J['lines'], **(s.J.get('home') or {})}; tieng = lambda o, x: x and (x[0] in co or s.sai(f'{o}: mã câu {x[0]} không có tiếng thu.'))
-        for l in s.lv:
-            Q = Z.get(l) or {}; o = f'Phụ huynh, mức {l}'
-            if Q.get('can'): s.chu(Q['can'].get('en'), o); s.chu(Q['can'].get('vi'), o); tieng(o, Q['can'].get('s'))
-            for t in Q.get('track') or []: s.cau(f'{o}, Cùng nghe', t[0]); s.hinh(f'{o}, Cùng nghe', t[1])
-            for i, t in enumerate(Q.get('tonight') or []): w = f'{o}, câu hỏi tối nay {i + 1}'; [s.chu(t.get(k), w) for k in ('en', 'vi')]; tieng(w, t.get('s')); s.hinh(w, t.get('m')); [s.chu(a[0], f'{w}, câu trả lời') and tieng(w, a[2] if len(a) > 2 else None) for a in t.get('o') or []] or s.sai(f'{w}: chưa có câu trả lời mẫu.'); tieng(w, (t.get('pr') or [0, 0, None])[2] if len(t.get('pr') or []) > 2 else None)
-        for x in (Z.get('draw') or {}).get('steps') or []: s.chu(x.get('en'), 'Phụ huynh, cùng vẽ'); tieng('Phụ huynh, cùng vẽ', x.get('s'))
-        f = Z.get('find'); f and f['w'] not in s.J['vi'] and s.sai(f'Phụ huynh, đi tìm đồ: từ "{f["w"]}" chưa có tiếng.')
     # ---- 4. tiếng và ảnh
     def tiengvang(s):
         bao = s.sai if s.mo and not getattr(s, 'cam', 0) else s.nen; d = f'audio/{s.ma}'; co = lambda p, k=2000: os.path.exists(P(p)) and os.path.getsize(P(p)) > k or bao(f'Chưa có {p}.')

@@ -8,7 +8,6 @@ Tập 1: **The Boy Who Grew** (Thánh Gióng), 34 câu thoại, hai mức: 6 đ�
 |---|---|---|
 | Học sinh | `#home` | Bản đồ phim theo chủ đề, 9 phần học, sổ từ, đấu trường, tủ đồ nhân vật |
 | Giáo viên | `#teacher` | Lớp học, soạn phim, giao bài, câu đố, báo cáo, nhắn phụ huynh |
-| Phụ huynh | `#parent` | Tuần này con nói được gì, cùng nghe 1 phút, ba câu hỏi tối nay, giới hạn học |
 
 Đây là bản mẫu. Tên học sinh và số liệu lớp trong `content/class.json` là dữ liệu minh họa. Kết quả học lưu trong trình duyệt của từng máy, chưa có máy chủ, chưa có đăng nhập. Phòng đấu nối được nhiều máy khi mở app trong Claude; trên GitHub Pages chỉ nối được hai thẻ của cùng một máy.
 
@@ -21,12 +20,13 @@ sw.js                   mở app khi mất mạng (cách gỡ ghi ở đầu t�
 css/                    app.css dùng chung, còn lại mỗi phần một tệp
 js/app.js               điều hướng, bản đồ, khung bài học
 js/ui.js                đồ dùng chung: biểu tượng, lưu trữ, âm thanh, tra từ
+js/nghi.js              giờ học: giới hạn mỗi ngày, giờ nghỉ, màn nghỉ
 js/speech.js            phát tiếng thu sẵn, đọc chậm, chấm nói
 js/net.js  js/qr.js     phòng đấu nhiều máy, mã QR để vào phòng
 js/three3d.js           khung vẽ 3D dùng chung
 js/stage/               bộ máy 3D: nhân vật, cử động, bối cảnh, chiếu phim
 js/steps/               9 phần của một tập, mỗi phần một tệp
-js/screens/             các màn: sổ từ, đấu trường, nhân vật, giáo viên, phụ huynh
+js/screens/             các màn: sổ từ, đấu trường, nhân vật, giáo viên
 js/vendor/              three.js
 content/catalog.json    danh mục: độ tuổi, chủ đề, các phim. Thêm phim chỉ cần sửa tệp này
 content/                kịch bản và bài học của từng tập, dữ liệu lớp mẫu
@@ -122,7 +122,7 @@ Cài lên máy: Chrome, Edge và Android có nút cài ở thanh địa chỉ ho
 ## Dữ liệu của trẻ
 
 - Trẻ dùng biệt danh. App không hỏi tên thật, ngày sinh, số điện thoại, không xin ảnh.
-- Kết quả học nằm trong bộ nhớ trình duyệt, các khóa bắt đầu bằng `eng2q:`. Phụ huynh xóa được ở mục **Giới hạn**.
+- Kết quả học nằm trong bộ nhớ trình duyệt, các khóa bắt đầu bằng `eng2q:`. Xóa ở **Cài đặt**, nút **Xóa hết dữ liệu**.
 - Không lưu tiếng nói. Khi luyện nói, trình duyệt đổi lời thành chữ, app chỉ giữ mức đạt. Trên Chrome, bước đổi thành chữ do dịch vụ của Google xử lý.
 - Không thu tiền, không quảng cáo, không gắn mã theo dõi.
 

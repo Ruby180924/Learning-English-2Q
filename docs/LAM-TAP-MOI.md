@@ -8,7 +8,7 @@ Tài liệu này dành cho người quản lý nội dung, không cần biết l
 |---|---|---|
 | 1. Chọn truyện | Cho biết tên truyện, chủ đề, độ tuổi, điều muốn em nhớ | Tra nguồn truyện, kiểm tên người, năm, địa danh |
 | 2. Kịch bản | Đọc bản tiếng Việt, sửa chỗ chưa ưng | Viết 25 đến 35 câu thoại, mỗi câu có một bản cho từng độ tuổi |
-| 3. Bài học | Xem 8 từ mới và mẫu câu có hợp với lớp không | Viết đủ 9 phần học và phần cho phụ huynh |
+| 3. Bài học | Xem 8 từ mới và mẫu câu có hợp với lớp không | Viết đủ 9 phần học |
 | 4. Hình | Duyệt nhân vật mới, nếu có | Dựng cảnh, cử động, góc máy, ảnh từng câu, ảnh bìa |
 | 5. Tiếng | Nghe thử cả phim một lần | Thu lời, ghép nhạc và tiếng động |
 | 6. Soát | Xem thử trên điện thoại | Chạy máy soát, sửa hết chỗ sai |
@@ -52,7 +52,7 @@ Thêm một dòng trong ô `levels`, đặt đúng thứ tự từ dễ đến k
 { "id": "c", "vi": "Trên 15 tuổi", "short": "Trên 15", "say": "Khó", "note": "Lời thoại như người lớn nói" }
 ```
 
-Tên độ tuổi tự hiện ở phần chọn tuổi, cài đặt, màn của cô và phụ huynh. Phim nào chưa có lời cho độ tuổi mới thì em học bản gần nhất. Muốn có bản riêng thì phải viết thêm lời thoại và bài học, rồi thu tiếng cho độ tuổi đó. Một phim cũng có thể chỉ làm cho một độ tuổi: ghi `"levels": ["a"]` ở dòng của phim.
+Tên độ tuổi tự hiện ở phần chọn tuổi, cài đặt, màn của cô. Phim nào chưa có lời cho độ tuổi mới thì em học bản gần nhất. Muốn có bản riêng thì phải viết thêm lời thoại và bài học, rồi thu tiếng cho độ tuổi đó. Một phim cũng có thể chỉ làm cho một độ tuổi: ghi `"levels": ["a"]` ở dòng của phim.
 
 ## Chi phí
 

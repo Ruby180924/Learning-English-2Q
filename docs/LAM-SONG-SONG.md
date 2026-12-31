@@ -74,7 +74,7 @@ Trước khi gửi duyệt, đếm lại từng mục:
 1. Tra truyện từ ít nhất hai nguồn, ghi nguồn. Đây là truyền thuyết, nhãn "Truyền thuyết". Gọi quân địch là "invaders", tiếng Việt là "giặc", không gọi tên nước.
 2. Viết `tools/content/epNN.py` ra `content/epNN.json`: 32 đến 38 câu, 6 đến 7 cảnh, 2 đến 3 phút, mỗi câu có bản mức a và mức b kèm phụ đề tiếng Việt. Lời phải như người thật nói chuyện: rút gọn (it's, I'm), tiếng kêu ngắn, hỏi, ngắt lời, đùa. Không viết kiểu sách giáo khoa "It is big. It is strong!". Mỗi câu thêm ô `dien`: lời dặn diễn xuất ngắn bằng tiếng Anh (cảm xúc, to nhỏ, nhanh chậm).
 3. **Gửi kịch bản tiếng Việt cho người dùng duyệt** rồi mới làm tiếp.
-4. Viết `tools/content/lessonNN.py` ra `content/epNN.lesson.json` và `content/epNN.words.json`: đủ 9 phần học cho hai mức và phần cho phụ huynh.
+4. Viết `tools/content/lessonNN.py` ra `content/epNN.lesson.json` và `content/epNN.words.json`: đủ 9 phần học cho hai mức. Không viết phần phụ huynh (đã bỏ).
 5. Dựng cảnh, góc máy bằng nhân vật và bối cảnh có sẵn. Thiếu mới tạo thêm.
 6. Chạy `python3 tools/check_ep.py epNN`. Chưa có tiếng và ảnh là bình thường ở chặng này.
 

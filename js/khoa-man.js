@@ -1,6 +1,6 @@
-// Phần nhìn thấy của khoá tập: ổ khoá ở Hành trình, tấm báo việc còn thiếu, lúc mở tập mới, bài Thử thách, nút mở hộ của phụ huynh.
+// Phần nhìn thấy của khoá tập: ổ khoá ở Hành trình, tấm báo việc còn thiếu, lúc mở tập mới, bài Thử thách.
 // Luật nằm ở js/khoa.js (hàm thuần). Ở đây chỉ lấy hồ sơ của em rồi hỏi luật.
-import { $, $$, h, ic, esc, me, save, sheet, sfx, toast, cover, wait, readyEps, levels, lvOf, epOf, epNow, epNo, doneOf, topicOf, loadDict, dict, tiengTap, norm } from './ui.js';
+import { $, $$, h, ic, esc, me, save, sheet, sfx, cover, wait, readyEps, levels, lvOf, epOf, epNow, doneOf, topicOf, loadDict, dict, tiengTap, norm } from './ui.js';
 import { T3 } from './three3d.js';
 import { giaoCua } from './mywork.js';
 import { STEPS, go, pack } from './app.js'; // app.js cũng gọi tệp này: chỉ dùng các tên trên bên trong hàm
@@ -9,9 +9,9 @@ export const { xong } = K;
 const eps = () => readyEps().map(e => e.id), lvs = () => levels().map(l => l.id); export const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
 // ô "khoa" trong hồ sơ. Chưa có (dữ liệu cũ) thì tập nào đã có tiến độ được coi là đã mở
 const kho = () => { const k = me.khoa && typeof me.khoa === 'object' ? me.khoa : me.khoa = { da: K.doiCu(me.done, lvs()) }; for (const x of ['da', 'mo', 'vuot', 'thi']) if (!k[x] || typeof k[x] !== 'object') k[x] = {}; return k; };
-const laEm = () => !['teacher', 'parent'].includes(me.role); // khoá chỉ áp dụng cho học sinh, cô và phụ huynh xem được mọi tập
-// cô, ba mẹ mở bài để xem trước: không ghi gì vào hồ sơ của em, xong thì về đúng chỗ vừa bấm. Là học sinh thì trả null
-export const xemKem = () => { const v = me.role === 'teacher' ? 'teacher-assign' : 'parent-limits'; return laEm() ? null : ep => `${v}?ep=${ep}`; };
+const laEm = () => me.role !== 'teacher'; // khoá chỉ áp dụng cho học sinh, cô xem được mọi tập
+// cô mở bài để xem trước: không ghi gì vào hồ sơ của em, xong thì về đúng chỗ vừa bấm. Là học sinh thì trả null
+export const xemKem = () => laEm() ? null : ep => `teacher-assign?ep=${ep}`;
 export const xemTruoc = (ep, lv = '') => { sfx('tap'); go(`lesson-watch?ep=${ep}${lv && '&lv=' + lv}`); };
 export const dat = id => K.tapDat(me, id, lvs());
 export const mo = id => !laEm() || (kho(), K.tapMo(me, eps(), lvs(), id));
@@ -20,7 +20,7 @@ export const tt = E => !E.ready ? 'sap' : !mo(E.id) ? 'khoa' : dat(E.id) ? 'dat'
 export const sau = id => readyEps()[eps().indexOf(id) + 1]; // tập kế tiếp trong danh mục
 // gọi mỗi lần chuyển màn: tập đang chọn phải là tập đã mở
 export function giu() { if (!laEm()) return; kho(); if (epOf(me.ep) && !mo(me.ep)) { me.ep = K.tapHoc(me, eps(), lvs()); me.topic = topicOf(me.ep)?.id; save(); } }
-export const hocLai = () => { me.khoa = { mo: kho().mo }; }; // "Học từ đầu": khoá lại từ tập 1, giữ tập phụ huynh đã mở
+export const hocLai = () => { me.khoa = { mo: kho().mo }; }; // "Học từ đầu": khoá lại từ tập 1, giữ tập được mở hộ trên máy cũ
 export const phanMo = (ep, lv, k, giao) => !laEm() || (kho(), K.phanMo(me, eps(), lvs(), ep, lv, k, giao));
 
 export const ten = (E, so) => `tập ${E.no}${so && so.topic !== E.topic ? ' ' + (topicOf(E.id)?.vi || '') : ''}`, buoc = k => STEPS.find(s => s.id === k);
@@ -61,8 +61,8 @@ export function tapMoi() { if (!laEm()) return null; const E = moi(); if (E) { m
 export async function veXong(e, E, i, con, bao) {
   if (bao) return mo(bao[0]) ? phanTo(...bao) : khoaTo(epOf(bao[0])); if (!E) return;
   const n = $$('.mlab', e)[i], b = n && $('b', n); if (b && !calm()) { const so = b.innerHTML; b.innerHTML = ic('lock'); await wait(550); if (!con()) return; b.innerHTML = so; b.classList.add('kh-bat'); sfx('sparkle'); if (T3.mode === 'map') T3.mapState?.go(i); mayTan(i); await wait(1250); } if (!con() || $('.sheet')) return; // em đang mở tấm khác thì để lần sau
-  const k = kho(); k.da[E.id] = 1; save(); const truoc = epOf(eps()[eps().indexOf(E.id) - 1]), hoTro = k.mo[E.id] && !dat(truoc.id), T = ten(E, hoTro ? readyEps()[0] : truoc); sfx('win');
-  const s = sheet(`<div class="kh-mung"><div class="kh-bia to"><img src="${cover(E)}" alt="" onerror="this.remove()"><i class="kh-o mo" aria-hidden="true">${ic('lock')}${ic('unlock')}</i></div><h2>${hoTro ? `Ba mẹ đã mở ${T}` : `T${T.slice(1)} đã mở`}</h2><p class="kh-ten"><b lang="en">${esc(E.en)}</b>${[E.vi, E.place].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('')}</p><p class="kh-tease">${esc(E.tease)}</p></div><button class="btn big wide" data-di>${ic('play')}Xem phim ngay</button><button class="btn paper wide" data-x>Để sau</button>`); s.el.classList.add('kh-sh'); $('[data-di]', s.el).onclick = () => { s.close(true); go(`lesson-watch?ep=${E.id}`); };
+  const k = kho(); k.da[E.id] = 1; save(); const truoc = epOf(eps()[eps().indexOf(E.id) - 1]), T = ten(E, truoc); sfx('win');
+  const s = sheet(`<div class="kh-mung"><div class="kh-bia to"><img src="${cover(E)}" alt="" onerror="this.remove()"><i class="kh-o mo" aria-hidden="true">${ic('lock')}${ic('unlock')}</i></div><h2>T${T.slice(1)} đã mở</h2><p class="kh-ten"><b lang="en">${esc(E.en)}</b>${[E.vi, E.place].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('')}</p><p class="kh-tease">${esc(E.tease)}</p></div><button class="btn big wide" data-di>${ic('play')}Xem phim ngay</button><button class="btn paper wide" data-x>Để sau</button>`); s.el.classList.add('kh-sh'); $('[data-di]', s.el).onclick = () => { s.close(true); go(`lesson-watch?ep=${E.id}`); };
   if (!calm()) { const r = $('.kh-o', s.el).getBoundingClientRect(), { burst } = await import('./steps/kit.js'); await wait(620); if (s.el.isConnected) burst(r.left + r.width / 2, r.top + r.height / 2, 24, undefined, 170); }
 }
 
@@ -112,17 +112,4 @@ export function hetThi(ctx, kq, P, giao) {
   const q = `lesson-quiz?ep=${ep}${lv === lvOf(ep) ? '' : '&lv=' + lv}${con.length ? '&thi=1' : ''}`; $$('[data-i]', P).forEach(b => b.onclick = () => { const x = X[b.dataset.i]; go(`lesson-${x.phan}?ep=${x.cu || ep}${x.cu ? '&on=1' : ''}`); });
   foot.className = 'l-foot kh-f'; foot.innerHTML = `<button class="btn paper" ${gan ? `data-lai>${ic('replay')}Làm lại` : `data-h>${ic('map')}Hành trình`}</button><button class="btn big" ${gan ? `data-tiep>${nutDi(con[0])}` : `data-lai>${ic('replay')}Làm lại`}</button>`;
   $('[data-lai]', foot).onclick = () => { sfx('tap'); go(q); }; $('[data-h]', foot)?.addEventListener('click', () => go('home')); $('[data-tiep]', foot)?.addEventListener('click', () => go(`lesson-${con[0]}?ep=${ep}`));
-}
-
-// ---------- Phụ huynh, mục Giới hạn: xem con đang ở tập nào, mở hộ một tập (hỏi lại một câu)
-export function chonTap(box) {
-  const A = eps(); if (A.length < 2) return box.remove(); const hoi = id => { box.hoi = id; ve(); };
-  function ve() {
-    kho(); box.innerHTML = `<h2>Các tập phim</h2><p>Tập sau sẽ mở khi con học xong tập trước và đạt Thử thách.</p><ul class="kh-ds">${readyEps().map(E => {
-      const m = K.tapMo(me, A, lvs(), E.id), d = dat(E.id), tay = kho().mo[E.id] && !dat(A[A.indexOf(E.id) - 1]), hocRoi = lvs().some(l => Object.keys(me.done[E.id + l] || {}).length), t = d ? 'dat' : m ? 'hoc' : 'khoa', T = K.thieu(me, A, lvs(), E.id, lvOf);
-      return `<li class="${t}"><i>${d ? ic('check') : m ? E.no : ic('lock')}</i><p><b lang="en">${esc(E.en)}</b><small>${esc(E.vi)}</small><small>${esc(epNo(E))} · <span class="nb">${d ? 'Đã đạt' : tay ? 'Ba mẹ đã mở' : m ? 'Đang học' : 'Đang khoá'}</span></small></p><button class="btn sm paper" data-xem="${esc(E.id)}">${ic('play')}Xem trước</button>${box.hoi === E.id ? '' : !m ? `<button class="btn sm paper" data-mo="${esc(E.id)}">Mở cho con</button>` : tay && !hocRoi ? `<button class="btn sm paper" data-lai="${esc(E.id)}">Khoá lại</button>` : ''}${box.hoi === E.id ? `<div class="kh-hoi" role="alert"><p><b>Mở tập này cho con?</b>Con chưa học xong ${ten(epOf(T.hoc), E)}. Học lần lượt giúp con nhớ bài hơn.</p><button class="btn sm paper" data-khong>Để sau</button><button class="btn sm jade" data-co>Mở tập này</button></div>` : ''}</li>`;
-    }).join('')}</ul>`;
-    $$('[data-xem]', box).forEach(b => b.onclick = () => xemTruoc(b.dataset.xem)); $$('[data-mo]', box).forEach(b => b.onclick = () => { sfx('tap'); hoi(b.dataset.mo); $('[data-khong]', box)?.focus({ preventScroll: true }); }); $('[data-khong]', box)?.addEventListener('click', () => hoi(null)); $('[data-co]', box)?.addEventListener('click', () => { kho().mo[box.hoi] = 1; save(); sfx('ok'); toast('Đã mở tập. Con có thể xem ở Hành trình.'); hoi(null); });
-    $$('[data-lai]', box).forEach(b => b.onclick = () => { delete kho().mo[b.dataset.lai]; delete kho().da[b.dataset.lai]; save(); sfx('tap'); ve(); });
-  } ve(); const v = new URLSearchParams(location.hash.split('?')[1] || '').get('ep'); if (v) requestAnimationFrame(() => $$('[data-xem]', box).find(b => b.dataset.xem === v)?.scrollIntoView({ block: 'center' })); // vừa xem trước xong thì về đúng dòng đó
 }

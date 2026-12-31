@@ -1,4 +1,4 @@
-/* Khoá tập: ổ khoá ở Hành trình, tấm báo việc còn thiếu, lúc mở tập mới, cuối bài Thử thách, khối của phụ huynh */
+/* Khoá tập: ổ khoá ở Hành trình, tấm báo việc còn thiếu, lúc mở tập mới, cuối bài Thử thách */
 /* nhãn từng đảo: đã đạt = dấu tích, đang học = số, đang khoá = ổ khoá, sắp có = đồng hồ */
 .mlab b svg.i{width:18px;height:18px}.mlab.dat b{background:var(--leaf-d);color:#fff}.mlab.hoc b{background:var(--jade);color:#fff}.mlab.khoa,.mlab.sap{background:#eef1f3;color:var(--ink2)}.mlab.khoa b{background:#53617a;color:#fff;--hole:#53617a}.mlab.sap b{background:#fffdf6;color:#7c879b;box-shadow:inset 0 0 0 2px #c6cdd8}.mlab.now{background:var(--sun);color:#3a2600}.mlab.hoc.now b{background:#fffdf6;color:#a85a00}
 /* đảo sát mép trên, nhãn bị che: còn một dấu tròn nằm trên đảo */
@@ -24,13 +24,5 @@
 @media (max-width:859px) and (min-height:501px),(max-width:559px){.bo:has(.kh-het) .bo-l{min-height:120px}.kh-het{gap:10px}.kh-het h2{font-size:30px}.bo-in.kh-het p{font-size:17px}}
 /* điện thoại xoay ngang */
 @media (max-height:500px){.sheet:has(.kh-to,.kh-h){padding:14px 18px 16px}.sheet:has(.kh-to,.kh-h) .btn.wide{min-height:50px;font-size:19px;padding-block:8px 10px}.kh-p{margin-bottom:10px}.kh-vuot{margin-top:10px;padding:5px 12px 6px}.sheet:has(.kh-to)>.btn.wide+.btn.wide{margin-top:9px}.kh-to{grid-template-columns:92px minmax(0,1fr)}.kh-to .kh-bia{height:56px}.kh-to h2{font-size:22px}.kh-to p{margin-top:0}.kh-viec{margin-top:6px}.kh-hang{margin:8px 0}.kh-hang li{max-width:32px}.sheet.kh-sh{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0 18px;align-items:center;width:min(760px,100%)}.kh-sh .kh-mung{grid-row:1/3;margin:0}.kh-sh>.btn.wide{align-self:end}.kh-sh>.btn.wide+.btn.wide{align-self:start}.kh-sh .kh-bia.to img{max-height:32vh}.kh-mung h2{font-size:27px;margin-top:4px}.kh-tease{font-size:15.5px;margin-top:2px}.kh-het h2{font-size:25px}.kh-het{gap:6px}.kh-sao li{flex-basis:27px}.kh-xem b{font-size:15px}.bo:has(.kh-het) .bo-l{display:none}.sheet:has([data-giao]){display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.sheet:has([data-giao])>*{grid-column:1/-1}.sheet:has(.kh-to):has([data-giao])>.btn.wide.wide{grid-column:auto;margin-top:0;padding-inline:10px;font-size:17px}}
-/* cô, ba mẹ xem trước */
+/* cô xem trước */
 .btn.paper.kh-xt{margin-top:12px;--c:var(--paper2);--d:#dccb9b;--hole:var(--paper2)}.kh-xt[hidden]{display:none}.kem .wpop [data-k]{display:none}
-/* phụ huynh */
-.kh-ds{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(540px,100%),1fr));align-items:start;gap:9px}.kh-ds li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 13px;padding:10px 12px;border-radius:19px;background:#fffdf6}.kh-ds i{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;background:var(--jade);color:#fff;font:800 19px/1 var(--fd)}.kh-ds .dat i{background:var(--leaf-d)}.kh-ds .khoa i{background:#53617a;--hole:#53617a}.kh-ds li>p{flex:1 1 112px}.kh-ds .btn.paper{--c:#f1eafc;--d:#c9bce9}.kh-ds li>p b{display:block;font:800 18.5px/1.2 var(--fd)}.kh-ds small{display:block;font:700 15px/1.3 var(--ft);color:var(--ink2)}
-.kh-ds .nb{white-space:nowrap}
-.kh-hoi{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:10px;padding-top:10px;border-top:2.5px dashed #e2d7f4}.kh-hoi p{flex:1 0 100%;line-height:1.4}.kh-hoi p b{display:block;font:800 18px/1.3 var(--fd)}
-@media (max-width:600px){.kh-ds li>p{flex-basis:calc(100% - 60px)}.kh-ds li>p+.btn{margin-left:55px}}
-@media (max-width:400px){.kh-ds li>p+.btn{margin-left:0}.kh-ds li>.btn{flex:0 1 calc(50% - 7px);padding-inline:8px}}
-@media (max-width:380px){.kh-f .btn.paper svg.i{display:none}.kh-f .btn{padding-inline:18px}}
-body.teen .kh-vuot{border-radius:13px}

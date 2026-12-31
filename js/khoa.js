@@ -2,7 +2,7 @@
 // Phần nhìn thấy (ổ khoá, tấm báo, lúc mở tập mới) nằm ở js/khoa-man.js.
 //
 // m    = hồ sơ của em: { done: { ep01a: { watch: 3, quiz: 2 } }, khoa: { da, mo, vuot } }
-//        da: { ep01: 1 } tập đã từng mở thì mở mãi, kể cả khi sau này chèn thêm tập ở giữa · mo: tập phụ huynh mở hộ · vuot: tập em đạt bằng cách làm thẳng Thử thách
+//        da: { ep01: 1 } tập đã từng mở thì mở mãi, kể cả khi sau này chèn thêm tập ở giữa · mo: tập được mở hộ trên máy cũ (nay không còn nút mở hộ) · vuot: tập em đạt bằng cách làm thẳng Thử thách
 // eps  = mã các tập đã làm xong, đúng thứ tự danh mục, đi liền qua các chủ đề · lvs = mã các mức tuổi
 export const PHAN = ['watch', 'words', 'listen', 'sound', 'speak', 'read', 'grammar', 'write']; // 8 phần học, xong đủ thì tới Thử thách
 export const DAT = .75, VUOT = .9, SO = 8, ON = 2; // mức đạt; mức làm thẳng khi chưa học đủ; số câu của tập; số câu ôn tập trước
