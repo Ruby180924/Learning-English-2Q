@@ -203,29 +203,37 @@ NHA = dict(
 TEN = dict(sontinh='Sơn Tinh', thuytinh='Thủy Tinh', minuong='Mị Nương', king='vua Hùng', elephant='con voi', rooster='con gà trống')
 # ---- nghĩa của từ: chỉ ghi từ tập 1 chưa có, hoặc ở truyện này mang nghĩa khác (son, rose, like...)
 NGHIA = '''
-ahem|e hèm;along|theo cùng;looks|trông;singing|đang hát;angry|giận, tức giận;an elephant|một con voi;animals|những con vật;answer|câu trả lời;any|bất cứ;anybody|có ai, bất cứ ai;as|bằng, như;asks|hỏi
-basket|cái giỏ;before|trước khi, trước;best|đẹp nhất;better|tốt hơn;bigger|to hơn;blue|màu xanh dương;boat|cái thuyền;boats|những cái thuyền;breath|hơi thở;bring|mang đến
+ahem|e hèm;along|theo cùng;looks|trông;singing|đang hát, đang gáy;angry|giận, tức giận;an elephant|một con voi;animals|những con vật;answer|câu trả lời;any|bất cứ;anybody|có ai, bất cứ ai;as|bằng, như;asks|hỏi
+basket|cái giỏ;before|trước khi, trước;best|đẹp nhất;better|tốt hơn, ngon hơn, đẹp hơn;bigger|to hơn;blue|màu xanh dương;boat|cái thuyền;boats|những cái thuyền;breath|hơi thở;bring|mang đến
 building|đang xây;built|đã xây (build);by|từng;cake|cái bánh;cakes|những cái bánh;cared|đã quan tâm (care);chair|cái ghế;cleaned|đã lau dọn (clean);cloud|đám mây;dad|bố;daughter|con gái;dawn|rạng sáng;deep|sâu
-did|đã làm (do);dike|con đê;dikes|những con đê;dirt|đất;do|làm, có ... không;does|có ... không;dog|con chó;doing|đang làm;dress|cái váy
+did|đã làm (do), đã (dùng để hỏi);dike|con đê;dikes|những con đê;dirt|đất;do|làm, có ... không;does|có ... không;dog|con chó;doing|đang làm;dress|cái váy
 early|sớm;easier|dễ hơn;eating|đang ăn, ăn;eighteenth|thứ mười tám;elephant|con voi;elephant's|voi đang, của voi;elephants|những con voi;enough|đủ;every|mỗi, mọi;excuse|xin lỗi, này
 fair|công bằng;fast|nhanh;faster|nhanh hơn;father|cha, bố;few|một vài;finding|việc tìm;fine|được thôi, ổn;floating|đang nổi trên nước;flood|trận lũ;friend|người bạn;full|no, đầy
-game|trò chơi;gets|đến, dậy;getting|đang trở nên;gifts|những món quà;goes|đi, về;got|đã có, trở nên (get);grab|lấy nhanh;grandpa|ông;guess|đoán;guys|các cậu
+game|trò chơi;gets|đến, dậy;getting|đang trở nên;gifts|những món quà;goes|đi, về;got|có, đã có, đã trở nên (get);grab|lấy nhanh;grandpa|ông;guess|đoán;guys|các cậu
 had|đã có (have);harder|khó hơn, to hơn;he'll|anh ấy sẽ;hears|nghe thấy;hi|xin chào;hides|trốn;higher|cao hơn;hill|ngọn đồi;hill's|ngọn đồi đang;hills|những ngọn đồi
 hmm|ừm;home|nhà, về nhà;homework|bài tập về nhà;horses|những con ngựa;huh|hả;if|nếu;is sleeping|đang ngủ;isn't|không phải, không;isn't playing|đang không chơi
 keep|giữ;kites|những con diều;know|biết;late|muộn;later|sau đó, muộn hơn;let|để, cho phép;listened|đã lắng nghe (listen);listens|lắng nghe;live|sống;looking|đang nhìn;lord|vị thần, chúa tể;lords|những vị thần;louder|to hơn;lovely|hay thật, dễ thương
 making|đang tạo ra;manes|những cái bờm;marries|cưới;marry|cưới, kết hôn;meet|gặp;mi|Mị (Mị Nương);minutes|phút;mmm|ưm, ngon quá;more difficult|khó hơn;morning|buổi sáng;mountains|vùng núi, những ngọn núi
 next|sau, tiếp theo;nine|chín;nobody|không ai;nobody's|không ai;nuong|Nương (Mị Nương);ok|được rồi;open|mở;other|người kia, cái kia;own|của riêng mình;painting|đang sơn;pairs|những cặp, những đôi
 paper|giấy;pizza|bánh pizza;poorest|nghèo nhất;prince|hoàng tử;princess|công chúa;prize|phần thưởng;push|đẩy;questions|những câu hỏi;rained|đã mưa (rain);raining|đang mưa;rainy|mưa, có mưa
-ready|sẵn sàng;right|phải không, đúng;rise|dâng lên, cao lên;rising|đang dâng lên;rocks|những hòn đá;rooster|con gà trống;rooster's|của con gà trống;roosters|những con gà trống
-safe|an toàn;scared|sợ;sea|biển;season|mùa;she's|cô ấy là, đang;she's singing|cô ấy đang hát;shh|suỵt;shouts|hét to;sing|gáy, hát;sitting|đang ngồi
-sleep|giấc ngủ, ngủ;sleeping|đang ngủ;song|tiếng gáy, bài hát;sound|âm thanh;spurs|những cái cựa;started|đã bắt đầu (start);starts|bắt đầu;sticky|dẻo, dính;stopping|đang dừng lại;stops|tạnh, dừng lại
+ready|sẵn sàng;right|phải không, đúng;rise|dâng lên, cao lên;rising|đang dâng lên, đang cao lên;rocks|những hòn đá;rooster|con gà trống;rooster's|của con gà trống;roosters|những con gà trống
+safe|an toàn;scared|sợ;sea|biển;season|mùa;she's|cô ấy, cô ấy là, cô ấy đang;she's singing|cô ấy đang hát;shh|suỵt;shouts|hét to;sing|gáy, hát;sitting|đang ngồi
+sleep|giấc ngủ, ngủ;sleeping|đang ngủ;song|tiếng gáy, bài hát;sound|âm thanh;spurs|những cái cựa;started|đã bắt đầu (start);starts|bắt đầu;sticky|dẻo, dính (sticky rice: xôi);stopping|đang dừng lại;stops|tạnh, dừng lại
 storm|cơn bão;strange|lạ;summer|mùa hè;sunrise|lúc mặt trời mọc;taller|cao hơn;tan|Tản (núi Tản Viên);teeth|những cái răng;test|thử thách;the princess|nàng công chúa;the rooster|con gà trống
-thinking|đang suy nghĩ;thought|đã nghĩ (think);thuy|Thủy (Thủy Tinh);tie|hòa nhau;tinh|Tinh (Sơn Tinh, Thủy Tinh);tiny|bé tí;tired|mệt;together|cùng nhau;top|đỉnh;tusk|ngà voi;tusks|những cái ngà
-um|ừm;umbrella|cái ô;vien|Viên (núi Tản Viên);view|phong cảnh;wake|đánh thức;wakes|thức dậy;wall|bức tường;wasn't|đã không (be);watch|xem này;water's|nước đang
-wave|con sóng;waves|những con sóng;we'll|chúng ta sẽ;we're|chúng ta là, đang;went|đã đi (go);went up|đã dâng lên (go up);wet|ướt;wetter|ướt hơn;where's|ở đâu;who'll|ai sẽ;who's|ai đang;winning|đang thắng;worse|tệ hơn;year|năm;you're|bạn là, đang;yummy|ngon quá
-back|trở lại;can|có thể;come|đến, nào (come on);ever|mọi khi, từ trước đến nay;fly|thả (diều), bay;get|lên (get on), có được;great|tuyệt, hay ghê;he's|anh ấy là, đang;her|cô ấy, của cô ấy;him|anh ấy, ông ấy;hush|Hush (tên đám mây);i'm|mình là, đang
-it's|nó là, đang;i've|mình đã, có;kept|đã khiến (keep);like|giống như;lives|sống;look|trông, nhìn;more|thêm, nữa;one|người, một, cái;people|người dân;rose|đã dâng lên (rise);so|vậy, vì vậy, quá;some|một ít, vài
-son|Sơn (Sơn Tinh);still|vẫn;stronger|khỏe hơn, mạnh hơn;took|đã hít (take);too|quá, cũng;trays|những cái mâm;well|ừm, à'''
+thinking|đang suy nghĩ;thought|đã nghĩ (think);thuy|Thủy (Thủy Tinh);tie|hòa nhau;tinh|Tinh (Sơn Tinh, Thủy Tinh);tiny|bé tí;tired|mệt;together|cùng nhau, lại với nhau;top|đỉnh;tusk|ngà voi;tusks|những cái ngà
+um|ừm;umbrella|cái ô;vien|Viên (núi Tản Viên);view|phong cảnh;wake|đánh thức;wakes|thức dậy;wall|bức tường;wasn't|đã không, lúc đó không (be);watch|xem này;water's|nước đang
+wave|con sóng;waves|những con sóng;we'll|chúng ta sẽ;we're|chúng ta là, chúng ta đang, chúng ta;went|đã đi, đã về (go);went up|đã dâng lên (go up);wet|ướt;wetter|ướt hơn;where's|ở đâu;who'll|ai sẽ;who's|ai đang;winning|đang thắng;worse|tệ hơn;year|năm;you're|bạn là, bạn đang, bạn;yummy|ngon quá
+back|trở lại, trả lại (give back);can|có thể, được phép;come|đến, nào (come on);ever|mọi khi, từ trước đến nay;fly|thả (diều), bay;get|lên (get on), có được, ngủ (get some sleep);great|tuyệt, hay ghê;he's|anh ấy là, anh ấy đang, cậu ấy;her|cô ấy, của cô ấy;him|anh ấy, ông ấy;hush|Hush (tên đám mây);i'm|mình là, đang
+it's|nó là, nó đang, trời đang;i've|mình đã, mình có;kept|đã khiến (keep);like|giống như;lives|sống;look|trông, nhìn;more|thêm, nữa;one|người, một, cái;people|người dân;rose|đã dâng lên (rise);so|vậy, vì vậy, quá;some|một ít, vài
+son|Sơn (Sơn Tinh);still|vẫn;stronger|khỏe hơn, mạnh hơn;took|đã hít (take);too|quá, cũng;trays|những cái mâm;well|ừm, à;
+about|về, khoảng, vì;after|sau, sau khi, đuổi theo;all|tất cả, suốt, hoàn toàn;are|là, thì, đang, có (there are);at|ở, tại, vào, lúc, về phía;awake|thức, tỉnh giấc;be|là, thì, ở, trở thành;came|đã đến (come), đã mọc lên (come up);
+coming|đang đến, đang nổi lên (coming up);could|đã có thể (can);first|đầu tiên, trước;for|cho, đối với;gave|đã cho, đã giao, đã trả lại (give);go|đi, về;good|tốt, giỏi, ngon;he|cậu ấy, anh ấy, ông ấy, nó;
+help|giúp, cứu với;hundred|trăm, một trăm;is|là, đang, ở, có (there is);king's|nhà vua đang;little|bé nhỏ, em (little brother);no|không, không có;of|của, trong số;on|ở trên, lên, nào (come on), chờ đã (hold on);
+our|của chúng ta, của chúng tôi;rice|cơm, gạo, lúa;see|nhìn thấy, gặp;stop|dừng lại, ngừng, ngăn cản;take|lấy, cầm, mang theo;that's|đó là, thế đấy, đúng rồi;the|(chỉ người hoặc vật đã biết);them|họ, chúng;
+then|sau đó, vậy thì;to|đến, để, (đứng trước động từ);up|lên trên, dậy, mọc lên;wanted|đã muốn (want);was|đã là, đã, lúc đó đang (be);we|chúng ta, chúng tôi;were|đã là, đã, lúc đó đang (be);what|cái gì, nào, thật là;
+will|sẽ, ý muốn;with|với, cùng, bằng, có;worked|đã làm việc (work);yes|có, đúng vậy, đồng ý;you|bạn, các bạn;
+ha|ha (tiếng cười);hey|này;not|không;only|chỉ, mới có;ooh|ồ;quick|nhanh;uh|ôi;uh oh|ôi thôi;
+whoa|ôi chà'''
 NHIEU = lambda T: [t.lower().replace('’', "'").strip(" .!?") for t in T]
 if __name__ == '__main__':
     ep = doc(f'{CO}/{MA}.json'); phim = [b[l][0] for c in ep['scenes'] for b in c['beats'] for l in 'ab']; muc = (A, B)

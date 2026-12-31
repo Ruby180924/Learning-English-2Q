@@ -169,21 +169,28 @@ B = dict(
     S.chon('___ the king walking by the sea when he found it?', ['Was', 'Were', 'Did'], 0, 'Khi tìm thấy nó, vua có đang đi dạo bên bờ biển không?', 'The king là chủ ngữ số ít nên dùng Was.')],
   chant=['What were you doing when the white bird flew?', 'I was planting seeds, and the melons grew!', 'What was he doing when the melon came?', 'He was walking by the sea, and he saw my name!'])
 
-NGHIA = '''drew|đã vẽ;eleven|mười một;grow|trồng, lớn lên;sent|đã gửi, đã cho đi;morning|buổi sáng;shining|đang tỏa nắng;aah|á á;alive|còn sống;along|suốt, dọc theo;am|là, đang;angry|tức giận;answering|đang trả lời;any|nào, bất kỳ;anyone|bất cứ ai;arguing|đang cãi nhau;as|như, bằng;ball|quả bóng;beach|bãi biển;
-before|trước khi, trước đây;bird|con chim;black|đen;blowing|đang thổi;boat|con thuyền;bottle|cái chai;brother|anh, em trai;by|bên cạnh;call|gọi;calling|đang gọi;carrying|đang vác, đang mang;carve|khắc;
-carved|đã khắc;carving|đang khắc;catch|bắt, đỡ;chewing|đang nhai;climbed|đã trèo;cold|lạnh;come|đến;counting|đang đếm;crab|con cua;days|những ngày;did|đã (dùng để hỏi);do|làm;doing|đang làm;don't|đừng, không;
-down|xuống;draw|vẽ;drawing|đang vẽ;dropped|đã đánh rơi;earn|kiếm được;eating|đang ăn;eight|tám;every|mỗi;face|khuôn mặt;father|cha;feeding|đang cho ăn;felt|đã cảm thấy;find|tìm;finds|tìm thấy;fine|ổn;
-fishing|đang câu cá;five|năm;foot|bàn chân;forgive|tha lỗi;four|bốn;fresh|tươi, ngọt (nước);friend|người bạn;friends|những người bạn;garden|khu vườn;gifts|những món quà;give|cho, đưa;going|đang đi, sắp;
-green|màu xanh lá;hands|đôi tay;has|có;he's|cậu ấy đang, chú ấy đang;heart|trái tim;hee|hi hi;hey|này;his|của anh ấy;hit|va vào;home|nhà;houses|những ngôi nhà;how|như thế nào;if|nếu;inside|bên trong;
-island|hòn đảo;juice|nước ép, nước quả;know|biết;lake|cái hồ;lam|Lâm (tên người);landed|đã cập bờ;leaves|những chiếc lá;live|sống;living|đang sống;lonely|cô đơn, vắng vẻ;looking|đang nhìn, đang tìm;
+NGHIA = '''drew|đã vẽ (draw);eleven|mười một;grow|trồng, lớn lên;sent|đã gửi, đã phái đi (send);morning|buổi sáng;shining|đang tỏa nắng;aah|á á;alive|còn sống;along|suốt, dọc theo, từ đầu đến giờ;am|là, đang, sẽ (am going to);angry|tức giận;answering|đang trả lời;any|nào, bất kỳ, chút nào;anyone|bất cứ ai;arguing|đang cãi nhau;as|như, bằng;ball|quả bóng;beach|bãi biển;
+before|trước, trước khi, trước đây;bird|con chim;black|đen;blowing|đang thổi;boat|con thuyền;bottle|cái chai;brother|anh, em trai;by|bên cạnh;call|gọi;calling|đang gọi;carrying|đang vác, đang mang;carve|khắc;
+carved|đã khắc (carve);carving|đang khắc;catch|bắt, đỡ;chewing|đang nhai;climbed|đã trèo, đã bò vào (climb);cold|lạnh;come|đến, nào (come on), lên đây (come up);counting|đang đếm;crab|con cua;days|ngày, những ngày;did|đã (do, dùng để hỏi);do|làm, dùng để hỏi;doing|đang làm;don't|đừng, không;
+down|xuống, lặn (mặt trời);draw|vẽ;drawing|đang vẽ;dropped|đã đánh rơi, đã thả rơi (drop);earn|kiếm được;eating|đang ăn;eight|tám;every|mỗi;face|khuôn mặt;father|cha;feeding|đang cho ăn;felt|đã cảm thấy (feel);find|tìm;finds|tìm thấy;fine|ổn, được thôi;
+fishing|đang câu cá, đang đánh cá;five|năm;foot|bàn chân;forgive|tha lỗi;four|bốn;fresh|tươi, ngọt (nước);friend|người bạn;friends|những người bạn;garden|khu vườn;gifts|những món quà;give|cho, đưa, trả lại (give back);going|đang đi, sắp, sẽ, đang lặn (going down);
+green|màu xanh lá;hands|đôi tay, những bàn tay;has|có, phải (has to);he's|cậu ấy đang, chú ấy đang, chú ấy còn sống (he's alive);heart|trái tim;hee|hi hi;hey|này;his|của anh ấy, của ông ấy, của nó;hit|đã va vào, đã ập vào (hit);home|nhà, quê nhà, về nhà;houses|những ngôi nhà;how|như thế nào;if|nếu;inside|bên trong;
+island|hòn đảo;juice|nước ép, nước quả;know|biết;lake|cái hồ;lam|Lâm (tên người);landed|đã cập bờ (land);leaves|những chiếc lá;live|sống;living|đang sống;lonely|cô đơn, vắng vẻ;looking|đang nhìn, đang tìm;
 looks|trông có vẻ;loves|yêu quý;lying|đang nằm;mai|Mai (tên người);melon|quả dưa;melons|những quả dưa;miss|nhớ;mmm|ưm;name|cái tên;near|gần;nine|chín;nobody|không ai;nose|cái mũi;not|không;once|một lần;
-ones|những cái, những quả;open|mở, bổ ra;ouch|ái đau;over|phía trên, qua;own|của riêng;plant|trồng cây;plants|cây cối;plenty|nhiều, đủ;quick|nhanh lên;raised|đã nuôi lớn;red|đỏ;remember|nhớ lại;rock|tảng đá;
-rocks|những tảng đá;ruin|làm hỏng;running|đang chạy;sad|buồn;sand|cát;saw|đã nhìn thấy;saying|đang nói;says|nói;school|trường học;sea|biển;secret|bí mật;seed|hạt giống;seeds|những hạt giống;send|gửi;
-serious|nghiêm túc;shh|suỵt;ship|con tàu;ships|những con tàu;shoe|chiếc giày;sing|hát;singing|đang hót, đang hát;sleeping|đang ngủ;smile|nụ cười;smiley|mặt cười;smiling|đang cười;somebody|ai đó;soon|sớm;
-sorry|xin lỗi;storm|cơn bão;sun|mặt trời;surprise|điều bất ngờ;survive|sống sót;sweet|ngọt;takes|đưa đi;taste|nếm;ten|mười;tet|Tết;thanking|đang cảm ơn;that's|đó là;these|những cái này;
-they're|chúng là, họ đang;three|ba;tiem|Tiêm (tên người);tiny|bé xíu;tree|cái cây;us|chúng ta;waiting|đang đợi;walking|đang đi bộ;watered|đã tưới;watering|đang tưới;watermelon|quả dưa hấu;
-watermelons|những quả dưa hấu;we're|chúng ta đang;week|tuần;west|phía tây;western|của phía tây;where|ở đâu;while|trong khi;white|trắng;whoa|ồ;wife|vợ;woke|đã thức dậy;wood|gỗ, củi;work|làm việc;write|viết;
-wrong|sai;yours|của bạn;'''
+ones|những cái, những quả;open|mở, bổ ra;ouch|ái đau;over|phía trên, qua;own|của riêng;plant|trồng, gieo hạt;plants|cây cối;plenty|nhiều, đủ;quick|nhanh lên;raised|đã nuôi lớn (raise);red|đỏ;remember|nhớ lại;rock|tảng đá;
+rocks|những tảng đá;ruin|làm hỏng;running|đang chạy;sad|buồn;sand|cát;saw|đã nhìn thấy (see);saying|đang nói;says|nói;school|trường học;sea|biển;secret|bí mật;seed|hạt giống;seeds|những hạt giống;send|gửi;
+serious|nghiêm túc;shh|suỵt;ship|con tàu;ships|những con tàu;shoe|chiếc giày;sing|hát, hót;singing|đang hót, đang hát;sleeping|đang ngủ;smile|nụ cười;smiley|mặt cười;smiling|đang cười;somebody|ai đó;soon|sớm;
+sorry|xin lỗi;storm|cơn bão;sun|mặt trời, ánh nắng;surprise|điều bất ngờ;survive|sống sót;sweet|ngọt;takes|đưa đi;taste|nếm;ten|mười;tet|Tết;thanking|đang cảm ơn;that's|đó là, thế đấy, đúng rồi;these|những cái này;
+they're|chúng là, họ đang;three|ba;tiem|Tiêm (tên người);tiny|bé xíu;tree|cái cây;us|chúng ta, chúng tôi;waiting|đang đợi;walking|đang đi bộ;watered|đã tưới (water);watering|đang tưới;watermelon|quả dưa hấu;
+watermelons|những quả dưa hấu;we're|chúng ta đang, chúng ta sẽ;week|tuần;west|phía tây;western|của phía tây;where|ở đâu;while|trong khi;white|trắng;whoa|ồ;wife|vợ;woke|đã thức dậy (wake);wood|gỗ, củi;work|làm việc;write|viết, viết thư;
+wrong|sai;yours|của bạn;
+about|về, khoảng, vì;all|tất cả, suốt, hoàn toàn;are|là, thì, đang, có (there are);at|ở, tại, vào, lúc, về phía;back|trở lại, trả lại (give back);be|là, thì, ở, trở thành;came|đã đến (come), đã mọc lên (come up);can|có thể, biết làm, được phép;
+disappeared|đã biến mất (disappear);fire|lửa, đám cháy;first|đầu tiên, trước;for|cho, đối với;get|lấy, nhận, trở nên, quay lại (get back);go|đi, về;good|tốt, giỏi, ngon;he|cậu ấy, anh ấy, ông ấy, nó;
+help|giúp, cứu với;him|cậu ấy, anh ấy, ông ấy;hush|Hush (tên đám mây);i'm|mình là, mình sẽ, mình ở;is|là, đang, ở, có (there is);it's|nó là, nó đang, nó ở;kept|đã giữ lại (keep);last|cuối cùng, trước;
+like|thích, như, giống;little|bé nhỏ, em (little brother);more|thêm, hơn, hơn nữa;no|không, không có;of|của, trong số;on|ở trên, lên, nào (come on), chờ đã (hold on);one|một, cái, người, quả;our|của chúng ta, của chúng tôi;
+people|người, người ta, dân chúng;rice|cơm, gạo, lúa;saved|đã cứu (save);so|vì vậy, rất, quá, cũng vậy;some|một ít, một vài;stop|dừng lại, ngừng, ngăn cản;the|(chỉ người hoặc vật đã biết);them|họ, chúng;
+there|ở đó, có, kia kìa;to|đến, để, (đứng trước động từ);too|cũng, quá;up|lên trên, dậy, mọc lên;was|đã là, đã, lúc đó đang (be);we|chúng ta, chúng tôi;were|đã là, đã, lúc đó đang (be);what|cái gì, nào, thật là;
+with|với, cùng, bằng, có;words|những từ, lời nói;you|bạn, các bạn'''
 if __name__ == '__main__':
     S.xong('ep04', dict(a=A, b=B), NGHIA,
       names=dict(antiem='An Tiêm', king='Vua Hùng', mother='Vợ An Tiêm', nar='Người kể'))
