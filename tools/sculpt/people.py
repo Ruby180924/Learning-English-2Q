@@ -41,10 +41,13 @@ def add_face(P, h, at):
     for key, cx, cy, w, hh in (('eyes', 0, -.018 * k, .345 * k, .21 * k), ('mouth', 0, -.112 * k, .16 * k, .10 * k)):
         m, uv = facepatch(h, cx, cy, w, hh); P.add(key, m, '#ffffff', key, bone='head', at=at); P.parts[key]['uv'] = P._put(np.round(uv * 65535).astype(np.uint16))
 
-def arms(P, B, g, col=SK, long=1.0):
-    sh, el, wr = g['sh'], g['el'], g['wr']; hand = (wr[0] + .018, wr[1] - .032, wr[2] + .004)
-    f = mirror(U(cap(sh, el, .036, .034), cap(el, wr, .034, .031), ell(hand, (.036, .041, .033), (0, 0, 28)), cap((hand[0] - .012, hand[1] + .008, hand[2] + .02), (hand[0] - .018, hand[1] - .014, hand[2] + .045), .0145, .0135), k=.018))
-    P.add('arms', mesh(f, (-.36, .0, -.1), (.36, g['sy'] + .03, .12), .0065, 2600), col, 'skin', B, ARMS); P.meta['hand'] = [round(x, 4) for x in hand]
+def arms(P, B, g, col=SK, long=1.0, th=1.0):
+    """th: tay to bao nhiêu lần (Sơn Tinh 1.35)"""
+    sh, el, wr = g['sh'], g['el'], g['wr']; hand = (wr[0] + .018 * th, wr[1] - .032 * th, wr[2] + .004); q = th
+    f = mirror(U(cap(sh, el, .036 * q, .034 * q), cap(el, wr, .034 * q, .031 * q), ell(hand, (.036 * q, .041 * q, .033 * q), (0, 0, 28)), cap((hand[0] - .012 * q, hand[1] + .008 * q, hand[2] + .02 * q), (hand[0] - .018 * q, hand[1] - .014 * q, hand[2] + .045 * q), .0145 * q, .0135 * q), k=.018))
+    m = mesh(f, (-.36 - .1 * (q > 1), .0, -.1), (.36 + .1 * (q > 1), g['sy'] + .03, .12), .0065, 2600); P.meta['hand'] = [round(x, 4) for x in hand]
+    if col is None: return m
+    P.add('arms', m, col, 'skin', B, ARMS)
 
 def legs(P, B, g, col=SK, y0=.045):
     w, L = g['w'], g['leg']; P.add('legs', mesh(mirror(cap((.057 * w, L * .8, 0), (.062 * w, y0, 0), .040, .035)), (-.2, 0, -.1), (.2, L + .02, .1), .0065, 900), col, 'skin', B, LEGS)

@@ -2,7 +2,7 @@
 import * as THREE from '../vendor/three.module.min.js';
 import { TIME, WIND } from './pack.js';
 import { Chibi } from './chibi.js';
-import { Beast } from './beast.js';
+import { Beast, isBeastName } from './beast.js';
 import { Particles } from './fx.js';
 import { SETS } from './sets.js';
 const SKYV = 'varying vec3 p; void main(){ p=normalize(position); vec4 q=projectionMatrix*mat4(mat3(modelViewMatrix))*vec4(position,1.); gl_Position=q.xyww; }';
@@ -31,7 +31,7 @@ export class Stage {
     const u = this.skyU; u.a.value.set(k.a); u.b.value.set(k.b); u.c.value.set(k.c); u.s.value.set(...k.sun); u.sc.value.set(k.sunCol || '#ffe6b8').multiplyScalar(k.glow ?? .6); u.st.value = k.stars || 0; this.sun.position.set(...k.sun).normalize().multiplyScalar(9); this.sunDir = this.sun.position.clone(); this.sun.color.set(k.sunCol || '#fff1d6'); this.sun.intensity = k.int ?? 2.4; this.hemi.color.set(k.hemi?.[0] || k.b); this.hemi.groundColor.set(k.hemi?.[1] || '#d8b58a'); this.hemi.intensity = k.hi ?? .95; this.scene.fog = k.fog ? new THREE.Fog(k.c, k.fog[0], k.fog[1]) : null; this.r.toneMappingExposure = k.exp ?? 1;
     const key = JSON.stringify(k); this.envs ||= {}; if (!this.envs[key]) { const s = new THREE.Scene(), m = this.sky.clone(); m.material = this.sky.material; u.env.value = 1; s.add(m); this.envs[key] = this.pmrem.fromScene(s, .035).texture; u.env.value = 0; } this.scene.environment = this.envs[key];
   }
-  async actor(id, o = {}) { const n = o.m || id; const A = await ((/^(horse|buffalo)$/.test(n) ? Beast : Chibi).load(n, { id, ...o })); this.actors[id] = A; A.userData.id = id; return A; }
+  async actor(id, o = {}) { const n = o.m || id; const A = await ((isBeastName(n) ? Beast : Chibi).load(n, { id, ...o })); this.actors[id] = A; A.userData.id = id; return A; }
   add(a) { this.scene.add(a); return a; }
   shot(c, snap) { // [x,y,z, nhìn x,y,z, fov]
     this.baseFov = c[6] || 30; this.fit(); if (snap) { this.cam.position.set(c[0], c[1], c[2]); this.look.set(c[3], c[4], c[5]); } }

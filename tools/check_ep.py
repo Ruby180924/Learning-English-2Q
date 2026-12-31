@@ -2,8 +2,16 @@
 SAI = phải sửa, app sẽ hỏng hoặc em nhìn thấy chỗ trống. NÊN XEM = vẫn chạy nhưng nên coi lại. Tập đang "sắp có" thì thiếu tiếng, thiếu ảnh chỉ là NÊN XEM."""
 import json, os, re, sys
 from new_ep import ten_co, tu_trong, doc, ROOT, CO, CAT
-N = ten_co(); THU = {'horse', 'buffalo'}; HINH = set(N['hinh']) | set(N['nv']) | {'hero'}
+N = ten_co(); THU = set(re.findall(r"'(\w+)'", re.search(r'export const BEASTS = \[(.*?)\]', open(os.path.join(ROOT, 'js/stage/beast.js'), encoding='utf-8').read()).group(1))); HINH = set(N['hinh']) | set(N['nv']) | {'hero'}
 P = lambda p: os.path.join(ROOT, p)
+def vat_canh():
+    """vật tự biến đổi của từng bối cảnh (nước dâng, đồi mọc, tường dài ra...): đọc thẳng tên trong val('...') ở mã nguồn"""
+    R = {}
+    for f in ('sets.js', 'sets2.js'):
+        L = re.split(r'\n(?:export async function |  async )(\w+) ?\(', open(P('js/stage/' + f), encoding='utf-8').read())
+        for n, t in zip(L[1::2], L[2::2]): R.setdefault(n, set()).update(set(re.findall(r"val\('([a-z]\w*)'", t)))
+    return R
+VAT = vat_canh()
 class Soat:
     def __init__(s, ma): s.ma, s.loi, s.xem, s.cho = ma, [], [], {}
     def sai(s, c, *a): s.loi.append(' '.join(map(str, (c, *a)))); return False
@@ -51,10 +59,18 @@ class Soat:
                     t = b.get(l) or []; s.chu(t[0] if t else '', f'{w}, mức {l}, tiếng Anh'); s.chu(t[1] if len(t) > 1 else '', f'{w}, mức {l}, tiếng Việt')
                 if len((b.get('a') or [''])[0].split()) > 14 and 'a' in s.lv: s.nen(f'{w}: câu mức a dài {len(b["a"][0].split())} từ, nên dưới 14.')
                 if b.get('sfx'): s.trong(b['sfx'], N['sfx'], w, 'tiếng động')
-                if b.get('tap') and s.ma != 'ep01': s.sai(f'{w}: bỏ ô tap. Phim chạy liền một mạch, không dừng mời em chạm nữa.')
+                [s.moc(b[k], b, w) for k in ('sfxt', 'anh') if b.get(k)]
+                if b.get('tap'): s.sai(f'{w}: bỏ ô tap. Phim chạy liền một mạch, không dừng mời em chạm nữa.')
                 if b.get('cam') and not all(isinstance(m, list) and len(m) == 7 and all(isinstance(x, (int, float)) for x in m) for m in b['cam']): s.sai(f'{w}: máy quay phải là hai dãy, mỗi dãy 7 số.')
+                for m in [b, *(b.get('cuts') or [])]:
+                    for k in ('cam', 'camd'):
+                        if m is b and k == 'cam' or not m.get(k): continue
+                        [len(z) for z in m[k]] == [7, 7] or s.sai(f'{w}: góc máy {k} phải là hai dãy, mỗi dãy 7 số.')
+                    if m is not b: m.get('cam') or s.sai(f'{w}: một nhát cắt cảnh (cuts) chưa có cam.'); m.get('o') and s.trong(m['o'], list(K), w, 'nhân vật'); s.moc(m, b, w)
+                b.get('noi') and s.trong(b['noi'], list(K), w, 'nhân vật')
                 for d in b.get('do') or []:
-                    x = d.get('o')
+                    x = d.get('o'); s.moc(d, b, w)
+                    if x in VAT.get(c.get('set'), ()) and x not in K: any(k in d for k in ('level', 'rise', 'build', 'go', 'show', 'k')) or s.sai(f'{w}: "{x}" chưa ghi giá trị (level, rise, build, go hoặc show).'); continue
                     if x and x != 'drum' and not s.trong(x, list(K), w, 'nhân vật'): continue
                     m = (K.get(x) or {}).get('m') or x
                     for k in ('act', 'then'): d.get(k) and s.trong(d[k], N['thu'] if m in THU else N['act'], f'{w}, {x}', 'cử động')
@@ -64,6 +80,9 @@ class Soat:
                     if d.get('fx'): s.trong(d['fx'], N['fx'], w, 'hiệu ứng'); d.get('on') and s.trong(d['on'], list(K), w, 'nhân vật')
                     if not 0 <= (d.get('at') or 0) <= 1: s.sai(f'{w}: at={d["at"]} phải nằm giữa 0 và 1.')
         s.E = E; len(s.B) < 12 and s.nen(f'{o}: mới có {len(s.B)} câu, một phim nên có 25 đến 35 câu.')
+    def moc(s, d, b, w):
+        """mốc chu = [thứ tự từ ở mức a, ở mức b]: phải có từ đó trong câu"""
+        for i, n in enumerate(d.get('chu') or []): l = 'ab'[i]; n < len((b.get(l) or [''])[0].split()) or s.sai(f'{w}: mốc chu={d["chu"]} trỏ tới từ không có ở mức {l}.')
     # ---- 3. bài học
     def cau(s, o, i): return isinstance(i, int) and 0 <= i < len(s.B) or s.sai(f'{o}: câu số {i} không có trong phim (phim có câu 0 đến {len(s.B) - 1}).')
     def ma_cau(s, o, x): return x in s.J.get('lines', {}) or s.sai(f'{o}: mã câu {x} không có trong "lines", sẽ không có tiếng thu.')
@@ -86,7 +105,7 @@ class Soat:
         for k in ('lines', 'vi', 'praise'): isinstance(J.get(k), dict) or s.sai(f'Bài học: thiếu ô "{k}".') or J.update({k: {}})
         for k, v in J['lines'].items(): s.chu(v[0], f'Câu cần thu {k}'); v[1] in N['giong'] or s.nen(f'Câu cần thu {k}: vai "{v[1]}" chưa có giọng riêng.')
         for k in ('p1', 'p2', 'p3', 'p4', 'n1', 'n2', 'hi', 'rec', 'done'): k in J['praise'] and s.ma_cau(f'Lời khen {k}', J['praise'][k]) or s.nen(f'Bài học: thiếu lời của Quy "{k}".')
-        if J.get('taps') and s.ma != 'ep01': s.sai('Bài học: bỏ ô taps (CHAM). Phim không dừng mời em chạm nữa.')
+        if J.get('taps'): s.sai('Bài học: bỏ ô taps (CHAM). Phim không dừng mời em chạm nữa.')
         for l in s.lv:
             L = J.get(l); q = f'Mức {l}'
             if not isinstance(L, dict): s.sai(f'Bài học: chưa có mức {l}.'); continue

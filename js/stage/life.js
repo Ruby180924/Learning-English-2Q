@@ -144,9 +144,9 @@ export const GEO = {
 const O = new THREE.Object3D(), P0 = [0, 0], P1 = [0, 0]; O.rotation.order = 'YXZ';
 export class Life {
   constructor(st, g, H = () => 0) { this.S = st; this.H = H; this.g = new THREE.Group(); this.g.name = 'life'; g.add(this.g); this.runs = []; this.list = []; this.q = st.lite ? 1 : 0; this.dk = 0; this.n = k => Math.max(1, Math.round(st.lite ? k * .5 : k)); }
-  // bac: máy chậm tới bậc nào thì bỏ (1 lớp phủ trong suốt, 2 vật nhỏ, 3 còn lại, 9 giữ); fair: chỉ hiện khi trời đẹp
+  // bac: máy chậm tới bậc nào thì bỏ (1 lớp phủ trong suốt, 2 vật nhỏ, 3 còn lại, 9 giữ); fair: chỉ hiện khi trời đẹp; fair = -1: chỉ hiện khi trời giông
   add(o, bac = 9, fair = 0) { o.raycast = () => { }; o.bac = bac; o.fair = fair; o.visible = this.q < bac; this.list.push(o); this.g.add(o); return o; }
-  show() { for (const o of this.list) o.visible = this.q < o.bac && !(o.fair && this.dk > .35) && !o.hid; }
+  show() { for (const o of this.list) o.visible = this.q < o.bac && !(o.fair > 0 && this.dk > .35) && !(o.fair < 0 && this.dk < .25) && !o.hid; }
   ease(q) { q += this.S.lite ? 1 : 0; if (q !== this.q) { this.q = q; this.show(); } }
   // đàn: place(i, t, o) đặt con thứ i ở thời điểm t
   herd(geo, n, o, place) {
@@ -171,7 +171,7 @@ export class Life {
   }
   tick(t) { for (let i = 0; i < this.runs.length; i++) if (this.runs[i].m.visible) this.runs[i].f(t); }
   // trời giông: chim bướm đi trốn, sương nhạt, mây sầm lại; f: ánh chớp
-  storm(k, f = 0) { for (const b of this.bolts || []) { const h = f < (b === this.bolts[0] ? .45 : .20) || k < .5; if (b.hid !== +h) { b.hid = +h; this.show(); } } if (k === this.dk) return; this.dk = k; this.show(); for (const o of this.list) if (o.light) o.k.value = 1 - .78 * k; this.dims?.forEach((e, m) => { m.color.setScalar(1 - .5 * k); m.emissiveIntensity = e * (1 - .8 * k); }); for (const c of this.cl?.items || []) for (const m of c.children) m.material.color.setScalar(1 - .58 * k), m.material.emissiveIntensity = .28 * (1 - k * .75); }
+  storm(k, f = 0) { this.fl = f; for (const b of this.bolts || []) { const h = f < (b === this.bolts[0] ? .45 : .20) || k < .5; if (b.hid !== +h) { b.hid = +h; this.show(); } } if (k === this.dk) return; this.dk = k; this.show(); for (const o of this.list) if (o.light) o.k.value = 1 - .78 * k; else if (o.dusk) o.material.color.setScalar(1 - .55 * k); else if (o.fair < 0 && o.k) o.k.value = Math.min(1, Math.max(0, (k - .25) / .6)); this.dims?.forEach((e, m) => { m.color.setScalar(1 - .5 * k); m.emissiveIntensity = e * (1 - .8 * k); }); for (const c of this.cl?.items || []) for (const m of c.children) m.material.color.setScalar(1 - .58 * k), m.material.emissiveIntensity = .28 * (1 - k * .75); }
 }
 // đi theo đường cong: f(t, ra) cho [x, z]; tự quay mặt theo hướng đi
 export const along = (o, f, t, e = .08) => { f(t, P0); f(t + e, P1); o.position.x = P0[0]; o.position.z = P0[1]; o.rotation.y = Math.atan2(P1[0] - P0[0], P1[1] - P0[1]); };

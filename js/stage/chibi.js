@@ -18,10 +18,10 @@ export class Chibi extends THREE.Group {
       const d = p.parts[k], col = opt.colors?.[k] || d.c; let m;
       if (k === 'eyes' || k === 'mouth') {
         const t = k === 'eyes' ? eyeTex(this.kind) : mouthTex(); this[k + 'T'] = t;
-        const mt = new THREE.MeshStandardMaterial({ map: t, transparent: true, roughness: k === 'eyes' ? .25 : .7, polygonOffset: true, polygonOffsetFactor: -2, envMapIntensity: .5, depthWrite: false }); if (this.kind === 'fire') { mt.emissiveMap = t; mt.emissive.set('#fff'); mt.emissiveIntensity = .7; }
+        const mt = new THREE.MeshStandardMaterial({ map: t, transparent: true, roughness: k === 'eyes' ? .85 : .7, polygonOffset: true, polygonOffsetFactor: -2, envMapIntensity: k === 'eyes' ? .2 : .5, depthWrite: false }); if (this.kind === 'fire') { mt.emissiveMap = t; mt.emissive.set('#fff'); mt.emissiveIntensity = .7; }
         m = new THREE.Mesh(p.geo[k], mt); m.renderOrder = 2;
       } else {
-        const mat = this.mats[k] = clay(col, opt.mats?.[k] || d.m, k === 'head' ? { cheek: opt.cheek ?? p.cheek ?? .5, r: (p.face?.r || .262) / .262 } : {});
+        const mat = this.mats[k] = clay(col, opt.mats?.[k] || d.m, k === 'head' ? { cheek: opt.cheek ?? p.cheek ?? .5, r: (p.face?.r || .262) / .262, side: THREE.DoubleSide } : {}); if (k === 'head') mat.shadowSide = THREE.BackSide; // da mặt vẽ hai phía cho kín những khe nhỏ bằng đầu kim
         m = d.si != null ? new THREE.SkinnedMesh(p.geo[k], mat) : new THREE.Mesh(p.geo[k], mat); if (m.isSkinnedMesh) { m.bind(this.skel, new THREE.Matrix4()); m.frustumCulled = false; } m.castShadow = true; m.receiveShadow = true;
       }
       m.name = k; this.partMesh[k] = m; if (opt.hide?.includes(k)) m.visible = false;

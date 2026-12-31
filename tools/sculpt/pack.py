@@ -1,5 +1,5 @@
 """Gói lưới + trọng số xương thành models/<tên>.json (lưới nén số nguyên, chuỗi base64)"""
-import json, base64, os, numpy as np
+import json, base64, os, fcntl, tempfile, numpy as np
 from sdf import *
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'models')
 
@@ -27,7 +27,29 @@ class Pack:
         if bones is not None:
             i, w = weights(V, bones, use or list(bones), sigma); d['si'], d['sw'] = s._put(i), s._put(w)
         s.parts[key] = d; return s
+    def gop(s, key, L, color, mat, bones):
+        """nhiều khối cùng màu vào một mảnh cho máy vẽ ít lượt hơn; L: [(lưới, xương được phép, độ mềm)], mỗi khối giữ cách bám xương riêng"""
+        V = np.concatenate([m['v'] for m, *_ in L]); at = np.cumsum([0] + [len(m['v']) for m, *_ in L]); W = [weights(m['v'], bones, u, sg) for m, u, sg in L]
+        s.add(key, dict(v=V, n=np.concatenate([m['n'] for m, *_ in L]), ao=np.concatenate([m['ao'] for m, *_ in L]), f=np.concatenate([m['f'] + a for (m, *_), a in zip(L, at)])), color, mat)
+        s.parts[key]['si'], s.parts[key]['sw'] = s._put(np.concatenate([w[0] for w in W])), s._put(np.concatenate([w[1] for w in W])); return s
     def save(s):
         os.makedirs(OUT, exist_ok=True)
         json.dump(dict(parts=s.parts, **s.meta, b64=base64.b64encode(bytes(s.bin)).decode()), open(f'{OUT}/{s.name}.json', 'w'), separators=(',', ':'))
         print(s.name, len(s.bin) // 1024, 'KB', sum(p['t'] for p in s.parts.values()), 'tam giác')
+
+class Them(Pack):
+    """Nặn thêm vào gói đã có (models/<tên>.json), không đụng món cũ. Hai người cùng nặn một lúc vẫn được: lúc lưu mới khóa tệp, đọc bản mới nhất rồi ghép vào.
+    P = Them('props'); P.add('basket2.a', mesh(...), '#c98f4a', 'cloth'); P.save()     # trùng tên món thì thay món đó"""
+    def save(s):
+        with open(os.path.join(tempfile.gettempdir(), f'2q-{s.name}.khoa'), 'w') as k:
+            fcntl.flock(k, fcntl.LOCK_EX); f = f'{OUT}/{s.name}.json'; J = json.load(open(f)); cu = base64.b64decode(J.pop('b64')); moi = s.parts; J['parts'] = {n: d for n, d in J['parts'].items() if n not in moi} | moi
+            # gom lại từng mảnh theo số lượng điểm, tam giác: món bị thay không để lại rác
+            b = bytearray(); sz = lambda d: dict(p=d['n'] * 6, q=d['n'] * 3, a=d['n'], i=d['t'] * 6, si=d['n'] * 4, sw=d['n'] * 4, uv=d['n'] * 4)
+            for n, d in J['parts'].items():
+                src = s.bin if n in moi else cu; L = sz(d)
+                for c in L:
+                    if d.get(c) is not None:
+                        while len(b) % 4: b += b'\0'
+                        o = len(b); b += src[d[c]:d[c] + L[c]]; d[c] = o
+            t = f + '.tam'; json.dump(dict(J, b64=base64.b64encode(bytes(b)).decode()), open(t, 'w'), separators=(',', ':')); os.replace(t, f)
+        print(s.name, '+', len(moi), 'mảnh,', os.path.getsize(f) // 1024, 'KB cả gói;', sum(p['t'] for p in moi.values()), 'tam giác mới')

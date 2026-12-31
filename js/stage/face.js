@@ -7,7 +7,7 @@ const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; 
 
 function eye(g, x, y, s, st, o) {           // một mắt; s = 1 mắt trái màn hình soi gương
   const W = 47, H = 65, ink = o.ink; g.save(); g.translate(x, y); g.scale(s, 1); g.lineCap = g.lineJoin = 'round';
-  const brow = (dy, tilt, len = 24) => { g.save(); g.translate(2, -88 + dy); g.rotate(tilt); g.strokeStyle = o.brow; g.lineWidth = 9.5; g.beginPath(); g.moveTo(-len, 4); g.quadraticCurveTo(0, -7, len, 4); g.stroke(); g.restore(); };
+  const brow = (dy, tilt, len = o.bl || 24) => { g.save(); g.translate(2, -88 + dy); g.rotate(tilt - (tilt > .3 ? 0 : o.bt || 0)); g.strokeStyle = o.brow; g.lineWidth = o.bw || 9.5; g.beginPath(); g.moveTo(-len, 4); g.quadraticCurveTo(0, -7, len, 4); g.stroke(); g.restore(); };
   const arc = (up, w = 44, d = 28, lw = 12) => { g.strokeStyle = ink; g.lineWidth = lw; g.beginPath(); g.moveTo(-w, up ? 10 : -4); g.quadraticCurveTo(0, up ? 10 - d * 2 : -4 + d * 1.5, w, up ? 10 : -4); g.stroke(); };
   const ball = (kx = 1, ky = 1, px = 0) => {
     g.save(); g.beginPath(); g.ellipse(0, 0, W * kx, H * ky, 0, 0, 7); g.clip();
@@ -17,6 +17,7 @@ function eye(g, x, y, s, st, o) {           // một mắt; s = 1 mắt trái m�
     g.fillStyle = '#fff'; g.beginPath(); g.ellipse(-14 * s + px, -24 * ky, 16, 20 * ky, 0, 0, 7); g.fill(); g.beginPath(); g.arc(17 * s + px, 25 * ky, 8, 0, 7); g.fill();
     g.restore();
     g.strokeStyle = ink; g.lineWidth = 9; g.beginPath(); g.ellipse(0, 0, W * kx + 1, H * ky + 1, 0, Math.PI * 1.08, Math.PI * 1.95); g.stroke();
+    if (o.wing) { g.lineWidth = 7; g.beginPath(); g.moveTo(W * kx - 3, -26 * ky); g.quadraticCurveTo(W * kx + 9, -27 * ky, W * kx + 20, -38 * ky); g.stroke(); }
     if (o.lash) { g.lineWidth = 6.5; g.beginPath(); g.moveTo(W * kx - 1, -20 * ky); g.lineTo(W * kx + 13, -30 * ky); g.moveTo(W * kx - 6, -33 * ky); g.lineTo(W * kx + 5, -45 * ky); g.stroke(); }
   };
   const lid = (d, tilt) => { g.save(); g.globalCompositeOperation = 'destination-out'; g.rotate(tilt); g.fillRect(-70, -90, 140, 90 - H + d); g.restore(); g.save(); g.rotate(tilt); g.strokeStyle = ink; g.lineWidth = 10; g.beginPath(); g.moveTo(-W, d - H); g.lineTo(W + 2, d - H); g.stroke(); g.restore(); };
@@ -27,11 +28,11 @@ function eye(g, x, y, s, st, o) {           // một mắt; s = 1 mắt trái m�
     case 'happy': arc(true); brow(-6, -.05); break;
     case 'soft': arc(false, 34, 18); brow(4, .1); break;
     case 'sad': ball(.96, .94); brow(2, .34); break;
-    case 'angry': ball(1, .95); lid(24, .22); brow(20, -.0 + .36 * 1, 26); break;
+    case 'angry': ball(1, .95); lid(22, -.22); brow(20, -.36, 26); break; // đuôi mắt hếch lên, đầu mày chúc xuống
     case 'wow': ball(1.08, 1.12); brow(-14, 0); break;
     case 'wink': if (s > 0) { ball(); brow(0, 0); } else { arc(true); brow(-4, 0); } break;
     case 'side': ball(1, 1, 9 * s); brow(0, 0); break;
-    case 'grump': ball(.95, .9); lid(38, .1); brow(30, .22, 27); break;
+    case 'grump': ball(.95, .9); lid(38, -.08); brow(30, -.2, 27); break;
     case 'glow': ball(); break;
     case 'star': { g.fillStyle = '#ffb400'; g.strokeStyle = '#a65a00'; g.lineWidth = 7; g.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? 22 : 47, a = -Math.PI / 2 + i * Math.PI / 5; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } g.closePath(); g.stroke(); g.fill(); g.fillStyle = '#fff6c9'; g.beginPath(); g.arc(-8 * s, -12, 7, 0, 7); g.fill(); brow(-10, 0); }
   }
@@ -62,6 +63,11 @@ export function eyeAtlas(kind = 'boy') {
   if (kind === 'gold') Object.assign(o, { ink: '#3b2407', brow: '#7a5410', c0: '#1d2a2a', c1: '#1f5550', c2: '#3fb59b', glow: 'rgba(170,255,220,.8)' });
   if (kind === 'foe') Object.assign(o, { c0: '#2b0f1c', c1: '#6a1f3a', c2: '#d04a5a', glow: 'rgba(255,150,140,.8)' });
   if (kind === 'fire') Object.assign(o, { ink: '#3a1508', brow: '#0000', c0: '#ff5a1f', c1: '#ff9d2e', c2: '#ffe27a', glow: 'rgba(255,250,210,.95)' });
+  // tập 2: Sơn Tinh mắt xanh rừng, mày rậm; Thủy Tinh mắt xanh nước, mày xếch, đuôi mắt dài; Mị Nương mắt nâu hồng, mi cong
+  if (kind === 'son') Object.assign(o, { brow: '#33251f', bw: 17, bl: 28, c0: '#16211a', c1: '#2f5a35', c2: '#8fbf4d', glow: 'rgba(240,235,140,.85)' });
+  if (kind === 'thuy') Object.assign(o, { ink: '#0f1f3d', brow: '#1b3f86', bw: 10.5, bt: .20, wing: 1, c0: '#0a1c38', c1: '#155a9c', c2: '#45cbe8', glow: 'rgba(190,250,255,.9)' });
+  if (kind === 'nuong') Object.assign(o, { ink: '#2a1320', brow: '#3a222b', bw: 8, lash: 1, c0: '#2a0f16', c1: '#6b2a33', c2: '#c9743f', glow: 'rgba(255,205,150,.9)' });
+  if (kind === 'ga') Object.assign(o, { brow: '#7a1f14', bw: 16, bl: 30, bt: .22, c0: '#2a1208', c1: '#8a3a10', c2: '#ffb52e', glow: 'rgba(255,225,130,.95)' }); // gà chín cựa
   if (kind === 'old') Object.assign(o, { brow: '#e9e4da' });
   const c = mk(CW * EC, CH * ER), g = c.getContext('2d');
   EYES.forEach((s, i) => { const x = (i % EC) * CW, y = (i / EC | 0) * CH; g.save(); g.beginPath(); g.rect(x, y, CW, CH); g.clip(); eye(g, x + CW * .5 - 107, y + 150, -1, s, o); eye(g, x + CW * .5 + 107, y + 150, 1, s, o); g.restore(); });

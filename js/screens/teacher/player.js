@@ -2,7 +2,7 @@
 import { T3 } from '../../three3d.js';
 import { quickEpisode } from '../../stage/quick.js';
 import { speak, stopSound } from '../../ui.js';
-const PITCH = { quy: 1.5, giongkid: 1.65, queenie: 1.3, quan: 1.2, mother: 1.12, king: .72, smith: .7, giong: .82, foe: .55, hush: .4, farmer: .85, envoy: .95, horse: .6, buffalo: .5, nar: 1 };
+const PITCH = { quy: 1.5, giongkid: 1.65, queenie: 1.3, quan: 1.2, mother: 1.12, king: .72, smith: .7, giong: .82, foe: .55, hush: .4, farmer: .85, envoy: .95, horse: .6, buffalo: .5, sontinh: .74, thuytinh: .92, minuong: 1.18, elephant: .5, rooster: 1.5, horse9: .7, nar: 1 };
 export class Player {
   constructor(o) { this.o = o; this.t = 0; this.i = 0; this.on = false; this.map = []; this.tok = 0; this.step = false; }
   async mount(box) { this.box = box; if (!T3.init()) { this.flat = true; let l = performance.now(); const f = n => { if (this.dead) return; this.raf = requestAnimationFrame(f); const dt = (n - l) / 1000; l = n; this.frame(Math.min(.1, dt)); }; this.raf = requestAnimationFrame(f); return; } T3.clear(); T3.mount(box); T3.mode = 'film'; T3.S.onframe = dt => this.frame(dt); T3.S.run(); }

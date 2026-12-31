@@ -1,13 +1,14 @@
 // Phòng soạn phim: bên trái là lời thoại, bên phải là sân khấu 3D chạy thật. Sửa gì thấy ngay.
 import { $, $$, h, ic, esc, sfx, toast, store, speak, stopSound, audioOn, epOf, epNow, readyEps, levels } from '../../ui.js';
 import { SETLIST, CASTLIST, ACTLIST, CAMLIST, lineTime } from '../../stage/quick.js';
+import { isBeastName } from '../../stage/beast.js';
 import { FACE, POSE, SETPIC } from './pics-film.js';
 import { ART } from './pics-class.js';
 import { Player } from './player.js';
 import { EXAMPLES, SHORT, MAXCAST, clone, blank, fromFilm, filmTime, sceneTime, mmss, lineN, hasAI, askAI, GRADES } from './specs.js';
 import { toastUndo, dlg } from './data.js';
 const nameOf = (L, id) => new Map(L).get(id) || id, uid = () => 'f' + Date.now().toString(36) + (Math.random() * 99 | 0);
-const HUE = { quan: '#ffe39a', queenie: '#c4e9f7', quy: '#bfe6c9', giongkid: '#ffd0c7', giong: '#f2c5bd', mother: '#f0d6b8', farmer: '#d2ecb9', envoy: '#c9d8fb', king: '#ffd98a', smith: '#f1cbb0', foe: '#d9cdf2', hush: '#d8d8e6', horse: '#ffcdb5', buffalo: '#dcd5cf', nar: '#ffe7ae' };
+const HUE = { quan: '#ffe39a', queenie: '#c4e9f7', quy: '#bfe6c9', giongkid: '#ffd0c7', giong: '#f2c5bd', mother: '#f0d6b8', farmer: '#d2ecb9', envoy: '#c9d8fb', king: '#ffd98a', smith: '#f1cbb0', foe: '#d9cdf2', hush: '#d8d8e6', horse: '#ffcdb5', buffalo: '#dcd5cf', sontinh: '#cbe6b4', thuytinh: '#b9def7', minuong: '#ffd0dd', elephant: '#dddaea', rooster: '#ffd9ae', horse9: '#ffe0e2', nar: '#ffe7ae' };
 const CAMI = { wide: '<rect x="2" y="4" width="36" height="22" rx="4"/><circle cx="20" cy="14" r="2.600"/><path d="M16.500 23c0-3 1.300-5 3.500-5s3.500 2 3.500 5z"/>', mid: '<rect x="2" y="4" width="36" height="22" rx="4"/><circle cx="20" cy="12.500" r="4.200"/><path d="M12.500 26c0-5 2.800-8 7.500-8s7.500 3 7.500 8z"/>', close: '<rect x="2" y="4" width="36" height="22" rx="4"/><circle cx="20" cy="15.500" r="8.200"/>', low: '<rect x="2" y="4" width="36" height="22" rx="4"/><path d="M12 26 17.500 9.500a2.700 2.700 0 0 1 5 0L28 26z"/><circle cx="20" cy="10" r="2.800"/>' };
 const cam = k => `<svg class="cami" viewBox="0 0 40 30" aria-hidden="true">${CAMI[k].replace('<rect', '<rect class="r"')}</svg>`;
 const face = id => id === 'nar' ? ic('book') : `<img src="${FACE[id]}" alt="" draggable="false">`;
@@ -50,7 +51,7 @@ export async function open(c) {
   function rStage() {
     const s = scene(); Q('.st-set').innerHTML = SETLIST.map(([k, n]) => `<button role="radio" aria-checked="${k === s.set}" class="${k === s.set ? 'on' : ''}" data-k="${k}"><img src="${SETPIC[k]}" alt=""><span>${n}</span></button>`).join(''); $$('.st-set button', m).forEach(b => b.onclick = () => { if (b.dataset.k === s.set) return; sfx('tap'); edit(() => scene().set = b.dataset.k); });
     Q('.st-stage h2 small').textContent = `${s.cast.length}/${MAXCAST}`; Q('.pv-still').src = SETPIC[s.set]; Q('.pv-fl').innerHTML = s.cast.map(k => `<img data-k="${k}" src="${FACE[k]}" alt="">`).join('');
-    Q('.st-cast').innerHTML = CASTLIST.map(([k, n]) => { const on = s.cast.includes(k); return `<button aria-pressed="${on}" class="${on ? 'on' : ''}" data-k="${k}" title="${n}" style="--h:${HUE[k]}"><img src="${FACE[k]}" alt=""><span>${SHORT[k]}</span></button>`; }).join('');
+    Q('.st-cast').innerHTML = CASTLIST.map(([k, n]) => { const on = s.cast.includes(k); return `<button aria-pressed="${on}" class="${on ? 'on' : ''}" data-k="${k}" title="${n}" style="--h:${HUE[k]}"><img src="${FACE[k]}" alt=""><span${SHORT[k].length > 8 ? ` style="letter-spacing:${SHORT[k].length > 9 ? -.9 : -.6}px"` : ''}>${SHORT[k]}</span></button>`; }).join('');
     $$('.st-cast button', m).forEach(b => b.onclick = () => { const k = b.dataset.k, on = s.cast.includes(k), n = s.lines.filter(l => l.who === k).length; if (on && n) { shake(b); return toast(`${SHORT[k]} có ${n} câu thoại trong cảnh này. Đổi người nói trước.`, 3200); } if (!on && s.cast.length >= MAXCAST) { shake(b); return toast(`Mỗi cảnh tối đa ${MAXCAST} nhân vật`); } sfx(on ? 'tap' : 'sparkle', .4); edit(() => { const q = scene(); q.cast = on ? q.cast.filter(x => x !== k) : [...q.cast, k]; }); });
     Q('.st-roles').innerHTML = s.cast.length ? `<h2>Tên vai</h2><div>${s.cast.map(k => `<label style="--h:${HUE[k]}"><img src="${FACE[k]}" alt=""><input data-k="${k}" maxlength="24" value="${esc(F.names?.[k] || '')}" placeholder="${SHORT[k]}" aria-label="Tên vai của ${SHORT[k]}"></label>`).join('')}</div>` : ''; $$('.st-roles input', m).forEach(x => x.oninput = () => soft(() => { (F.names ||= {})[x.dataset.k] = x.value.trim(); const l = line(); if (l) cap(l); }));
   }
@@ -58,7 +59,7 @@ export async function open(c) {
   const roleOf = k => k === 'nar' ? 'Người kể' : F.names?.[k] || SHORT[k];
   const compact = (l, i) => `<li class="ln ${l.who === 'nar' ? 'nar' : ''}" data-l="${i}" style="--h:${HUE[l.who] || '#eee'}"><button class="ln-o" aria-label="Sửa câu ${i + 1}"><span class="fc">${face(l.who)}</span><span class="bu"><small>${esc(roleOf(l.who))}</small><b lang="en">${esc(l.en) || '<i>Câu trống</i>'}</b><em>${esc(l.vi)}</em></span>${l.who === 'nar' ? '' : `<img class="po" src="${POSE[l.act] || POSE.talk}" alt="${nameOf(ACTLIST, l.act)}">`}</button></li>`;
   function editor(l, i) {
-    const s = scene(), n = s.lines.length, beast = /horse|buffalo|hush/.test(l.who), nar = l.who === 'nar';
+    const s = scene(), n = s.lines.length, beast = isBeastName(l.who) || l.who === 'hush', nar = l.who === 'nar';
     return `<li class="ln on" data-l="${i}" style="--h:${HUE[l.who] || '#eee'}"><div class="ed-w" role="radiogroup" aria-label="Người nói">${[...s.cast, 'nar'].map(k => `<button role="radio" aria-checked="${k === l.who}" class="${k === l.who ? 'on' : ''}" data-w="${k}" style="--h:${HUE[k]}"><span class="fc">${face(k)}</span><span>${esc(roleOf(k))}</span></button>`).join('')}</div>
       <div class="ed-t"><textarea class="ed-en" lang="en" rows="1" maxlength="140" spellcheck="true" placeholder="Câu tiếng Anh" aria-label="Câu tiếng Anh">${esc(l.en)}</textarea><button class="btn sky round sm" data-say aria-label="Nghe câu này">${ic('sound')}</button><textarea class="ed-vi" rows="1" maxlength="180" placeholder="Phụ đề tiếng Việt" aria-label="Phụ đề tiếng Việt">${esc(l.vi)}</textarea></div><p class="ed-h" hidden></p>
       ${nar || beast ? '' : `<div class="ed-a" role="radiogroup" aria-label="Cử động">${ACTLIST.map(([k, t]) => `<button role="radio" aria-checked="${k === l.act}" class="${k === l.act ? 'on' : ''}" data-act="${k}"><img src="${POSE[k]}" alt=""><span>${t}</span></button>`).join('')}</div>`}
