@@ -110,6 +110,7 @@ Không phải sửa mã trong `js/` khi thêm phim, chủ đề hay độ tuổi
 | `topics` | Chủ đề: tên, màu, biểu tượng (tên trong bảng `P` của `js/ui.js`). Chủ đề chưa có phim thì không hiện |
 | `episodes` | Phim, thứ tự trong cùng chủ đề là thứ tự đảo trên bản đồ |
 | `ready` | `false`: hiện "sắp có". `true`: em học được |
+| `tieng` | `false`: tập mở khi chưa thu giọng. Phim chạy hình và phụ đề, bài học dùng giọng đọc của máy. Thu xong thì bỏ ô này |
 | `levels` của phim | Các mức phim đã có. Em ở mức khác thì học mức gần nhất |
 | `cover`, `stills` | Ảnh bìa, thư mục ảnh từng câu |
 | `isle` | Cảnh trên đảo: `village mount rice beach camp bamboo lake home` |

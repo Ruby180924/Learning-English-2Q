@@ -5,6 +5,7 @@ import { Chibi } from './chibi.js';
 import { Beast, isBeastName } from './beast.js';
 import { Particles } from './fx.js';
 import { SETS } from './sets.js';
+import { VAT, CANH } from './tap.js'; Object.assign(SETS, CANH); // đồ vật, bối cảnh riêng của từng tập
 const SKYV = 'varying vec3 p; void main(){ p=normalize(position); vec4 q=projectionMatrix*mat4(mat3(modelViewMatrix))*vec4(position,1.); gl_Position=q.xyww; }';
 const SKYF = `varying vec3 p; uniform vec3 a,b,c,s,sc; uniform float st,env; void main(){ float h=p.y; vec3 k=mix(b,a,smoothstep(.02,.55,h)); k=mix(c,k,smoothstep(-.06,.16,h)); float d=max(dot(p,normalize(s)),0.); k+=sc*(pow(d,220.)*1.6+pow(d,14.)*.28); if(st>0.){ vec2 g=floor(vec2(atan(p.x,p.z)*60.,h*60.)); float r=fract(sin(dot(g,vec2(12.98,78.2)))*43758.5); k+=step(.985,r)*st*smoothstep(.05,.4,h)*(.5+.5*r); } if(env>0.){ k=mix(c*.55,k,smoothstep(-.3,.05,h)); k+=sc*smoothstep(.93,.985,d)*3.; k+=vec3(.7,.8,1.)*smoothstep(.86,.95,dot(p,normalize(vec3(-.8,.35,.35))))*.9; } gl_FragColor=vec4(k,1.);
  #include <colorspace_fragment>
@@ -31,7 +32,7 @@ export class Stage {
     const u = this.skyU; u.a.value.set(k.a); u.b.value.set(k.b); u.c.value.set(k.c); u.s.value.set(...k.sun); u.sc.value.set(k.sunCol || '#ffe6b8').multiplyScalar(k.glow ?? .6); u.st.value = k.stars || 0; this.sun.position.set(...k.sun).normalize().multiplyScalar(9); this.sunDir = this.sun.position.clone(); this.sun.color.set(k.sunCol || '#fff1d6'); this.sun.intensity = k.int ?? 2.4; this.hemi.color.set(k.hemi?.[0] || k.b); this.hemi.groundColor.set(k.hemi?.[1] || '#d8b58a'); this.hemi.intensity = k.hi ?? .95; this.scene.fog = k.fog ? new THREE.Fog(k.c, k.fog[0], k.fog[1]) : null; this.r.toneMappingExposure = k.exp ?? 1;
     const key = JSON.stringify(k); this.envs ||= {}; if (!this.envs[key]) { const s = new THREE.Scene(), m = this.sky.clone(); m.material = this.sky.material; u.env.value = 1; s.add(m); this.envs[key] = this.pmrem.fromScene(s, .035).texture; u.env.value = 0; } this.scene.environment = this.envs[key];
   }
-  async actor(id, o = {}) { const n = o.m || id; const A = await ((isBeastName(n) ? Beast : Chibi).load(n, { id, ...o })); this.actors[id] = A; A.userData.id = id; return A; }
+  async actor(id, o = {}) { const n = o.m || id; const A = await (VAT[n] ? VAT[n](this, id, o) : (isBeastName(n) ? Beast : Chibi).load(n, { id, ...o })); this.actors[id] = A; A.userData.id = id; return A; }
   add(a) { this.scene.add(a); return a; }
   shot(c, snap) { // [x,y,z, nhìn x,y,z, fov]
     this.baseFov = c[6] || 30; this.fit(); if (snap) { this.cam.position.set(c[0], c[1], c[2]); this.look.set(c[3], c[4], c[5]); } }

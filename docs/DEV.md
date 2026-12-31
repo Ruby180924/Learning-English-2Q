@@ -3,12 +3,16 @@
 App học tiếng Anh cho học sinh Việt Nam 6 đến 15 tuổi, giáo viên, phụ huynh. Trang tĩnh, mô-đun ES, không bước dựng, không thư viện ngoài (trừ `js/vendor/three.module.min.js`). Chạy được trong artifact Claude (khung cách ly) và GitHub Pages.
 
 ## Cây thư mục
-`index.html` · `css/` · `js/app.js` (điều hướng `#hash`, khung bài học, Hành trình) · `js/ui.js` (đồ dùng chung) · `js/caiapp.js` (nút cài app) · `js/three3d.js` (`T3`: một khung vẽ 3D duy nhất) · `js/stage/*` (bộ máy 3D: `film.js` chiếu phim, `sets.js` bối cảnh, `life.js` cảnh vật sống: con vật, khói, sương, cờ, tia nắng; `quick.js` phim từ bản kê của giáo viên) · `js/steps/<bước>.js` · `js/screens/<màn>.js` · `sw.js` (mở khi mất mạng).
+`index.html` · `css/` · `js/app.js` (điều hướng `#hash`, khung bài học, Hành trình) · `js/ui.js` (đồ dùng chung) · `js/caiapp.js` (nút cài app) · `js/khoa.js`, `js/khoa-man.js` (khoá tập) · `js/three3d.js` (`T3`: một khung vẽ 3D duy nhất) · `js/stage/*` (bộ máy 3D: `film.js` chiếu phim, `sets.js` bối cảnh, `life.js` cảnh vật sống: con vật, khói, sương, cờ, tia nắng; `quick.js` phim từ bản kê của giáo viên) · `js/steps/<bước>.js` · `js/screens/<màn>.js` · `sw.js` (mở khi mất mạng).
 Nội dung: `content/catalog.json` (độ tuổi, chủ đề, danh sách tập) · `content/<tập>.json` (kịch bản) · `content/<tập>.lesson.json` (bài học từng mức) · `content/<tập>.words.json` · `audio/<tập>/*` · `img/<tập>/NN.webp` (ảnh từng câu, đánh số từ 00). Thêm tập, thêm chủ đề, thêm độ tuổi: `docs/LAM-TAP-MOI.md`, không phải sửa mã.
 
 ## Tập phim và danh mục (trong `js/ui.js`)
 `loadCat`, `levels`, `topics`, `readyEps`, `epOf(id)`, `epNow`, `lvOf`, `doneOf`, `still(tập, số câu)`, `cover`, `artOf`. `me.ep`, `me.topic` = tập và chủ đề đang mở. `app.data(id)` chuyển sang tập khác, `app.pack(id)` đọc một tập mà không chuyển. Link vào bài: `#lesson-<bước>?ep=<tập>&lv=<mức>`.
 Trong bước bài học: `ctx.epId`, `ctx.teen` (dùng `ctx.teen`, KHÔNG so `lv === 'b'`). Ô tuỳ chọn của bài học: `names`, `parent`, `speak.call.set`, `grammar.kind`, `grammar.reel`, `sound.tips`.
+
+**Mở tập khi chưa thu giọng**: `python3 tools/chua_tieng.py epNN` ghi mốc thời gian ước, tệp câm và nghĩa từ vào `audio/epNN/`, danh mục ghi `"ready": true, "tieng": false`. Thu giọng xong: chạy `tools/voice` như thường (ghi đè), bỏ `"tieng": false`, chụp lại ảnh bằng `tools/anh_canh.cjs`, tăng số `MEDIA` trong `sw.js` (bắt buộc, vì máy của em đã lưu tệp câm).
+
+**Màn dọc**: ô `nhin` ở một câu thoại là vật cần lọt vào khung cùng người nói (thay ô `tap` cũ, không dừng phim).
 
 ## Bối cảnh 3D
 Mỗi bối cảnh là một hàm trong `SETS` (`js/stage/sets.js`). Cảnh vật sống: `const life = new Life(S, g, H)`, trả về trong `life`, gọi `life.tick(t)` ở `update`. Mỗi bối cảnh giữ dưới khoảng 430 nghìn tam giác, 125 lượt vẽ; máy yếu tự giảm chi tiết.
@@ -46,3 +50,12 @@ Không mạng sống, không năng lượng, không trừ điểm. Sai thì gợ
 
 ## Thử
 `python3 -m http.server 8931` ở gốc kho rồi mở http://localhost:8931/. `python3 tools/check_ep.py <tập>` soát kịch bản, bài học, tiếng, ảnh của một tập. `node tools/anh_canh.cjs <tập>` chụp lại ảnh từng câu sau khi đổi kịch bản hoặc bối cảnh. Đổi mã ⇒ tăng số `CODE`, đổi tiếng hoặc ảnh ⇒ tăng số `MEDIA` trong `sw.js`.
+
+## Khoá tập (`js/khoa.js`, `js/khoa-man.js`, `css/khoa.css`)
+Luật là hàm thuần trong `js/khoa.js`, thử bằng node. Ổ khoá, tấm báo, lúc mở tập mới, đề Thử thách, khối của phụ huynh nằm ở `js/khoa-man.js`.
+- **Tập**: tập đầu luôn mở. Tập sau mở khi tập liền trước (thứ tự `catalog.json`, đi liền qua các chủ đề, bỏ qua tập chưa `ready`) xong 8 phần học và Thử thách từ 2 sao, ở mức tuổi nào cũng được. Tập đã từng mở thì mở mãi. Phụ huynh mở hộ ở Giới hạn. Cô và phụ huynh xem được mọi tập bằng nút Xem trước (Giao bài, Giới hạn): khi vai là cô hoặc phụ huynh, khung bài học không ghi gì vào hồ sơ, không tính phút, thoát thì về đúng màn đó (`xemKem()`).
+- **Phần học**: xem phim trước, rồi 7 phần làm thứ tự nào cũng được, đủ 8 phần mới tới Thử thách. Phần đã làm và phần cô giao luôn mở, kể cả bài quá hạn; cô giao Thử thách thì phim của tập đó cũng xem lại được. Danh sách tập cho học sinh chọn thì lấy `dsMo()`, không lấy `readyEps()`.
+- **Đạt**: đúng ngay lần đầu từ 75% số câu. Làm thẳng Thử thách khi chưa đủ 8 phần (`#lesson-quiz?ep=<tập>&thi=1`): từ 90% mới mở tập sau. Chưa đạt thì làm lại không giới hạn, không trừ gì; bài cô giao là Thử thách thì hiện ở Hành trình tới khi đạt. Bước nào còn diễn sau khi có kết quả thì gọi `ctx.ghi(sao, điểm)` trước, `ctx.done` sau, để em thoát giữa màn diễn vẫn còn kết quả.
+- **Đề**: lần đầu là 8 câu `quiz`. Làm lại: tối đa 5 câu vừa sai, còn lại lấy từ `quiz2`, `grammar.items`, `listen`, `read.qs`, ưu tiên câu chưa hỏi. Từ tập 2 thêm 2 câu của tập trước (`cu` = mã tập, mã tiếng ghi `ep01/x16` để `sayX` phát đúng tệp), không tải được thì thay bằng câu của tập đang học.
+- **`quiz2`** (nên có, mỗi mức): 8 câu dự trữ, cùng dạng với `quiz` (`mc`, `hear`, `build`, `spell`, `pic`, `tf`), không trùng câu nào ở `quiz`, `grammar.items`, `listen`, `read.qs`; 3 đến 4 câu điểm ngữ pháp mới, 2 câu điểm cũ; câu có `x` thì phải thu tiếng như câu khác. Ô `"skill": "words" | "listen" | "grammar" | "read"` ghi thêm khi máy đoán sai phần nên xem lại.
+- **Dữ liệu** `me.khoa`: `da` tập đã mở, `mo` phụ huynh mở hộ, `vuot` đạt bằng cách làm thẳng, `thi['ep01a']` = `{ n, hoi, sai }` nhớ câu đã hỏi và câu còn sai, ghi ngay sau mỗi câu nên bỏ giữa chừng rồi vào lại vẫn là đề khác. Tập đã đạt: `dat(mã tập)`.

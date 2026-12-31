@@ -3,9 +3,11 @@ import * as THREE from '../vendor/three.module.min.js';
 import { props, prop, WIND } from './pack.js';
 import { FX, portal } from './fx.js';
 import { CALM, motes } from './life.js';
+import { CAM } from './tap.js';
 const ez = k => { k = Math.min(1, Math.max(0, k)); return k * k * (3 - 2 * k); }, lp = (a, b, k) => a + (b - a) * k, PI = Math.PI;
 const wrap = a => { while (a > PI) a -= 2 * PI; while (a < -PI) a += 2 * PI; return a; };
 export const HOLD = { rod: ['R', [PI / 2, 0, 0], [0, 0, .02], 1], stick: ['R', [PI / 2, 0, 0], [0, 0, .05], 1.1], spear: ['R', [PI / 2, 0, 0], [0, 0, .02], .95], hammer: ['R', [PI / 2, 0, 0], [0, 0, .04], 1.15], bowl: ['R', [PI / 2, 0, 0], [-.07, -.02, .05], 1.35], cake: ['R', [PI / 2, 0, 0], [-.10, -.01, .02], 1.25], soil: ['R', [PI / 2, 0, 0], [-.15, -.02, .02], .92], gong: ['L', [0, 0, -2.0], [.02, -.14, .02], 1.1] };
+Object.assign(HOLD, CAM); // đồ cầm tay riêng của từng tập
 const isBeast = a => !!a.mouthAt;
 // mốc của một việc trong câu: at = tỉ lệ độ dài câu · s = giây tính từ đầu câu · tu = giây tính từ lúc cất tiếng · chu = [thứ tự từ ở mức a, ở mức b], đúng lúc từ đó vang lên (thêm tu để lệch đi) · het = giây tính từ lúc nói xong. Tiếng dài ngắn khác nhau thì trò đùa vẫn đúng nhịp
 export const moc = (c, q, lv) => c.s != null ? q.t + c.s : c.chu != null ? q.q + (q.w?.[c.chu[lv === 'a' ? 0 : 1] ?? c.chu]?.[0] || 0) + (c.tu || 0) : c.tu != null ? q.q + c.tu : c.het != null ? q.q + q.d + c.het : q.t + (c.at || 0) * (q.e - q.t);
@@ -21,7 +23,7 @@ export class Film {
     this.tracks = ep.scenes.map((s, i) => this.compile(s, tl.s[i])); this.beats = []; ep.scenes.forEach((s, i) => s.beats.forEach((b, j) => this.beats.push({ ...b, ...tl.s[i].b[j], scene: i, idx: this.beats.length, who: b.w, en: b[lv][0], vi: b[lv][1] }))); return this;
   }
   compile(s, z) {
-    const T = {}, X = [], C = {}; for (const o in s.start || {}) C[o] = [{ t: -9, v: +s.start[o], d: .001 }]; for (const id in s.cast) { const c = s.cast[id]; T[id] = { m: c.m || id, c, act: [{ t: -9, v: c.act || 'idle' }], mv: [], turn: [{ t: -9, v: c.r || 0 }], vis: [{ t: -9, v: !c.hide }], hold: [{ t: -9, v: c.hold || null }], face: [{ t: -9, v: null }], look: [{ t: -9, v: null }], sc: [{ t: -9, v: c.scale || 1, d: .001, a: c.scale || 1 }], ride: [{ t: -9, v: c.ride || null }], y: [{ t: -9, v: c.y || 0, d: .001 }], pop: [], off: [] }; }
+    const T = {}, X = [], C = {}; for (const o in s.start || {}) C[o] = [{ t: -9, v: +s.start[o], d: .001 }]; for (const id in s.cast) { const c = s.cast[id]; if (c.lv && c.lv !== this.lv) continue; T[id] = { m: c.m || id, c, act: [{ t: -9, v: c.act || 'idle' }], mv: [], turn: [{ t: -9, v: c.r || 0 }], vis: [{ t: -9, v: !c.hide }], hold: [{ t: -9, v: c.hold || null }], face: [{ t: -9, v: null }], look: [{ t: -9, v: null }], sc: [{ t: -9, v: c.scale || 1, d: .001, a: c.scale || 1 }], ride: [{ t: -9, v: c.ride || null }], y: [{ t: -9, v: c.y || 0, d: .001 }], pop: [], off: [] }; }
     s.beats.forEach((b, j) => { const q = z.b[j], D = q.e - q.t; for (const c of b.do || []) { const t = moc(c, q, this.lv); if (!c.o) { X.push({ ...c, t, d: c.dur || .001 }); if (c.dark != null) (C._dark ||= []).push({ t, v: +c.dark, d: c.dur || .8 }); continue; } if (c.o === 'drum') { X.push({ drum: c.spin, t, d: D }); continue; } const k = T[c.o]; if (!k) { const v = c.level ?? c.rise ?? c.build ?? c.go ?? c.show ?? c.k; if (v != null) (C[c.o] ||= []).push({ t, v: +v, d: c.dur || .9 }); continue; } const last = k.sc.at(-1).v; if (c.act) k.act.push({ t, v: c.act, sp: c.speed || 1 }); if (c.to) { k.mv.push({ t, d: c.dur || 1.5, to: c.to }); } if (c.then) k.act.push({ t: t + (c.dur || 1.5), v: c.then, sp: 1 }); if (c.turn != null) k.turn.push({ t: c.to ? t + (c.dur || 1.5) * .82 : t, v: c.turn }); if (c.show != null) { k.vis.push({ t, v: !!c.show }); if (c.pop) k.pop.push(t); } if (c.hold !== undefined) k.hold.push({ t, v: c.hold }); if (c.face) k.face.push({ t, v: c.face }); else if (c.act && k.face.at(-1).t < t) k.face.push({ t, v: null }); if (c.look !== undefined) k.look.push({ t, v: c.look }); if (c.off) k.off.push({ t, v: c.off }); if (c.scale) k.sc.push({ t, v: c.scale, a: c.scale, d: .001 }); if (c.grow) k.sc.push({ t, a: c.grow[0], v: c.grow[1], d: c.dur || 1.5 }); if (c.ride !== undefined) k.ride.push({ t, v: c.ride }); if (c.y != null) k.y.push({ t, v: c.y, d: c.dur || 2 }); } });
     for (const id in T) for (const k of ['act', 'turn', 'vis', 'hold', 'face', 'look', 'sc', 'ride', 'y']) T[id][k].sort((a, b) => a.t - b.t); X.sort((a, b) => a.t - b.t); for (const o in C) C[o].sort((a, b) => a.t - b.t); return { T, X, C, t: z.t, e: z.e, set: s.set, sky: s.sky };
   }
@@ -52,6 +54,7 @@ export class Film {
       for (const q of k.off) if ((t >= q.t) !== (a._off === q.v)) { a._off = t >= q.t ? q.v : null; for (const p of q.v) if (a.partMesh?.[p]) a.partMesh[p].visible = !a._off; }
       a.update(live ? dt : .0001);
     }
+    S.set.cue?.(t, s.X, this); // đồ vật riêng của bối cảnh, lời dặn { vat }
     // máy quay
     // cuts: cắt cảnh giữa câu [{at|s|tu|het, cam:[đầu, cuối], camd: bản màn dọc, o: người được quay}]; camd của câu hay của nhát cắt là góc máy riêng cho màn dọc, có rồi thì khỏi tự lia
     let K = b, k0 = b.t, k1 = b.e; for (const q of b.cuts || []) { const u = moc(q, b, this.lv); if (t >= u) { K = q; k0 = u; } else { k1 = u; break; } } const doc = S.cam.aspect < 1;
@@ -76,3 +79,4 @@ export class Film {
   async still(t) { let i = 0; this.tl.s.forEach((s, j) => { if (s.t <= t + .001) i = j; }); await this.enter(i); const n = 34, d = 1 / 30; this.pose(t - n * d, d, false); for (let k = 1; k <= n; k++) { this.S.set.update?.(d, t); this.pose(Math.max(this.tracks[i].t, t - (n - k) * d), d, true); for (const f of [this.S.fx.add, this.S.fx.nor]) f.update(d); } this.S.frame(1 / 60); }
 }
 const V = new THREE.Vector3(), Q = new THREE.Quaternion(), CC = new THREE.Color(), FR = new THREE.Frustum(), M4 = new THREE.Matrix4(), BS = new THREE.Sphere();
+import { noi } from './ep05.js'; noi(Film, HOLD); // tập 5: đồ vật, đồ cầm tay, đổi áo, đạo cụ theo câu

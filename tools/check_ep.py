@@ -31,7 +31,7 @@ class Soat:
         C = s.file('content/catalog.json') or {}; lv = [l['id'] for l in C.get('levels', []) if l.get('id')]; e = next((e for e in C.get('episodes', []) if e.get('id') == s.ma), None); s.lv = lv or ['a', 'b']; s.anh, s.mo = f'img/{s.ma}', False
         if not e: return s.sai('content/catalog.json: chưa có dòng nào ghi "id": "' + s.ma + '", app sẽ không thấy tập này.')
         if sum(x.get('id') == s.ma for x in C['episodes']) > 1: s.sai(f'content/catalog.json: có hai dòng cùng "id": "{s.ma}", app chỉ nhận dòng đầu. Đổi mã hoặc bỏ bớt.')
-        s.mo = bool(e.get('ready')); o = 'content/catalog.json'; s.anh = e.get('stills') or s.anh; s.lv = [l for l in e.get('levels') or lv if s.trong(l, lv, o, 'mức học')] or s.lv; s.trong(e.get('topic'), [t.get('id') for t in C.get('topics', [])], o, 'chủ đề'); s.chu(e.get('en'), f'{o}: tên tiếng Anh'); s.chu(e.get('vi'), f'{o}: tên tiếng Việt')
+        s.mo = bool(e.get('ready')); s.cam = e.get('tieng') is False; o = 'content/catalog.json'; s.anh = e.get('stills') or s.anh; s.lv = [l for l in e.get('levels') or lv if s.trong(l, lv, o, 'mức học')] or s.lv; s.trong(e.get('topic'), [t.get('id') for t in C.get('topics', [])], o, 'chủ đề'); s.chu(e.get('en'), f'{o}: tên tiếng Anh'); s.chu(e.get('vi'), f'{o}: tên tiếng Việt')
         for k, t in (('place', 'nơi diễn ra (place)'), ('tease', 'câu giới thiệu (tease)')): e.get(k) or s.nen(f'{o}: chưa viết {t}.')
         if not e.get('cover'): s.nen(f'{o}: chưa có ảnh bìa (cover).')
         elif not os.path.exists(P(e['cover'])): s.sai(f'{o}: không thấy ảnh bìa {e["cover"]}.')
@@ -156,7 +156,7 @@ class Soat:
         f = Z.get('find'); f and f['w'] not in s.J['vi'] and s.sai(f'Phụ huynh, đi tìm đồ: từ "{f["w"]}" chưa có tiếng.')
     # ---- 4. tiếng và ảnh
     def tiengvang(s):
-        bao = s.sai if s.mo else s.nen; d = f'audio/{s.ma}'; co = lambda p, k=2000: os.path.exists(P(p)) and os.path.getsize(P(p)) > k or bao(f'Chưa có {p}.')
+        bao = s.sai if s.mo and not getattr(s, 'cam', 0) else s.nen; d = f'audio/{s.ma}'; co = lambda p, k=2000: os.path.exists(P(p)) and os.path.getsize(P(p)) > k or bao(f'Chưa có {p}.')
         for l in s.lv if s.B else []:
             if not all([co(f'{d}/{l}.mp3'), co(f'{d}/{l}-v.mp3'), co(f'{d}/{l}.json', 50)]): continue
             TL = s.file(f'{d}/{l}.json') or {}; X = [b for c in TL.get('s', []) for b in c['b']]; C = [len(c['beats']) for c in s.E['scenes']]

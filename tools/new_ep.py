@@ -142,9 +142,10 @@ def ten_co():
     """đọc thẳng từ mã nguồn và thư mục, nên thêm cảnh, nhân vật, cử động mới thì danh sách tự dài ra"""
     r = lambda p: open(os.path.join(ROOT, p), encoding='utf-8').read(); st = 'js/stage/'; mang = lambda t, n: re.findall(r"'([^']+)'", re.search(n + r' = \[(.*?)\]', t, re.S).group(1)); khoi = lambda t, n: re.search(r'export const ' + n + r' = \{\n(.*?)\n\};?', t, re.S).group(1)
     sets = r(st + 'sets.js'); face = r(st + 'face.js'); t3 = r('js/three3d.js'); fx = r(st + 'film.js'); vt = lambda d, e: sorted(f[:-len(e)] for f in os.listdir(os.path.join(ROOT, d)) if f.endswith(e))
+    rieng = ''.join(r(st + f) for f in sorted(os.listdir(os.path.join(ROOT, st))) if re.fullmatch(r'ep\d+\.js', f)); them = lambda k: re.findall(r'^' + k + r'\.(\w+) =', rieng, re.M)  # vai, vật, bối cảnh, đồ cầm tay riêng của từng tập
     canh = r('tools/voice/canh.py'); sys.path.insert(0, os.path.join(HERE, 'voice'))
-    return dict(sets=[x for x in re.findall(r'^  async (\w+)\s*\(', khoi(sets, 'SETS'), re.M) + re.findall(r'^SETS\.(\w+) =', sets, re.M) if x not in ('map', 'studio')], nhac=vt('tools/voice/nhac', '.mp3'), nv=[m for m in vt('models', '.json') if not re.fullmatch(r'props\d*', m)],
-        act=re.findall(r'^  (\w+): \(', khoi(r(st + 'actions.js'), 'ACTIONS'), re.M), thu=sorted(set(re.findall(r"go\('(\w+)'\)", r(st + 'beast.js')))), mat=mang(face, 'EYES'), mieng=mang(face, 'MOUTHS'), cam=re.findall(r'(\w+): \[\'[LR]\'', re.search(r'export const HOLD = \{(.*)\};', fx).group(1)),
+    return dict(sets=[x for x in re.findall(r'^  async (\w+)\s*\(', khoi(sets, 'SETS'), re.M) + re.findall(r'^SETS\.(\w+) =', sets, re.M) if x not in ('map', 'studio')] + them('CANH'), nhac=vt('tools/voice/nhac', '.mp3'), nv=[m for m in vt('models', '.json') if not re.fullmatch(r'props\d*', m)] + them('VAT'),
+        act=re.findall(r'^  (\w+): \(', khoi(r(st + 'actions.js'), 'ACTIONS'), re.M), thu=sorted(set(re.findall(r"go\('(\w+)'\)", r(st + 'beast.js')))), mat=mang(face, 'EYES'), mieng=mang(face, 'MOUTHS'), cam=re.findall(r'(\w+): \[\'[LR]\'', re.search(r'export const HOLD = \{(.*)\};', fx).group(1)) + them('CAM'),
         fx=sorted(set(re.findall(r"x\.fx === '(\w+)'", fx))), sfx=re.findall(r'[\s,(](\w+)=\[\(', canh[canh.index('HIEU_UNG = dict('):]), hinh=[x for x in re.findall(r"case '(\w+)'", t3) if x != 'hero'], giong=list(doc(os.path.join(HERE, 'voice/giong/giong.json'))))
 def dien(t, **k):
     for a, b in k.items(): t = t.replace('{' + a + '}', b).replace('{' + a + '!r}', repr(b))
