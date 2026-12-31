@@ -10,7 +10,7 @@ Dành cho Claude ở các phiên khác nhau, mỗi phiên làm trọn một tậ
 | ep02 | Mountain and Water, Sơn Tinh, Thủy Tinh | present continuous | comparatives | phiên chính đang làm | các bạn ăn bánh chưng, hỏi ai làm chiếc bánh đầu tiên |
 | ep03 | Two Small Cakes, Bánh chưng, bánh giầy | have / has, don't have, Do you have…? | be going to | nối từ câu hỏi về chiếc bánh | thấy một quả lạ trôi vào bờ |
 | ep04 | The Island Fruit, Sự tích dưa hấu | there is / there are | past continuous | nối từ quả lạ trôi vào bờ | Quy nghe tiếng ai gọi từ một cái hồ |
-| ep05 | The Turtle and the Sword, Sự tích Hồ Gươm | Where is…? in / on / under | must / have to | nối từ tiếng gọi ở cái hồ, Quy gặp Rùa Vàng | mở sang chủ đề Lịch sử, tập Hai Bà Trưng |
+| ep05 | The Turtle and the Sword, Sự tích Hồ Gươm | Where is…? in / on / under | must / have to | nối từ tiếng gọi ở cái hồ, Quy gặp Rùa Vàng | mảnh vỏ trứng khổng lồ nổi lên giữa hồ, nối sang tập 6 Con Rồng cháu Tiên |
 
 Không dùng lại trọng tâm của tập khác. Được nhắc lại điều đã học ở tập trước. Mỗi tập có 8 từ khoá riêng cho từng mức, tránh trùng với tập đã có.
 
@@ -47,14 +47,14 @@ Phim phải hay, liền mạch, nhưng phim sinh ra để dạy tiếng Anh. D�
 
 Bài đọc đổi kiểu theo tập, không kể lại phim: đã có truyện kể (ep01), lời con gà và nhật ký (ep02). Gợi ý: công thức nấu bánh (ep03), thư trong chai hoặc nhật ký trên đảo (ep04), biển chỉ dẫn và nội quy quanh hồ (ep05). Câu hỏi đọc hiểu cũng khó dần: tìm ý, đoán nghĩa của từ, rồi vì sao và ý chính.
 
-Khung 24 tập nằm ở `docs/KHUNG-CHUONG-TRINH.md`, máy soát là `python3 tools/check_khung.py epNN`. Đọc mục "Cho các phiên đang làm tập 3, 4, 5" và mục riêng của tập mình. Khung còn chờ người dùng duyệt: phần nào khung ghi "chờ duyệt" (bí mật của Hush, câu nối cuối tập 5, truyện từ tập 6) thì chưa làm theo.
+Khung 24 tập nằm ở `docs/KHUNG-CHUONG-TRINH.md`, máy soát là `python3 tools/check_khung.py epNN`. Đọc mục "Cho các phiên đang làm tập 3, 4, 5" và mục riêng của tập mình. Từ tập 6 trở đi làm theo khung: mã tập là `ep06` đến `ep24`. Trận đấu tương tác ở tập 6, 12, 18, 24, bảo khí, khoá tập do phiên chính làm, phiên làm tập chỉ làm phim và bài học.
 
 ## Bảo khí, kho báu, khoá tập
 
 - **Mỗi tập có một bảo khí**: món đồ có thật trong truyện, nhìn là nhớ ra truyện, minh chứng ba bạn đã đi qua câu chuyện đó. Gần cuối phim có 1 đến 2 câu ba bạn được trao bảo khí, một nhân vật trong truyện trao, có lý do. Bảo khí mang theo "phép" là điểm ngữ pháp của tập.
 - ep01 là **khóm tre vàng** của Thánh Gióng, phép can. ep02 là **con gà vàng chín cựa** biết gáy (người dùng chọn), phép -ing.
 - Hoạt ảnh trao bảo khí sau bài kiểm tra và tủ bảo khí do phiên chính làm, dùng chung cho mọi tập. Phiên làm tập chỉ cần câu thoại trao trong phim, và tả bảo khí trong tệp bàn giao: hình dáng, chất liệu, màu.
-- Tạm chọn: ep03 chiếc bánh chưng nhỏ buộc lạt, ep04 hạt dưa hấu đen lấp lánh, ep05 một chiếc vảy vàng của Rùa Vàng (gươm phải trả lại hồ nên không giữ). Khung chương trình chốt khác thì theo khung.
+- Tạm chọn: ep03 chiếc bánh chưng nhỏ buộc lạt, ep04 hạt dưa hấu đen lấp lánh, ep05 chiếc vảy xanh ngọc viền vàng của Rùa Vàng (gươm phải trả lại hồ nên không giữ). Khung chương trình chốt khác thì theo khung.
 - Đủ bảo khí của một tuyến thì mở được **kho báu** của tuyến đó. Tuyến Truyền thuyết, cổ tích một kho báu, tuyến Lịch sử một kho báu khác. Sau này thêm Cổ tích phương Tây, Lịch sử phương Tây.
 - **Em phải học xong tập trước và đạt bài kiểm tra cuối tập mới xem được tập sau**, đạt thì nhận bảo khí. Vì em được làm lại nhiều lần nên mỗi mức viết **16 câu kiểm tra**: 8 câu trong `quiz`, 8 câu dự trữ cùng dạng trong `quiz2`. Mỗi nhóm 8 câu có 3 đến 4 câu về điểm ngữ pháp mới và 2 câu về điểm cũ.
 
