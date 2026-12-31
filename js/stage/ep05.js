@@ -183,7 +183,7 @@ export async function hinh(n, { S, g, P, act }) {
     case 'borrow': { const a = await act('quan', 'give', .98, [-.50, 0], 1.0), q = await act('queenie', 'give', .98, [.50, 0], -1.0), b = len(sach('#e5533a', .84), 0, .44, .20); a.face?.('happy', 'smile'); q.face?.('happy', 'grin'); b.rotation.set(.62, 0, 0); tick((dt, t) => { b.position.x = S0(t * 1.3) * .07; }); break; }
     case 'return': { const a = await act('vualoi', 'give', .92, [-.66, 0], .85), q = await act('kimquy', 'give', .98, [.66, .08], -.85), o = guom(pk); a.face?.('happy', 'smile'); q.face?.('happy', 'smile'); len(o, .30, .56, .26, .80).rotation.set(0, .12, PI / 2 + .05); break; }
     case 'protect': { const a = await act('leloi', 'raise', 1.0, [-.18, 0], .02), q = await act('quy', 'scared', .72, [.62, -.35], -.25), o = guom(pk); a.face?.('open', 'shut'); a.slots.handL.add(o); o.rotation.set(PI / 2, 0, -.42); o.position.z = .02; q.look.x = -.4; break; }
-    case 'quiet': await act('quan', 'shh', 1.15, [0, 0], .12); break;
+    case 'quiet': { await act('quan', 'shh', 1.08, [-.12, 0], .16); const b = dat([[ball(20, 12), '#ffffff', [0, 0, 0], [.34, .21, .05]], [cone(.07, .20, 10), '#ffffff', [-.20, -.20, 0], [1, 1, .6], [0, 0, 2.5]]], 'cloth', { rim: .1 }), c = bien('Shh!', .40, .18, '#ffffff'); c.position.z = .056; b.add(c); b.position.set(.56, 1.16, .16); b.userData.tick = t => b.position.y = 1.16 + S0(t * 2.2) * .02; g.add(b); break; }
     case 'elephant': { const v = voi(pk); v.scale.setScalar(.70); v.rotation.y = .55; g.add(v); tick((dt, t) => v.buoc(t, .5)); break; }
   }
 }
@@ -220,7 +220,17 @@ const DAO = [
   },
 ];
 // nối vào Film: nạp đồ vật của tập, đổi áo cùng một nhân vật (ao trong cast), đạo cụ theo câu, vật ngậm miệng
-export function noi(Film) {
+// đồ cầm tay của tập, cùng kiểu với HOLD trong film.js
+const CAM = {};
+CAM.iron = ['R', [PI / 2, 0, .42], [0, 0, -.30], 1];
+CAM.blade = ['R', [PI / 2, 0, .50], [0, 0, -.12], 1];
+CAM.hilt = ['L', [PI / 2, 0, 0], [0, 0, .02], 1.15];
+CAM.sword = ['L', [PI / 2, 0, -.30], [0, 0, .02], 1];
+CAM.gave = ['R', [PI / 2, 0, .42], [0, 0, .02], 1];
+CAM.ngam = ['R', [0, 0, 0], [0, 0, 0], 1];
+CAM.scale = ['R', [0, 0, 0], [0, .10, .06], 1];
+export function noi(Film, HOLD) {
+  Object.assign(HOLD, CAM);
   const T = Film.prototype, { load, enter, pose, setHold, item } = T, dung = F => F.ep?.id === 'ep05';
   T.load = async function (ep, ...a) { if (ep.id === 'ep05') await doVat(); return load.call(this, ep, ...a); };
   T.item = function (n) { return n === 'sword' || n === 'gave' || n === 'ngam' ? guom(this.pk) : item.call(this, n); };

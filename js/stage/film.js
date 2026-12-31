@@ -5,7 +5,7 @@ import { FX, portal } from './fx.js';
 import { CALM, motes } from './life.js';
 const ez = k => { k = Math.min(1, Math.max(0, k)); return k * k * (3 - 2 * k); }, lp = (a, b, k) => a + (b - a) * k, PI = Math.PI;
 const wrap = a => { while (a > PI) a -= 2 * PI; while (a < -PI) a += 2 * PI; return a; };
-export const HOLD = { rod: ['R', [PI / 2, 0, 0], [0, 0, .02], 1], stick: ['R', [PI / 2, 0, 0], [0, 0, .05], 1.1], spear: ['R', [PI / 2, 0, 0], [0, 0, .02], .95], hammer: ['R', [PI / 2, 0, 0], [0, 0, .04], 1.15], bowl: ['R', [PI / 2, 0, 0], [-.07, -.02, .05], 1.35], gong: ['L', [0, 0, -2.0], [.02, -.14, .02], 1.1], iron: ['R', [PI / 2, 0, .42], [0, 0, -.30], 1], blade: ['R', [PI / 2, 0, .50], [0, 0, -.12], 1], hilt: ['L', [PI / 2, 0, 0], [0, 0, .02], 1.15], sword: ['L', [PI / 2, 0, -.30], [0, 0, .02], 1], gave: ['R', [PI / 2, 0, .42], [0, 0, .02], 1], ngam: ['R', [0, 0, 0], [0, 0, 0], 1], scale: ['R', [0, 0, 0], [0, .10, .06], 1] };
+export const HOLD = { rod: ['R', [PI / 2, 0, 0], [0, 0, .02], 1], stick: ['R', [PI / 2, 0, 0], [0, 0, .05], 1.1], spear: ['R', [PI / 2, 0, 0], [0, 0, .02], .95], hammer: ['R', [PI / 2, 0, 0], [0, 0, .04], 1.15], bowl: ['R', [PI / 2, 0, 0], [-.07, -.02, .05], 1.35], gong: ['L', [0, 0, -2.0], [.02, -.14, .02], 1.1] };
 const isBeast = a => !!a.mouthAt;
 export class Film {
   constructor(stage) { this.S = stage; this.pool = {}; this.t = 0; this.scene = -1; this.on = {}; this.portal = portal(); this.items = {}; }
@@ -64,4 +64,4 @@ export class Film {
   async still(t) { let i = 0; this.tl.s.forEach((s, j) => { if (s.t <= t + .001) i = j; }); await this.enter(i); const n = 34, d = 1 / 30; this.pose(t - n * d, d, false); for (let k = 1; k <= n; k++) { this.S.set.update?.(d, t); this.pose(Math.max(this.tracks[i].t, t - (n - k) * d), d, true); for (const f of [this.S.fx.add, this.S.fx.nor]) f.update(d); } this.S.frame(1 / 60); }
 }
 const V = new THREE.Vector3(), Q = new THREE.Quaternion(), CC = new THREE.Color();
-import { noi } from './ep05.js'; noi(Film); // tập 5: đồ vật, đổi áo, đạo cụ theo câu
+import { noi } from './ep05.js'; noi(Film, HOLD); // tập 5: đồ vật, đồ cầm tay, đổi áo, đạo cụ theo câu
