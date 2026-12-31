@@ -2,7 +2,7 @@
 
 App học tiếng Anh cho học sinh Việt Nam 6 đến 15 tuổi. Mỗi tập là một phim hoạt hình 3D, xếp theo chủ đề (truyền thuyết, lịch sử, thêm được chủ đề khác), kèm 9 phần học: xem phim, từ mới, nghe, phát âm, nói, đọc, ngữ pháp, viết, thử thách.
 
-Tập 1: **The Boy Who Grew** (Thánh Gióng), 34 câu thoại, hai mức: 6 đến 10 tuổi và 11 đến 15 tuổi.
+Tập 1: **The Boy Who Grew** (Thánh Gióng), hai mức: Beginner (phim riêng `ep01a`, 69 nhịp, 37 câu thoại) và Intermediate (34 câu thoại).
 
 | Vai | Vào bằng | Có gì |
 |---|---|---|
@@ -28,7 +28,7 @@ js/stage/               bộ máy 3D: nhân vật, cử động, bối cảnh, c
 js/steps/               9 phần của một tập, mỗi phần một tệp
 js/screens/             các màn: sổ từ, đấu trường, nhân vật, giáo viên
 js/vendor/              three.js
-content/catalog.json    danh mục: độ tuổi, chủ đề, các phim. Thêm phim chỉ cần sửa tệp này
+content/catalog.json    danh mục: mức học, chủ đề, các phim. Thêm phim chỉ cần sửa tệp này
 content/                kịch bản và bài học của từng tập, dữ liệu lớp mẫu
 audio/<mã tập>/         phim đã trộn nhạc, bản chỉ có giọng, từ đơn, câu lẻ, mốc thời gian
 audio/fx/               tiếng động
@@ -75,7 +75,7 @@ Bản tóm tắt cho người không lập trình: [docs/LAM-TAP-MOI.md](docs/LA
    Bối cảnh mới viết trong `js/stage/sets.js`, cử động mới trong `js/stage/actions.js`.
 5. **Thu lời thoại.** Mỗi nhân vật có một giọng mẫu trong `tools/voice/giong/` để giữ giọng nhất quán giữa các tập. Mỗi câu có hướng dẫn diễn riêng trong ô `dien` của kịch bản. Máy thu mỗi câu vài bản, tự chấm điểm rồi chọn bản thu có điểm cao nhất.
 
-   Viết một hoặc hai câu ngắn bằng tiếng Anh trong ô `dien`. Nêu hành động của nhân vật, cách đổi giọng và từ cần nhấn. Nếu hai độ tuổi cần cách diễn khác nhau, ghi riêng cho từng mức. Nếu để trống, máy dùng cách nói quen thuộc của nhân vật.
+   Viết một hoặc hai câu ngắn bằng tiếng Anh trong ô `dien`. Nêu hành động của nhân vật, cách đổi giọng và từ cần nhấn. Nếu hai mức học cần cách diễn khác nhau, ghi riêng cho từng mức. Nếu để trống, máy dùng cách nói quen thuộc của nhân vật.
    ```python
    dien='Tiptoeing. Whispers, then bursts out laughing on the last word.'
    dien={'a': 'Sudden idea, a bit too loud.', 'b': 'Thinks it over quietly, really touched.'}
@@ -86,12 +86,12 @@ Bản tóm tắt cho người không lập trình: [docs/LAM-TAP-MOI.md](docs/LA
    python3 thu.py ep02 phim             # thu lời thoại, mỗi câu ba bản
    python3 thu.py ep02 bai              # thu câu luyện tập
    python3 thu.py ep02 phim xem         # bảng điểm từng câu
-   python3 tron.py ep02 phim a          # ghép lời, nhạc, tiếng động: mức 6 đến 10 tuổi
-   python3 tron.py ep02 phim b          # mức 11 đến 15 tuổi
+   python3 tron.py ep02 phim a          # ghép lời, nhạc, tiếng động: mức Beginner
+   python3 tron.py ep02 phim b          # mức Intermediate
    python3 tron.py ep02 bai             # từ đơn và câu trong bài
    python3 do.py ../../audio/ep02/a-v.mp3   # mức thay đổi ngữ điệu
    ```
-   Máy loại các bản thu sai lời, sai giọng nhân vật hoặc có tốc độ đọc quá nhanh hay quá chậm so với độ tuổi. Trong số còn lại, máy chọn bản thu có ngữ điệu tự nhiên nhất và khác câu trước. Máy chỉ chấm điểm theo số liệu, không biết câu nào nghe hay. Trước khi chiếu phim, hãy nghe thử toàn bộ phim một lần. Câu nào cần chỉnh thì sửa `dien` rồi thu lại câu đó.
+   Máy loại các bản thu sai lời, sai giọng nhân vật hoặc có tốc độ đọc quá nhanh hay quá chậm so với mức học. Trong số còn lại, máy chọn bản thu có ngữ điệu tự nhiên nhất và khác câu trước. Máy chỉ chấm điểm theo số liệu, không biết câu nào nghe hay. Trước khi chiếu phim, hãy nghe thử toàn bộ phim một lần. Câu nào cần chỉnh thì sửa `dien` rồi thu lại câu đó.
 
    Tên tiếng Việt trong lời thoại được phiên âm theo cách đọc tiếng Anh gần nhất với tên gốc. Máy chỉ dùng phiên âm khi thu. Phụ đề vẫn giữ tên gốc. Bảng phiên âm nằm ở đầu tệp `thu.py`.
 6. **Ảnh.** Ảnh từng câu đặt ở `img/ep02/00.webp`, `01.webp`… theo số thứ tự câu. Ảnh bìa ghi ở ô `cover` trong danh mục.
@@ -100,13 +100,13 @@ Bản tóm tắt cho người không lập trình: [docs/LAM-TAP-MOI.md](docs/LA
    python3 tools/check_ep.py ep02
    ```
 
-Không phải sửa mã trong `js/` khi thêm phim, chủ đề hay độ tuổi.
+Không phải sửa mã trong `js/` khi thêm phim, chủ đề hay mức học.
 
 ### Các ô trong `content/catalog.json`
 
 | Ô | Ý nghĩa |
 |---|---|
-| `levels` | Độ tuổi, xếp từ dễ đến khó. `teen: true`: dùng giao diện dành cho em lớn |
+| `levels` | Mức học, xếp từ dễ đến khó. `teen: true`: dùng giao diện dành cho em lớn |
 | `topics` | Chủ đề: tên, màu, biểu tượng (tên trong bảng `P` của `js/ui.js`). Chủ đề chưa có phim thì không hiện |
 | `episodes` | Phim, thứ tự trong cùng chủ đề là thứ tự đảo trên bản đồ |
 | `ready` | `false`: hiện "sắp có". `true`: em học được |

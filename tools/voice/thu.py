@@ -19,7 +19,11 @@ H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); ROOT = os
 PB = 'vd1'  # đổi cách thu thì đổi số này, bản cũ không bị lấy nhầm
 SAY = [(r'\bGiong\b', 'Zawng'), (r'\bQuy\b', 'Kwee'), (r'\bQu[aâ]n\b', 'Kwahn'), (r'\bPhu Dong\b', 'Foo Dohng'), (r'\bHung\b', 'Hoong'), (r'\bSoc\b', 'Sawk'), (r'\bSon Tinh\b', 'Sun Ting'), (r'\bThuy Tinh\b', 'Twee Ting'), (r'\b(My|Mi) Nuong\b', 'Mee Noong'), (r'\bTan Vien\b', 'Tahn Vee-en'),
        (r'\bLang Lieu\b', 'Lahng Lyew'), (r'\bLieu\b', 'Lyew'), (r'\bAn Tiem\b', 'Ahn Tyem'), (r'\bTiem\b', 'Tyem'), (r'\bMai\b', 'My'), (r'\bLe Than\b', 'Lay Tahn'), (r'\bLe Loi\b', 'Lay Loy'), (r'\bLoi\b', 'Loy'), (r'\bThuan Thien\b', 'Twahn Tee-en'), (r'\bHoan Kiem\b', 'Hwahn Kyem'), (r'\bLam\b', 'Lahm')]
+# câu mà mô hình hay đọc líu: thêm chỗ ngắt khi đọc, chữ trên phim giữ nguyên
+NGAT = {'Can you say Mother, my little boy?': 'Can you say... Mother... my little boy?', 'Can you come home to me?': 'Can you... come home... to me?', 'Quick! Can you say it with us?': 'Quick! Can you... say it... with us?',
+    'Can you take this to my mother?': 'Can you... take this... to my mother?', 'I can be a hero, too!': 'I... can be... a hero, too!'}
 def say(s):
+    s = NGAT.get(s, s)
     for a, b in SAY: s = re.sub(a, b, s)
     return s
 CAST = json.load(open(f'{H}/giong/giong.json'))

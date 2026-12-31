@@ -6,8 +6,8 @@ Tài liệu này dành cho người quản lý nội dung, không cần biết l
 
 | Bước | Bạn làm gì | Claude làm gì |
 |---|---|---|
-| 1. Chọn truyện | Cho biết tên truyện, chủ đề, độ tuổi, điều muốn em nhớ | Tra nguồn truyện, kiểm tên người, năm, địa danh |
-| 2. Kịch bản | Đọc bản tiếng Việt, sửa chỗ chưa ưng | Viết 25 đến 35 câu thoại, mỗi câu có một bản cho từng độ tuổi |
+| 1. Chọn truyện | Cho biết tên truyện, chủ đề, mức học, điều muốn em nhớ | Tra nguồn truyện, kiểm tên người, năm, địa danh |
+| 2. Kịch bản | Đọc bản tiếng Việt, sửa chỗ chưa ưng | Viết 25 đến 35 câu thoại, mỗi câu có một bản cho từng mức học |
 | 3. Bài học | Xem 8 từ mới và mẫu câu có hợp với lớp không | Viết đủ 9 phần học |
 | 4. Hình | Duyệt nhân vật mới, nếu có | Dựng cảnh, cử động, góc máy, ảnh từng câu, ảnh bìa |
 | 5. Tiếng | Nghe thử cả phim một lần | Thu lời, ghép nhạc và tiếng động |
@@ -18,7 +18,7 @@ Trong lúc đang làm, phim vẫn hiện trên bản đồ là "Sắp có", ch�
 
 Câu có thể gửi cho Claude:
 
-> Làm phim Hai Bà Trưng, chủ đề Lịch sử, cho cả hai độ tuổi. Muốn em nhớ rằng hai chị em đã đứng lên giành lại đất nước. Gửi kịch bản tiếng Việt cho tôi duyệt trước khi thu tiếng.
+> Làm phim Hai Bà Trưng, chủ đề Lịch sử, cho cả hai mức học. Muốn em nhớ rằng hai chị em đã đứng lên giành lại đất nước. Gửi kịch bản tiếng Việt cho tôi duyệt trước khi thu tiếng.
 
 ## Những thứ dùng lại được
 
@@ -32,7 +32,7 @@ Phim dùng toàn thứ có sẵn thì nhanh nhất. Cần voi, thuyền, cung đ
 
 ## Thêm chủ đề
 
-Mọi chủ đề, độ tuổi và phim đều nằm trong một tệp: `content/catalog.json`. Mỗi chủ đề là một dòng trong ô `topics`:
+Mọi chủ đề, mức học và phim đều nằm trong một tệp: `content/catalog.json`. Mỗi chủ đề là một dòng trong ô `topics`:
 
 ```json
 { "id": "science", "vi": "Khoa học", "color": "#1f7fb0", "icon": "bulb" }
@@ -44,15 +44,15 @@ Mọi chủ đề, độ tuổi và phim đều nằm trong một tệp: `conten
 
 Chủ đề chỉ hiện trên app khi có ít nhất một phim, kể cả phim sắp có. Mỗi chủ đề là một dãy đảo riêng, nên để tối đa khoảng 12 phim.
 
-## Thêm độ tuổi
+## Thêm mức học
 
 Thêm một dòng trong ô `levels`, đặt đúng thứ tự từ dễ đến khó:
 
 ```json
-{ "id": "c", "vi": "Trên 15 tuổi", "short": "Trên 15", "say": "Khó", "note": "Lời thoại như người lớn nói" }
+{ "id": "c", "vi": "Advanced", "short": "Advanced", "say": "Khó", "note": "Lời thoại như người lớn nói" }
 ```
 
-Tên độ tuổi tự hiện ở phần chọn tuổi, cài đặt, màn của cô. Phim nào chưa có lời cho độ tuổi mới thì em học bản gần nhất. Muốn có bản riêng thì phải viết thêm lời thoại và bài học, rồi thu tiếng cho độ tuổi đó. Một phim cũng có thể chỉ làm cho một độ tuổi: ghi `"levels": ["a"]` ở dòng của phim.
+Tên mức học tự hiện ở phần chọn mức học, cài đặt, màn của cô. Phim nào chưa có lời cho mức học mới thì em học bản gần nhất. Muốn có bản riêng thì phải viết thêm lời thoại và bài học, rồi thu tiếng cho mức học đó. Một phim cũng có thể chỉ làm cho một mức học: ghi `"levels": ["a"]` ở dòng của phim.
 
 ## Chi phí
 
@@ -72,7 +72,7 @@ Tên độ tuổi tự hiện ở phần chọn tuổi, cài đặt, màn của 
 
 ## Máy soát kiểm những gì
 
-Câu nào cũng có đủ các độ tuổi và tiếng Việt. Từ nào cũng có nghĩa. Nhân vật, nơi chốn, cử động, nhạc đều có thật trong kho. Câu hỏi có đáp án đúng nằm trong các lựa chọn. Tiếng và ảnh đã đủ. Còn một chỗ **SAI** thì chưa mở phim. Mục **NÊN XEM** là lời nhắc, phim vẫn chạy được.
+Câu nào cũng có đủ các mức học và tiếng Việt. Từ nào cũng có nghĩa. Nhân vật, nơi chốn, cử động, nhạc đều có thật trong kho. Câu hỏi có đáp án đúng nằm trong các lựa chọn. Tiếng và ảnh đã đủ. Còn một chỗ **SAI** thì chưa mở phim. Mục **NÊN XEM** là lời nhắc, phim vẫn chạy được.
 
 Máy không biết câu chuyện có đúng sử hay không, câu văn có hay không, giọng đọc có tự nhiên không. Ba điều đó cần người nghe và đọc lại.
 

@@ -1,7 +1,7 @@
 {
   "levels": [
-    { "id": "a", "vi": "6 đến 10 tuổi", "short": "6 đến 10", "say": "Dễ", "note": "Câu ngắn, từ quen thuộc", "img": "img/lv-a.webp" },
-    { "id": "b", "vi": "11 đến 15 tuổi", "short": "11 đến 15", "say": "Dài hơn", "note": "Câu dài hơn, kể chuyện đã xảy ra", "img": "img/lv-b.webp", "teen": true }
+    { "id": "a", "vi": "Beginner", "short": "Beginner", "say": "Dễ", "note": "Câu ngắn, từ quen thuộc", "img": "img/lv-a.webp" },
+    { "id": "b", "vi": "Intermediate", "short": "Intermediate", "say": "Dài hơn", "note": "Câu dài hơn, kể chuyện đã qua", "img": "img/lv-b.webp", "teen": true }
   ],
   "topics": [
     { "id": "legend", "vi": "Truyền thuyết", "color": "#d9432f", "icon": "drum" },
@@ -9,7 +9,7 @@
   ],
   "art": { "quy": "img/ep01/03.webp", "hush": "img/ep01/04.webp" },
   "episodes": [
-    { "id": "ep01", "topic": "legend", "en": "The Boy Who Grew", "vi": "Thánh Gióng", "place": "Làng Phù Đổng, thời Hùng Vương", "tease": "Cậu bé ba tuổi chưa biết nói bỗng cất tiếng xin một con ngựa sắt.", "ready": true, "levels": ["a", "b"], "cover": "img/ep01/21.webp", "stills": "img/ep01", "isle": "village", "focus": { "2": 30, "14": 46, "16": 34, "21": 10, "23": 10, "24": 10, "26": 46, "28": 6 } },
+    { "id": "ep01", "topic": "legend", "en": "The Boy Who Grew", "vi": "Thánh Gióng", "place": "Làng Phù Đổng, thời Hùng Vương", "tease": "Cậu bé ba tuổi chưa biết nói bỗng cất tiếng xin một con ngựa sắt.", "ready": true, "levels": ["a", "b"], "phim": { "a": { "id": "ep01a" } }, "cover": "img/ep01/21.webp", "stills": "img/ep01", "isle": "village", "focus": { "2": 30, "14": 46, "16": 34, "21": 10, "23": 10, "24": 10, "26": 46, "28": 6 } },
     { "id": "ep02", "topic": "legend", "en": "Mountain and Water", "vi": "Sơn Tinh, Thủy Tinh", "place": "Núi Tản Viên, thời Hùng Vương", "tease": "Hai vị thần cùng muốn cưới công chúa. Một vị nâng núi, một vị dâng nước.", "ready": true, "levels": ["a", "b"], "cover": "img/ep02/bia.webp", "stills": "img/ep02", "isle": "mount", "focus": { "1": 20, "6": 45, "7": 42, "12": 40, "13": 10, "14": 55, "16": 60, "17": 50, "19": 45, "20": 55, "25": 40, "26": 15, "27": 25, "28": 62, "32": 42, "33": 62 } },
     { "id": "ep03", "topic": "legend", "en": "Two Small Cakes", "vi": "Bánh chưng, bánh giầy", "place": "Kinh đô Văn Lang", "tease": "Chàng hoàng tử nghèo nhất làm ra món quà quý nhất từ hạt gạo.", "ready": true, "tieng": false, "levels": ["a", "b"], "cover": "img/ep03/31.webp", "stills": "img/ep03", "isle": "rice" },
     { "id": "ep04", "topic": "legend", "en": "The Island Fruit", "vi": "Sự tích dưa hấu", "place": "Đảo hoang ngoài khơi Nga Sơn", "tease": "Bị đưa ra đảo hoang, gia đình An Tiêm tìm thấy những hạt đen lạ.", "ready": true, "tieng": false, "levels": ["a", "b"], "cover": "img/ep04/21.webp", "stills": "img/ep04", "isle": "beach" },

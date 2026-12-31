@@ -100,7 +100,7 @@ Tách mp4 thành ảnh mỗi giây một tấm để soát chỗ giật, chỗ �
 
 ## Giọng và tiếng (phiên chính làm)
 
-**Người dùng chốt ngày 31/12/2026: lời phim dùng ElevenLabs.** Đang xin ElevenLabs đồng ý bằng văn bản, chưa có trả lời. Hai quy định của họ khác nhau: không lấy giọng người dưới 18 tuổi để tạo giọng, và sản phẩm hướng tới người dưới 18 tuổi phải được họ xét và đồng ý bằng văn bản, kể cả khi chỉ dùng giọng người lớn. Được đồng ý thì phải xin phụ huynh theo luật và lưu lại. Trong lúc chờ, tiếng đưa vào kho chỉ là giọng mã nguồn mở (`tools/voice/thu.py`); có phép thì thay ba tệp `a.mp3`, `a-v.mp3`, `a.json`.
+**Người dùng chốt ngày 31/12/2026: lời phim dùng ElevenLabs.** Thư xin ElevenLabs đồng ý bằng văn bản đã soạn, người dùng tự gửi; chưa có trả lời. Hai quy định của họ khác nhau: không lấy giọng người dưới 18 tuổi để tạo giọng, và sản phẩm hướng tới người dưới 18 tuổi phải được họ xét và đồng ý bằng văn bản, kể cả khi chỉ dùng giọng người lớn. Được đồng ý thì phải xin phụ huynh theo luật và lưu lại. Trong lúc chờ, tiếng đưa vào kho chỉ là giọng mã nguồn mở (`tools/voice/thu.py`); có phép thì thay ba tệp `a.mp3`, `a-v.mp3`, `a.json`.
 
 Giọng thử thu bằng ElevenLabs trong tài khoản của người dùng, mỗi vai một giọng cố định cho cả 5 tập, ghi ở `tools/voice/ngoai/`. **Tệp tiếng ElevenLabs không được đưa vào kho và không phát cho học sinh** khi ElevenLabs chưa đồng ý bằng văn bản: điều khoản của họ cấm dùng trong sản phẩm hướng tới người dưới 18 tuổi. Nhạc và tiếng động đều miễn phí hoặc tự tạo, khai ở `tools/voice/canh.py`.
 
