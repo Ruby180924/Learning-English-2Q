@@ -19,9 +19,9 @@ export function tapMo(m, eps, lvs, id) {
 }
 // hồ sơ có từ trước khi có khoá: tập nào đã có tiến độ thì coi là đã mở
 export function doiCu(done = {}, lvs = []) { const da = {}; for (const k in done) { const l = lvs.find(l => k.endsWith(l)); if (l && k.length > l.length && Object.values(done[k] || {}).some(Boolean)) da[k.slice(0, -l.length)] = 1; } return da; }
-// một phần trong tập: đã làm rồi hoặc cô giao thì luôn mở; xem phim trước, đủ 8 phần mới tới Thử thách
+// một phần trong tập: đã làm rồi hoặc cô giao thì luôn mở (giao Thử thách thì phim của tập đó cũng xem lại được); xem phim trước, đủ 8 phần mới tới Thử thách
 export function phanMo(m, eps, lvs, id, lv, k, giao = []) {
-  const P = phieu(m, id, lv); if (P[k] || giao.includes(k)) return true; if (!tapMo(m, eps, lvs, id)) return false;
+  const P = phieu(m, id, lv); if (P[k] || giao.includes(k) || k === 'watch' && giao.includes('quiz')) return true; if (!tapMo(m, eps, lvs, id)) return false;
   return k === 'watch' || (k === 'quiz' ? !conLai(P).length : !!P.watch);
 }
 export const tapHoc = (m, eps, lvs) => { const O = eps.filter(id => tapMo(m, eps, lvs, id)); return O.find(id => !tapDat(m, id, lvs)) || O.at(-1); }; // tập em nên học lúc này
@@ -75,6 +75,6 @@ export function chamDe(de, sai, { du = true, mo = true } = {}) {
   const X = {}; for (const x of sai) { const id = x.phan + (x.cu || ''); (X[id] ||= { phan: x.phan, cu: x.cu || '', n: 0 }).n++; }
   return { tong, dung, kq, can: can(tong), canVuot: can(tong, VUOT), sao: k >= .875 ? 3 : k >= DAT ? 2 : 1, xem: Object.values(X).sort((a, b) => b.n - a.n || !!a.cu - !!b.cu) }; // xem: phần nên xem lại, sai nhiều đứng trước
 }
-// nhớ sau mỗi lần làm: câu đúng ngay thì thôi, câu sai thì giữ để hỏi lại
-export const ghiNho = (nho = {}, hoi, sai) => ({ ...nho, n: (nho.n || 0) + 1, hoi: [...hoi, ...(nho.hoi || []).filter(x => !hoi.includes(x))].slice(0, 40), sai: [...sai, ...(nho.sai || []).filter(x => !hoi.includes(x))].slice(0, 24) });
-export const ghiOn = (nho = {}, hoi, sai) => ({ ...nho, on: hoi, sai: [...sai, ...(nho.sai || []).filter(x => !hoi.includes(x))].slice(0, 24) }); // tập trước: chỉ nhớ câu đã ôn, không tính là một lần làm
+// nhớ ngay sau mỗi câu, để em thoát giữa chừng thì lần sau vẫn là đề khác: câu đúng ngay thì thôi, câu sai thì giữ để hỏi lại. them: 1 khi bắt đầu một lần làm mới
+export const ghiNho = (nho = {}, hoi, sai, them = 1) => ({ ...nho, n: (nho.n || 0) + them, hoi: [...hoi, ...(nho.hoi || []).filter(x => !hoi.includes(x))].slice(0, 40), sai: [...sai, ...(nho.sai || []).filter(x => !hoi.includes(x))].slice(0, 24) });
+export const ghiOn = (nho = {}, hoi, sai) => ({ ...nho, on: [...hoi, ...(nho.on || []).filter(x => !hoi.includes(x))].slice(0, ON), sai: [...sai, ...(nho.sai || []).filter(x => !hoi.includes(x))].slice(0, 24) }); // tập trước: chỉ nhớ câu đã ôn, không tính là một lần làm
