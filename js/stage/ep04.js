@@ -324,7 +324,7 @@ ACTIONS.nhatay = (a, t, o) => { const k = 1 - ez(a * .42); return { ...thoi(t), 
 ACTIONS.nday = (a, t, o) => { const k = ez(a * 2.0), h = 1 - ez((a - 1.4) * 1.4); return { ...thoi(t), ...ngoi(o), spine: [.30 * k * h + .04, .10 * k, 0], head: [-.05, 0, 0], ...tay([-1.05 * k * h - .35, -.10, .05], [-.55 + .45 * k * h, 0, 0], [-.6, -.1, 0], [-.4, 0, 0]) }; };  // vươn tay đẩy chiếc bát ra xa
 ACTIONS.nkeo = (a, t, o) => { const k = 1 - ez((a - .5) * .55); return { ...thoi(t), ...ngoi(o), spine: [.30 * k + .06, .06, 0], head: [.12 + .10 * (1 - k), 0, 0], ...tay([-.95 * k - .45, -.10, .05], [-.10 - .55 * (1 - k), 0, 0], [-.5, -.1, 0], [-.5, 0, 0]) }; };                  // vươn ra rồi kéo bát về
 ACTIONS.chaptay = (a, t) => ({ ...thoi(t), spine: [.10, 0, 0], head: [.10, 0, 0], ...tay([-.95, -.52, -.05], [-.85, 0, -.40], [-.95, -.52, -.05], [-.85, 0, -.40]) });   // chắp hai tay trước ngực
-ACTIONS.ngoian = (a, t, o) => ({ ...ACTIONS.eat(a, t), ...ngoi(o) });   // ngồi ăn dưa
+ACTIONS.ngoicandua = (a, t, o) => ({ ...ACTIONS.eat(a, t), ...ngoi(o) });   // ngồi ăn dưa
 ACTIONS.omdua = (a, t) => ({ ...thoi(t), spine: [-.05, 0, S0(t * 1.3) * .02], head: [.10, S0(t * .8) * .05, .04], ...tay([-1.10, .10, .22], [-.75, 0, -.25], [-1.10, .10, .22], [-.75, 0, -.25]) });
 ACTIONS.nomdua = (a, t, o) => ({ ...ACTIONS.omdua(a, t), ...ngoi(o) });
 ACTIONS.bongbe = (a, t) => ({ ...thoi(t), spine: [-.10, 0, S0(t * 1.4) * .02], head: [-.04, S0(t * .9) * .06, .05], ...tay([-1.25, .05, .24], [-.55, 0, -.30], [-1.25, .05, .24], [-.55, 0, -.30]) });     // bế Quy trước bụng
