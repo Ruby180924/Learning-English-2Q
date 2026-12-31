@@ -1,4 +1,4 @@
-# Trang hướng dẫn cho học sinh
+# Trang hướng dẫn cho học viên
 
 Địa chỉ: https://ruby180924.github.io/Learning-English-2Q/huong-dan/
 
