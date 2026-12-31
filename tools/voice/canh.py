@@ -14,7 +14,8 @@ import os
 import numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); tep = lambda f: f'{H}/tieng/{f}.mp3'
 NEN, TIENG = 7, 2  # chỉnh chung cho mọi cảnh (dB): tiếng nền, tiếng hành động
-CHO = dict(quan=-.12, queenie=.14, mother=-.10, envoy=.16, smith=-.12, farmer=.14, foe=.18, sontinh=-.16, thuytinh=.18, minuong=-.08)  # chỗ đứng trái, phải
+CHO = dict(quan=-.12, queenie=.14, mother=-.10, envoy=.16, smith=-.12, farmer=.14, foe=.18, sontinh=-.16, thuytinh=.18, minuong=-.08,
+           lang=-.10, prince1=.16, prince2=-.16, antiem=-.10, leloi=.12, kimquy=.08, fisher=-.14)  # chỗ đứng trái, phải
 CANH = dict(
     museum=dict(vang='bao_tang', nen=[('sanh', (0, 30), -50)], diem=[]),
     village=dict(nen=[('suoi', (4, 40), -40), ('chim', (20, 60), -43)], diem=[('ga-gay', (0, 1.9), -38, [.6]), ('ga-mai', (0, 3.2), -42, [.34, .74]), ('vit', (2, 6), -44, [.55])]),
@@ -26,7 +27,24 @@ CANH = dict(
     palace=dict(vang='san', nen=[('chuong-gio', (0, 23), -46), ('chim', (30, 90), -46), ('dam-dong', (12, 60), -50)], diem=[]),
     gate=dict(vang='san', nen=[('chim-sang', (20, 80), -43), ('suoi', (50, 100), -45)], diem=[('ech', (0, 6), -46, [.06])]),
     flood=dict(vang='troi', noi=10, nen=[('gio-bao', (0, 44), -38), ('song-bien', (0, 59), -39)], diem=[]),
-    dike=dict(nen=[('suoi', (10, 60), -42), ('chim', (20, 60), -42)], diem=[('ech', (0, 6), -46, [.2]), ('vit', (2, 6), -45, [.6])]))
+    dike=dict(nen=[('suoi', (10, 60), -42), ('chim', (20, 60), -42)], diem=[('ech', (0, 6), -46, [.2]), ('vit', (2, 6), -45, [.6])]),
+    # tập 3
+    bosong=dict(nen=[('suoi', (10, 60), -41), ('chim', (20, 60), -43)], diem=[('vit', (2, 6), -45, [.45])]),
+    # tập 4: bờ sông hôm nay, sân vua, đảo hoang lúc hoàng hôn, ban ngày, ruộng dưa, bến thuyền
+    bank=dict(nen=[('suoi', (4, 60), -41), ('chim', (20, 60), -43)], diem=[]),
+    court=dict(vang='san', nen=[('dam-dong', (5, 60), -46), ('chim', (70, 110), -46)], diem=[('ga-mai', (0, 3.2), -45, [.5])]),
+    dusk=dict(vang='troi', nen=[('song-bien', (0, 59), -41), ('gio', (3, 40), -45)], diem=[]),
+    island=dict(vang='troi', nen=[('song-bien', (0, 59), -42), ('gio', (30, 70), -47)], diem=[]),
+    melons=dict(vang='troi', nen=[('song-bien', (0, 59), -43), ('gio', (30, 70), -47)], diem=[]),
+    shore=dict(vang='troi', nen=[('song-bien', (0, 59), -41), ('dam-dong', (12, 60), -49)], diem=[]),
+    lakeside=dict(nen=[('suoi', (50, 100), -44), ('chim-sang', (20, 80), -43)], diem=[]),
+    # tập 5: hồ hôm nay, sông đêm, nhà tranh có lửa, gốc đa đêm, thuyền rồng, Hồ Gươm
+    lake=dict(nen=[('suoi', (50, 100), -43), ('chim-sang', (20, 80), -43)], diem=[('ech', (0, 6), -47, [.5])]),
+    river=dict(nen=[('suoi', (10, 60), -41)], diem=[('ech', (0, 6), -44, [.1, .6])]),
+    hut=dict(nen=[('lua', (2, 34), -42)], diem=[('ech', (0, 6), -50, [.3])]),
+    banyan=dict(vang='troi', nen=[('gio', (3, 40), -45)], diem=[('ech', (0, 6), -47, [.2, .7])]),
+    kingboat=dict(vang='troi', nen=[('suoi', (10, 60), -41), ('chuong-gio', (0, 23), -49), ('dam-dong', (12, 60), -51)], diem=[]),
+    swordlake=dict(nen=[('suoi', (50, 100), -44), ('chim', (20, 60), -43), ('dam-dong', (12, 60), -52)], diem=[]))
 MUA = [('mua-to', (0, 45), -37), ('mua-giot', (0, 31), -42)]
 NUOC = [('nuoc-lu', (0, 39), -41)]
 HIEU_UNG = dict(
@@ -88,7 +106,7 @@ RIENG = dict(
               (22, dict(s=0), '', -8, 1.0), (22, dict(chu=(4, 5)), None, 0, .5), (23, dict(tu=0), 'storm', 0, .15),
               (24, dict(s=0), '', -4, .8), (24, dict(het=-.4), '', 1, .8), (25, dict(s=0), '', -5, .4), (26, dict(s=0), '', -3, .6), (26, dict(het=.1), '', 4, .3), (27, dict(s=0), '', -1, .4), (27, dict(het=-.3), '', 3, .3), (28, dict(s=0), '', 2, .4),
               (29, dict(s=0), '', -8, .6), (29, dict(het=0), '', 2, .5), (30, dict(s=.9), None, 0, .12),
-              (33, dict(chu=(4, 7)), 'river', -9, 1.6), (34, dict(s=0), '', -3, 1.5), (34, dict(chu=(6, 7)), '', -9, .3), (34, dict(het=.4), '', 1, 1.0), (36, dict(s=0), '', -3, .5), (37, dict(s=0), 'wonder', -5, .8), (37, dict(chu=(8, 7), tu=-.6), '', 2, .6)],
+              (33, dict(chu=(4, 7)), 'river', -9, 1.6), (34, dict(s=0), '', -3, 1.5), (34, dict(chu=(6, 7)), '', -9, .3), (34, dict(het=.4), '', 1, 1.0), (36, dict(s=0), '', -3, .5), (38, dict(s=0), 'wonder', -5, .8), (38, dict(chu=(8, 7), tu=-.6), '', 2, .6)],
         nen=[(6, dict(s=0), 0, .3), (15, dict(s=0), -10, .1), (15, dict(het=.1), 0, .4), (19, dict(s=0), -40, .15), (20, dict(s=.5), 0, .4), (21, dict(chu=(7, 11), tu=.15), -10, .3), (21, dict(chu=(8, 12)), 0, .3),
              (24, dict(s=0), -2, .3), (24, dict(chu=(4, 5)), 1, 2.4), (26, dict(het=.2), 2, .4), (27, dict(chu=(3, 3)), 3, 1.0), (28, dict(s=0), 0, .6), (29, dict(s=0), -4, .5), (29, dict(het=0), 3, .4), (30, dict(s=.95), -15, .1), (31, dict(s=.75), -22, .1), (31, dict(tu=0), 0, .05), (31, dict(het=-.1), -60, .3),
              (32, dict(s=.2), -14, 1.2), (33, dict(s=0), -12, 1.0), (34, dict(s=0), 0, .8)],

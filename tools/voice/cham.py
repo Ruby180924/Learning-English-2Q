@@ -8,7 +8,7 @@ from scipy.signal import resample_poly
 import do as D
 NHIP = dict(a=(80, 118, 152), b=(100, 145, 178))  # từ mỗi phút kể cả chỗ nghỉ: chậm nhất, vừa đẹp, nhanh nhất
 THUA = set('oh ooh ah aha wow whoa hey ha haha phew um uh huh hmm mm ahem yum shh shhh psst boo yay ow ouch brr ugh aw well ok okay clang boom splash'.split())  # tiếng cảm thán: máy nghe hay bỏ sót, thiếu cũng không sao
-TEN = set('zawng zong giong kwee quy kwahn quan queenie hush foo dong dawng dohng phu hoong hung sawk soc sun son ting tinh twee thuy mee mi noong nuong tahn tan vyen vien vee en'.split())
+TEN = set('zawng zong giong kwee quy kwahn quan queenie hush foo dong dawng dohng phu hoong hung sawk soc sun son ting tinh twee thuy mee mi noong nuong tahn tan vyen vien vee en lang lieu lahng lyew liu lou lew tiem tyem teem ahn mai than tahn loi loy le thuan thien twahn hoan kiem hwahn kyem lam lahm'.split())
 r16 = lambda x, sr: resample_poly(x, 16000 // gcd(sr, 16000), sr // gcd(sr, 16000)).astype(np.float32)
 SO = dict(zip('zero one two three four five six seven eight nine ten'.split(), '0 1 2 3 4 5 6 7 8 9 10'.split())); chu = lambda s: [SO.get(w, w) for w in re.sub(r"[^a-z0-9' ]", ' ', re.sub(r'\b100\b', 'a hundred', re.sub(r'\bokay\b', 'ok', s.lower())).replace('’', "'").replace('-', ' ')).replace("'", '').split()]
 _s = _w = None
