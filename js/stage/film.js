@@ -47,6 +47,7 @@ export class Film {
       for (const q of k.off) if ((t >= q.t) !== (a._off === q.v)) { a._off = t >= q.t ? q.v : null; for (const p of q.v) if (a.partMesh?.[p]) a.partMesh[p].visible = !a._off; }
       a.update(live ? dt : .0001);
     }
+    S.set.cue?.(t, s.X, this); // đồ vật riêng của bối cảnh, lời dặn { vat }
     // máy quay
     const [c0, c1] = b.cam || [[0, 1.1, 5, 0, .65, 0, 32], [0, 1.1, 4.7, 0, .65, 0, 32]], u = ez((t - b.t) / (b.e - b.t)) * .75 + .25 * Math.min(1, (t - b.t) / (b.e - b.t)); const cm = c0.map((v, i) => lp(v, (c1 || c0)[i], u));
     // màn dọc: lia về phía người đang nói (và vật sắp phải chạm) để không bị cắt mất
