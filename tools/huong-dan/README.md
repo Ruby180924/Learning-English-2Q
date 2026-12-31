@@ -1,5 +1,7 @@
 # Trang hướng dẫn cho học sinh
 
+Địa chỉ: https://ruby180924.github.io/Learning-English-2Q/huong-dan/
+
 `huong-dan/index.html`: 24 đoạn quay từ app thật, có giọng đọc, nhạc nền, tiếng động. Xem lần lượt hoặc chọn từng đoạn. Cùng nội dung có một tệp HTML tự chứa để gửi Zalo.
 
 | Tệp | Việc |
