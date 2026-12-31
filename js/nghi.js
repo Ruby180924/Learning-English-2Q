@@ -11,8 +11,8 @@ export function tick(min = 1) { const M = store.get('minutes', {}), k = iso(); M
 export function rest(now = new Date()) {
   if (me.role === 'teacher') return null;
   const L = limits(), used = store.get('minutes', {})[iso(now)] || 0, t = now.getHours() * 60 + now.getMinutes(), a = mins(L.quiet.from), b = mins(L.quiet.to);
-  if (L.quiet.on && (a < b ? t >= a && t < b : t >= a || t < b)) return { why: 'quiet', title: 'Quy đi ngủ rồi', text: `Em nghỉ nhé. Từ ${L.quiet.to} em học tiếp nhé.` };
-  if (L.max && used >= L.max) return { why: 'max', title: 'Hôm nay đủ rồi', text: `Em đã học ${Math.round(used)} phút. Mai em học tiếp nhé.` }; return null;
+  if (L.quiet.on && (a < b ? t >= a && t < b : t >= a || t < b)) return { why: 'quiet', title: 'Quy đi ngủ rồi', text: `Tạm nghỉ. Từ ${L.quiet.to} bạn học tiếp.` };
+  if (L.max && used >= L.max) return { why: 'max', title: 'Hôm nay đủ rồi', text: `Đã học ${Math.round(used)} phút. Mai bạn học tiếp.` }; return null;
 }
 export async function nap(setView, T3, stop) {
   const q = stop.why === 'quiet', bg = q ? '#2c2453' : '#ffc02e', e = await setView(`<div class="nap ${q ? 'night' : ''}" style="--b:${bg}"><div class="p3d"></div>${q ? '<div class="zz" aria-hidden="true"><b>z</b><b>z</b><b>z</b></div>' : ''}<div class="ntx"><h1>${stop.title}</h1><p>${stop.text}</p><a class="btn big paper" href="#home">Hành trình</a></div></div>`, 'nap-scr');
@@ -31,9 +31,9 @@ export function gioHoc(onclose) {
     <div class="c-xong"><button class="btn jade wide" data-x>Xong</button></div>`, { onclose }), e = s.el; e.classList.add('cai-dat');
   const ve = () => {
     const q = L.quiet; $$('[data-v]', e).forEach(b => { const on = +b.dataset.v === L.max; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-    $('[data-du]', e).textContent = L.max ? `Học đủ ${L.max} phút, em phải chờ đến hôm sau mới mở được bài học.` : ''; $('[data-du]', e).hidden = !L.max;
+    $('[data-du]', e).textContent = L.max ? `Học đủ ${L.max} phút, bạn cần đợi đến hôm sau mới mở được bài học.` : ''; $('[data-du]', e).hidden = !L.max;
     $('[data-sw]', e).setAttribute('aria-checked', q.on); $('.g-gio', e).hidden = !q.on; $('[data-tv=from]', e).textContent = q.from; $('[data-tv=to]', e).textContent = q.to;
-    $('[data-qt]', e).textContent = q.on ? `Trong ${dai((mins(q.to) - mins(q.from) + 1440) % 1440)} nghỉ này, em không mở được bài học.` : 'Bật giờ nghỉ để em không mở được bài học vào giờ ngủ.';
+    $('[data-qt]', e).textContent = q.on ? `Trong ${dai((mins(q.to) - mins(q.from) + 1440) % 1440)} nghỉ này, bạn chưa mở được bài học.` : 'Bật giờ nghỉ để khóa bài học vào giờ ngủ.';
   }, luu = () => { store.set('limits', L); ve(); };
   $$('[data-v]', e).forEach(b => b.onclick = () => { sfx('tap'); L.max = +b.dataset.v; luu(); });
   $('[data-sw]', e).onclick = () => { L.quiet.on = !L.quiet.on; sfx('tap'); luu(); };

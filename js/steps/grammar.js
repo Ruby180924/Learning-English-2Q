@@ -53,14 +53,14 @@ const whole = g => { if (!g) return; const r = -.35, L = .34; g.children.forEach
 const serve = async g => { const A = g?.userData.actor; if (!A?.hold) return; const b = prop(await props(), 'bowl', { s: 1.35 }); b.rotation.x = Math.PI / 2; b.position.set(-.07, -.02, .05); A.hold('handR', b); };
 
 // ---- Lò rèn câu
-const WHO = { I: ['hero', 'Em'], Giong: ['giong', 'Gióng'], Quy: ['quy', 'Quy'], 'The horse': ['horse', 'Con ngựa'] };
+const WHO = { I: ['hero', 'Tôi'], Giong: ['giong', 'Gióng'], Quy: ['quy', 'Quy'], 'The horse': ['horse', 'Con ngựa'] };
 const VERB = { walk: ['walked', 'đi'], run: ['ran', 'chạy'], jump: ['jumped', 'nhảy lên'], fly: ['flew', 'bay'], sleep: ['slept', 'ngủ'], eat: ['ate', 'ăn'], dance: ['danced', 'nhảy múa'] };
 const JOBS = { can: [['The horse', 1, 'fly'], ['Quy', 0, 'run'], ['I', 1, 'dance']], past: [['The horse', 1, 'fly'], ['Quy', 0, 'sleep'], ['Giong', 1, 'eat']] };
 async function forge(ctx, V, P, { past, d3, say }) {
   const jobs = JOBS[past ? 'past' : 'can'], mean = (w, y, v) => past ? `${WHO[w][1]} đã ${y ? '' : 'không '}${VERB[v][1]}.` : `${WHO[w][1]} ${y ? '' : 'không '}biết ${VERB[v][1]}.`, line = (w, y, v) => past ? `${w} ${y ? VERB[v][0] : `didn't ${v}`}.` : `${w} ${y ? 'can' : "can't"} ${v}.`;
   P.innerHTML = `<div class="fg"><div class="fg-job"></div><div class="fg-bed" lang="en"><button class="sock who" data-s="who"><em>Ai?</em></button><button class="sock can" data-s="aux"><em>${past ? "didn't?" : 'can?'}</em></button><button class="sock verb" data-s="verb"><em>Làm gì?</em></button></div><div class="fg-row">${Object.keys(WHO).map(w => `<button class="bl who" data-who="${w}" lang="en"><b>${w}</b></button>`).join('')}</div><div class="fg-row">${(past ? ["didn't"] : ['can', "can't"]).map(w => `<button class="bl ${w === 'can' ? 'can' : 'cant'}" data-aux="${w}" lang="en"><b>${w}</b></button>`).join('')}${past ? '<span class="fg-tip">Chạm vào động từ trong lò để đổi dạng</span>' : ''}</div><div class="fg-row vs">${Object.keys(VERB).map(v => `<button class="bl verb" data-verb="${v}"><b lang="en">${v}</b><small>${VERB[v][1]}</small></button>`).join('')}</div></div>`;
   const J = $('.fg-job', P), bed = $('.fg-bed', P), st = { who: null, aux: null, verb: null, form: 0 }, says = h('<div class="fg-say" lang="en" hidden></div>'); V.append(says); let n = 0, busy = false, free = false, over = false, fails = 0, go, pf = null, G = null, out; const done = new Promise(r => out = r);
-  const task = () => { J.innerHTML = free ? `<p class="fg-n">${ic('check')}</p><h2>Rèn câu nào em thích</h2>` : `<p class="fg-n">${n + 1}/${jobs.length}</p><h2><small>Rèn câu này bằng tiếng Anh</small>${esc(mean(...jobs[n]))}</h2>`; J.classList.remove('pop'); void J.offsetWidth; J.classList.add('pop'); };
+  const task = () => { J.innerHTML = free ? `<p class="fg-n">${ic('check')}</p><h2>Rèn câu bạn thích</h2>` : `<p class="fg-n">${n + 1}/${jobs.length}</p><h2><small>Rèn câu này bằng tiếng Anh</small>${esc(mean(...jobs[n]))}</h2>`; J.classList.remove('pop'); void J.offsetWidth; J.classList.add('pop'); };
   const ready = () => st.who && st.verb && (past || st.aux), foot = () => { go = ctx.cta(`${ic('blocks')}Rèn câu`, hit, { c: 'red', off: !ready(), left: free || fails > 1 ? '<button class="btn paper" data-out>Làm bài tập</button>' : '' }); const o = $('[data-out]', ctx.foot); if (o) o.onclick = () => { sfx('tap'); over = true; out(); }; };
   const paint = k => { const s = $(`[data-s="${k}"]`, bed), v = st[k]; s.classList.toggle('full', !!v); s.classList.toggle('red', k === 'aux' && /'t/.test(v || '')); s.classList.toggle('hot', false); if (v) { const t = k === 'verb' && st.form ? VERB[v][0] : v; s.innerHTML = `<b>${[...t].map(c => `<span>${c === ' ' ? '&nbsp;' : esc(c)}</span>`).join('')}</b>`; } else s.innerHTML = `<em>${{ who: 'Ai?', aux: past ? "didn't?" : 'can?', verb: 'Làm gì?' }[k]}</em>`; if (k === 'aux') s.classList.toggle('opt0', past && !v); go.disabled = !ready(); };
   const summon = async w => { if (!d3) return; pf = null; G = await T3.show(WHO[w][0], { spin: false, cam: camOf(V, { h: 1.95, w: 1.75, y: .8, up: .25, x: .42 }) }); if (G) G.position.set(.5, 0, -.2), stagecraft(G, w === 'The horse', () => pf); };
@@ -77,7 +77,7 @@ async function forge(ctx, V, P, { past, d3, say }) {
     else { // sai hai lần thì các khối cần dùng sáng lên, và em có thể đi tiếp
       open();
       if (++fails > 1) { const a = past ? "didn't" : j[1] ? 'can' : "can't", B = $$('.fg-row .bl', P); B.forEach(x => x.classList.toggle('tip', x.dataset.who === j[0] || x.dataset.verb === j[2] || x.dataset.aux === a && !(past && j[1]))); foot(); }
-      hint(ctx, `Câu em vừa rèn nghĩa là: ${esc(mean(st.who, yes, v))} ${fails > 1 ? 'Chọn các khối đang sáng nhé.' : 'Thử lại nhé.'}`);
+      hint(ctx, `Câu vừa rèn nghĩa là: ${esc(mean(st.who, yes, v))} ${fails > 1 ? 'Chọn các khối đang sáng nhé.' : 'Thử lại nhé.'}`);
     }
   }
   task(); foot(); ['who', 'aux', 'verb'].forEach(paint); await summon(jobs[0][0]); await done; says.remove();

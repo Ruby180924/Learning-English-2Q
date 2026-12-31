@@ -4,21 +4,20 @@
   "scope": "/Learning-English-2Q/",
   "name": "2Q English",
   "short_name": "2Q English",
-  "description": "Học tiếng Anh qua phim hoạt hình 3D về truyền thuyết và lịch sử Việt Nam với hai mức học Beginner và Intermediate.",
+  "description": "Học tiếng Anh từ 18 tuổi trở lên qua phim hoạt hình 3D về truyền thuyết và lịch sử Việt Nam, mức Beginner và Intermediate.",
   "lang": "vi",
   "dir": "ltr",
   "display": "standalone",
   "orientation": "any",
   "theme_color": "#12998a",
   "background_color": "#12998a",
-  "categories": ["education", "kids"],
+  "categories": ["education"],
   "icons": [
     { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "Hành trình", "url": "/Learning-English-2Q/#home", "icons": [{ "src": "img/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Phụ huynh", "url": "/Learning-English-2Q/#parent", "icons": [{ "src": "img/icon-192.png", "sizes": "192x192" }] }
+    { "name": "Hành trình", "url": "/Learning-English-2Q/#home", "icons": [{ "src": "img/icon-192.png", "sizes": "192x192" }] }
   ]
 }

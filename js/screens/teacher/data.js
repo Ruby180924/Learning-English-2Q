@@ -50,19 +50,19 @@ export function advice(D) {
   const P = D.pupils.filter(p => p.avg != null), out = [], N = P.length; if (!N) return out;
   const col = SK.map(s => ({ k: s[0], n: s[1], long: s[3], low: P.filter(p => p.skills[s[0]] != null && p.skills[s[0]] < 65).sort((a, b) => a.skills[s[0]] - b.skills[s[0]]), avg: mean(P.map(p => p.skills[s[0]])) })).sort((a, b) => b.low.length - a.low.length || a.avg - b.avg), w = col[0];
   if (w.low.length >= 3) out.push({ id: 'skill-' + w.k, who: w.low, t: `${w.low.length} bạn cần luyện ${w.n}`, d: `Trung bình lớp ${w.avg}, thấp nhất ${w.low[0].nick} ${w.low[0].skills[w.k]}.`, act: `Giao bài ${w.n}`, icon: SK.find(s => s[0] === w.k)[2], give: { steps: w.k === 'speak' ? ['sound', 'speak'] : [stepFor(w.k)], to: w.low.map(p => p.id), msg: `Luyện thêm ${w.long}, khoảng ${w.k === 'speak' ? 7 : 4} phút.` } });
-  const off = P.filter(p => p.off >= 4).sort((a, b) => b.off - a.off)[0]; if (off) out.push({ id: 'off-' + off.id, who: [off], t: `${off.nick} chưa học ${off.off} ngày`, d: `Lần gần nhất, em học ${off.days.filter(Boolean).at(-1)} phút.`, act: 'Soạn lời nhắn', icon: 'send', note: off.id, kind: 'off' });
-  const low = P.filter(p => p !== off).sort((a, b) => a.avg - b.avg)[0], ks = SK.filter(s => low.skills[s[0]] != null).sort((a, b) => low.skills[a[0]] - low.skills[b[0]]).slice(0, 2); if (low.avg < 60) out.push({ id: 'low-' + low.id, who: [low], t: `${low.nick} cần hỗ trợ`, d: `${ks[0][1]} ${low.skills[ks[0][0]]}, ${ks[1][1]} ${low.skills[ks[1][0]]}. Nên giao bài ngắn.`, act: 'Giao 2 phần ngắn', icon: 'flag', give: { steps: ks.map(k => stepFor(k[0])), to: [low.id], msg: 'Em làm một phần mỗi ngày nhé.' } });
+  const off = P.filter(p => p.off >= 4).sort((a, b) => b.off - a.off)[0]; if (off) out.push({ id: 'off-' + off.id, who: [off], t: `${off.nick} chưa học ${off.off} ngày`, d: `Lần gần nhất, bạn học ${off.days.filter(Boolean).at(-1)} phút.`, act: 'Soạn lời nhắn', icon: 'send', note: off.id, kind: 'off' });
+  const low = P.filter(p => p !== off).sort((a, b) => a.avg - b.avg)[0], ks = SK.filter(s => low.skills[s[0]] != null).sort((a, b) => low.skills[a[0]] - low.skills[b[0]]).slice(0, 2); if (low.avg < 60) out.push({ id: 'low-' + low.id, who: [low], t: `${low.nick} cần hỗ trợ`, d: `${ks[0][1]} ${low.skills[ks[0][0]]}, ${ks[1][1]} ${low.skills[ks[1][0]]}. Nên giao bài ngắn.`, act: 'Giao 2 phần ngắn', icon: 'flag', give: { steps: ks.map(k => stepFor(k[0])), to: [low.id], msg: 'Bạn làm một phần mỗi ngày.' } });
   let best = null; for (const p of P) for (const s of SK) { const v = p.hist?.[s[0]]; if (v?.[0] == null) continue; const g = v[3] - v[0]; if (!best || g > best.g) best = { p, s, g }; } if (best?.g > 12) out.push({ id: 'up-' + best.p.id, who: [best.p], t: `${best.p.nick} tiến bộ ở phần ${best.s[1]}`, d: `Tăng ${best.g} điểm sau ba tuần.`, act: 'Soạn lời khen', icon: 'heart', note: best.p.id, kind: 'up', sk: best.s[1] });
   return out;
 }
 export const missed = D => { const m = {}; D.pupils.forEach(p => p.missed.forEach(w => (m[w] ||= []).push(p))); return Object.entries(m).map(([w, who]) => ({ w, who })).sort((a, b) => b.who.length - a.who.length); };
-// ---- lời nhắn phụ huynh
+// ---- lời nhắn gửi người học
 export function draftNote(p, kind, sk) {
   const good = SK.filter(s => p.skills[s[0]] != null).sort((a, b) => p.skills[b[0]] - p.skills[a[0]]), a = good[0], z = good.at(-1);
-  if (kind === 'off') return `Chào gia đình ${p.nick}, đã ${p.off} ngày con chưa mở bài tiếng Anh. Tối nay, gia đình có thể cùng con học 5 phút hoặc xem lại một đoạn phim.`;
-  if (kind === 'up') return `Chào gia đình ${p.nick}, ba tuần qua con tiến bộ rõ ở phần ${sk || a[1]}. Gia đình khen con nhé.`;
-  if (!a) return `Chào gia đình ${p.nick}, con vừa vào lớp. Gia đình cùng con xem tập phim đầu tiên nhé.`;
-  return `Chào gia đình ${p.nick}, tuần này con học ${p.week} phút. Con làm tốt phần ${a[1]}.${z !== a ? ` Con nên luyện thêm phần ${z[1]}.` : ''}${p.missed[0] ? ` Từ cần ôn: ${p.missed.join(', ')}.` : ''} Con có thể nghe lại 5 phút mỗi tối.`;
+  if (kind === 'off') return `Chào ${p.nick}, đã ${p.off} ngày bạn chưa mở bài tiếng Anh. Tối nay, bạn có thể học 5 phút hoặc xem lại một đoạn phim.`;
+  if (kind === 'up') return `Chào ${p.nick}, ba tuần qua bạn tiến bộ rõ ở phần ${sk || a[1]}. Chúc mừng bạn!`;
+  if (!a) return `Chào ${p.nick}, bạn vừa vào lớp. Bạn có thể xem tập phim đầu tiên.`;
+  return `Chào ${p.nick}, tuần này bạn học ${p.week} phút. Bạn làm tốt phần ${a[1]}.${z !== a ? ` Bạn nên luyện thêm phần ${z[1]}.` : ''}${p.missed[0] ? ` Từ cần ôn: ${p.missed.join(', ')}.` : ''} Bạn có thể nghe lại 5 phút mỗi tối.`;
 }
 export const notes = () => store.get('tnotes', []);
 export const sendNote = (pid, text) => { store.set('tnotes', [{ pid, text, at: Date.now() }, ...notes()].slice(0, 60)); };

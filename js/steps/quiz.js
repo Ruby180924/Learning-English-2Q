@@ -23,7 +23,7 @@ export async function run(ctx) {
   ctx.ghi(kq.sao, 30); // đạt rồi thì ghi ngay, em thoát ở màn chữ về cũng không mất
   // chữ nào còn sót thì Quy gọi nốt, câu chuyện luôn trọn vẹn
   box.dataset.k = 'end'; B.prop(null); const left = Q.length - got.size; ctx.clear();
-  P.innerHTML = `<div class="bo-in end"><h2>Các chữ đã về!</h2><p>${left ? 'Quy giúp em gọi nốt các chữ còn lại.' : 'Hush không còn đói chữ nữa.'}</p><p class="bo-sc"><b>${first}</b>/${Q.length}<small>câu đúng ngay lần đầu</small></p></div>`; B.win(); sfx('win'); for (const x of L) { x.classList.add('on', 'hop'); await wait(calm() ? 0 : 110); } burstAt(V, 26, undefined, 220);
+  P.innerHTML = `<div class="bo-in end"><h2>Các chữ đã về!</h2><p>${left ? 'Quy giúp bạn gọi nốt các chữ còn lại.' : 'Hush không còn đói chữ nữa.'}</p><p class="bo-sc"><b>${first}</b>/${Q.length}<small>câu đúng ngay lần đầu</small></p></div>`; B.win(); sfx('win'); for (const x of L) { x.classList.add('on', 'hop'); await wait(calm() ? 0 : 110); } burstAt(V, 26, undefined, 220);
   await new Promise(r => ctx.cta('Nhận sao', r, { c: '' })); if (!ctx.alive) return; park(); ctx.done(kq.sao, 30);
 }
 async function boss(ctx, V) {

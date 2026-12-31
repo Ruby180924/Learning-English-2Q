@@ -3,154 +3,154 @@
   {
    "ma": "cai-app",
    "ten": "Biểu tượng 2Q English",
-   "chu": "Em mở 2Q English từ màn hình chính.",
-   "doc": "Em chạm Cài app rồi làm theo hình nhé. Lần sau, em mở ngay từ màn hình chính."
+   "chu": "Mở 2Q English từ màn hình chính.",
+   "doc": "Bạn chạm Cài app rồi làm theo hình. Lần sau, bạn mở ngay từ màn hình chính."
   },
   {
    "ma": "chon-vai",
-   "ten": "Mức học của em",
-   "chu": "Em chọn Học sinh rồi chọn mức học Beginner hoặc Intermediate.",
-   "doc": "Em bấm vào Học sinh, rồi chọn mức học phù hợp với mình. Em có thể đổi mức bất cứ lúc nào trong quá trình học."
+   "ten": "Mức học của bạn",
+   "chu": "Chọn Học viên rồi chọn mức học Beginner hoặc Intermediate.",
+   "doc": "Bạn bấm Học viên, rồi chọn mức học phù hợp với mình. Bạn có thể đổi mức bất cứ lúc nào trong quá trình học."
   },
   {
    "ma": "biet-danh",
-   "ten": "Biệt danh của em",
-   "chu": "Em dùng biệt danh thay cho tên thật.",
-   "doc": "Em chạm vào tên ở góc trên bên trái để mở Cài đặt. Ở đây, em gõ biệt danh mình thích và có thể chọn lại mức học."
+   "ten": "Biệt danh của bạn",
+   "chu": "Bạn dùng biệt danh thay tên thật.",
+   "doc": "Bạn chạm tên ở góc trên bên trái để mở Cài đặt. Ở đây, bạn gõ biệt danh mình thích và có thể chọn lại mức học."
   },
   {
    "ma": "ban-do",
    "ten": "Bản đồ Hành trình",
    "chu": "Đảo đầu tiên là tập 1 kể về Thánh Gióng.",
-   "doc": "Trên bản đồ Hành trình, mỗi hòn đảo là một tập phim. Em chạm đảo đầu tiên nhé, còn đảo có ổ khóa sẽ mở sau."
+   "doc": "Trên bản đồ Hành trình, mỗi hòn đảo là một tập phim. Bạn chạm đảo đầu tiên, còn đảo có ổ khóa sẽ mở sau."
   },
   {
    "ma": "mo-phan",
    "ten": "Các phần học",
-   "chu": "Em xem hết phim để mở các phần học.",
-   "doc": "Nếu em chạm vào phần còn khóa, app sẽ nhắc em xem phim trước. Mình bắt đầu với Xem phim nhé."
+   "chu": "Xem hết phim để mở các phần học.",
+   "doc": "Nếu bạn chạm vào phần còn khóa, app sẽ nhắc bạn xem phim trước. Hãy bắt đầu với Xem phim."
   },
   {
    "ma": "xem-phim",
    "ten": "Xem phim",
-   "chu": "Em chạm nút phát để xem phim Thánh Gióng.",
-   "doc": "Phim bắt đầu rồi đây! Ngay dưới hình, em sẽ thấy câu tiếng Anh và cả câu tiếng Việt để cùng đọc theo."
+   "chu": "Chạm nút phát để xem phim Thánh Gióng.",
+   "doc": "Phim bắt đầu rồi! Ngay dưới hình, bạn sẽ thấy câu tiếng Anh và cả câu tiếng Việt để đọc theo."
   },
   {
    "ma": "cham-tu",
    "ten": "Nghĩa của từ",
-   "chu": "Em chạm dấu + để lưu từ vào Sổ từ.",
-   "doc": "Chạm vào từ, phim sẽ dừng. Em xem nghĩa rồi nghe đọc nhé."
+   "chu": "Chạm dấu + để lưu từ vào Sổ từ.",
+   "doc": "Chạm vào từ, phim sẽ dừng. Bạn xem nghĩa rồi nghe đọc."
   },
   {
    "ma": "phu-de",
    "ten": "Phụ đề và tốc độ",
-   "chu": "Em chạm VI để bật hoặc tắt phụ đề tiếng Việt.",
-   "doc": "Em chạm VI để đổi phụ đề tiếng Việt. Muốn xem chậm hơn, em chạm nút một ích nhé."
+   "chu": "Chạm VI để bật hoặc tắt phụ đề tiếng Việt.",
+   "doc": "Bạn chạm VI để đổi phụ đề tiếng Việt. Muốn xem chậm hơn, bạn chạm nút một ích."
   },
   {
    "ma": "tu-moi",
    "ten": "Từ mới",
-   "chu": "Em chạm nút hình rùa để nghe chậm.",
-   "doc": "Mỗi từ có một hình cho em xem. Em nghe cách đọc, xem câu ví dụ rồi chạm bạn rùa nếu muốn nghe chậm hơn nhé."
+   "chu": "Chạm nút hình rùa để nghe chậm.",
+   "doc": "Mỗi từ có một hình minh họa. Bạn nghe cách đọc, xem câu ví dụ rồi chạm hình rùa nếu muốn nghe chậm hơn."
   },
   {
    "ma": "nghe",
    "ten": "Nghe",
-   "chu": "Em chọn cảnh đúng với câu vừa nghe.",
-   "doc": "Em lắng nghe một câu nhé. Rồi em nhìn các cảnh và chạm vào cảnh hợp với câu đó."
+   "chu": "Chọn cảnh đúng với câu vừa nghe.",
+   "doc": "Bạn lắng nghe một câu. Sau đó, bạn nhìn các cảnh và chạm vào cảnh hợp với câu đó."
   },
   {
    "ma": "phat-am",
    "ten": "Phát âm",
-   "chu": "Em nhìn miệng và lưỡi khi nhân vật đọc.",
-   "doc": "Em để ý xem miệng mở thế nào, lưỡi đặt ở đâu nhé. Sau đó, em nghe và chọn câu vừa nghe."
+   "chu": "Nhìn miệng và lưỡi khi nhân vật đọc.",
+   "doc": "Bạn để ý xem miệng mở thế nào, lưỡi đặt ở đâu. Sau đó, bạn nghe và chọn câu vừa nghe."
   },
   {
    "ma": "noi",
    "ten": "Nói",
-   "chu": "Em thử hai lần là có thể đi tiếp.",
-   "doc": "Em chạm micro rồi nói theo nhân vật nhé. App sẽ báo Rất rõ, Gần được hoặc Nghe lại và không lưu giọng của em."
+   "chu": "Bạn thử hai lần là có thể đi tiếp.",
+   "doc": "Bạn chạm micro rồi nói theo nhân vật. App sẽ báo Rất rõ, Gần được hoặc Nghe lại và không lưu giọng của bạn."
   },
   {
    "ma": "goi-hinh",
    "ten": "Cuộc gọi trong phim",
-   "chu": "Em có thể nói hoặc gõ câu trả lời.",
-   "doc": "Đây là cuộc gọi đã soạn sẵn với nhân vật trong phim. Em nghe câu hỏi rồi chạm micro để trả lời, hoặc gõ chữ nếu em thích nhé."
+   "chu": "Bạn có thể nói hoặc gõ câu trả lời.",
+   "doc": "Đây là cuộc gọi đã soạn sẵn với nhân vật trong phim. Bạn nghe câu hỏi rồi chạm micro để trả lời, hoặc gõ chữ nếu muốn."
   },
   {
    "ma": "doc",
    "ten": "Đọc",
-   "chu": "Em chọn từ điền vào chỗ đám mây che.",
-   "doc": "Mình mở sách ra nhé. Em đọc câu trong sách rồi tìm từ còn thiếu dưới đám mây."
+   "chu": "Chọn từ điền vào chỗ đám mây che.",
+   "doc": "Bạn mở sách ra, đọc câu trong sách rồi tìm từ còn thiếu dưới đám mây."
   },
   {
    "ma": "ngu-phap",
    "ten": "Ngữ pháp",
    "chu": "Các miếng ghép tạo thành một câu.",
-   "doc": "Em xem nhân vật làm mẫu trước nhé. Rồi mình nhìn từng miếng ghép để biết từ nào đứng trước, từ nào đứng sau."
+   "doc": "Bạn xem nhân vật làm mẫu trước. Sau đó, bạn nhìn từng miếng ghép để biết từ nào đứng trước, từ nào đứng sau."
   },
   {
    "ma": "viet",
    "ten": "Viết",
-   "chu": "Em nghe từ rồi xếp các chữ cái cho đúng.",
-   "doc": "Em nghe thật kỹ xem đó là từ gì nhé. Sau đó, em xếp từng chữ cái để viết thành từ vừa nghe."
+   "chu": "Nghe từ rồi xếp các chữ cái cho đúng.",
+   "doc": "Bạn nghe thật kỹ xem đó là từ gì. Sau đó, bạn xếp từng chữ cái để viết thành từ vừa nghe."
   },
   {
    "ma": "thu-thach",
    "ten": "Thử thách",
    "chu": "Đám mây Hush đang giữ 8 chữ.",
-   "doc": "Có tám chữ đang ở trong đám mây Hush đấy. Mỗi lần em trả lời đúng, em sẽ gọi được chữ về."
+   "doc": "Có tám chữ trong đám mây Hush. Mỗi lần bạn trả lời đúng, bạn sẽ gọi được chữ về."
   },
   {
    "ma": "mo-tap",
    "ten": "Điều kiện mở tập",
-   "chu": "Em hoàn thành 8 phần và đạt 2 sao ở Thử thách.",
-   "doc": "Xong tám phần rồi, em lấy hai sao ở Thử thách là tập sau mở ra nhé."
+   "chu": "Hoàn thành 8 phần và đạt 2 sao ở Thử thách.",
+   "doc": "Hoàn thành tám phần và đạt hai sao ở Thử thách, bạn sẽ mở được tập sau."
   },
   {
    "ma": "hoc-lai",
    "ten": "Các phần đã học",
-   "chu": "Em có thể học lại phần đã xong.",
-   "doc": "Muốn xem lại chuyện Thánh Gióng, em chạm vào đảo cũ nhé. Rồi em chọn phần mình muốn học lại."
+   "chu": "Bạn có thể học lại phần đã xong.",
+   "doc": "Muốn xem lại chuyện Thánh Gióng, bạn chạm vào đảo cũ. Rồi bạn chọn phần mình muốn học lại."
   },
   {
    "ma": "so-tu",
    "ten": "Sổ từ",
-   "chu": "Mỗi lần em trả lời đúng, cây lúa lớn thêm.",
-   "doc": "Trong Sổ từ, mỗi từ em học là một cây lúa. Em ôn từ để cây lớn từ Hạt, thành Mầm, thành Cây, rồi Trổ bông và thành Lúa vàng."
+   "chu": "Mỗi lần bạn trả lời đúng, lúa lớn thêm.",
+   "doc": "Trong Sổ từ, mỗi từ bạn học là một cây lúa. Bạn ôn từ để cây lớn từ Hạt thành Mầm, thành Cây, rồi Trổ bông và thành Lúa vàng."
   },
   {
    "ma": "luyen",
    "ten": "Đấu trường",
-   "chu": "Mỗi lần em trả lời đúng, núi cao thêm 10 m.",
-   "doc": "Em vào Đấu trường rồi chọn Luyện một mình nhé. Cứ trả lời đúng một câu là ngọn núi lại cao thêm mười mét."
+   "chu": "Mỗi lần trả lời đúng, núi cao thêm 10 m.",
+   "doc": "Bạn vào Đấu trường rồi chọn Luyện một mình. Cứ trả lời đúng một câu là ngọn núi lại cao thêm mười mét."
   },
   {
    "ma": "doi-ao",
    "ten": "Tủ đồ",
-   "chu": "Học xong một phần, em nhận 15 đến 25 hạt gạo.",
-   "doc": "Em vào Nhân vật rồi mở Tủ đồ nhé. Em dùng hạt gạo để đổi áo, mũ, tóc hoặc giày cho nhân vật của mình."
+   "chu": "Học xong một phần, bạn nhận 15 đến 25 hạt gạo.",
+   "doc": "Bạn vào Nhân vật rồi mở Tủ đồ. Bạn dùng hạt gạo để đổi áo, mũ, tóc hoặc giày cho nhân vật của mình."
   },
   {
    "ma": "huy-hieu",
    "ten": "Thành tích",
-   "chu": "Em xem cấp độ và huy hiệu của mình.",
-   "doc": "Ở đây, em còn xem được trong bảy ngày qua, mình đã học vào những ngày nào đấy."
+   "chu": "Xem cấp độ và huy hiệu của mình.",
+   "doc": "Ở đây, bạn còn xem được trong bảy ngày qua, mình đã học vào những ngày nào."
   },
   {
    "ma": "gio-hoc",
    "ten": "Giờ học",
-   "chu": "Em cùng bố mẹ chọn thời gian học và bật giờ nghỉ.",
-   "doc": "Em mở Cài đặt rồi chọn Giờ học. Em cùng bố mẹ chọn mười lăm, hai mươi, ba mươi hoặc bốn mươi lăm phút mỗi ngày, rồi bật giờ nghỉ nhé."
+   "chu": "Bạn tự đặt thời gian học và bật giờ nghỉ.",
+   "doc": "Bạn mở Cài đặt rồi chọn Giờ học. Bạn tự chọn mười lăm, hai mươi, ba mươi hoặc bốn mươi lăm phút mỗi ngày, rồi bật giờ nghỉ."
   }
  ],
  "mo": {
   "ten": "Hướng dẫn 2Q English",
-  "chu": "Em học tiếng Anh qua phim hoạt hình kể truyền thuyết Việt Nam.",
+  "chu": "Học tiếng Anh qua phim hoạt hình kể truyền thuyết Việt Nam.",
   "nut": "Xem tất cả",
   "phu": "Chọn từng đoạn",
-  "doc": "Chị sẽ cùng em khám phá từng hòn đảo với Quan, Queenie và bạn rùa Quy. Mình bắt đầu với chuyện Thánh Gióng nhé!"
+  "doc": "Bạn sẽ khám phá từng hòn đảo cùng Quân, Queenie và rùa Quy. Hãy bắt đầu với chuyện Thánh Gióng!"
  },
  "nhom": [
   "2Q English cơ bản",
@@ -160,27 +160,27 @@
  "loi": [
   [
    "Không nghe thấy tiếng",
-   "Em bật âm thanh và tăng âm lượng."
+   "Bật âm thanh và tăng âm lượng."
   ],
   [
    "Micro không nhận giọng nói",
-   "Em cho phép trình duyệt dùng micro."
+   "Cho phép trình duyệt dùng micro."
   ],
   [
    "Trang bị treo trong Zalo",
-   "Em mở trang bằng Chrome hoặc Safari."
+   "Mở trang bằng Chrome hoặc Safari."
   ],
   [
    "Mất mạng",
-   "Em kết nối lại mạng rồi mở lại trang."
+   "Kết nối lại mạng rồi mở lại trang."
   ]
  ],
  "loi_ten": "Các lỗi thường gặp",
  "cuoi": {
-  "ten": "Hành trình của em",
-  "chu": "Em mở 2Q English miễn phí ngay trên trình duyệt nhé.",
+  "ten": "Hành trình của bạn",
+  "chu": "Bạn mở 2Q English miễn phí ngay trên trình duyệt.",
   "nut": "Mở 2Q English",
-  "doc": "Đến lượt em rồi! Em mở app, chọn đảo đầu tiên và xem chuyện Thánh Gióng nhé."
+  "doc": "Đến lượt bạn rồi! Bạn mở app, chọn đảo đầu tiên và xem chuyện Thánh Gióng."
  },
  "ghi": "Video quay trong app. Giọng đọc và nhạc do máy tạo."
 }

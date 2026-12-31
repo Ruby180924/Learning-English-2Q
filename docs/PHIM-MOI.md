@@ -100,9 +100,11 @@ Tách mp4 thành ảnh mỗi giây một tấm để soát chỗ giật, chỗ �
 
 ## Giọng và tiếng (phiên chính làm)
 
-**Người dùng chốt ngày 31/12/2026: lời phim dùng ElevenLabs.** Thư xin ElevenLabs đồng ý bằng văn bản đã soạn, người dùng tự gửi; chưa có trả lời. Hai quy định của họ khác nhau: không lấy giọng người dưới 18 tuổi để tạo giọng, và sản phẩm hướng tới người dưới 18 tuổi phải được họ xét và đồng ý bằng văn bản, kể cả khi chỉ dùng giọng người lớn. Được đồng ý thì phải xin phụ huynh theo luật và lưu lại. Trong lúc chờ, tiếng đưa vào kho chỉ là giọng mã nguồn mở (`tools/voice/thu.py`); có phép thì thay ba tệp `a.mp3`, `a-v.mp3`, `a.json`.
+**Người dùng chốt ngày 31/12/2026: lời phim dùng ElevenLabs, và xác nhận app chỉ dành cho người từ 18 tuổi trở lên, không dành cho trẻ em.** Chữ trong app đã đổi theo: gọi người học là "bạn", ghi rõ "Dành cho người từ 18 tuổi trở lên" ở màn hình đầu, không còn phần nhắn phụ huynh. Viết thêm chữ mới thì giữ đúng như vậy.
 
-Giọng thử thu bằng ElevenLabs trong tài khoản của người dùng, mỗi vai một giọng cố định cho cả 5 tập, ghi ở `tools/voice/ngoai/`. **Tệp tiếng ElevenLabs không được đưa vào kho và không phát cho học sinh** khi ElevenLabs chưa đồng ý bằng văn bản: điều khoản của họ cấm dùng trong sản phẩm hướng tới người dưới 18 tuổi. Nhạc và tiếng động đều miễn phí hoặc tự tạo, khai ở `tools/voice/canh.py`.
+Điều kiện đi kèm: ElevenLabs cấm dùng trong sản phẩm hướng tới người dưới 18 tuổi khi họ chưa đồng ý bằng văn bản. Ngày nào app đổi sang cho người dưới 18 tuổi, hoặc giao cho lớp có người dưới 18 tuổi, thì gỡ hết tiếng ElevenLabs trước, thay bằng giọng mã nguồn mở (`tools/voice/thu.py`). Không lấy giọng người dưới 18 tuổi để tạo giọng.
+
+Giọng thu trong tài khoản ElevenLabs của người dùng, mỗi vai một giọng cố định cho cả 5 tập, ghi ở `tools/voice/ngoai/`. Phiên dựng song song vẫn để tập mới ở giọng mã nguồn mở; phiên đạo diễn thay tiếng ElevenLabs sau khi người dùng duyệt. Nhạc và tiếng động đều miễn phí hoặc tự tạo, khai ở `tools/voice/canh.py`.
 
 Phiên dựng hình giúp phần tiếng bằng cách ghi trong bàn giao: nhịp nào, giây thứ mấy, có tiếng gì (cửa đóng lúc 1,2 giây ở nhịp 14).
 

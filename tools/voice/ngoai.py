@@ -3,7 +3,7 @@
   python3 ngoai.py doan <tập> <thư mục>                liệt kê từng đoạn có tiếng của mỗi câu, để chọn chỗ cắt
   python3 ngoai.py xuat <tập> <thư mục>                cắt theo ngoai/<tập>.json ⇒ <thư mục>/cau/<số câu>.wav và .json {t, w: [[đầu, cuối] từng từ], to: dB}
 ngoai/<tập>.json: giong {vai: [mã tiếng, [số câu theo thứ tự đọc]]} · cat {câu: [từ, đến]} · thay {câu: [tệp, từ, đến]} thu lại · goc {câu: [mốc từng từ]} khi máy canh sai · to {câu: dB} · hop {câu: [các bản hô chung]} · doc {từ trong kịch bản: từ đọc}
-Cần: pip install soundfile pocketsphinx scipy. TIẾNG THU BẰNG ELEVENLABS KHÔNG ĐƯỢC ĐƯA VÀO KHO NÀY (kho công khai, app có học sinh dưới 18 tuổi, xem docs/LAM-SONG-SONG.md)."""
+Cần: pip install soundfile pocketsphinx scipy. Tiếng ElevenLabs chỉ đưa vào kho theo điều kiện ở docs/PHIM-MOI.md (app chỉ dành cho người từ 18 tuổi trở lên)."""
 import json, subprocess, os, re, sys, urllib.request, numpy as np
 SR = 44100; H = os.path.dirname(os.path.abspath(__file__)); R = f'{H}/../..'; so = lambda s: re.sub(r"[^a-z']", '', s.lower())
 rd = lambda p: np.frombuffer(subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', p, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout, np.float32).astype(float)

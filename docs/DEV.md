@@ -43,7 +43,7 @@ Bối cảnh có vật biến đổi (nước dâng, đồi mọc, tường dài
 - Khung artifact chặn `alert/confirm/prompt`, `window.print`, tải tệp bằng `<a download>`, mở tab bằng script. Micro, nhận giọng nói có thể bị từ chối ⇒ luôn có đường khác để học tiếp.
 
 ## Câu chữ tiếng Việt
-Từ đời thường, đọc một lần hiểu ngay. Tiêu đề 1 đến 5 từ, gọi đúng tên nội dung. Nút tối đa 4 từ, nói đúng việc sẽ xảy ra. Không giải thích thừa, không khoe, không văn dịch. Không dùng dấu gạch ngang dài, dấu "|" trong câu. Với học sinh xưng "em"; với giáo viên nói trung tính. Không dọa, không chê ("Gần đúng rồi. Nghe lại nhé").
+Từ đời thường, đọc một lần hiểu ngay. Tiêu đề 1 đến 5 từ, gọi đúng tên nội dung. Nút tối đa 4 từ, nói đúng việc sẽ xảy ra. Không giải thích thừa, không khoe, không văn dịch. Không dùng dấu gạch ngang dài, dấu "|" trong câu. App dành cho người từ 18 tuổi trở lên: gọi người học là "bạn", khu giáo viên gọi là "học viên"; với giáo viên nói trung tính. Không dọa, không chê ("Gần đúng rồi. Nghe lại nhé").
 
 ## Sư phạm đã chốt
 Không mạng sống, không năng lượng, không trừ điểm. Sai thì gợi ý rồi làm lại, cuối bài ôn lại câu sai. Điểm theo độ đúng, không theo tốc độ. Bảng xếp hạng: mục tiêu chung của lớp trước, chỉ hiện nhóm đầu và tiến bộ của chính mình, không hiện ai đứng cuối. Chấm nói bằng 3 mức (Rất rõ, Gần được, Nghe lại), sau hai lần thử luôn được đi tiếp. Không lưu tiếng nói. Trẻ chỉ dùng biệt danh. Không có ô nhắn tin tự do giữa học sinh.

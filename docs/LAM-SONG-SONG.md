@@ -88,7 +88,7 @@ Trước khi gửi duyệt, đếm lại từng mục:
 - Phải thêm nhân vật, bối cảnh, cử động thì đặt trong tệp mới, chỉ nối vào `js/stage/**` bằng vài dòng ở cuối danh sách. Phiên chính đang sửa thư mục này cho tập 2 nên sửa càng ít càng dễ gộp.
 - **Chưa thu giọng.** Bộ thu giọng mới đang làm ở phiên chính, tập 2 lên trang mới dùng được.
 - Không mở tập trong danh mục (`ready` giữ nguyên `false`).
-- Kho công khai: không đưa tên thật, email, khoá, dữ liệu học sinh vào kho. Chỉ dùng ảnh, tiếng, mô hình có giấy phép cho dùng thương mại, ghi nguồn. Không đưa tiếng ElevenLabs vào kho khi họ chưa đồng ý bằng văn bản (xem docs/PHIM-MOI.md), không dùng Gemini: điều khoản của họ không cho dùng trong app dành cho người dưới 18 tuổi.
+- Kho công khai: không đưa tên thật, email, khoá, dữ liệu học sinh vào kho. Chỉ dùng ảnh, tiếng, mô hình có giấy phép cho dùng thương mại, ghi nguồn. Tiếng ElevenLabs chỉ do phiên đạo diễn đưa vào, theo điều kiện ở docs/PHIM-MOI.md (app chỉ dành cho người từ 18 tuổi trở lên). Không dùng Gemini.
 
 ## Bàn giao
 

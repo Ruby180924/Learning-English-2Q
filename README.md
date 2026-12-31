@@ -1,15 +1,15 @@
 # 2Q English
 
-App học tiếng Anh cho học sinh và giáo viên Việt Nam, hai mức học Beginner và Intermediate. Mỗi tập là một phim hoạt hình 3D, xếp theo chủ đề (truyền thuyết, lịch sử, thêm được chủ đề khác), kèm 9 phần học: xem phim, từ mới, nghe, phát âm, nói, đọc, ngữ pháp, viết, thử thách.
+App học tiếng Anh cho người từ 18 tuổi trở lên và giáo viên, hai mức học Beginner và Intermediate. Mỗi tập là một phim hoạt hình 3D, xếp theo chủ đề (truyền thuyết, lịch sử, thêm được chủ đề khác), kèm 9 phần học: xem phim, từ mới, nghe, phát âm, nói, đọc, ngữ pháp, viết, thử thách.
 
 Tập 1: **The Boy Who Grew** (Thánh Gióng), hai mức: Beginner (phim riêng `ep01a`, 69 nhịp, 37 câu thoại) và Intermediate (34 câu thoại).
 
 | Vai | Vào bằng | Có gì |
 |---|---|---|
-| Học sinh | `#home` | Bản đồ phim theo chủ đề, 9 phần học, sổ từ, đấu trường, tủ đồ nhân vật |
-| Giáo viên | `#teacher` | Lớp học, soạn phim, giao bài, câu đố, báo cáo, nhắn phụ huynh |
+| Học viên | `#home` | Bản đồ phim theo chủ đề, 9 phần học, sổ từ, đấu trường, tủ đồ nhân vật |
+| Giáo viên | `#teacher` | Lớp học, soạn phim, giao bài, câu đố, báo cáo, nhắn học viên |
 
-Đây là bản mẫu. Tên học sinh và số liệu lớp trong `content/class.json` là dữ liệu minh họa. Kết quả học lưu trong trình duyệt của từng máy, chưa có máy chủ, chưa có đăng nhập. Phòng đấu nối được nhiều máy khi mở app trong Claude; trên GitHub Pages chỉ nối được hai thẻ của cùng một máy.
+Đây là bản mẫu. Tên học viên và số liệu lớp trong `content/class.json` là dữ liệu minh họa. Kết quả học lưu trong trình duyệt của từng máy, chưa có máy chủ, chưa có đăng nhập. Phòng đấu nối được nhiều máy khi mở app trong Claude; trên GitHub Pages chỉ nối được hai thẻ của cùng một máy.
 
 ## Cây thư mục
 

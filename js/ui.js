@@ -19,8 +19,9 @@ export const ring = (k, label = '', n = 9, c = 'var(--sun)', bg = '#e9dcbb') => 
 export const logo = (s = 64) => `<svg width="${s}" height="${s}" viewBox="0 0 100 100" role="img" aria-label="2Q English"><circle cx="50" cy="50" r="48" fill="#e94b3c"/><g fill="#ffc02e">${Array.from({ length: 14 }, (_, i) => `<path d="M50 5 56.500 21h-13z" transform="rotate(${i * 360 / 14} 50 50)"/>`).join('')}</g><circle cx="50" cy="50" r="31" fill="#fffdf6"/><text x="50" y="62.500" text-anchor="middle" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="36" fill="#1f2f4d" letter-spacing="-2">2Q</text></svg>`;
 // lưu trên máy
 const K = 'eng2q:'; export const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem(K + k)) ?? d; } catch { return d; } }, set: (k, v) => { try { localStorage.setItem(K + k, JSON.stringify(v)); } catch { } return v; } };
-export const me = Object.assign({ role: null, lv: 'a', name: 'Bạn nhỏ', hero: 'quan', rice: 120, xp: 0, week: [0, 0, 0, 0, 0, 0, 0], done: {}, words: {}, look: {} }, store.get('me', {}));
+export const me = Object.assign({ role: null, lv: 'a', name: 'Học viên', hero: 'quan', rice: 120, xp: 0, week: [0, 0, 0, 0, 0, 0, 0], done: {}, words: {}, look: {} }, store.get('me', {}));
 for (const k of ['done', 'words', 'look']) if (!me[k] || typeof me[k] !== 'object') me[k] = {}; for (const k of ['xp', 'rice']) me[k] = +me[k] || 0; if (!Array.isArray(me.week) || me.week.length !== 7) me.week = [0, 0, 0, 0, 0, 0, 0]; // dữ liệu cũ hoặc hỏng vẫn mở được
+if (me.name === 'Bạn nhỏ') me.name = 'Học viên'; // tên mặc định cũ
 export const save = () => store.set('me', me);
 // ---- danh mục phim: content/catalog.json là nơi duy nhất kê mức học, chủ đề, tập phim. Thiếu tệp hoặc thiếu ô nào thì dùng giá trị dưới đây, app vẫn mở
 const EP0 = 'ep01', CAT0 = { levels: [{ id: 'a', vi: 'Beginner', short: 'Beginner', say: 'Dễ' }, { id: 'b', vi: 'Intermediate', short: 'Intermediate', say: 'Dài hơn', teen: true }], topics: [{ id: 'legend', vi: 'Truyền thuyết' }], episodes: [{ id: EP0, topic: 'legend', en: 'The Boy Who Grew', vi: 'Thánh Gióng', ready: true }] };

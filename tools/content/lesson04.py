@@ -11,7 +11,7 @@ def cap(a, b, ans): return dict(a=a, b=b, ans=ans)
 
 # ---------------------------------------------------------------- MỨC A
 A = dict(
-  goal=['Dùng There is và There are để nói ở đâu có gì', 'Học 8 từ về hòn đảo và quả dưa hấu', 'Đọc một lá thư trong chai và viết 2 câu về nơi em ở'],
+  goal=['Dùng There is và There are để nói ở đâu có gì', 'Học 8 từ về hòn đảo và quả dưa hấu', 'Đọc lá thư trong chai và viết 2 câu về nơi bạn ở'],
   school='Pre-A1 đến A1 · Tham chiếu Cambridge Starters, Movers',
   words=[
     S.tu('island', 'hòn đảo', 'island', 'There is one tree on the island.', 'Trên đảo có một cái cây.'),
@@ -28,10 +28,10 @@ A = dict(
     S.xep([4, 10, 14, 19, 30, 33]),
     S.dung_sai('There are three birds on the sand.', False, 'There is one white bird. There are seeds on the sand.', 'Có ba con chim trên cát.'),
     S.dung_sai('There is a smile on the melon.', True, 'Quan can draw. There is a smile on the melon.', 'Có một nụ cười trên quả dưa.')],
-  sound=dict(title='ship và sheep', vi='Hai âm này nghe gần giống nhau. Em nghe từng từ và chú ý xem âm giữa ngắn hay dài.',
-    tips=['Ship là con tàu. Đọc âm giữa thật ngắn, thả lỏng môi.', 'Sheep là con cừu. Em kéo dài âm i, môi hơi mở sang hai bên.'],
+  sound=dict(title='ship và sheep', vi='Hai âm này nghe gần giống nhau. Bạn nghe từng từ và chú ý âm giữa ngắn hay dài.',
+    tips=['Ship là con tàu. Đọc âm giữa thật ngắn, thả lỏng môi.', 'Sheep là con cừu. Kéo dài âm i, môi hơi mở sang hai bên.'],
     pairs=[cap('Look at the ship!', 'Look at the sheep!', 0), cap('They can slip here.', 'They can sleep here.', 1), cap('Fill this bowl, please.', 'Feel this bowl, please.', 0), cap('We live on Sunday.', 'We leave on Sunday.', 1)],
-    tail=dict(title='Âm /s/ cuối từ', vi='Trong từ ships, chữ s cuối đọc là /s/. Em nhớ đọc rõ âm này nhé.', words=['rocks', 'gifts', 'ships', 'plants'])),
+    tail=dict(title='Âm /s/ cuối từ', vi='Trong từ ships, chữ s cuối đọc là /s/. Bạn nhớ đọc rõ âm này.', words=['rocks', 'gifts', 'ships', 'plants'])),
   speak=dict(role='antiem',
     lines=[noi(12, 'antiem', "There's water. There are fish.", 'Có nước. Có cá.'), noi(13, 'quan', "There's a crab in my shoe!", 'Có con cua trong giày mình!'), noi(28, 'antiem', "There's a big melon! There's a small melon!", 'Có một quả dưa to! Có một quả dưa nhỏ!'), noi(29, 'quan', 'There are ten melons!', 'Có mười quả dưa!')],
     call=dict(who='antiem', name='An Tiêm', set='island', b=12, turns=[
@@ -50,7 +50,7 @@ A = dict(
       S.chon('What does "garden" mean?', ['A place for plants', 'A place for ships', 'A big white bird'], 0, '“Garden” nghĩa là gì?', 'We have a garden. There are watermelons in it.'),
       S.chon('Why does Mai need a boat?', ['There is no school on the island.', 'There are no birds here.', 'She has a white ship.'], 0, 'Vì sao Mai cần thuyền?', 'There are ten houses, but there is no school.'),
       S.chon('What does Mai ask you to do?', ['Write to her', 'Visit her island', 'Send her a melon'], 0, 'Mai nhờ em làm gì?', 'Please write to me!')]),
-  grammar=dict(kind='free', title='There is, There are', rule='Dùng There is với một vật hoặc với nước, cát. Dùng There are với hai vật trở lên, tên vật thường thêm s. Khi nói không có, em thêm no sau is hoặc are như trong There is no boat, There are no melons. Muốn hỏi thì đưa is hoặc are lên đầu câu.',
+  grammar=dict(kind='free', title='There is, There are', rule='Dùng There is với một vật hoặc với nước, cát. Dùng There are với hai vật trở lên, tên vật thường thêm s. Khi nói không có, thêm no sau is hoặc are như trong There is no boat, There are no melons. Muốn hỏi thì đưa is hoặc are lên đầu câu.',
     pat=[['There are', 'can'], ['ten', 'who'], ['melons', 'verb']], reel=[['There are'], ['two', 'five', 'ten', 'many'], ['melons']],
     show=[
       S.mau('ship', '', 'There is a ship.', 'Có một con tàu.'),
@@ -65,7 +65,7 @@ A = dict(
       S.ghep('There are no houses here.', 'Ở đây không có ngôi nhà nào.', ['is']),
       S.ghep('There is a crab in my shoe.', 'Có con cua trong giày mình.', ['are'])]),
   write=dict(spell=[S.go('bird', 'con chim', 'bird'), S.go('beach', 'bãi biển', 'beach'), S.go('island', 'hòn đảo', 'island')],
-    frame=dict(ask='Em viết 2 câu về phòng mình hoặc lớp học của mình. Một câu dùng There is, một câu dùng There are.', starters=['There is a ', 'There are two ', 'There is no '],
+    frame=dict(ask='Bạn viết 2 câu về phòng hoặc lớp học của mình. Một câu dùng There is, một câu dùng There are.', starters=['There is a ', 'There are two ', 'There is no '],
       bank=['big bed', 'desk', 'books', 'toys', 'window', 'chairs', 'in my room', 'in my class'], model='There is a big bed in my room. There are ten books on my desk.', need=2,
       must=[["\\bthere(\\s+is|'s)\\b", 'một câu có There is'], ['\\bthere\\s+are\\b', 'một câu có There are']])),
   quiz=[
@@ -103,13 +103,13 @@ B = dict(
     S.tu('surprise', 'điều bất ngờ', 'surprise', 'We were planning a surprise for her.', 'Chúng mình đang chuẩn bị một điều bất ngờ cho bạn ấy.')],
   listen=[
     S.canh(13, [13, 17, 28]), S.canh(32, [32, 7, 20]),
-    S.nghe('What were you doing? I was carrying wood.', ['What were you doing? I was carrying wood.', 'What was he doing? He was carrying wood.', 'What were you doing? I was carrying water.'], 0, why='Em nghe thấy you, I và wood (củi).'),
+    S.nghe('What were you doing? I was carrying wood.', ['What were you doing? I was carrying wood.', 'What was he doing? He was carrying wood.', 'What were you doing? I was carrying water.'], 0, why='Bạn nghe được you, I và wood (củi).'),
     S.nghe('Where was the bird when you saw it? It was flying over the beach.', ['Where was the bird when you saw it? It was flying over the beach.', 'Where was the bird when you saw it? It was sitting on the beach.', 'Where was the bird when you saw it? It was flying over the ship.'], 0, why='Flying là đang bay, còn over the beach là phía trên bãi biển.'),
     S.xep([4, 10, 14, 20, 30, 33]),
     S.dung_sai('An Tiem was carving his name when Hush came.', True, 'He said, "I was carving my name!"', 'An Tiêm đang khắc tên thì Hush đến.'),
     S.dung_sai('The king was sleeping when the melon hit his foot.', False, 'He was walking by the sea.', 'Vua đang ngủ thì quả dưa va vào chân vua.')],
-  sound=dict(title="wasn't và was", vi='Trong câu, was thường đọc lướt, còn wasn\'t đọc rõ hơn. Em chú ý âm /n/ trong wasn\'t để phân biệt hai từ.',
-    tips=['Khi đọc wasn\'t, em nhớ phát âm /n/ rồi đặt đầu lưỡi ở lợi trên để đọc /t/.', 'Khi không được nhấn mạnh, was thường được đọc lướt là /wəz/.'],
+  sound=dict(title="wasn't và was", vi='Trong câu, was thường đọc lướt, còn wasn\'t đọc rõ hơn. Chú ý âm /n/ trong wasn\'t để phân biệt hai từ.',
+    tips=['Khi đọc wasn\'t, bạn phát âm /n/ rồi đặt đầu lưỡi ở lợi trên để đọc /t/.', 'Khi không được nhấn mạnh, was thường được đọc lướt là /wəz/.'],
     pairs=[cap("He wasn't sleeping.", 'He was sleeping.', 1), cap('I was listening.', "I wasn't listening.", 1), cap('The king was smiling.', "The king wasn't smiling.", 0), cap('We were working.', "We weren't working.", 1)],
     tail=dict(title='Giữ âm /s/ ở cuối', vi='Cả bốn từ đều kết thúc bằng âm /s/. Riêng once có âm /n/ ngay trước âm /s/.', words=['miss', 'juice', 'serious', 'once'])),
   speak=dict(role='antiem',
@@ -145,7 +145,7 @@ B = dict(
       S.ghep('The bird was flying over us.', 'Con chim đang bay qua đầu chúng mình.', ['were']),
       S.ghep('What were they doing last night?', 'Tối qua họ đang làm gì?', ['did'])]),
   write=dict(spell=[S.go('carve', 'khắc', 'carve'), S.go('lonely', 'cô đơn, vắng vẻ', 'lonely'), S.go('surprise', 'điều bất ngờ', 'surprise')],
-    frame=dict(ask='Em hãy viết ít nhất 5 câu kể về một chuyện bất ngờ, chẳng hạn như trời đổ mưa, mất điện hoặc có khách đến chơi. Lúc đó em đang làm gì? Mọi người đang làm gì? Rồi chuyện gì xảy ra?', starters=['Last Sunday, I was ', 'My family was ', 'When ', 'While ', 'In the end, '],
+    frame=dict(ask='Bạn viết ít nhất 5 câu kể về một chuyện bất ngờ, chẳng hạn như trời đổ mưa, mất điện hoặc có khách đến chơi. Lúc đó bạn đang làm gì? Mọi người đang làm gì? Rồi chuyện gì xảy ra?', starters=['Last Sunday, I was ', 'My family was ', 'When ', 'While ', 'In the end, '],
       bank=['was playing', 'were watching', 'was cooking', 'when', 'suddenly', 'it started to rain', 'the lights went out', 'we laughed'],
       model='Last Sunday, I was playing chess with my sister. My father was cooking dinner. Suddenly, the lights went out. While my mother was looking for a lamp, our cat jumped onto the table. In the end, we ate dinner in the dark, and it was fun.', need=5,
       must=[['\\b(was|were)\\s+(not\\s+)?[a-z]{2,}ing\\b', 'was hoặc were + động từ thêm -ing'], ['\\b(when|while)\\b', 'when hoặc while'], ['\\b(went|came|saw|ran|ate|fell|said|told|found|took|left|made|got|heard|woke|began|had|gave|sat|stood|knew|felt|broke|did|lost|bought|brought|caught|thought|met|won|rang|threw|wrote|drew|sang|[a-z]{2,}ed)\\b', 'một động từ ở thì quá khứ đơn']])),
