@@ -44,9 +44,22 @@ git fetch origin claude/sharp-hamilton-b9wpfx && git merge --no-edit FETCH_HEAD
 - Đồ cầm trên tay phải chạm tay, vật nặng phải có người đỡ, không lơ lửng, không xuyên qua mặt.
 - Tay tròn không ngón, không khóc ra nước mắt. Không tả chết chóc. Trẻ em không làm việc nguy hiểm.
 
+## Lưu ý riêng từng tập
+
+- **Tập 2**: điện, cổng, lũ, đê đã có đủ. Cần thêm: thúng bánh nổi trên mai Quy, vua ngủ gật ngồi lên mai Quy, vòng âm thanh vàng của tiếng gáy (dùng lại `vongam` ở `ep01.js`), chữ `are` và `ing`.
+- **Tập 3**: "gian bếp" quay ở góc nhà trong bối cảnh `village`, chưa có trong nhà. Cần thêm: thùng gạo, cú lùi máy lộ những bàn tay đỡ, chữ `don't`.
+- **Tập 4**: có đủ các bối cảnh. Cần thêm: mâm và hai chiếc bát nhìn từ trên xuống, giày cua, chữ khắc trên dưa `There are people here.` và `There is food!`, chữ `There`, `are`.
+- **Tập 5**: `field` đang là trại giặc của tập 1, kịch bản mới cần cánh đồng lúa: dựng bối cảnh riêng trong `js/stage/ep05.js` (mẫu `CANH.bosong` ở `js/stage/ep03.js`). Da bác Lê Thận đang sậm và xám trong cảnh đêm: đổi màu `head` trong `models/fisher.json` từ `#eeb183` sang `#ffc79c` như các nhân vật khác, rồi xem lại cảnh sông và cảnh nhà tranh.
+
 ## Dựng
 
-Tệp của tập: `tools/content/epNNa.py` sinh ra `content/epNNa.json`. Chép khung đầu tệp `ep01a.py` (các hàm `canh`, `B`, `O`, `C`), đổi tên kịch bản. Lời, thời lượng lấy thẳng từ kịch bản, không gõ lại.
+Sinh khung một lần, sau khi kịch bản đã duyệt:
+
+```bash
+python3 tools/khung_canh.py ep03
+```
+
+Có ngay `tools/content/ep03a.py` đủ mọi nhịp, mỗi nhịp kèm lời, hình, tiếng ở dạng ghi chú, nhân vật đứng sẵn trong đúng bối cảnh của phim cũ, chạy được luôn. Việc còn lại là dàn từng nhịp: góc máy thật, cử động, nét mặt, trò đùa. Lời và thời lượng tự lấy từ kịch bản, không gõ lại. Tệp này sinh ra `content/ep03a.json`.
 
 - `canh(bối cảnh, nhạc, dict(vai=dict(p=[x, z], r=hướng, act=…)), noi=…)` mở một cảnh. `B(số nhịp, [góc đầu, góc cuối], …việc…, cuts=[…])` là một nhịp, số nhịp đếm liền từ 0.
 - Mốc: `s` giây từ đầu nhịp, `chu=[từ thứ mấy]` đúng lúc từ đó vang lên, `tu`, `het`, `at`. Trò đùa, phản ứng thì bám `chu` để lúc có giọng thật vẫn khớp. Kịch bản chỉ có một mức nên ghi `ch(3)`.
@@ -77,7 +90,7 @@ Tách mp4 thành ảnh mỗi giây một tấm để soát chỗ giật, chỗ �
 
 ## Không giẫm chân nhau
 
-- Chỉ tạo và sửa tệp mang mã tập của mình: `tools/content/epNNa.py`, `content/epNNa.json`, `js/stage/epNN.js`, `docs/ban-giao/epNNa.md`.
+- Chỉ tạo và sửa tệp mang mã tập của mình: `tools/content/epNNa.py`, `content/epNNa.json`, `js/stage/epNN.js`, `docs/ban-giao/epNNa.md`, thêm một dòng import ở `js/stage/tap.js`.
 - Tệp chung `js/stage/film.js`, `stage.js`, `actions.js`, `chibi.js`, `sets*.js`, `ep01.js`, `tools/voice/**`, `tools/xem/**`: **không sửa**. Thiếu gì thì viết trong `js/stage/epNN.js`. Thật sự phải đổi tệp chung thì sửa ít nhất có thể, ghi rõ vào phần bàn giao.
 - Không đụng `content/catalog.json`, `sw.js`, `audio/**`, `img/**`, phim cũ `content/epNN.json`, bài học `content/epNN.lesson.json`.
 - Không đẩy vào nhánh app `claude/eager-tesla-n0pqu5`, không mở pull request.
@@ -99,3 +112,9 @@ Phiên dựng hình giúp phần tiếng bằng cách ghi trong bàn giao: nhị
 - Đã kiểm: số nhịp đã chụp, có lỗi trang không, có xem khổ dọc 390x560 không.
 
 Đẩy nhánh, báo người dùng tên nhánh. Phiên chính thu giọng, trộn, gộp, rồi gửi người dùng bản có tiếng.
+
+## Lời dặn mở phiên
+
+Người dùng dán đoạn này vào phiên mới, đổi số tập:
+
+> Làm việc trên kho Ruby180924/Learning-English-2Q. Dựng lại phim tập 2, xong thì làm tập 4, theo đúng kiểu tập 1 mới. Lấy nhánh claude/sharp-hamilton-b9wpfx về, đọc docs/PHIM-MOI.md rồi làm đúng theo đó. Chỉ dàn cảnh, không viết lại lời, không thu giọng, không đưa lên app. Xong mỗi tập gửi tôi video xem thử không tiếng và tên nhánh.
