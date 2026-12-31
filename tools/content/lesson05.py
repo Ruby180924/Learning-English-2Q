@@ -5,6 +5,7 @@ Tiếng Việt trong bài đã qua ChatGPT soát."""
 import os, re, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from new_ep import Bai
 T = Bai()
+T.X = lambda t, v='nar': Bai.X(T, t, 'leloi' if v == 'vualoi' else v)  # vualoi = Lê Lợi mặc áo vua, cùng một giọng
 A = dict(
   goal=['Hỏi và trả lời về vị trí đồ vật với in, on, under', '8 từ về hồ và những thứ quanh hồ', 'Đọc biển chỉ dẫn và viết 2 câu tìm đồ'],
   school='Pre-A1 đến A1 · Tham chiếu Cambridge Starters, Movers',
@@ -61,8 +62,8 @@ B = dict(
     tail=dict(title='Âm /s/ cuối từ', vi='Kéo nhẹ âm s ở cuối từ. Bỏ âm này thì peace nghe thành pea.', words=['peace', 'place', 'promise', 'voice'])),
   speak=dict(role='queenie',
     lines=[dict(b=8, t="You mustn't throw it away! It's a sword, but the handle is missing!", vi='Bác không được vứt đi! Gươm đấy, nhưng thiếu mất chuôi rồi!'), dict(b=17, who='leloi', t='Look, something is shining up there! Quan, you have to help me!', vi='Nhìn kìa, có gì đang sáng trên cao! Quân, cháu phải giúp ta!'),
-      dict(b=25, who='quan', t="And you mustn't hide under that hat, Hush! Spit them out!", vi='Còn Hush, không được trốn dưới nón nữa! Nhả chữ ra!'), dict(b=31, who='leloi', t="There's peace now, so I don't have to fight.", vi='Đất nước yên bình rồi, ta không phải đánh giặc nữa.')],
-    call=dict(who='leloi', name='Vua Lê Lợi', set='lake', b=27, turns=[
+      dict(b=25, who='quan', t="And you mustn't hide under that hat, Hush! Spit them out!", vi='Còn Hush, không được trốn dưới nón nữa! Nhả chữ ra!'), dict(b=31, who='vualoi', t="There's peace now, so I don't have to fight.", vi='Đất nước yên bình rồi, ta không phải đánh giặc nữa.')],
+    call=dict(who='vualoi', name='Vua Lê Lợi', set='lake', b=27, turns=[
       dict(q='Hello, my young friend. What do you have to do before school?', vi='Chào cháu. Trước khi đi học, cháu phải làm những gì?', hint=['I have to make my bed.', 'I have to feed my cat.', 'I have to pack my bag.'], ok='That is a good start to the day.', okv='Bắt đầu ngày mới như thế là tốt.'),
       dict(q='I borrowed a sword from a turtle. What did you borrow last week?', vi='Ta từng mượn gươm của một cụ rùa. Tuần trước cháu mượn gì?', hint=['I borrowed a book from the library.', 'I borrowed a pencil from my friend.', "I didn't borrow anything."], ok='Remember, we must return the things we borrow.', okv='Nhớ nhé, mượn đồ thì phải trả lại.'),
       dict(q="My soldiers mustn't be late. What mustn't you do in class?", vi='Lính của ta không được đến muộn. Trong lớp, cháu không được làm gì?', hint=["We mustn't use our phones.", "We mustn't shout.", "We mustn't eat in class."], ok='Those are fair rules.', okv='Quy định như thế là hợp lý.'),
@@ -120,4 +121,4 @@ def dem():
     for l, L, moi, cu in (('a', A, r"\bwhere('s| is| are)\b|\b(in|on|under)\b", r"\bthere('s| is| are)\b|\w+ing\b"), ('b', B, r"\b(must|mustn't|have to|has to|had to)\b", r"\b(was|were) \w+ing\b|\w+er than\b|(brighter|louder)\b")):
         print(f'  mức {l}: bài đọc {sum(len(p["t"].split()) for p in L["read"]["pages"])} từ')
         for k in ('quiz', 'quiz2'): print(f'    {k}: {len(L[k])} câu, dạng {" ".join(q["k"] for q in L[k])}; điểm mới {sum(bool(re.search(moi, cau(q), re.I)) for q in L[k])}, điểm cũ {sum(bool(re.search(cu, cau(q), re.I)) for q in L[k])}')
-if __name__ == '__main__': T.xong('ep05', {'a': A, 'b': B}, NGHIA, parent=NHA, names=dict(kimquy='Rùa Vàng', leloi='Lê Lợi', fisher='bác Lê Thận')); dem()
+if __name__ == '__main__': T.xong('ep05', {'a': A, 'b': B}, NGHIA, parent=NHA, names=dict(kimquy='Rùa Vàng', leloi='Lê Lợi', vualoi='Lê Lợi', fisher='bác Lê Thận')); dem()
