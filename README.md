@@ -1,6 +1,6 @@
 # 2Q English
 
-App học tiếng Anh cho học sinh Việt Nam 6 đến 15 tuổi. Mỗi tập là một phim hoạt hình 3D, xếp theo chủ đề (truyền thuyết, lịch sử, thêm được chủ đề khác), kèm 9 phần học: xem phim, từ mới, nghe, phát âm, nói, đọc, ngữ pháp, viết, thử thách.
+App học tiếng Anh cho học sinh và giáo viên Việt Nam, hai mức học Beginner và Intermediate. Mỗi tập là một phim hoạt hình 3D, xếp theo chủ đề (truyền thuyết, lịch sử, thêm được chủ đề khác), kèm 9 phần học: xem phim, từ mới, nghe, phát âm, nói, đọc, ngữ pháp, viết, thử thách.
 
 Tập 1: **The Boy Who Grew** (Thánh Gióng), hai mức: Beginner (phim riêng `ep01a`, 69 nhịp, 37 câu thoại) và Intermediate (34 câu thoại).
 

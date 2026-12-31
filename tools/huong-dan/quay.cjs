@@ -8,7 +8,7 @@ const HET={ep01a:{...DU}},CHUA={ep01a:{...DU,quiz:0}},cho=t=>({cho:t}),T=(s,t=14
 // h: màn mở đầu · em: hồ sơ mẫu · doi: chờ trước khi quay · b: các bước
 const F={
  'cai-app':{h:'home',em:{done:HET,khoa:{da:{ep01:1,ep02:1},mo:{}}},doi:4000,ua:'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36',b:[cho(900),T('[data-cai]:visible',4200)]},
- 'chon-vai':{h:'start',em:{role:null},doi:3000,b:[cho(1000),T('[data-r=student]',2600),T('text=6 đến 10 tuổi',4500)]},
+ 'chon-vai':{h:'start',em:{role:null},doi:3000,b:[cho(1000),T('[data-r=student]',2600),T('text=Beginner',4500)]},
  'biet-danh':{h:'home',em:{name:'Bạn nhỏ'},doi:3500,b:[cho(600),T('[data-role]',1300),G('#nick','Mây'),T('[data-l=b]',1000),T('[data-l=a]',900),T('.c-xong [data-x]',1500)]},
  'ban-do':{h:'home',em:{khoa:{da:{ep01:1,ep02:1},mo:{}},done:HET},doi:3500,b:[cho(1000),T('.mlab[data-i="0"]',2400),T('.mlab[data-i="1"]',2400),T('.mlab[data-i="2"]',2600)]},
  'mo-phan':{h:'home',em:{done:{}},doi:3500,b:[cho(900),T('[data-s=words]',2800),T('.btn.big.wide:has-text("Xem phim")',4200)]},

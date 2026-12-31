@@ -3,7 +3,7 @@ import sys,os,json,base64,re,shutil,subprocess,html
 Q,GI,RA=sys.argv[1:4];H=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(os.path.dirname(H));O=f'{R}/huong-dan';D=json.load(open(f'{H}/noi-dung.json'))
 MAU={'cai-app':'#43aee0','chon-vai':'#12998a','biet-danh':'#d98e4a','ban-do':'#43aee0','mo-phan':'#43aee0','xem-phim':'#1c2747','cham-tu':'#1c2747','phu-de':'#1c2747','tu-moi':'#fbb21f','nghe':'#3fa7dd','phat-am':'#ff8fae','noi':'#e94b3c','goi-hinh':'#3f8a2b','doc':'#d98e4a','ngu-phap':'#12998a','viet':'#5fb944','thu-thach':'#5b4a86','mo-tap':'#43aee0','hoc-lai':'#43aee0','so-tu':'#5fb944','luyen':'#43aee0','doi-ao':'#12998a','huy-hieu':'#12998a','gio-hoc':'#d98e4a'}
 # giây lấy ảnh bìa; không ghi thì lấy ngay sau cú chạm cuối
-BIA={'cai-app':5,'chon-vai':4.6,'biet-danh':5,'ban-do':5.2,'mo-phan':4.5,'xem-phim':8,'cham-tu':3.5,'phu-de':3,'nghe':1.5,'mo-tap':4.4,'hoc-lai':3,'goi-hinh':12,'ngu-phap':6,'thu-thach':4.5,'huy-hieu':4.5,'gio-hoc':5.5,'doc':3.4,'viet':3,'so-tu':1,'noi':6}
+BIA={'cai-app':5,'chon-vai':7,'biet-danh':8.5,'ban-do':5.2,'mo-phan':4.5,'xem-phim':8,'cham-tu':3.5,'phu-de':3,'nghe':1.5,'mo-tap':4.4,'hoc-lai':4.5,'goi-hinh':12,'ngu-phap':6,'thu-thach':4.5,'huy-hieu':4.5,'gio-hoc':6.8,'doc':3.4,'viet':3,'so-tu':1,'noi':6}
 # kéo ảnh bìa lên bao nhiêu phần trăm để thấy đúng chỗ cần xem
 KEO={'mo-phan':25,'chon-vai':25,'cai-app':25,'gio-hoc':25,'mo-tap':20,'phu-de':25,'xem-phim':25,'ngu-phap':12,'noi':0,'thu-thach':10,'viet':22,'goi-hinh':14}
 for x in ('clip','am','anh'):os.makedirs(f'{O}/{x}',exist_ok=True)

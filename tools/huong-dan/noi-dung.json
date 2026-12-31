@@ -8,15 +8,15 @@
   },
   {
    "ma": "chon-vai",
-   "ten": "Độ tuổi của em",
-   "chu": "Em chọn Học sinh rồi chọn độ tuổi của mình.",
-   "doc": "Em chạm Học sinh nhé. Có hai nhóm tuổi, từ sáu đến mười và từ mười một đến mười lăm."
+   "ten": "Mức học của em",
+   "chu": "Em chọn Học sinh rồi chọn mức học Beginner hoặc Intermediate.",
+   "doc": "Em bấm vào Học sinh, rồi chọn mức học phù hợp với mình. Em có thể đổi mức bất cứ lúc nào trong quá trình học."
   },
   {
    "ma": "biet-danh",
    "ten": "Biệt danh của em",
    "chu": "Em dùng biệt danh thay cho tên thật.",
-   "doc": "Em chạm vào tên ở góc trên bên trái để mở Cài đặt. Ở đây, em gõ biệt danh mình thích và có thể chọn lại độ tuổi."
+   "doc": "Em chạm vào tên ở góc trên bên trái để mở Cài đặt. Ở đây, em gõ biệt danh mình thích và có thể chọn lại mức học."
   },
   {
    "ma": "ban-do",
