@@ -169,42 +169,6 @@ B = dict(
     S.chon('___ the king walking by the sea when he found it?', ['Was', 'Were', 'Did'], 0, 'Khi tìm thấy nó, vua có đang đi dạo bên bờ biển không?', 'The king là chủ ngữ số ít nên dùng Was.')],
   chant=['What were you doing when the white bird flew?', 'I was planting seeds, and the melons grew!', 'What was he doing when the melon came?', 'He was walking by the sea, and he saw my name!'])
 
-# ---------------------------------------------------------------- phần phụ huynh
-HOME = {k: X(t, v) for k, (t, v) in dict(
-  a1=('Is there any fruit in the kitchen?', 'nar'), a1a=('Yes, there is.', 'quan'), a1b=("No, there isn't.", 'queenie'),
-  a2=('How many people are there in our family?', 'nar'), a2a=('There are four.', 'queenie'), a2b=('There are five.', 'quan'),
-  a3=('What is in your room?', 'nar'), a3a=('There is a big bed.', 'quan'), a3b=('There are two books.', 'queenie'),
-  b1=('What were you doing at five this afternoon?', 'nar'), b1a=('I was playing soccer.', 'quan'), b1b=('I was doing my homework.', 'queenie'),
-  b2=('What was I doing when you came home?', 'nar'), b2a=('You were cooking dinner.', 'quan'), b2b=('You were working.', 'queenie'),
-  b3=('What do you say when a friend says sorry?', 'nar'), b3a=("It's okay.", 'queenie'), b3b=('I forgive you.', 'quan'),
-  p1=('Great job!', 'quy'), p2=('Well done!', 'quy'), p3=('Good night!', 'quy'), p4=('Thank you for telling me.', 'quy')).items()}
-SUN, CORAL, ROSE, BLUE, LEAF = '#ffc02e', '#ff9d87', '#ffb7c6', '#b9e4f5', '#c4ea9f'
-PARENT = dict(
-  a=dict(can=dict(en='There are ten melons!', vi='Có mười quả dưa!', s=[X('There are ten melons!', 'quan')]),
-    track=[[0, 'quan', 'jump', SUN], [5, 'antiem', 'bow', CORAL], [10, 'island', '', BLUE], [13, 'quan', 'shock', SUN], [14, 'bird', '', BLUE], [19, 'watermelon', '', LEAF], [21, 'quan', 'eat', ROSE], [33, 'ship', '', BLUE]],
-    tonight=[
-      dict(en='Is there any fruit in the kitchen?', vi='Trong bếp có quả gì không con?', s=['a1'], when='Lúc chuẩn bị bữa tối', m='watermelon', bg=LEAF, o=[['Yes, there is.', 'Có ạ.', ['a1a']], ['No, there isn’t.', 'Không có ạ.', ['a1b']]], pr=['Great job!', 'Làm tốt lắm!', ['p1']]),
-      dict(en='How many people are there in our family?', vi='Con nhỉ, nhà mình có mấy người?', s=['a2'], when='Bữa cơm gia đình', m='mother', act='wave', bg=CORAL, o=[['There are four.', 'Có bốn người ạ.', ['a2a']], ['There are five.', 'Có năm người ạ.', ['a2b']]], pr=['Well done!', 'Giỏi lắm!', ['p2']]),
-      dict(en='What is in your room?', vi='Trong phòng con có gì?', s=['a3'], when='Trước giờ đi ngủ', m='quy', act='wave', bg=BLUE, o=[['There is a big bed.', 'Có một cái giường to ạ.', ['a3a']], ['There are two books.', 'Có hai quyển sách ạ.', ['a3b']]], pr=['Good night!', 'Chúc con ngủ ngon!', ['p3']])],
-    tips=dict(grammar='Chỉ vào đồ trong nhà rồi hỏi “Is there a…?”. Khi hỏi về nhiều đồ vật, dùng “Are there any…?” và tên đồ vật ở số nhiều.', sound='Đọc âm giữa của ship ngắn, của sheep dài hơn, rồi đố con đó là con tàu hay con cừu.')),
-  b=dict(can=dict(en='I was carving my name!', vi='Ta đang khắc tên mình!', s=[X('He was carving his name.')]),
-    track=[[0, 'quan', 'jump', SUN], [6, 'hush', 'idle', ROSE], [11, 'lonely', '', BLUE], [13, 'quan', 'shock', SUN], [14, 'bird', '', BLUE], [18, 'plant', '', LEAF], [28, 'carve', '', CORAL], [32, 'king', 'shock', SUN]],
-    tonight=[
-      dict(en='What were you doing at five this afternoon?', vi='Năm giờ chiều nay con đang làm gì?', s=['b1'], when='Bữa cơm gia đình', m='quan', act='think', bg=SUN, o=[['I was playing soccer.', 'Con đang đá bóng ạ.', ['b1a']], ['I was doing my homework.', 'Con đang làm bài tập ạ.', ['b1b']]], pr=['Thank you for telling me.', 'Cảm ơn con đã kể.', ['p4']]),
-      dict(en='What was I doing when you came home?', vi='Lúc con về nhà, mẹ đang làm gì nhỉ?', s=['b2'], when='Lúc cả nhà ngồi chơi', m='mother', act='talk', bg=CORAL, o=[['You were cooking dinner.', 'Mẹ đang nấu bữa tối ạ.', ['b2a']], ['You were working.', 'Mẹ đang làm việc ạ.', ['b2b']]], pr=['Great job!', 'Làm tốt lắm!', ['p1']]),
-      dict(en='What do you say when a friend says sorry?', vi='Khi bạn xin lỗi, con nói gì?', s=['b3'], when='Trước giờ đi ngủ', m='forgive', bg=BLUE, o=[['It’s okay.', 'Không sao đâu.', ['b3a']], ['I forgive you.', 'Mình tha lỗi cho cậu.', ['b3b']]], pr=['Well done!', 'Giỏi lắm!', ['p2']])],
-    tips=dict(grammar='Bố mẹ nhắc lại lúc gọi con rồi hỏi “What were you doing when I called you?”', sound='Bố mẹ nói “I was sleeping” hoặc “I wasn’t sleeping” rồi hỏi con người nói có đang ngủ không.')),
-  who=dict(nar='Người kể', antiem='An Tiêm', mother='Vợ An Tiêm', king='Vua Hùng', quan='Quân', queenie='Queenie', quy='Quy'),
-  tip={'island': 'Không đọc chữ s trong island.', 'beach': 'Kéo dài âm giữa, cuối từ bật nhẹ âm ch.', 'sand': 'Đọc âm n rồi chuyển sang âm d ở cuối từ.', 'bird': 'Bật nhẹ âm d ở cuối.', 'seed': 'Kéo dài âm giữa, bật nhẹ âm d ở cuối.', 'watermelon': 'Nhấn phần đầu: WA-ter-mel-on.', 'sweet': 'Đọc liền s và w, cuối từ bật nhẹ âm t.', 'ship': 'Âm giữa ngắn, cuối từ mím môi bật nhẹ âm p.',
-    'lonely': 'Nhấn phần đầu: LONE-ly.', 'survive': 'Nhấn phần cuối: sur-VIVE. Cuối từ răng trên chạm môi dưới.', 'carve': 'Cuối từ răng trên chạm nhẹ môi dưới, cổ họng rung.', 'fresh': 'Cuối từ chu môi, đẩy hơi như bảo ai đó im lặng.', 'plant': 'Đọc rõ cả n và t ở cuối.', 'taste': 'Đọc liền s và t ở cuối.', 'forgive': 'Nhấn phần cuối: for-GIVE.', 'surprise': 'Nhấn phần cuối: sur-PRISE.',
-    'there': 'Đặt đầu lưỡi nhẹ giữa hai hàm răng, để cổ họng rung.', 'was': 'Đọc nhẹ khi không cần nhấn mạnh.', 'were': 'Đọc nhẹ khi không cần nhấn mạnh.', 'melon': 'Nhấn phần đầu: MEL-on.', 'crab': 'Đọc liền âm /k/ và /r/, cuối từ mím môi.', 'juice': 'Đọc rõ âm /s/ ở cuối từ.', 'name': 'Mím môi ở cuối từ.', 'friend': 'Đọc liền f và r, cuối từ bật nhẹ âm d.', 'father': 'Khi đọc th, đặt đầu lưỡi giữa hai hàm răng, để cổ họng rung.'},
-  draw=dict(title='Vẽ quả dưa mặt cười', steps=[
-    dict(n='Quả dưa tròn', en='The watermelon is big and green.', vi='Quả dưa hấu to và xanh.', s=[X('The watermelon is big and green.')], d='<ellipse cx="137" cy="112" rx="82" ry="62"/>'),
-    dict(n='Cuống và những chiếc lá', en='There are green leaves!', vi='Có những chiếc lá xanh!', s=[X('There are green leaves!')], d='<path d="M137 50c-2-14 4-22 16-28"/><path d="M150 26c16-14 38-12 48 2-14 14-36 14-48-2z"/>'),
-    dict(n='Các vằn dưa', en='There are green stripes!', vi='Có những vằn xanh!', s=[X('There are green stripes!')], d='<path d="M84 66c-10 28-10 64 2 94M190 66c10 28 10 64-2 94M112 54c-6 6-9 10-11 15M162 54c6 6 9 10 11 15"/>'),
-    dict(n='Mặt cười', en='There is a smile on the melon.', vi='Có một nụ cười trên quả dưa.', s=[X('There is a smile on the melon.')], d='<path class="dot" d="M114 100h.1M160 100h.1"/><path d="M106 124c14 26 48 26 62 0"/>')]),
-  find=dict(title='Đi tìm hạt giống', note='Cả nhà cùng tìm hạt dưa, hạt đậu, hạt cam, hạt ớt. Ai tìm được thì giơ lên và nói:', w='seed', vi='hạt giống'))
-
 NGHIA = '''drew|đã vẽ;eleven|mười một;grow|trồng, lớn lên;sent|đã gửi, đã cho đi;morning|buổi sáng;shining|đang tỏa nắng;aah|á á;alive|còn sống;along|suốt, dọc theo;am|là, đang;angry|tức giận;answering|đang trả lời;any|nào, bất kỳ;anyone|bất cứ ai;arguing|đang cãi nhau;as|như, bằng;ball|quả bóng;beach|bãi biển;
 before|trước khi, trước đây;bird|con chim;black|đen;blowing|đang thổi;boat|con thuyền;bottle|cái chai;brother|anh, em trai;by|bên cạnh;call|gọi;calling|đang gọi;carrying|đang vác, đang mang;carve|khắc;
 carved|đã khắc;carving|đang khắc;catch|bắt, đỡ;chewing|đang nhai;climbed|đã trèo;cold|lạnh;come|đến;counting|đang đếm;crab|con cua;days|những ngày;did|đã (dùng để hỏi);do|làm;doing|đang làm;don't|đừng, không;
@@ -222,5 +186,5 @@ watermelons|những quả dưa hấu;we're|chúng ta đang;week|tuần;west|phí
 wrong|sai;yours|của bạn;'''
 if __name__ == '__main__':
     S.xong('ep04', dict(a=A, b=B), NGHIA,
-      names=dict(antiem='An Tiêm', king='Vua Hùng', mother='Vợ An Tiêm', nar='Người kể'), home=HOME, parent=PARENT)
+      names=dict(antiem='An Tiêm', king='Vua Hùng', mother='Vợ An Tiêm', nar='Người kể'))
     for l, m in (('a', A), ('b', B)): print(f'mức {l}: bài đọc {sum(len(p["t"].split()) for p in m["read"]["pages"])} từ, {len(m["quiz"])} + {len(m["quiz2"])} câu kiểm tra')
