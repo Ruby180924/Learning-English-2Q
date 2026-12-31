@@ -9,7 +9,7 @@ export async function run(ctx) {
   for (let i = 0; i < Q.length; i++) {
     const { it, again } = Q[i], r = round(ctx); ctx.clear(); put3d(); el.className = 'l-body ls ls-' + it.k; const ok = await KIND[it.k](ctx, it, again, r); r.end(); if (!ctx.alive) return; if (!ok) { if (!again) miss++; if (!again) Q.push({ it, again: 1 }); } ctx.bar((i + 1) / Q.length); el.classList.add('k-bye'); await wait(170); if (!ctx.alive) return;
   }
-  put3d(); ctx.done(miss === 0 ? 3 : miss <= N * .4 ? 2 : 1, 20);
+  put3d(); el.className = 'l-body'; /* bỏ k-bye, không thì màn kết quả trong suốt */ ctx.done(miss === 0 ? 3 : miss <= N * .4 ? 2 : 1, 20);
 }
 // trả khung vẽ 3D về chỗ cũ trước khi thay nội dung, không thì nó bị xoá theo và app không chuyển màn được
 const put3d = () => { if (T3.S) { T3.clear(); T3.park(); T3.S.stop(); } };

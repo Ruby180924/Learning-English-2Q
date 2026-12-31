@@ -23,9 +23,9 @@ def cap(a, b, ra, rb=None):
     def f(p):
         h = np.clip(((p - a) @ ba) / L2, 0, 1)[..., None]; return ln(p - a - ba * h) - (ra + (rb - ra) * h[..., 0])
     return f
-def lock(pts, rs):
-    """lọn tóc: đường cong qua nhiều điểm"""
-    pts = [A(*q) for q in pts]; n = 14; out = []; P = []; R = []
+def lock(pts, rs, n=14):
+    """lọn tóc: đường cong qua nhiều điểm; n = số đốt, lọn to thì tăng cho mượt"""
+    pts = [A(*q) for q in pts]; out = []; P = []; R = []
     m = len(pts) - 1
     for i in range(n + 1):
         t = i / n
@@ -90,7 +90,8 @@ def grad(f, P, e=1.5e-3):
     g = np.stack([ev(f, P + d) - ev(f, P - d) for d in np.eye(3) * e], -1); return g / np.maximum(ln(g), 1e-9)[:, None]
 
 TRI = .62
-def mesh(f, lo, hi, vox=.008, tris=2000, ao_with=None, ao_dist=.05, ao_k=1.0, ao_floor=.45):
+def mesh(f, lo, hi, vox=.008, tris=2000, ao_with=None, ao_dist=.05, ao_k=1.0, ao_floor=.45, chim=None, sau=.010):
+    """chim: khối che phía ngoài; tam giác nằm sâu hơn `sau` trong khối đó không ai thấy nên bỏ, tệp nhẹ hơn"""
     tris = int(max(tris * TRI, min(tris, 500))); lo, hi = A(*lo), A(*hi); n = np.ceil((hi - lo) / vox).astype(int) + 1
     ax = [lo[i] + np.arange(n[i]) * vox for i in range(3)]
     # thô trước, chỉ tính mịn gần bề mặt
@@ -105,6 +106,8 @@ def mesh(f, lo, hi, vox=.008, tris=2000, ao_with=None, ao_dist=.05, ao_k=1.0, ao
     # hướng tam giác theo pháp tuyến
     a, b, c = V[F[:, 0]], V[F[:, 1]], V[F[:, 2]]; fn = np.cross(b - a, c - a); flip = (fn * N[F].mean(1)).sum(-1) < 0
     F = F.astype(np.int64); F[flip] = F[flip][:, ::-1]
+    if chim is not None:
+        F = F[~(ev(chim, V) < -sau)[F].all(1)]; dung = np.unique(F); m = np.zeros(len(V), int); m[dung] = np.arange(len(dung)); V, N, F = V[dung], N[dung], m[F]
     g = f if ao_with is None else (lambda p: np.minimum(f(p), ao_with(p)))
     occ = np.zeros(len(V)); w = 1.0
     for i in range(1, 6):

@@ -73,16 +73,27 @@ Bản tóm tắt cho người không lập trình: [docs/LAM-TAP-MOI.md](docs/LA
    python3 tools/sculpt/beasts.py       # ngựa, trâu
    ```
    Bối cảnh mới viết trong `js/stage/sets.js`, cử động mới trong `js/stage/actions.js`.
-5. **Tiếng.** Mỗi vai có một đoạn giọng gốc trong `tools/voice/giong/`, nên tập nào cũng nghe giống nhau. Cần `ffmpeg`, thư mục mô hình Qwen3-TTS (biến `QWEN`), hai tệp `kokoro.onnx`, `voices.bin` cho từ đơn (biến `KOKORO`) và một chỗ để bản thu (biến `TAKES`).
+5. **Thu lời thoại.** Mỗi nhân vật có một giọng mẫu trong `tools/voice/giong/` để giữ giọng nhất quán giữa các tập. Mỗi câu có hướng dẫn diễn riêng trong ô `dien` của kịch bản. Máy thu mỗi câu vài bản, tự chấm điểm rồi chọn bản thu có điểm cao nhất.
+
+   Viết một hoặc hai câu ngắn bằng tiếng Anh trong ô `dien`. Nêu hành động của nhân vật, cách đổi giọng và từ cần nhấn. Nếu hai độ tuổi cần cách diễn khác nhau, ghi riêng cho từng mức. Nếu để trống, máy dùng cách nói quen thuộc của nhân vật.
+   ```python
+   dien='Tiptoeing. Whispers, then bursts out laughing on the last word.'
+   dien={'a': 'Sudden idea, a bit too loud.', 'b': 'Thinks it over quietly, really touched.'}
+   ```
+   Cần `ffmpeg` và các biến: `QWEN_VD` (thư mục mô hình Qwen3-TTS VoiceDesign), `CAMPP` (tệp `campplus.onnx`), `SPEECHMOS` (thư mục SpeechMOS), `KOKORO` (thư mục có `kokoro.onnx`, `voices.bin` cho từ đơn), `TAKES` (chỗ để bản thu).
    ```bash
    cd tools/voice
-   python3 thu.py ep02 phim             # thu lời thoại
+   python3 thu.py ep02 phim             # thu lời thoại, mỗi câu ba bản
    python3 thu.py ep02 bai              # thu câu luyện tập
+   python3 thu.py ep02 phim xem         # bảng điểm từng câu
    python3 tron.py ep02 phim a          # ghép lời, nhạc, tiếng động: mức 6 đến 10 tuổi
    python3 tron.py ep02 phim b          # mức 11 đến 15 tuổi
    python3 tron.py ep02 bai             # từ đơn và câu trong bài
+   python3 do.py ../../audio/ep02/a-v.mp3   # mức thay đổi ngữ điệu
    ```
-   Máy nghe lại từng câu và in ra câu đọc lệch chữ. Nghe thử các câu đó trước khi dùng.
+   Máy loại các bản thu sai lời, sai giọng nhân vật hoặc có tốc độ đọc quá nhanh hay quá chậm so với độ tuổi. Trong số còn lại, máy chọn bản thu có ngữ điệu tự nhiên nhất và khác câu trước. Máy chỉ chấm điểm theo số liệu, không biết câu nào nghe hay. Trước khi chiếu phim, hãy nghe thử toàn bộ phim một lần. Câu nào cần chỉnh thì sửa `dien` rồi thu lại câu đó.
+
+   Tên tiếng Việt trong lời thoại được phiên âm theo cách đọc tiếng Anh gần nhất với tên gốc. Máy chỉ dùng phiên âm khi thu. Phụ đề vẫn giữ tên gốc. Bảng phiên âm nằm ở đầu tệp `thu.py`.
 6. **Ảnh.** Ảnh từng câu đặt ở `img/ep02/00.webp`, `01.webp`… theo số thứ tự câu. Ảnh bìa ghi ở ô `cover` trong danh mục.
 7. **Soát rồi mở.** Hết mục SAI thì đổi `ready` của tập thành `true` trong `content/catalog.json`.
    ```bash
@@ -131,12 +142,19 @@ Cài lên máy: Chrome, Edge và Android có nút cài ở thanh địa chỉ ho
 | Thành phần | Dùng cho | Giấy phép |
 |---|---|---|
 | [three.js](https://threejs.org) | Vẽ 3D | MIT, xem `js/vendor/three.LICENSE` |
-| [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) | Giọng các nhân vật | Apache 2.0 |
+| [Qwen3-TTS 1.7B VoiceDesign](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign) | Giọng các nhân vật. Máy tạo giọng theo mô tả bằng lời, không bắt chước giọng người thật | Apache 2.0 |
 | [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) | Giọng đọc từ đơn | Apache 2.0 |
 | [Baloo 2](https://fonts.google.com/specimen/Baloo+2), [Nunito](https://fonts.google.com/specimen/Nunito) | Phông chữ | SIL Open Font License 1.1 |
 | [ACE-Step 1.5](https://github.com/ace-step/ACE-Step-1.5) | Nhạc nền | MIT |
-| [BigSoundBank](https://bigsoundbank.com) | Tiếng thật quanh cảnh: gió, suối, chim, ngựa | CC0 |
+| [BigSoundBank](https://bigsoundbank.com), [Freesound](https://freesound.org) | Tiếng động thực tế trong cảnh gồm tiếng gió, mưa, chim, ngựa và trống đồng. Nguồn từng tệp tại `tools/voice/tieng/NGUON.md` | CC0 |
 | Tiếng báo đúng, sai, chạm nút | Cả app | Tự tổng hợp bằng `tools/voice/synth.py` |
 | Nhân vật, bối cảnh, ảnh | Cả app | Tự nặn bằng `tools/sculpt/` và `js/stage/` |
 
-Whisper (MIT) chỉ dùng lúc tạo nội dung để lấy mốc thời gian từng từ, không đi kèm app.
+Các công cụ dưới đây chỉ chạy lúc tạo nội dung, không đi kèm app:
+
+| Công cụ | Dùng để | Giấy phép |
+|---|---|---|
+| [faster-whisper](https://github.com/SYSTRAN/faster-whisper) | Kiểm tra lời thoại, lấy mốc thời gian từng từ | MIT |
+| [CAM++, 3D-Speaker](https://github.com/modelscope/3D-Speaker) | Điểm khớp giọng nhân vật | Apache 2.0 |
+| [UTMOS22, SpeechMOS](https://github.com/tarepan/SpeechMOS) | Điểm tự nhiên của giọng | MIT |
+| [Praat, parselmouth](https://github.com/YannickJadoul/Parselmouth) | Mức thay đổi ngữ điệu | GPL 3.0 |

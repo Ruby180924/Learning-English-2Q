@@ -1,3 +1,4 @@
+"""Đồ vật nặn từ tập 1. Chạy tệp này là GHI LẠI TỪ ĐẦU models/props.json. Món thêm sau này nặn ở props2.py (hoặc tệp riêng) bằng lớp Them trong pack.py, chạy lại các tệp đó sau khi chạy tệp này."""
 import sys; sys.path.insert(0, __file__.rsplit('/', 1)[0])
 from sdf import *; from pack import *
 rng = np.random.default_rng(7)

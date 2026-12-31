@@ -27,6 +27,8 @@ export const FX = {
   spark: (f, p, n = 14, col = '#ffe07a', sp = 1.2) => { const c = hex(col); for (let i = 0; i < n; i++) f.add.emit({ p: [p[0] + R(.08), p[1] + R(.08), p[2] + R(.08)], v: [R(sp), R(sp) + .4, R(sp)], c, c2: [1, .7, .3], s: .10, s2: .02, k: 1, life: .6 + Math.random() * .7, drag: 1.4, g: -.6 }); },
   glitter: (f, b, col = '#fff2b0') => f.add.emit({ p: [b[0] + R(b[3]), b[1] + R(b[4] ?? .6), b[2] + R(b[5] ?? b[3])], v: [0, .12, 0], c: hex(col), s: .07, s2: .02, k: 1, life: 1.4, a: .9 }),
   petal: (f, b, col = '#ffd23f') => f.nor.emit({ p: [b[0] + R(b[3]), b[1], b[2] + R(b[5] ?? b[3])], v: [.2 + R(.15), -.35, R(.1)], c: hex(col), s: .05, s2: .05, k: 2, life: 5, a: 1, wob: .06 }),
+  // nước bắn tung: giọt to rơi nhanh, bọt trắng tan chậm. w: bề rộng chỗ bắn
+  splash: (f, p, n = 26, w = .5) => { for (let i = 0; i < n; i++) { const big = i % 3 > 0, c = big ? [.50, .82, .90] : [.95, 1, 1]; f.nor.emit({ p: [p[0] + R(w), p[1] + R(.08), p[2] + R(w * .6)], v: [R(1.5), 1.5 + Math.random() * 2.3, R(1.1) + .3], c, s: big ? .055 + Math.random() * .05 : .12, s2: big ? .03 : .34, k: big ? 2 : 0, life: big ? .9 + Math.random() * .4 : .8, a: big ? 1 : .55, g: big ? -6.4 : -2.4, drag: big ? .25 : 1.4 }); } },
   ember: (f, b) => f.add.emit({ p: [b[0] + R(b[3]), b[1], b[2] + R(b[5] ?? b[3])], v: [R(.15), .5 + Math.random() * .4, R(.15)], c: F1, c2: F2, s: .045, s2: .015, life: 2.2, a: 1, wob: .05 }),
   smoke: (f, p) => f.nor.emit({ p: [p[0] + R(.03), p[1], p[2]], v: [.1, .35, 0], c: [.93, .92, .95], s: .10, s2: .5, life: 2.6, a: .35, wob: .03 }),
 };

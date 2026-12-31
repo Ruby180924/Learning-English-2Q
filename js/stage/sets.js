@@ -58,7 +58,7 @@ function homely(b, o = {}) {
   L.herd(GEO.hen(), 1, { mat: { nod: [1.5, 1.05, 2.4, .16], leg: [5, .4, 0, .06] }, cast: 1, bac: 3 }, (i, t, q) => { along(q, walk, t); foot(q); });
   L.herd(GEO.chick(), L.n(4), { mat: { nod: [2.1, .7, 3, .1], leg: [11, .6, 0, 0] } }, (i, t, q) => { along(q, walk, t - 1.0 - i * .9); q.position.x += (i - 1.5) * .10 + Math.sin(i * 2.4 + t * .5) * .05; q.position.z += (i % 2 ? .16 : -.02) + Math.cos(i * 1.7 + t * .4) * .04; foot(q); q.position.y += Math.abs(Math.sin(t * 6 + i)) * .014; q.scale.setScalar(.86 + i * .04); });
   if (o.dog) L.set(GEO.dog(), [L.at(...o.dog)], { mat: { nod: [1.1, .10, 5.5, .55] }, cast: 1, bac: 3 });
-  const [px, pz] = [2.9, -1.0], swim = (t, r) => { r[0] = px + Math.cos(t * .20) * 1.0; r[1] = pz + Math.sin(t * .20) * .56; }, D = L.S.lite ? 2 : 4; L.herd(GEO.duck(), D, { mat: { nod: [.9, .5, 5, .3] }, tint: ['#ffffff', '#ffe27a', '#ffe27a', '#ffe27a'] }, (i, t, q) => { along(q, swim, t - i * 1.65 - (i ? .6 : 0)); q.position.y = -.075 + Math.sin(t * 2.2 + i) * .006; q.rotation.z = Math.sin(t * 1.9 + i * 2) * .05; q.scale.setScalar(i ? .62 : 1.12); const v = L.rip[i]; if (v) v.set(q.position.x, q.position.z, i ? .16 : .30); });
+  const [px, pz] = [2.9, -1.0], swim = (t, r) => { r[0] = px + Math.cos(t * .20) * 1.0; r[1] = pz + Math.sin(t * .20) * .56; }, D = L.S.lite ? 2 : 4; L.herd(GEO.duck(), D, { mat: { nod: [.9, .5, 5, .3] }, tint: ['#ffffff', '#ffe27a', '#ffe27a', '#ffe27a'] }, (i, t, q) => { along(q, swim, t - i * 1.65 - (i ? .6 : 0)); q.position.y = -.075 + (L.wy || 0) + Math.sin(t * 2.2 + i) * .006; q.rotation.z = Math.sin(t * 1.9 + i * 2) * .05; q.scale.setScalar(i ? .62 : 1.12); const v = L.rip[i]; if (v) v.set(q.position.x, q.position.z, i ? .16 : .30); });
   const A = o.fly || [[-1.95, .42, .15], [2.35, .62, -.2], [1.72, .50, -.75], [3.3, .60, -.35], [-2.7, .5, .7], [-1.55, .20, 1.75]]; let n = 0; const flit = (u, r) => { r[0] = A[n][0] + Math.sin(u * .8 + n * 2) * .30 + Math.sin(u * 2.1 + n) * .07; r[1] = A[n][2] + Math.sin(u * 1.1 + n * 3) * .20; }; if (!CALM) L.herd(GEO.butterfly(), L.n(A.length), { mat: { wing: [14, .72, .38, 0], rim: .2, lit: ['#ffffff', .10] }, tint: ['#ffd23f', '#ff9dbb', '#ff9a62', '#fff0a8'], fair: 1 }, (i, t, q) => { const a = A[n = i]; along(q, flit, t, .1); q.rotation.y = Math.PI + Math.sin(t * .9 + i * 2) * .8; q.position.y = H(a[0], a[2]) + a[1] + Math.sin(t * 1.7 + i * 1.3) * .10; q.rotation.x = -.80; q.scale.setScalar(i > 4 ? .85 : 1.05); });
   if (o.plant !== 0) L.set(GEO.planter(), [L.at(-3.7, -3.2, .5, 1), L.at(-4.9, -4.3, -.4, 1), L.at(-5.7, -2.7, 1.2, 1)], { mat: { nod: [1.15, .55, 0, 0], leg: [0, 0, 0, .55] }, tint: ['#ffffff', '#ffe9d8'], bac: 3 });
   L.leaves(o.nleaf ?? 20, [0, 3.3, -1.5, 4.4, 3.4, 1.55], o.leaf || ['#a9cf4a', '#d8cf55', '#7fbf4a'], R, o.petal && GEO.petal());
@@ -99,7 +99,9 @@ export const SETS = {
     L.veil([['shaft', [2.9, 2.3, -2.6], [1.5, 6.2], [0, 0, -.62], '#ffd78a', .26], ['shaft', [1.5, 2.6, -3.0], [.8, 6.4], [0, 0, -.60], '#ffe2a8', .20], ['shaft', [4.3, 2.3, -2.3], [1.0, 6.2], [0, 0, -.64], '#ffd78a', .22]], { add: 1, light: 1 }, 1, 1);
     // tia chớp xa, chỉ hiện khi trời giông
     const bolt = new THREE.Mesh(GEO.bolt(), new THREE.MeshBasicMaterial({ color: '#fff6c8', fog: false, toneMapped: false, side: THREE.DoubleSide })), M = new THREE.Mesh(GEO.bolt(), bolt.material); bolt.position.set(2.2, 6.9, -13); bolt.scale.setScalar(1.35); M.position.set(-2.6, 6.6, -13.5); M.scale.set(-1.15, 1.2, 1); for (const q of [bolt, M]) { L.add(q); q.hid = 1; q.visible = false; } L.bolts = [bolt, M];
-    let n = 0; return { g: b.g, sky: { ...DAY, a: '#5fb3e8', b: '#ffdcc0', c: '#fff0d8', sun: [.9, .7, .7], sunCol: '#ffd89e', int: 2.95 }, H, life: L, update(dt, t) { b.cl.tick(dt); L.tick(t); if ((n += dt) > .5) { n = 0; FX.petal(S.fx, [0, 2.6, -.4, 3.2, 0, 1.6], '#ffd23f'); if (L.dk < .4) FX.glitter(S.fx, [0, 1, -.6, 2.4, .8, 1]); } } };
+    // tập 2 mở đầu ở đây: ao dâng tràn lên lối đi. {o:'water', level: 0..1}; phim không gọi thì không dựng, không tốn gì
+    let sea = null; const lotus = b.g.children.filter(q => q.name === 'lotus').map(q => [q, q.position.y]);
+    let n = 0; return { g: b.g, async prep(C) { if (C.water && !sea) { sea = (await import('./sets2.js')).rising(S, H); b.g.add(sea.m); for (const q of L.list) if (q.material.isMeshBasicMaterial && q.renderOrder === -5) q.dusk = 1; } }, pose(val) { if (sea) { L.wy = sea.lift(val('water')); for (const [q, y] of lotus) q.position.y = y + L.wy; } }, follow() { sea?.set(L.dk * .6, S.rain?.visible ? S.rain.k.value : 0, L.fl || 0); }, sky: { ...DAY, a: '#5fb3e8', b: '#ffdcc0', c: '#fff0d8', sun: [.9, .7, .7], sunCol: '#ffd89e', int: 2.95 }, H, life: L, update(dt, t) { b.cl.tick(dt); L.tick(t); sea?.tick(); if ((n += dt) > .5) { n = 0; FX.petal(S.fx, [0, 2.6, -.4, 3.2, 0, 1.6], '#ffd23f'); if (L.dk < .4) FX.glitter(S.fx, [0, 1, -.6, 2.4, .8, 1]); } } };
   },
   async forge(S) {
     const pk = await props(), g = new THREE.Group(), fl = new THREE.Color('#b1835a'), fl2 = new THREE.Color('#7d5439'), fl3 = new THREE.Color('#4a3129'), R = rnd(17); g.add(ground(12, 9, (x, z) => noise(x, z) * .02, (x, z, k) => { k.copy(fl).lerp(fl2, .42 * sst(0, .9, noise(x * 1.7, z * 1.7))).lerp(fl3, .75 * sst(1.5, .5, Math.hypot(x + 1.5, z + .9) + noise(x * 4, z * 4) * .12)); return 1 - .45 * sst(-1.2, -2.4, z); }, { nx: 60, nz: 50 }));
@@ -159,6 +161,12 @@ export const SETS = {
     return { g, win, H: () => 0, drum: D, life: Z, sky: { a: '#1f8f8a', b: '#7fcfc6', c: '#ffe9c4', sun: [.8, 1.3, 1.1], sunCol: '#ffe4ba', int: 2.1, hemi: ['#fff1da', '#d79a5b'], hi: .92, glow: .2 }, update(dt, t) { if (sun.hid === win.visible) { sun.hid = pan.hid = !win.visible; Z.show(); } Z.tick(t); if ((n += dt) > .4) { n = 0; FX.glitter(S.fx, [0, 1.25, -.9, .6, .3, .4]); } } };
   },
 };
+// bối cảnh tập 2, chỉ tải khi phim cần
+const more = n => S => import('./sets2.js').then(m => m[n](S));
+SETS.palace = more('palace');
+SETS.gate = more('gate');
+SETS.flood = more('flood');
+SETS.dike = more('dike');
 // tập 5
 SETS.lake = async S => (await import('./ep05.js')).lake(S);
 SETS.kingboat = async S => (await import('./ep05.js')).kingboat(S);

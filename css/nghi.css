@@ -1,6 +1,6 @@
 /* Tấm Cài đặt, tấm Giờ học và màn nghỉ (js/nghi.js, settings trong js/app.js) */
-.cai-dat h2{font-size:26px;margin-bottom:14px}.cai-dat h3{font:800 18px/1.3 var(--fd)}.cai-dat .muted{font-size:15px;line-height:1.4;margin-top:7px}
-.cai-dat>section{padding:14px 0}.cai-dat>section+section{border-top:2.5px dashed var(--line)}
+.cai-dat h2{font-size:26px;margin-bottom:14px}.cai-dat h3{font:800 18px/1.3 var(--fd)}.cai-dat .muted{font-size:15px;line-height:1.35;margin-top:5px}
+.cai-dat>section{padding:9px 0 11px}.cai-dat>section+section{border-top:2.5px dashed var(--line)}
 .c-hang{display:flex;align-items:center;justify-content:space-between;gap:14px}.c-gio{display:flex;align-items:center;gap:11px;width:100%;min-height:58px;padding:8px 14px;border-radius:19px;background:var(--paper2);box-shadow:0 4px 0 #d9cba6;font:800 18px/1.2 var(--fd);text-align:left;color:var(--ink)}.c-gio small{margin-left:auto;font:700 15px/1.3 var(--ft);color:var(--ink2);text-align:right}.c-gio:active{transform:translateY(3px);box-shadow:0 1px 0 #d9cba6}
 .c-doi{display:flex;gap:10px}.c-doi>*{flex:1}.c-xoa [data-del]{color:var(--red-d)}.c-hoi{display:flex;gap:10px;margin-top:12px}.c-hoi>*{flex:1}
 .c-xong{position:sticky;bottom:calc(-22px - var(--safe-b));margin:6px -20px calc(-22px - var(--safe-b));padding:12px 20px calc(18px + var(--safe-b));background:var(--paper);z-index:1}
