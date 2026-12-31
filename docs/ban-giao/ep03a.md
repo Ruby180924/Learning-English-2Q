@@ -91,5 +91,6 @@ Không có câu nào cần đổi lời.
 - Chụp và xem đủ 70 nhịp khổ ngang, ba vòng. Nhịp có trò cười chụp 2 đến 3 thời điểm.
 - Chụp và xem đủ 70 nhịp khổ dọc. Năm nhịp có hàng chữ (45, 46, 49, 50, 55) có góc máy dọc riêng, xem ở 390x560.
 - Quay cả phim, xem mỗi giây một khung. Sửa ba chỗ sau vòng này: làn khói ở nhịp 29, bánh che mặt Queenie ở nhịp 29, chữ don't chạm mắt Hush ở nhịp 50.
+- Sửa mốc theo chữ: `film.js` đếm từ trong câu từ 0, bản đầu ghi như đếm từ 1 nên nhiều việc chậm một từ, việc bám từ cuối câu lại nhảy lên đầu câu. Hàm `ch(n)` trong `ep03a.py` nay tự trừ một. Quay lại cả phim, xem lại mỗi giây một khung.
 - Không có lỗi trang nào khi chụp và khi quay.
 - Chưa nghe với giọng thật. Cần xem lại chỗ chữ sáng theo lời ở nhịp 45, 46, 55 sau khi thu.
