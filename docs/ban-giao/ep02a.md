@@ -95,4 +95,5 @@ Tất cả ở `js/stage/ep02.js`, có ghi chú từng mục trong tệp.
 
 - Chụp đủ 70 nhịp màn ngang, nhiều lượt, không có lỗi trang.
 - Màn dọc 390x560: đã xem, hàng chữ ở đoạn chữ bị nuốt hiện đủ nhờ `camd` riêng.
-- Quay cả phim, xem lại mỗi giây một khung. Sau đó sửa góc máy nhịp 23, 24, 27, 28, 42, 51, 53 và chụp lại các nhịp này.
+- Quay cả phim, xem lại mỗi giây một khung. Sau đó sửa góc máy nhịp 23, 24, 27, 28, 42, 51, 53 rồi quay lại và xem lại các đoạn này.
+- Nhịp 25: phụ đề nằm sát dưới miệng Quân, chưa vừa ý hẳn.

@@ -127,7 +127,7 @@ Tất cả ở phần sau của `js/stage/ep04.js`, phần trước giữ nguyê
 ## Đã kiểm
 
 - Chụp đủ 71 nhịp màn ngang, nhiều lượt, không có lỗi trang.
-- Màn dọc 390x560: đã xem đủ 71 nhịp, trừ nhịp 6. Nhịp 13, 17, 49 đến 55, 65, 67 có `camd` riêng.
+- Màn dọc 390x560: đã xem đủ 71 nhịp. Nhịp 13, 17, 49 đến 55, 65, 67 có `camd` riêng.
 - 39 câu đã so tự động, khớp từng chữ với kịch bản, cả tiếng Anh và tiếng Việt.
 - Phim tập 4 cũ (`content/ep04.json`) chụp lại 12 nhịp, vẫn chạy bình thường.
-- Xem cả phim mỗi giây một khung: đang chờ bản quay xong.
+- Quay cả phim, xem lại mỗi giây một khung. Sau đó sửa nhịp 5, 17, 18, 27, 35, 65, rồi quay lại và xem lại các đoạn này.
