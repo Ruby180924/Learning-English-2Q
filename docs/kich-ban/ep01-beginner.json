@@ -1,0 +1,611 @@
+{
+ "y_tuong": "Ba người bạn nhỏ lạc vào làng Phù Đổng, giúp Gióng tìm lại chữ can giữa trận đánh rồi nhận một việc chỉ các bạn mới làm được là mang lời nhắn của Gióng về cho mẹ. Từ bàn tay mẹ áp lên má đứa con chưa biết nói đến chiếc lá tre vàng áp lên má mẹ, cả bộ phim là hành trình của một tiếng gọi mẹ.",
+ "canh": [
+  {
+   "so": 1,
+   "noi": "museum",
+   "ten": "Cái trống biết nói",
+   "y": "Một cú gõ nhầm giúp Quân và Queenie gặp Quy, rồi một đám mây đói bụng khiến cả ba phải nhảy vào trống đồng.",
+   "noi_sang": "Vòng sáng trên mặt trống đồng biến thành vành chiếc bát trong tay mẹ Gióng, tiếng gió vút nhường chỗ cho tiếng gà gáy.",
+   "nhac": "Wonder mở bằng những nốt ngắn tinh nghịch, ngừng hẳn khi trống mất tiếng rồi dâng nhanh theo cú nhảy của ba bạn.",
+   "nhip": [
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Queenie ngắm hoa văn trên chiếc trống đồng lớn. Quân nhìn xuống một vật tròn nhỏ cạnh chân trống, giơ hai tay gõ lên chiếc mai của Quy đang ngủ.",
+     "tieng": "Một tiếng ngáy khe khẽ lẫn trong nhạc, rồi hai tiếng cộc cộc đục và ngắn."
+    },
+    {
+     "loai": "loi",
+     "ai": "quy",
+     "en": "Hey! My shell isn't a drum!",
+     "vi": "Này! Mai tớ có phải cái trống đâu!",
+     "dien": "Jump up, sleepy at first, then squeal in protest.",
+     "hinh": "Đầu và bốn chân Quy bật ra cùng lúc khiến Quân ngã ngồi.",
+     "giay": 3.5
+    },
+    {
+     "loai": "loi",
+     "ai": "quan",
+     "en": "You can talk!",
+     "vi": "Cậu biết nói à!",
+     "dien": "Stare at him, then blurt it out.",
+     "hinh": "Quân vẫn ngồi dưới đất, miệng tròn xoe, hai tay còn giơ giữa chừng.",
+     "giay": 2
+    },
+    {
+     "loai": "loi",
+     "ai": "quy",
+     "en": "I'm Quy, a time turtle.",
+     "vi": "Tớ là Quy, rùa thời gian.",
+     "dien": "Stand tall and introduce yourself proudly.",
+     "hinh": "Quy chống nạnh rồi cúi chào, Queenie cũng cúi chào lại.",
+     "giay": 3
+    },
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Quân quay sang gõ chiếc trống đồng thật. Một đám mây nhỏ bụng lép trôi ra sau trống, há miệng nuốt vòng âm thanh đang lan tới.",
+     "tieng": "Trống đồng vừa ngân đã bị cắt cụt bởi một tiếng nuốt ực."
+    },
+    {
+     "loai": "loi",
+     "ai": "queenie",
+     "en": "Quân, can you try that again?",
+     "vi": "Quân, cậu gõ lại thử xem?",
+     "dien": "Watch the cloud and ask very quietly.",
+     "hinh": "Queenie nhìn đám mây đang trôi sát mặt trống, Quân lập tức giơ tay.",
+     "giay": 3
+    },
+    {
+     "loai": "hinh",
+     "giay": 3,
+     "hinh": "Quân gõ liền hai cái mà trống im re. Hai má đám mây phồng lên, còn Quy giật mình nhảy lùi.",
+     "tieng": "Không có tiếng trống, chỉ có hai tiếng nuốt rồi một tiếng bụng réo."
+    },
+    {
+     "loai": "loi",
+     "ai": "quy",
+     "en": "It's Hush! He eats sounds and words!",
+     "vi": "Hush đấy! Cậu ấy ăn cả âm thanh lẫn chữ!",
+     "dien": "Point at Hush, startled and nearly out of breath.",
+     "hinh": "Quy chạy tới kéo hai bạn lại gần khi Hush ngơ ngác nhìn cái bụng vẫn còn đói.",
+     "giay": 3.5
+    },
+    {
+     "loai": "loi",
+     "ai": "quy",
+     "en": "Quick! Jump into the drum!",
+     "vi": "Nhanh lên! Nhảy vào trống đi!",
+     "dien": "Wave them over and shout as you jump.",
+     "hinh": "Quy nhảy thẳng vào vòng sáng giữa mặt trống, Quân nhảy theo ngay.",
+     "giay": 2.5
+    },
+    {
+     "loai": "hinh",
+     "giay": 2.5,
+     "hinh": "Queenie nhảy theo hai bạn. Hush ngáp một cái rồi bị hút vào vòng sáng cuối cùng.",
+     "tieng": "Gió vút qua, một tiếng gà gáy từ rất xa vọng lại."
+    }
+   ]
+  },
+  {
+   "so": 2,
+   "noi": "village",
+   "ten": "Một tiếng thôi con",
+   "y": "Mẹ vẫn chờ con gọi mình, nhưng tiếng rao tìm người cứu nước lại khiến Gióng cất tiếng đầu tiên.",
+   "noi_sang": "Gióng gõ chiếc thìa lên vành bát, tiếng keng thứ hai vang lên từ chiếc búa trong lò rèn.",
+   "nhac": "Village nhẹ và thoáng dưới tiếng chim, rút dần khi mẹ cúi xuống chờ con rồi trở lại bằng một nét nhạc ấm sau lời đầu tiên của Gióng.",
+   "nhip": [
+    {
+     "loai": "loi",
+     "ai": "nar",
+     "en": "Long ago, in Phu Dong village...",
+     "vi": "Ngày xửa ngày xưa, ở làng Phù Đổng...",
+     "dien": "Begin a bedtime story, warm and unhurried.",
+     "hinh": "Máy quay rời chiếc bát, mở ra mái nhà lá bên ao sen và ba bạn vừa ngã vào một chiếc nong tre.",
+     "giay": 3.5
+    },
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Quân chạy tới đón một quả bóng lăn ra sân rồi lăn trả cho Gióng bé. Bóng dừng bên chân cậu, Quy chạy đến nhặt hộ.",
+     "tieng": "Gà gáy, bóng lăn trên đất, lá tre xào xạc ngoài ngõ."
+    },
+    {
+     "loai": "loi",
+     "ai": "queenie",
+     "en": "What's his name?",
+     "vi": "Em tên gì thế bác?",
+     "dien": "Kneel beside the boy and ask gently.",
+     "hinh": "Queenie ngồi xuống cạnh Gióng, đưa chiếc bát còn trống cho mẹ.",
+     "giay": 2.5
+    },
+    {
+     "loai": "loi",
+     "ai": "mother",
+     "en": "Giong. He's three. He can't walk. He can't talk.",
+     "vi": "Gióng. Con bác ba tuổi rồi. Chưa biết đi, cũng chưa biết nói.",
+     "dien": "Smile at his name, then slow down and soften.",
+     "hinh": "Mẹ nhìn Gióng rồi đưa bàn tay tròn áp nhẹ lên má con.",
+     "giay": 6
+    },
+    {
+     "loai": "loi",
+     "ai": "mother",
+     "en": "Can you say Mother, my little boy?",
+     "vi": "Con gọi mẹ một tiếng được không con?",
+     "dien": "Lean close and ask slowly, full of hope.",
+     "hinh": "Mẹ cúi xuống ngang tầm mắt Gióng, bàn tay vẫn ở bên má con.",
+     "giay": 4.5
+    },
+    {
+     "loai": "hinh",
+     "giay": 6,
+     "hinh": "Gióng hé miệng rồi lặng lẽ nghiêng má vào lòng bàn tay mẹ. Quân định nói, Queenie ra hiệu suỵt, Quy ôm quả bóng ngồi xuống chờ.",
+     "tieng": "Một hơi thở nhỏ, tiếng tre xào xạc, rồi tiếng vó ngựa từ cuối làng."
+    },
+    {
+     "loai": "loi",
+     "ai": "envoy",
+     "en": "The invaders are here! Who can help us?",
+     "vi": "Giặc đến rồi! Ai có thể ra giúp nước đây?",
+     "dien": "Call down the lane, loud and urgent.",
+     "hinh": "Sứ giả của vua Hùng dừng ngoài ngõ, Quân chạy ra vẫy gọi còn Quy kéo cổng mở rộng.",
+     "giay": 4
+    },
+    {
+     "loai": "hinh",
+     "giay": 2.5,
+     "hinh": "Gióng ngẩng lên khỏi bàn tay mẹ và nhìn ra ngõ. Queenie nhận ra cậu đang lấy hơi.",
+     "tieng": "Vó ngựa dừng, tiếng hít vào thật gần."
+    },
+    {
+     "loai": "loi",
+     "ai": "giongkid",
+     "en": "I can help!",
+     "vi": "Con giúp được!",
+     "dien": "Take a breath and speak each word slowly.",
+     "hinh": "Gióng cất tiếng bên bàn tay mẹ vẫn đang đưa ra chờ.",
+     "giay": 3
+    },
+    {
+     "loai": "hinh",
+     "giay": 3.5,
+     "hinh": "Mẹ sững người, nhìn con thật lâu rồi ôm con vào lòng. Queenie vội đỡ chiếc bát đang nghiêng trên đầu gối mẹ.",
+     "tieng": "Bát khẽ chạm đất, chim ngoài sân lại ríu rít."
+    },
+    {
+     "loai": "loi",
+     "ai": "giongkid",
+     "en": "I want an iron horse!",
+     "vi": "Cháu muốn có một con ngựa sắt!",
+     "dien": "Look up at the envoy, slow and certain.",
+     "hinh": "Sứ giả quỳ xuống trước Gióng, Quân và Quy đứng nép sau cánh cổng.",
+     "giay": 3.5
+    },
+    {
+     "loai": "loi",
+     "ai": "giongkid",
+     "en": "And an iron stick and iron armor, please!",
+     "vi": "Cho cháu cả gậy sắt và áo giáp sắt nữa ạ!",
+     "dien": "Raise the spoon, growing bolder but staying polite.",
+     "hinh": "Gióng giơ chiếc thìa như một cây gậy, Quy quay chiếc mai về phía sứ giả làm mẫu áo giáp.",
+     "giay": 5
+    },
+    {
+     "loai": "hinh",
+     "giay": 2.5,
+     "hinh": "Sứ giả gật đầu, ba bạn chạy theo ông. Gióng hạ chiếc thìa xuống vành bát.",
+     "tieng": "Một tiếng keng thanh, rồi một tiếng keng trầm và nặng hơn."
+    }
+   ]
+  },
+  {
+   "so": 3,
+   "noi": "forge",
+   "ten": "Ngựa sắt mở mắt",
+   "y": "Ba bạn giúp bác thợ rèn làm xong ngựa sắt, nhưng Queenie nhận ra Gióng bé còn thấp hơn cả bàn đạp.",
+   "noi_sang": "Tiếng bụng Quy réo giữa lò rèn nối sang tiếng bụng Gióng réo to hơn giữa sân làng.",
+   "nhac": "Forge bắt nhịp theo tiếng búa, mỗi nhát búa thêm một lớp nhạc rồi tất cả cùng ngừng khi ngựa mở mắt.",
+   "nhip": [
+    {
+     "loai": "hinh",
+     "giay": 5,
+     "hinh": "Bác thợ rèn nện búa, Quân và Queenie cùng kéo bễ, Quy bê nước tới. Qua ba nhát búa lần lượt hiện ra cây gậy, bộ giáp và bốn chân ngựa sắt.",
+     "tieng": "Búa nện chắc, lửa phừng lên, nước xèo trên sắt nóng."
+    },
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Quân ghé sát nhìn đôi mắt ngựa vừa mở. Ngựa hắt hơi một cái, mặt Quân đen nhẻm vì muội than, chỉ còn hai vòng trắng quanh mắt.",
+     "tieng": "Ngựa khịt mũi, một tiếng phụt, rồi tiếng Quy cười khúc khích."
+    },
+    {
+     "loai": "loi",
+     "ai": "queenie",
+     "en": "But Giong's so small. Can he ride it?",
+     "vi": "Nhưng Gióng bé thế. Em ấy cưỡi nổi không?",
+     "dien": "Show his height, then look up in doubt.",
+     "hinh": "Queenie giơ tay ngang tầm đầu Gióng bé rồi ngước nhìn bàn đạp còn cao hơn hẳn.",
+     "giay": 4.5
+    },
+    {
+     "loai": "hinh",
+     "giay": 2.5,
+     "hinh": "Bác thợ rèn nhún vai. Cả ba cùng cúi xuống nhìn cái bụng tròn của Quy.",
+     "tieng": "Bụng Quy réo một tiếng dài, một tiếng réo lớn hơn đáp lại."
+    }
+   ]
+  },
+  {
+   "so": 4,
+   "noi": "feast",
+   "ten": "Thêm cơm nữa",
+   "y": "Nhờ cơm gạo cả làng góp lại, Gióng lớn vụt thành tráng sĩ và bước những bước đầu tiên về phía mẹ.",
+   "noi_sang": "Bàn tay mẹ rời khỏi má Gióng, ngựa sắt giậm chân giữa sân làng rồi đặt vó tiếp theo xuống cánh đồng.",
+   "nhac": "Happy nhanh dần theo những bát cơm chuyền tay, chậm lại khi Gióng bước về phía mẹ và nhường chỗ cho tiếng ngựa thở lúc hai mẹ con chia tay.",
+   "nhip": [
+    {
+     "loai": "loi",
+     "ai": "giongkid",
+     "en": "More rice, please!",
+     "vi": "Cho con thêm cơm với ạ!",
+     "dien": "Hold out the bowl and ask sweetly.",
+     "hinh": "Gióng bé chìa chiếc bát sạch bóng ra, mẹ nghiêng nồi mà chẳng còn hạt cơm nào.",
+     "giay": 2.5
+    },
+    {
+     "loai": "loi",
+     "ai": "farmer",
+     "en": "Here! We can all help!",
+     "vi": "Đây này! Cả làng cùng góp nào!",
+     "dien": "Lift the rice and call the others over.",
+     "hinh": "Bác nông dân bê nong cơm đầu tiên vào sân, phía sau là cả hàng người mang gạo tới.",
+     "giay": 3
+    },
+    {
+     "loai": "loi",
+     "ai": "quan",
+     "en": "I can carry two!",
+     "vi": "Tớ bê được hai bát!",
+     "dien": "Rush in and boast before anyone asks.",
+     "hinh": "Quân đã bê hai bát cơm chạy đi khi bác nông dân còn chưa kịp hạ nong xuống.",
+     "giay": 2
+    },
+    {
+     "loai": "hinh",
+     "giay": 6,
+     "hinh": "Quân chuyền cơm, Queenie đón bát rỗng, Quy kéo cả nong tới. Mỗi lần nong cơm che kín hình rồi hạ xuống, Gióng lại cao thêm một đoạn.",
+     "tieng": "Tiếng nhai, nuốt và bát chạm nhau mỗi lúc một nhanh, tiếng dân làng trầm trồ."
+    },
+    {
+     "loai": "hinh",
+     "giay": 3.5,
+     "hinh": "Quy vẫn giơ bát ngang tầm miệng Gióng bé. Một bàn tay khổng lồ hạ xuống đón bát, Quy ngửa cổ nhìn theo đến mức ngã lăn lên mai.",
+     "tieng": "Một tiếng ợ nhỏ, rồi tiếng mai chạm đất cộc một cái."
+    },
+    {
+     "loai": "loi",
+     "ai": "giong",
+     "en": "I can walk. I can run.",
+     "vi": "Con biết đi rồi. Con chạy được rồi mẹ ơi!",
+     "dien": "Take one careful step, then laugh and run.",
+     "hinh": "Gióng trong hình hài tráng sĩ bước về phía mẹ rồi chạy một vòng sân, Quân chạy theo không kịp.",
+     "giay": 4
+    },
+    {
+     "loai": "hinh",
+     "giay": 3,
+     "hinh": "Bác thợ rèn trao gậy và áo giáp. Gióng mặc giáp rồi quỳ xuống cho mắt mình ngang tầm mắt mẹ.",
+     "tieng": "Tiếng giáp sắt chạm nhau, cờ hội phần phật trên cao."
+    },
+    {
+     "loai": "loi",
+     "ai": "mother",
+     "en": "Can you come home to me?",
+     "vi": "Con có về với mẹ được không?",
+     "dien": "Look into his eyes and ask almost in a whisper.",
+     "hinh": "Mẹ đưa bàn tay tròn lên bên má Gióng như khi con chưa biết nói.",
+     "giay": 4
+    },
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Gióng không đáp, chỉ nghiêng má vào lòng bàn tay mẹ. Queenie đưa ngựa đến, Quân và Quy cùng nâng bàn đạp.",
+     "tieng": "Ngựa thở đều, tiếng trống từ xa mỗi lúc một gần."
+    },
+    {
+     "loai": "loi",
+     "ai": "giong",
+     "en": "I can ride!",
+     "vi": "Anh cưỡi được rồi!",
+     "dien": "Mount the horse and call down to Queenie warmly.",
+     "hinh": "Gióng cúi xuống cười với Queenie trên lưng ngựa, mẹ hạ bàn tay còn đang đưa ra.",
+     "giay": 2.5
+    }
+   ]
+  },
+  {
+   "so": 5,
+   "noi": "field",
+   "ten": "Chữ can biến mất",
+   "y": "Khi gậy sắt gãy và Hush nuốt mất chữ can, ba bạn phải nhờ người xem cùng hô để Gióng có thể đánh tiếp bằng tre.",
+   "noi_sang": "Một chiếc lá tre vừa ngả vàng bay qua vai Gióng rồi theo ngựa sắt và ba bạn lên sườn núi Sóc.",
+   "nhac": "Battle dồn theo vó ngựa, chao đi khi Hush nuốt chữ rồi tắt hoàn toàn. Sau tiếng hô CAN, một tiếng trống đồng mở lại cả dàn nhạc, cuối trận chỉ còn tiếng gió.",
+   "nhip": [
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Ngựa sắt lao qua đồng, một luồng lửa phun xuống khoảng đất trống trước ba tên giặc. Quân kéo Queenie và Quy nấp sau bờ đất sát bụi tre.",
+     "tieng": "Vó ngựa dồn dập, ngựa hí vang, lửa phụt mạnh."
+    },
+    {
+     "loai": "loi",
+     "ai": "quy",
+     "en": "The horse can breathe fire!",
+     "vi": "Ngựa phun được lửa kìa!",
+     "dien": "Peek over the bank and gasp in amazement.",
+     "hinh": "Ánh lửa phản chiếu trong đôi mắt tròn của Quy khi ba tên giặc sợ hãi lùi về phía lều.",
+     "giay": 3
+    },
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Gióng vung gậy đỡ hàng giáo, gậy sắt gãy đôi. Ngựa bật lên cao, Gióng nhìn thấy bụi tre ngay dưới chân mình.",
+     "tieng": "Sắt va chát chúa, một tiếng gãy khô, gió vút lên."
+    },
+    {
+     "loai": "hinh",
+     "giay": 3.5,
+     "hinh": "Các chữ I, can, use hiện lên cạnh Gióng. Hush ôm bụng đói lẻn tới, đớp chữ can rồi phồng má đầy ngạc nhiên.",
+     "tieng": "Bụng réo, một tiếng nuốt ực, nhạc chao đi."
+    },
+    {
+     "loai": "loi",
+     "ai": "giong",
+     "en": "I ... use ...",
+     "vi": "Anh... dùng...",
+     "dien": "Reach down, stumble on the gap, then fade away.",
+     "hinh": "Gióng với về phía tre, màu sắc rút khỏi cánh đồng và ngựa khựng lại giữa không trung.",
+     "giay": 3.5
+    },
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Lửa, lá tre và nửa cây gậy đứng im giữa khung hình xám. Mắt Queenie dừng ở khoảng trống giữa I và use rồi chuyển sang bụng Hush.",
+     "tieng": "Im lặng tuyệt đối, không nhạc, không gió, không hơi thở."
+    },
+    {
+     "loai": "loi",
+     "ai": "queenie",
+     "en": "Look! Hush has our word!",
+     "vi": "Nhìn kìa! Chữ của mình ở trong bụng Hush!",
+     "dien": "Break the silence with a startled whisper.",
+     "hinh": "Queenie chỉ vào chữ can sáng mờ trong bụng Hush, Quy vội đứng bật dậy.",
+     "giay": 3
+    },
+    {
+     "loai": "loi",
+     "ai": "quy",
+     "en": "But how can we...",
+     "vi": "Nhưng làm sao bọn mình...",
+     "dien": "Start to panic and get cut off mid-thought.",
+     "hinh": "Quy quay sang hai bạn, Quân đã nhảy ra trước mặt cậu.",
+     "giay": 1.5
+    },
+    {
+     "loai": "loi",
+     "ai": "quan",
+     "en": "Quick! Can you say it with us?",
+     "vi": "Nhanh nào! Các bạn hô cùng bọn mình nhé!",
+     "dien": "Cut in fast and call straight to the viewer.",
+     "hinh": "Quân nhìn thẳng vào người xem, Queenie chỉ khoảng trống còn Quy giơ cả hai tay lên.",
+     "giay": 3
+    },
+    {
+     "loai": "hinh",
+     "giay": 3,
+     "hinh": "Queenie giơ hai tay thật cao rồi hạ xuống làm hiệu. Cả ba cùng lấy hơi, Hush cố nhả chữ nhưng hai má cứ phồng lên.",
+     "tieng": "Giữ yên ba giây để người xem chuẩn bị hô cùng."
+    },
+    {
+     "loai": "loi",
+     "ai": "quan",
+     "en": "CAN!",
+     "vi": "CAN!",
+     "dien": "Shout with Queenie and Quy in one strong voice.",
+     "hinh": "Cả ba cùng hét, chữ can bật khỏi miệng Hush và bay vào đúng khoảng trống.",
+     "giay": 1.5
+    },
+    {
+     "loai": "loi",
+     "ai": "giong",
+     "en": "I can use bamboo!",
+     "vi": "Anh có thể dùng tre!",
+     "dien": "Stress CAN and finish with a strong, joyful cry.",
+     "hinh": "Màu xanh từ chữ can lan khắp cánh đồng, ngựa hạ vó và Gióng cúi xuống bên bụi tre.",
+     "giay": 3
+    },
+    {
+     "loai": "hinh",
+     "giay": 6,
+     "hinh": "Gióng nhổ bật bụi tre, quét một vòng trước hàng giáo khiến cả ba tên giặc vứt giáo bỏ chạy. Lửa ngựa lướt qua hàng tre bên đường, những thân tre xanh dần ngả vàng.",
+     "tieng": "Trống đồng vang trở lại, rễ tre bật khỏi đất, tre vút qua gió, tiếng reo từ xa dâng lên."
+    },
+    {
+     "loai": "hinh",
+     "giay": 3,
+     "hinh": "Quy đỡ Hush đang xẹp lép, Quân ôm đám mây vào lòng. Queenie vẫy Gióng khi thấy ngựa quay lại đón cả ba.",
+     "tieng": "Hush ợ khe khẽ, ngựa hí đáp lại, tiếng lá tre bay trong gió."
+    }
+   ]
+  },
+  {
+   "so": 6,
+   "noi": "peak",
+   "ten": "Chiếc lá gửi mẹ",
+   "y": "Gióng đưa ba bạn lên núi Sóc, gửi chiếc lá tre vàng về cho mẹ rồi cất tiếng gọi mẹ lần cuối trước khi bay về trời.",
+   "noi_sang": "Gió từ đỉnh núi thổi qua sân nhà mẹ ở Phù Đổng, tiếng tre xào xạc kéo dài đến khi ba bạn trở về trong nắng sớm.",
+   "nhac": "Peak mở rộng theo đường ngựa lên núi, trở về nét nhạc lúc mẹ chờ con nói khi Gióng áp chiếc lá lên má, rồi lặng hẳn dưới lời từ biệt.",
+   "nhip": [
+    {
+     "loai": "loi",
+     "ai": "giong",
+     "en": "Come on! We can ride up the mountain!",
+     "vi": "Lên nào! Anh đưa các em lên núi!",
+     "dien": "Reach down and invite them up with a warm laugh.",
+     "hinh": "Gióng bế Quy lên trước, Quân và Queenie cùng nhảy lên lưng ngựa sau anh.",
+     "giay": 4
+    },
+    {
+     "loai": "hinh",
+     "giay": 5,
+     "hinh": "Ngựa chở cả bốn người lên đỉnh núi Sóc giữa mây hồng. Ba bạn nhảy xuống, Gióng cởi bộ giáp ngoài áo vải rồi đặt giáp trên một phiến đá.",
+     "tieng": "Vó ngựa chậm dần, tiếng giáp sắt đặt xuống đá, gió trên đỉnh núi."
+    },
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Gióng nhìn về ngôi làng bé xíu bên ao sen phía xa. Chiếc lá tre vàng theo gió đáp vào hai bàn tay tròn đang đưa ra của anh.",
+     "tieng": "Gió dịu xuống, tiếng lá tre rung rất gần."
+    },
+    {
+     "loai": "loi",
+     "ai": "giong",
+     "en": "Can you take this to my mother?",
+     "vi": "Các em mang chiếc lá này về cho mẹ anh nhé?",
+     "dien": "Hold the leaf to your cheek, then ask softly.",
+     "hinh": "Gióng nghiêng má vào chiếc lá như từng nghiêng vào bàn tay mẹ rồi cúi xuống đưa lá cho Queenie.",
+     "giay": 4.5
+    },
+    {
+     "loai": "hinh",
+     "giay": 3,
+     "hinh": "Queenie đón lá bằng hai tay, Quân và Quy cùng gật đầu thật mạnh. Gióng cúi chào ba bạn rồi bước lên ngựa.",
+     "tieng": "Lá tre khẽ rung, ngựa giậm chân trên đá."
+    },
+    {
+     "loai": "loi",
+     "ai": "quy",
+     "en": "The horse can fly!",
+     "vi": "Ngựa bay được kìa!",
+     "dien": "Look up and gasp, breathless with wonder.",
+     "hinh": "Bốn vó ngựa rời đỉnh núi, Quy nhảy lên vẫy còn Quân đứng sát Queenie che gió cho chiếc lá.",
+     "giay": 3
+    },
+    {
+     "loai": "hinh",
+     "giay": 2.5,
+     "hinh": "Gần khuất sau đám mây hồng, Gióng bỗng quay ngựa về phía làng Phù Đổng. Anh nhìn xuống mái nhà nhỏ bên ao sen.",
+     "tieng": "Một tiếng ngựa hí xa dần, rồi lặng đi."
+    },
+    {
+     "loai": "loi",
+     "ai": "giong",
+     "en": "Goodbye, Mother! I love you!",
+     "vi": "Con chào mẹ! Con yêu mẹ!",
+     "dien": "Call across the valley, then soften on the last words.",
+     "hinh": "Gióng giơ tay vẫy về phía làng khi ngựa đưa anh bay vào tầng mây sáng.",
+     "giay": 4.5
+    },
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Cắt về sân nhà ở Phù Đổng, gió lùa qua mái lá. Mẹ đang ngồi bên chiếc bát nhỏ bỗng ngẩng lên, mắt tìm về phía núi.",
+     "tieng": "Dư âm giọng Gióng tan trong gió, hàng tre trước sân xào xạc."
+    }
+   ]
+  },
+  {
+   "so": 7,
+   "noi": "dawn",
+   "ten": "Lời nhắn về nhà",
+   "y": "Ba bạn trao tận tay mẹ chiếc lá của Gióng và nhận lại khóm tre vàng cùng niềm tin rằng mình cũng có thể giúp người.",
+   "noi_sang": "Màn mưa phủ kín ao sen, một tiếng sấm trầm như tiếng trống đồng dẫn thẳng sang tập 2.",
+   "nhac": "Dawn mở bằng nét nhạc của hai mẹ con ở cảnh làng, ấm dần khi mẹ ôm ba bạn rồi chuyển sang Storm từ giọt mưa đầu tiên.",
+   "nhip": [
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Trong nắng sớm, Quân chạy vào sân rồi dừng lại trước mẹ. Quy kéo chiếc nong sang bên để Queenie bước tới, hai tay nâng chiếc lá vàng.",
+     "tieng": "Gà gáy, chim sớm ríu rít, bước chân nhỏ dừng trên sân đất."
+    },
+    {
+     "loai": "loi",
+     "ai": "queenie",
+     "en": "It's from Giong. It's for you.",
+     "vi": "Anh Gióng gửi bác chiếc lá này ạ.",
+     "dien": "Offer the leaf slowly, with a small, gentle smile.",
+     "hinh": "Queenie đưa chiếc lá cho mẹ, Quân nhìn về phía núi còn Quy khẽ gật đầu.",
+     "giay": 3.5
+    },
+    {
+     "loai": "hinh",
+     "giay": 6,
+     "hinh": "Mẹ nhìn chiếc lá rồi nghiêng má vào lá, đúng như Gióng đã làm trên đỉnh núi. Bà khép mắt một lúc, mỉm cười rồi cúi xuống ôm cả ba bạn.",
+     "tieng": "Tiếng tre xào xạc giống hệt buổi mẹ chờ con nói, một hơi thở nhẹ nhõm."
+    },
+    {
+     "loai": "loi",
+     "ai": "nar",
+     "en": "People say the horse's fire makes bamboo gold.",
+     "vi": "Dân gian kể rằng lửa ngựa phun làm tre hóa vàng.",
+     "dien": "Share the old village tale in a quiet, warm voice.",
+     "hinh": "Bên ao sen, mẹ dẫn ba bạn đến một khóm tre non có thân vàng óng.",
+     "giay": 4
+    },
+    {
+     "loai": "loi",
+     "ai": "mother",
+     "en": "This is for you. You can help, too!",
+     "vi": "Bác tặng các cháu đấy. Các cháu cũng giúp được mà!",
+     "dien": "Offer the gift slowly, then brighten with encouragement.",
+     "hinh": "Mẹ trao khóm tre vàng nhỏ còn nguyên bầu đất cho ba bạn cùng đỡ.",
+     "giay": 5
+    },
+    {
+     "loai": "hinh",
+     "giay": 2.5,
+     "hinh": "Quân nhìn khóm tre rồi nhìn hai bàn tay mình. Cậu đứng thẳng lên, ngẩng đầu như Gióng lúc sắp lên ngựa.",
+     "tieng": "Lá tre rung nhẹ, một tiếng lấp lánh như lúc chữ can bay trở về."
+    },
+    {
+     "loai": "loi",
+     "ai": "quan",
+     "en": "I can be a hero, too!",
+     "vi": "Tớ cũng có thể làm anh hùng!",
+     "dien": "Start in wonder, then burst out with pride.",
+     "hinh": "Quân reo lên rồi chạy lại cùng Queenie và Quy nâng khóm tre thật cao.",
+     "giay": 3
+    },
+    {
+     "loai": "hinh",
+     "giay": 3.5,
+     "hinh": "Một giọt nước rơi trúng mũi Quân, rồi mưa đổ sầm xuống ao sen. Ba bạn ôm khóm tre chạy vào hiên, Hush cũng vội trôi vào theo.",
+     "tieng": "Một tiếng bộp, hai tiếng bộp, mưa xối xả và sấm rền."
+    },
+    {
+     "loai": "loi",
+     "ai": "quan",
+     "en": "Whoa! Look at that rain! Who can stop it?",
+     "vi": "Ôi! Mưa gì mà to thế! Ai ngăn được đây?",
+     "dien": "Look up, startled, then call out over the rain.",
+     "hinh": "Quân ngửa mặt nhìn trời mưa sầm sập, Queenie và Quy nhìn theo khi một tia chớp soi trắng mặt ao.",
+     "giay": 4.5
+    }
+   ]
+  }
+ ],
+ "cho_cuoi": [
+  "Quân tưởng chiếc mai tròn cạnh trống đồng là trống con, vừa gõ hai cái thì cái trống bật ra đầu và bốn chân rồi lên tiếng phản đối.",
+  "Ngựa sắt mở mắt, hắt hơi phủ muội than lên mặt Quân, chỉ chừa lại hai vòng trắng quanh đôi mắt đang chớp.",
+  "Quy vẫn đưa cơm ngang tầm miệng Gióng bé, ngửa cổ tìm Gióng lớn mãi rồi ngã lăn lên mai."
+ ],
+ "ghi_chu": [
+  "Dựng theo thời lượng từng nhịp, không cộng thêm khoảng nghỉ giữa các câu. Thu giọng mẹ và Gióng bé chậm, Quân nhanh, riêng câu của Quy ở cao trào bị Quân ngắt ngay khi chưa nói hết.",
+  "Giữ cùng một cỡ cảnh và hướng nghiêng đầu ở ba hình ảnh chủ đạo gồm má Gióng bé tựa vào bàn tay mẹ, má Gióng lớn tựa vào chiếc lá và má mẹ tựa vào chiếc lá. Bàn tay của mọi nhân vật đều tròn, không có ngón.",
+  "Ở cao trào, đặt chữ can thật lớn phía trên vùng phụ đề. Khi mất chữ, toàn cảnh chuyển xám và đứng im, chỉ ba bạn và Hush còn cử động. Không hiện trước đáp án trong ba giây chờ. Thu CAN! bằng ba giọng đồng thanh, Quân dẫn giọng.",
+  "Phụ đề Anh và Việt tách thành hai dòng, chia theo cụm nghĩa ở các câu dài. Giữ Hush đáng thương và hơi ngốc nghếch. Mẹ luôn ở làng Phù Đổng, đoạn cuối cảnh núi là cú cắt về làng, không để mẹ xuất hiện trên núi Sóc."
+ ]
+}
