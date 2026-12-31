@@ -10,7 +10,7 @@ NHIP = dict(a=(80, 118, 152), b=(100, 145, 178))  # từ mỗi phút kể cả c
 THUA = set('oh ooh ah aha wow whoa hey ha haha phew um uh huh hmm mm ahem yum shh shhh psst boo yay ow ouch brr ugh aw well ok okay clang boom splash'.split())  # tiếng cảm thán: máy nghe hay bỏ sót, thiếu cũng không sao
 TEN = set('zawng zong giong kwee quy kwahn quan queenie hush foo dong dawng dohng phu hoong hung sawk soc sun son ting tinh twee thuy mee mi noong nuong tahn tan vyen vien vee en lang lieu lahng lyew liu lou lew tiem tyem teem ahn mai than tahn loi loy le thuan thien twahn hoan kiem hwahn kyem lam lahm'.split())
 r16 = lambda x, sr: resample_poly(x, 16000 // gcd(sr, 16000), sr // gcd(sr, 16000)).astype(np.float32)
-SO = dict(zip('zero one two three four five six seven eight nine ten'.split(), '0 1 2 3 4 5 6 7 8 9 10'.split())); chu = lambda s: [SO.get(w, w) for w in re.sub(r"[^a-z0-9' ]", ' ', re.sub(r'\b100\b', 'a hundred', re.sub(r'\bokay\b', 'ok', s.lower())).replace('’', "'").replace('-', ' ')).replace("'", '').split()]
+SO = dict(zip('zero one two three four five six seven eight nine ten'.split(), '0 1 2 3 4 5 6 7 8 9 10'.split())); chu = lambda s: [SO.get(w, w) for w in re.sub(r"[^a-z0-9' ]", ' ', re.sub(r'\b100\b', 'a hundred', re.sub(r'\bokay\b', 'ok', s.lower().replace('â', 'a'))).replace('’', "'").replace('-', ' ')).replace("'", '').split()]
 _s = _w = None
 def dau(x, sr):  # dấu giọng: 192 số, hai bản cùng người thì gần nhau
     global _s
@@ -31,10 +31,10 @@ def bien(x, sr, k=.02): e = np.where(np.abs(x) > k * np.abs(x).max())[0]; return
 def cham(p, cau, lv, goc, cao):
     x, sr = sf.read(p); x = x if x.ndim == 1 else x.mean(1); o = dict(tep=os.path.basename(p))
     if len(x) < .25 * sr or np.abs(x).max() < .02: return dict(o, loi=['rỗng'], diem=-9)
-    a, b = bien(x, sr); y = x[int(a * sr):int(b * sr)]; h = nghe(x, sr); q, thua = dung(cau, h); n = len(re.findall(r"[A-Za-z']+", cau)); C = D.cum(y, sr, .12); R = [r for r in (D.do_cum(y[int(u * sr):int(v * sr)], sr) for u, v in D.cum(y, sr) if v - u > .35) if r]; T = D.do_cum(y, sr)
+    a, b = bien(x, sr); y = x[int(a * sr):int(b * sr)]; h = nghe(x, sr); q, thua = dung(cau, h); n = len(re.findall(r"[A-Za-z'â]+", cau)); C = D.cum(y, sr, .12); R = [r for r in (D.do_cum(y[int(u * sr):int(v * sr)], sr) for u, v in D.cum(y, sr) if v - u > .35) if r]; T = D.do_cum(y, sr)
     o.update(nghe=h, chu=round(q, 2), thua=thua, giong=round(float(dau(y, sr) @ goc), 2), wpm=round(n / (b - a) * 60), lang=round(max([C[i + 1][0] - C[i][1] for i in range(len(C) - 1)] or [0]), 2), vo=int((np.abs(x) > .985).sum())); m = lambda k: float(np.nanmedian([r[k] for r in R])) if R else 0.
     s2 = np.concatenate([[r['g']] for r in R]) if R else np.zeros(1); o.update(f0=round(m('f0')), st=round(T['st'] if T else 0, 2), tam=round(T['tam'] if T else 0, 1), luot=round(m('luot'), 1), tuong=round(float(s2.std()), 2), dB=round(m('dB'), 1), mos=round(D.mos(y, sr), 2), dang=[round(float(v), 2) for v in T['dang']] if T else None); L = []
-    lo, giua, hi = NHIP[lv]; ngan = n < 5
+    lo, giua, hi = NHIP[lv]; ngan = n < 5; hi = max(hi, 205) if n < 10 else hi  # câu ngắn, câu reo diễn tự nhiên thì nhanh hơn câu kể
     if q < (.99 if n < 6 else .84): L.append('sai chữ')
     if thua > 1: L.append('thừa chữ')
     if o['giong'] < .42: L.append('khác người')

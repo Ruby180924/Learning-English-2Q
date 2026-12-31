@@ -4,7 +4,7 @@
   LOI = thư mục lời thu sẵn, mỗi câu hai tệp <số câu có lời>.wav và .json {t: lời, w: [[đầu, cuối] từng từ]}: dùng khi giọng không thu bằng thu.py. Nhịp không lời (không có ô a, b) thì dài theo ô giay
   CHIMOC = 1 chỉ ghi tệp mốc thời gian, không trộn tiếng. Không có LOI thì ước thời gian từng từ: đủ để dàn cảnh khi chưa thu giọng"""
 import sys, os, json, re, hashlib, subprocess, numpy as np
-from scipy.ndimage import uniform_filter1d
+from scipy.ndimage import uniform_filter1d, minimum_filter1d
 from scipy.signal import butter, sosfilt, fftconvolve, resample_poly
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); import canh as CN, thu as TH
 ROOT = TH.ROOT; SR = 44100; rng = np.random.default_rng(7)
@@ -56,7 +56,7 @@ def mp3(x, path, br):
 def lufs(x):
     x = np.atleast_2d(x); e = subprocess.run(['ffmpeg', '-hide_banner', '-f', 'f32le', '-ar', str(SR), '-ac', str(x.shape[0]), '-i', '-', '-af', 'ebur128', '-f', 'null', '-'], input=x.T.astype(np.float32).tobytes(), capture_output=True, text=False).stderr.decode(); return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', e)[-1])
 def master(x, to):
-    x = x * 10 ** ((to - lufs(x)) / 20); pk = uniform_filter1d(np.abs(x).max(0), 60); g = np.minimum(1, .84 / (pk + 1e-6)); g = np.minimum(g, uniform_filter1d(g, 2400)); return np.clip(x * g, -.93, .93)
+    x = x * 10 ** ((to - lufs(x)) / 20); g = np.minimum(1, .8 / (np.abs(x).max(0) + 1e-6)); return x * uniform_filter1d(minimum_filter1d(g, 2401), 2401)  # hạ êm từ trước chỗ to 27 phần nghìn giây: không đỉnh nào quá -1,9 dBFS, còn chỗ cho mp3 nảy lên
 def clip(f, cut, db, a=.02, b=None, af=None):
     x = rd(CN.tep(f), 2, af); s, e = cut; x = x[:, int(s * SR):int(e * SR)]; d = x.shape[1] / SR; return fade(np.stack([level(x[0], db), level(x[1], db)]) if np.abs(x[1] - x[0]).max() > 1e-4 else np.stack([level(x[0], db)] * 2), min(a, d * .3), min(b if b is not None else min(.6, d * .3), d * .5))
 def bed(f, cut, db, n, off=0):  # tiếng nền kéo dài: lặp lại, nối mềm
