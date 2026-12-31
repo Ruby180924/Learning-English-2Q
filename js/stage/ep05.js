@@ -177,13 +177,13 @@ export async function hinh(n, { S, g, P, act }) {
     case 'scale': { const o = len(prop(pk, 'scale'), 0, .66, 0, 2.7); lap(o, 0, .5); break; }
     case 'belt': len(thatLung(), 0, .34, 0, 1.55).rotation.x = .34; break; case 'hat': len(nonDep(), 0, .30, 0, 1.75).rotation.x = .16; break;
     case 'basket': { const b = boGao(P('basket', 2.35)); const tao = (x, y, z, c = '#e5483d') => [[ball(16, 11), c, [x, y, z], [.135, .125, .135]], [tube(.010, .014, .09, 5), '#6e452c', [x, y + .14, z]], [ball(8, 4), '#5fae4a', [x + .05, y + .16, z], [.055, .010, .028], [0, 0, .4]]]; g.add(dat([...tao(-.17, .38, .10), ...tao(.15, .40, .13, '#f0b23a'), ...tao(.0, .40, -.16), ...tao(.02, .53, .02, '#7cc05a')], 'gloss')); break; }
-    case 'quyin': { const b = boGao(P('basket', 2.75)); const q = await act('quy', 'cheer', .88, [0, 0], 0); q.position.y = .12; break; }
-    case 'quyon': { const t = drum({ s: 1 }); g.add(t); const h = new THREE.Box3().setFromObject(t).max.y, q = await act('quy', 'cheer', .80, [0, 0], 0); q.position.y = h; break; }
+    case 'quyin': { const b = boGao(P('basket', 2.4)); const q = await act('quy', 'cheer', .82, [0, 0], 0); q.position.y = .10; break; }
+    case 'quyon': { const t = drum({ s: .80 }); g.add(t); const h = new THREE.Box3().setFromObject(t).max.y, q = await act('quy', 'cheer', .74, [0, 0], 0); q.position.y = h; break; }
     case 'quyunder': { const q = await act('quy', 'sit', .92, [0, .05], 0, { face: ['side', 'smile'] }); q.position.y = .02; len(nonDep(), 0, .74, .02, 1.45).rotation.set(.06, 0, -.10); break; }
     case 'borrow': { const a = await act('quan', 'give', .98, [-.50, 0], 1.0), q = await act('queenie', 'give', .98, [.50, 0], -1.0), b = len(sach('#e5533a', .84), 0, .44, .20); a.face?.('happy', 'smile'); q.face?.('happy', 'grin'); b.rotation.set(.62, 0, 0); tick((dt, t) => { b.position.x = S0(t * 1.3) * .07; }); break; }
     case 'return': { const a = await act('vualoi', 'give', .92, [-.66, 0], .85), q = await act('kimquy', 'give', .98, [.66, .08], -.85), o = guom(pk); a.face?.('happy', 'smile'); q.face?.('happy', 'smile'); len(o, .30, .56, .26, .80).rotation.set(0, .12, PI / 2 + .05); break; }
     case 'protect': { const a = await act('leloi', 'raise', 1.0, [-.18, 0], .02), q = await act('quy', 'scared', .72, [.62, -.35], -.25), o = guom(pk); a.face?.('open', 'shut'); a.slots.handL.add(o); o.rotation.set(PI / 2, 0, -.42); o.position.z = .02; q.look.x = -.4; break; }
-    case 'quiet': await act('quan', 'shh', 1.1, [0, 0], 0); break;
+    case 'quiet': await act('quan', 'shh', 1.15, [0, 0], .12); break;
     case 'elephant': { const v = voi(pk); v.scale.setScalar(.70); v.rotation.y = .55; g.add(v); tick((dt, t) => v.buoc(t, .5)); break; }
   }
 }
