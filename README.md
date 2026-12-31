@@ -142,7 +142,8 @@ Cài lên máy: Chrome, Edge và Android có nút cài ở thanh địa chỉ ho
 | Thành phần | Dùng cho | Giấy phép |
 |---|---|---|
 | [three.js](https://threejs.org) | Vẽ 3D | MIT, xem `js/vendor/three.LICENSE` |
-| [Qwen3-TTS 1.7B VoiceDesign](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign) | Giọng các nhân vật. Máy tạo giọng theo mô tả bằng lời, không bắt chước giọng người thật | Apache 2.0 |
+| [ElevenLabs](https://elevenlabs.io) | Giọng các nhân vật ở phim tập 1 mức Beginner. Điều kiện dùng ghi ở `docs/PHIM-MOI.md` | Theo điều khoản ElevenLabs, không thuộc giấy phép của kho này |
+| [Qwen3-TTS 1.7B VoiceDesign](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign) | Giọng các nhân vật ở các phim còn lại. Máy tạo giọng theo mô tả bằng lời, không bắt chước giọng người thật | Apache 2.0 |
 | [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) | Giọng đọc từ đơn | Apache 2.0 |
 | [Baloo 2](https://fonts.google.com/specimen/Baloo+2), [Nunito](https://fonts.google.com/specimen/Nunito) | Phông chữ | SIL Open Font License 1.1 |
 | [ACE-Step 1.5](https://github.com/ace-step/ACE-Step-1.5) | Nhạc nền | MIT |
