@@ -76,4 +76,18 @@ def sfx(k):
     if k == 'tap': return marimba(79, .6)[:int(.18 * SR)] * np.linspace(1, 0, int(.18 * SR))
     if k == 'star': M = Mix(1.2); [M.add(marimba(m), i * .08) for i, m in enumerate((72, 76, 79, 84))]; return M.x
     if k == 'win': M = Mix(2.6); [M.add(pluck(m, 1.6, .3), a, .7) or M.add(marimba(m + 12, .6), a) for m, a in ((67, 0), (71, .13), (74, .26), (79, .39), (74, .62), (79, .75), (83, .88), (86, 1.02))]; return verb(M.x, 1.2, .25)
+    if k == 'moc': t = T(.16); return sum(np.sin(2 * np.pi * h * t + i) * np.exp(-t * d) * g for i, (h, d, g) in enumerate(((410, 42, 1), (655, 60, .55), (1130, 95, .3)))) * .7 + bp(rng.normal(size=len(t)), 700, 3000) * np.exp(-t * 260) * .5   # gõ lên mai rùa, đục và ngắn
+    if k == 'keng': t = T(1.5); return sum(np.sin(2 * np.pi * h * t + i) * np.exp(-t * d) * g for i, (h, d, g) in enumerate(((1720, 3.6, 1), (1728, 3.9, .5), (4390, 7, .42), (7900, 13, .18)))) * .35 + bp(rng.normal(size=len(t)), 2500, 8000) * np.exp(-t * 300) * .3   # thìa gõ vào bát
+    if k == 'giap':  # áo giáp sắt: nhiều mảnh nhỏ chạm nhau
+        M = Mix(1.3); r = np.random.default_rng(4)
+        for a in np.sort(np.concatenate([r.uniform(0, .3, 9), r.uniform(.3, .95, 7)])): u = T(.5); h = r.uniform(1500, 4200); M.add(sum(np.sin(2 * np.pi * h * m * u) * np.exp(-u * (16 + 6 * j)) for j, m in enumerate((1, 1.63, 2.41))) * .12 * r.uniform(.4, 1), a)
+        return M.x
+    if k == 'tre':  # bụi tre lay trong gió: nhiều lá nhỏ cọ nhau, có đợt mạnh đợt nhẹ
+        n = int(12 * SR); t = np.arange(n) / SR; r = np.random.default_rng(9); g = np.zeros(n)
+        dot = .35 + .65 * np.clip(np.sin(2 * np.pi * t / 5.1 - 1) * .6 + np.sin(2 * np.pi * t / 2.3) * .4, 0, 1)
+        for a in r.uniform(0, 11.9, 1500): i = int(a * SR); m = min(int(r.uniform(.012, .06) * SR), n - i); g[i:i + m] += np.hanning(m) * r.uniform(.2, 1)
+        x = r.normal(size=n); return (bp(x, 2600, 9000) * g * .3 + bp(x, 900, 3600) * .06) * dot
+    if k == 'xeo': t = T(2.2); return bp(rng.normal(size=len(t)), 2400, 11000) * np.minimum(t / .05, 1) * np.exp(-t * 1.9) * .4   # hơi nước phụt ra
+    if k == 'tho': t = T(.75); u = t / .75; return bp(rng.normal(size=len(t)), 500, 3600) * np.sin(np.pi * u ** 1.7) ** 1.5 * .5   # hít vào khe khẽ
+    if k == 'giot': t = T(.22); ph = 2 * np.pi * np.cumsum(700 + 1500 * np.clip(t / .06, 0, 1) ** 2) / SR; return np.sin(ph) * np.exp(-t * 26) * .6   # một giọt nước
     if k == 'coin': M = Mix(.6); M.add(marimba(88, .8), 0); M.add(marimba(95, .8), .07); return M.x

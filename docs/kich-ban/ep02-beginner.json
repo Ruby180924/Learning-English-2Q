@@ -1,0 +1,611 @@
+{
+ "y_tuong": "Giữa hai vị thần đang thi nhau dâng nước, nâng đồi, Mị Nương chỉ mong có người chịu dừng lại nghe mình nói hết một câu. Từ hai tiếng gõ nhỏ chẳng ai nghe trong sân rồng đến hai tiếng gõ khiến cả làng cùng nâng đá đắp đê, nàng tìm được người bạn đời và giúp dân làng giữ lấy nhà mình.",
+ "canh": [
+  {
+   "so": 1,
+   "noi": "village",
+   "ten": "Mưa ở làng Gióng",
+   "y": "Nhận ra người đang làm mưa, Quy đưa hai bạn trở về buổi sáng hai vị thần đến gặp Mị Nương.",
+   "noi_sang": "Mưa bay ngược lên trời, tiếng gà gáy xuyên qua màn mưa đến tận sân rồng đầy nắng.",
+   "nhac": "Storm nối nguyên nhịp cuối tập trước, lắng xuống khi vòng sáng mở ra rồi nhường chỗ cho Court dưới tiếng gà.",
+   "nhip": [
+    {
+     "loai": "hinh",
+     "giay": 3,
+     "hinh": "Vẫn mái nhà lá bên ao sen làng Gióng, vẫn cánh tay Queenie đang giơ lên hỏi trời. Cả ba nhảy tránh một dòng nước lớn từ mái nhà đổ xuống sân.",
+     "tieng": "Mưa sầm sập nối liền tập trước, nước đập ào xuống sân đất."
+    },
+    {
+     "loai": "loi",
+     "ai": "quan",
+     "en": "Whoa! It's raining! I'm all wet!",
+     "vi": "Ôi! Mưa rồi! Tớ ướt hết rồi!",
+     "dien": "Gasp, then shout as you lift Quy overhead.",
+     "hinh": "Quân bế bổng Quy lên đầu che mưa.",
+     "giay": 3
+    },
+    {
+     "loai": "loi",
+     "ai": "quy",
+     "en": "Hey! My shell isn't an umbrella!",
+     "vi": "Này! Mai tớ có phải cái ô đâu!",
+     "dien": "Look down and squeal in protest.",
+     "hinh": "Quy cúi xuống nhìn Quân, cả mai nước dội đúng lên đầu cậu.",
+     "giay": 3
+    },
+    {
+     "loai": "hinh",
+     "giay": 3.5,
+     "hinh": "Từ dưới hiên, ba bạn nhìn sang bên kia ao. Dưới bóng người đang giơ hai tay trên mây, nước dâng qua những chiếc lá sen.",
+     "tieng": "Nước nhỏ tong tong từ tóc Quân, một tiếng ù trầm dần lấn át tiếng mưa."
+    },
+    {
+     "loai": "loi",
+     "ai": "queenie",
+     "en": "The water's rising! Who's doing this?",
+     "vi": "Nước đang dâng kìa! Ai làm thế nhỉ?",
+     "dien": "Follow the water up and ask in alarm.",
+     "hinh": "Queenie chỉ về phía bóng người trên mây.",
+     "giay": 3.5
+    },
+    {
+     "loai": "loi",
+     "ai": "quy",
+     "en": "Thuy Tinh! We're going back in time! Come on!",
+     "vi": "Thủy Tinh đấy! Mình quay ngược thời gian nhé! Đi nào!",
+     "dien": "Call out his name, then hurry your friends along.",
+     "hinh": "Quy kéo hai bạn về phía vòng sáng vừa mở ra trên mai mình.",
+     "giay": 4
+    },
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Ba bạn nhảy vào vòng sáng. Mưa bay ngược lên trời, nước rút khỏi lá sen, mặt trời lùi nhanh về phía chân núi.",
+     "tieng": "Tiếng mưa chạy ngược thành một làn gió vút, một tiếng ò ó o ngân dài."
+    }
+   ]
+  },
+  {
+   "so": 2,
+   "noi": "palace",
+   "ten": "Cho ta nói với",
+   "y": "Giữa cuộc khoe tài của hai vị thần, Sơn Tinh nhận ra Mị Nương còn một điều muốn nói.",
+   "noi_sang": "Vầng nắng tròn lặn sau mái cung rồi nhô lên bên kia cổng thành vào sáng hôm sau.",
+   "nhac": "Court mở nhẹ dưới tiếng gà, Contest tung hứng hai nét nhạc của núi và nước rồi ngừng khi Sơn Tinh ngồi xuống bên Mị Nương.",
+   "nhip": [
+    {
+     "loai": "hinh",
+     "giay": 3,
+     "hinh": "Gà vàng nhảy khỏi bậc đá, để lộ ba bạn vừa đáp xuống phía sau. Quy kéo Quân lại khi cậu định chạy theo gà.",
+     "tieng": "Nốt cuối tiếng gáy tan trong tiếng chim và tiếng chân nhỏ lộp cộp trên đá."
+    },
+    {
+     "loai": "loi",
+     "ai": "nar",
+     "en": "Two gods want to marry Princess Mi Nuong.",
+     "vi": "Hai vị thần cùng muốn cưới công chúa Mị Nương.",
+     "dien": "Share a secret, warm and quietly excited.",
+     "hinh": "Mị Nương cúi chào hai vị thần trước bậc đá nhìn xuống làng.",
+     "giay": 4
+    },
+    {
+     "loai": "loi",
+     "ai": "sontinh",
+     "en": "Hi! I'm Son Tinh. Watch! I'm making a hill!",
+     "vi": "Chào nàng! Ta là Sơn Tinh. Xem này! Ta đang nâng một ngọn đồi lên!",
+     "dien": "Step forward eagerly and rush into the last line.",
+     "hinh": "Mị Nương vừa mở miệng thì Sơn Tinh đã giơ tay nâng một ngọn đồi xanh giữa sân.",
+     "giay": 4.5
+    },
+    {
+     "loai": "loi",
+     "ai": "thuytinh",
+     "en": "I'm Thuy Tinh! Look! I'm making a wave!",
+     "vi": "Ta là Thủy Tinh! Nhìn này! Ta đang tạo một con sóng!",
+     "dien": "Cut in proudly and stretch the last word.",
+     "hinh": "Một con sóng trong veo uốn cong qua đỉnh đồi rồi đổ xuống hồ bên sân.",
+     "giay": 4
+    },
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Mị Nương dùng bàn tay tròn gõ hai cái lên bậc đá. Hai vị thần vẫn đứng quay lưng về phía nàng, mắt nhìn đỉnh đồi nhô lên giữa sóng.",
+     "tieng": "Cộc, cộc rất nhỏ, chìm ngay dưới tiếng đất chuyển và nước vỗ."
+    },
+    {
+     "loai": "loi",
+     "ai": "minuong",
+     "en": "But my people need...",
+     "vi": "Nhưng dân làng ta đang cần...",
+     "dien": "Try to speak up, then trail off unheard.",
+     "hinh": "Cánh tay Mị Nương đang hướng về những mái nhà bên sông từ từ hạ xuống.",
+     "giay": 2.5
+    },
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Queenie vẫy Sơn Tinh từ bên cạnh Mị Nương. Chàng nhìn thấy nàng vẫn đứng chờ bên bậc đá.",
+     "tieng": "Tiếng đất rung lắng dần, nước chảy khỏi những vạt cỏ."
+    },
+    {
+     "loai": "loi",
+     "ai": "sontinh",
+     "en": "Sorry. What do they need?",
+     "vi": "Ta xin lỗi. Dân làng cần gì vậy?",
+     "dien": "Sit beside her, soften your voice and wait.",
+     "hinh": "Sơn Tinh ngồi xuống bậc đá cạnh Mị Nương.",
+     "giay": 3
+    },
+    {
+     "loai": "loi",
+     "ai": "minuong",
+     "en": "A wall. The river's rising.",
+     "vi": "Một con đê. Nước sông đang dâng.",
+     "dien": "Answer softly and let the worry come through.",
+     "hinh": "Dưới chân hai người, nước sông đã chạm đến hàng tre đầu làng.",
+     "giay": 3.5
+    },
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Sơn Tinh nâng một dải đất nhỏ dọc bờ sông. Mị Nương nhìn theo dải đất rồi quay lại nhìn chàng.",
+     "tieng": "Đất vun lên từng đoạn, dòng nước đổi hướng chảy êm dọc bờ."
+    },
+    {
+     "loai": "loi",
+     "ai": "king",
+     "en": "Bring your gifts at sunrise. Who comes first?",
+     "vi": "Sáng mai mang lễ vật đến nhé. Ai đến trước nào?",
+     "dien": "Address both men with a lively challenge.",
+     "hinh": "Vua Hùng chỉ về những hình lễ vật nổi trên vách cung.",
+     "giay": 4
+    },
+    {
+     "loai": "loi",
+     "ai": "minuong",
+     "en": "Father, I choose. I'm not a prize.",
+     "vi": "Cha ơi, để con chọn. Con đâu phải phần thưởng.",
+     "dien": "Face Father, affectionate but firm.",
+     "hinh": "Mị Nương bước đến trước mặt cha, bình thản chờ ông nhìn mình.",
+     "giay": 4
+    },
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Vua nhìn con gái một lúc rồi gật đầu. Bóng mái cung dài dần qua ba bạn đang ngồi bên bậc đá.",
+     "tieng": "Một tiếng trống cung trầm ấm, tiếng chim chiều thưa dần rồi nhường cho tiếng vó ngựa xa xa."
+    }
+   ]
+  },
+  {
+   "so": 3,
+   "noi": "gate",
+   "ten": "Tiếng gáy đi đâu",
+   "y": "Ba bạn tìm lại tiếng gáy đánh thức vua, còn Mị Nương chọn người đã chịu ngồi xuống nghe nàng.",
+   "noi_sang": "Tiếng giậm chân của Thủy Tinh hóa thành tiếng sấm, đưa ba bạn trở lại đúng trận mưa ở làng Gióng.",
+   "nhac": "Dawn theo bước đoàn lễ vật, rút hết dưới lượt gáy đầu, trở lại rộn ràng khi vua tỉnh rồi chậm dần theo bước chân người đến muộn.",
+   "nhip": [
+    {
+     "loai": "hinh",
+     "giay": 4.5,
+     "hinh": "Mặt trời nhô lên sau cổng, đoàn voi chín ngà và ngựa chín hồng mao chở xôi, bánh chưng đi qua. Trên lưng voi đầu đàn, gà vàng chín cựa còn đang ngủ.",
+     "tieng": "Vó ngựa lóc cóc, chân voi thình thịch, tiếng ngáy đều đều từ trong cổng."
+    },
+    {
+     "loai": "loi",
+     "ai": "quan",
+     "en": "Look! A rooster on an elephant!",
+     "vi": "Nhìn kìa! Gà trống ngồi trên lưng voi!",
+     "dien": "Call out in wonder, then lower your voice.",
+     "hinh": "Quân đón gà vào hai tay từ lưng con voi đang quỳ bên cổng.",
+     "giay": 3
+    },
+    {
+     "loai": "loi",
+     "ai": "sontinh",
+     "en": "Good morning! I'm here! Hello? Oh... the king's sleeping.",
+     "vi": "Chào buổi sáng! Ta đến rồi! Có ai không? Ồ... nhà vua đang ngủ.",
+     "dien": "Call through the gate, wait, then whisper the discovery.",
+     "hinh": "Sơn Tinh cúi chào nhà vua đang ngủ ngồi trên bậc cổng.",
+     "giay": 5.5
+    },
+    {
+     "loai": "hinh",
+     "giay": 3.5,
+     "hinh": "Quy đứng sát bậc cổng, quay mai về phía vua. Vua nhích người trong giấc ngủ, ngồi vừa khít lên mai Quy.",
+     "tieng": "Một tiếng ngáp dài, tiếng cộp rất khẽ, tiếng ngáy lại đều đều."
+    },
+    {
+     "loai": "loi",
+     "ai": "quy",
+     "en": "Hey! My shell isn't a chair!",
+     "vi": "Này! Mai cháu có phải cái ghế đâu!",
+     "dien": "Cry out from underneath, increasingly muffled.",
+     "hinh": "Bốn chân Quy chạy tại chỗ dưới vạt áo vua.",
+     "giay": 3
+    },
+    {
+     "loai": "loi",
+     "ai": "quan",
+     "en": "Wake up, rooster! Wake him up!",
+     "vi": "Gà trống ơi, dậy đi! Đánh thức nhà vua nào!",
+     "dien": "Lift the rooster gently and urge him on.",
+     "hinh": "Quân nâng gà lên ngang mặt, đôi mắt gà mở tròn.",
+     "giay": 3
+    },
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Gà vươn cổ gáy, một vòng âm thanh vàng vừa bay ra đã lọt vào miệng Hush. Đám mây bụng lép đón luôn vòng thứ hai.",
+     "tieng": "Một tiếng ò vừa bật ra đã tắt, hai tiếng nuốt ực, tiếng ngáy vẫn nguyên nhịp."
+    },
+    {
+     "loai": "loi",
+     "ai": "queenie",
+     "en": "Huh? Where's the sound? Hush is eating it!",
+     "vi": "Ơ? Tiếng gáy đâu rồi? Hush đang ăn mất kìa!",
+     "dien": "Listen closely, then gasp as you spot Hush.",
+     "hinh": "Queenie đưa hai tay đón Hush đang trôi xuống với hai vòng vàng trong bụng.",
+     "giay": 4
+    },
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Trong lòng Queenie, Hush ngáp một cái thật dài. Hai vòng vàng trôi ra khỏi miệng, bay thẳng vào cổng.",
+     "tieng": "Hai tiếng gáy nhỏ chồng lên nhau thành một tiếng ò ó o vang khắp sân."
+    },
+    {
+     "loai": "loi",
+     "ai": "king",
+     "en": "What? I'm awake! I'm awake! Son Tinh, you're first!",
+     "vi": "Gì thế? Ta dậy rồi! Ta dậy rồi! Sơn Tinh, chàng đến trước!",
+     "dien": "Spring up, rush through the protest, then beam.",
+     "hinh": "Vua bật dậy, để lộ Quy đang nằm bẹp trên bậc đá.",
+     "giay": 4.5
+    },
+    {
+     "loai": "hinh",
+     "giay": 5,
+     "hinh": "Mị Nương gõ hai cái lên bậc đá. Sơn Tinh quay lại ngồi bên nàng như hôm qua rồi chờ.",
+     "tieng": "Cộc, cộc nghe rất rõ, tiếng chân voi xa dần, một khoảng yên đủ dài cho hai người nhìn nhau."
+    },
+    {
+     "loai": "loi",
+     "ai": "minuong",
+     "en": "You listen to me. So... yes!",
+     "vi": "Chàng chịu nghe ta nói. Vậy thì... ta đồng ý!",
+     "dien": "Meet his eyes, take your time, then smile.",
+     "hinh": "Mị Nương đặt bàn tay tròn của mình lên tay Sơn Tinh.",
+     "giay": 4
+    },
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Qua vai Thủy Tinh đang chạy đến, Mị Nương và Sơn Tinh đã sánh bước bên kia cổng. Ba bạn đi cùng họ, Quân vẫn ôm gà vàng.",
+     "tieng": "Tiếng vỗ tay xa dần, tiếng chân chạy gấp và hơi thở mỗi lúc một gần."
+    },
+    {
+     "loai": "loi",
+     "ai": "thuytinh",
+     "en": "Wait! I'm coming! I'm... late?",
+     "vi": "Khoan đã! Ta đang đến đây! Ta... đến muộn rồi sao?",
+     "dien": "Call while running, slow down and barely finish.",
+     "hinh": "Thủy Tinh dừng trước bậc cổng trống, hai tay vẫn nâng lễ vật về phía trước.",
+     "giay": 4
+    },
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Vua Hùng lặng lẽ gật đầu. Thủy Tinh cúi nhìn lễ vật một lúc lâu rồi giậm chân.",
+     "tieng": "Một nhịp thở run, tiếng chân giậm trầm như sấm, rồi mưa đổ xuống ào ào."
+    }
+   ]
+  },
+  {
+   "so": 4,
+   "noi": "flood",
+   "ten": "Nước đuổi theo đồi",
+   "y": "Trong lúc hai vị thần mải nâng sóng và nâng đồi, Mị Nương phát hiện nước đang vòng qua phía sau làng.",
+   "noi_sang": "Dòng nước luồn qua khe đất dẫn mắt tới tảng đá đầu đê và bàn tay Mị Nương đang giơ lên.",
+   "nhac": "Storm trở lại đúng đoạn mở phim, Battle nhập vào theo từng lần đồi nhô lên, tiếng trống mất hút khi Hush nuốt tiếng sấm.",
+   "nhip": [
+    {
+     "loai": "loi",
+     "ai": "thuytinh",
+     "en": "Wait for me! Rain! Wind! Waves!",
+     "vi": "Đợi ta với! Mưa đâu! Gió đâu! Sóng đâu!",
+     "dien": "Call after them, hurt turning into a roar.",
+     "hinh": "Thủy Tinh giơ tay giữa mây, đúng bóng người ba bạn nhìn thấy bên kia ao sen.",
+     "giay": 3.5
+    },
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Nước tràn qua dải đất Sơn Tinh nâng hôm trước. Trên thềm nhà cao, người mẹ ôm thúng bánh nhìn lối sang đồi chìm dần.",
+     "tieng": "Nước xô qua tre rào rào, tiếng mẹ gọi vọng qua khoảng sân ngập."
+    },
+    {
+     "loai": "loi",
+     "ai": "queenie",
+     "en": "It's raining and raining. The water's rising! Fast!",
+     "vi": "Mưa mãi không thôi. Nước đang dâng! Nhanh quá!",
+     "dien": "Watch the path disappear and speed up in alarm.",
+     "hinh": "Từ thềm cao bên đồi, Queenie chỉ cho Quy thấy người mẹ bên kia khoảng nước lặng.",
+     "giay": 4
+    },
+    {
+     "loai": "loi",
+     "ai": "quy",
+     "en": "OK, OK! My shell IS a boat! Jump on!",
+     "vi": "Được rồi, được rồi! Mai cháu đúng là thuyền đây! Bác lên đi!",
+     "dien": "Hesitate, stress IS, then call out bravely.",
+     "hinh": "Quy trôi sát thềm nhà, ghé chiếc mai rộng đón người mẹ.",
+     "giay": 4.5
+    },
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Quy chở người mẹ cùng thúng bánh qua khoảng sân ngập đến bậc đất khô bên đồi. Queenie đứng chờ trên thềm.",
+     "tieng": "Nước vỗ nhẹ vào mai, tiếng Quy thở phì phò mỗi lúc một gần."
+    },
+    {
+     "loai": "loi",
+     "ai": "sontinh",
+     "en": "The water's rising? My hill's rising, too!",
+     "vi": "Nước đang dâng à? Đồi của ta cũng đang cao lên đây!",
+     "dien": "Look up at Thuy Tinh and answer confidently.",
+     "hinh": "Sơn Tinh nâng hai tay, cả quả đồi đội những mái nhà nhô lên trên đầu sóng.",
+     "giay": 4
+    },
+    {
+     "loai": "loi",
+     "ai": "quan",
+     "en": "Come on! Push! Push the hill up!",
+     "vi": "Nào! Đẩy đi! Đẩy đồi lên nào!",
+     "dien": "Jump up and cheer with all your strength.",
+     "hinh": "Đứng giữa sân cao, Quân giơ hai tay lên trời cổ vũ Sơn Tinh.",
+     "giay": 3
+    },
+    {
+     "loai": "hinh",
+     "giay": 5,
+     "hinh": "Sóng vượt ngọn tre, đồi nâng cả rặng tre lên, sóng lại cuộn cao. Giữa hai đỉnh sóng, Thủy Tinh thở dốc.",
+     "tieng": "Đất và nước gầm luân phiên, tiếng trống dồn lên cùng một tràng sấm lớn."
+    },
+    {
+     "loai": "hinh",
+     "giay": 3,
+     "hinh": "Hush bay theo một vòng sấm vàng rồi nuốt trọn. Đám mây nhỏ ôm lấy cái bụng đang rung.",
+     "tieng": "Sấm nổ được nửa chừng thì tắt, chỉ còn tiếng ù nhỏ trong bụng Hush."
+    },
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Sau lưng hai vị thần, một dòng nước len qua chỗ thấp giữa hai bờ đất. Mị Nương nhìn theo dòng nước đang chảy về phía làng.",
+     "tieng": "Dưới tiếng sóng lớn nổi lên tiếng nước rít qua một khe hẹp."
+    },
+    {
+     "loai": "loi",
+     "ai": "minuong",
+     "en": "Thuy Tinh! Please listen! STOP!",
+     "vi": "Thủy Tinh! Xin chàng nghe ta! DỪNG LẠI!",
+     "dien": "Call across the water and lose the last word.",
+     "hinh": "Chữ STOP vừa rời miệng Mị Nương đã lọt vào miệng Hush đang há ra lấy hơi.",
+     "giay": 3
+    },
+    {
+     "loai": "hinh",
+     "giay": 3.5,
+     "hinh": "Nước tiếp tục dâng qua khe đất, tràn đến tảng đá đầu đê. Bàn tay tròn của Mị Nương giơ lên trên mặt đá.",
+     "tieng": "Một tiếng nuốt nghẹn trên cao, tiếng nước xối qua khe mỗi lúc một mạnh."
+    }
+   ]
+  },
+  {
+   "so": 5,
+   "noi": "dike",
+   "ten": "Cả làng cùng nghe",
+   "y": "Ba bạn tìm lại hai mảnh chữ để Mị Nương dẫn cả làng đắp kín con đê và gọi Thủy Tinh dừng tay.",
+   "noi_sang": "Dòng nước rút để lại vệt nắng trên mặt đê, tiếng gà vàng gọi buổi sáng trở về.",
+   "nhac": "Battle thưa dần dưới hai tiếng gõ rồi tắt hẳn khi mất chữ, Peak mở rộng theo con đê và nhường trọn khoảng trời cho tiếng gọi cuối của Mị Nương.",
+   "nhip": [
+    {
+     "loai": "hinh",
+     "giay": 5,
+     "hinh": "Mị Nương gõ hai cái lên tảng đá đầu đê. Từ người nông dân gần nàng nhất đến người mẹ ở cuối bờ, cả làng lần lượt quay về phía nàng.",
+     "tieng": "Cộc, cộc vang chắc và xa, tiếng chân người dừng dần từ gần đến xa."
+    },
+    {
+     "loai": "loi",
+     "ai": "minuong",
+     "en": "Come on, everyone! Bring rocks!",
+     "vi": "Mọi người ơi, lại đây! Mang đá đến nào!",
+     "dien": "Face the villagers and call with growing strength.",
+     "hinh": "Mị Nương chỉ về khoảng trống giữa hai đoạn đê.",
+     "giay": 3
+    },
+    {
+     "loai": "hinh",
+     "giay": 3,
+     "hinh": "Trên đầu những người lớn đang ôm đá chờ, Hush há miệng cố nhả chữ STOP. Một luồng hơi lại hút mất hai mảnh chữ từ câu tiếp theo của Mị Nương.",
+     "tieng": "Tiếng bụng réo yếu ớt, một tiếng hút ngắn rồi nhạc khựng lại."
+    },
+    {
+     "loai": "loi",
+     "ai": "minuong",
+     "en": "We... build... a wall!",
+     "vi": "Chúng ta... đắp... đê!",
+     "dien": "Struggle through the gaps and break off.",
+     "hinh": "Dòng chữ We ___ build___ a wall! hiện lớn giữa màn hình khi cảnh vật mất màu và ngọn sóng đứng sững.",
+     "giay": 3
+    },
+    {
+     "loai": "hinh",
+     "giay": 3,
+     "hinh": "Từng hạt mưa đứng im trên không. Trong bụng Hush, hai mảnh chữ nhỏ nằm cạnh chữ STOP.",
+     "tieng": "Im lặng tuyệt đối, không mưa, không nhạc, không hơi thở."
+    },
+    {
+     "loai": "loi",
+     "ai": "queenie",
+     "en": "Look! We... build... What's missing?",
+     "vi": "Nhìn này! We... build... Thiếu gì nhỉ?",
+     "dien": "Read the gaps slowly, then ask the viewer.",
+     "hinh": "Queenie đưa tay từ khoảng trống sau We tới khoảng trống cuối chữ build.",
+     "giay": 3.5
+    },
+    {
+     "loai": "loi",
+     "ai": "quy",
+     "en": "Two pieces! I can see...",
+     "vi": "Hai mảnh! Tớ thấy...",
+     "dien": "Spot both pieces and get cut off in excitement.",
+     "hinh": "Quy giơ hai tay về phía hai mảnh are và ing vừa sáng lên trong bụng Hush.",
+     "giay": 2.5
+    },
+    {
+     "loai": "loi",
+     "ai": "quan",
+     "en": "Quick! Say it with us!",
+     "vi": "Nhanh nào! Các bạn hô cùng bọn mình nhé!",
+     "dien": "Cut in and call straight to the viewer.",
+     "hinh": "Quân nhảy ra giữa hai bạn, nhìn thẳng vào người xem.",
+     "giay": 2.5
+    },
+    {
+     "loai": "hinh",
+     "giay": 3,
+     "hinh": "Giữ nguyên dòng We ___ build___ a wall! thật lớn. Ba bạn đứng chờ bên dưới hai khoảng trống.",
+     "tieng": "Trọn ba giây im lặng để người xem tự điền câu."
+    },
+    {
+     "loai": "loi",
+     "ai": "quan",
+     "en": "ARE BUILDING!",
+     "vi": "ĐANG ĐẮP!",
+     "dien": "Shout with Queenie and Quy, stressing ARE and ING.",
+     "hinh": "Theo tiếng hô của cả ba, are và ing bật khỏi miệng Hush, bay vào đúng hai khoảng trống.",
+     "giay": 2
+    },
+    {
+     "loai": "loi",
+     "ai": "minuong",
+     "en": "We are building a wall!",
+     "vi": "Chúng ta đang đắp đê!",
+     "dien": "Take up their cry and carry it down the line.",
+     "hinh": "Màu xanh trở lại dọc bờ sông khi Mị Nương đặt hòn đá đầu tiên vào chỗ nước tràn.",
+     "giay": 3
+    },
+    {
+     "loai": "hinh",
+     "giay": 6,
+     "hinh": "Máy quay lướt dọc con đê, qua người mẹ đang bê đá, người nông dân đang đặt đá, đến Sơn Tinh hạ tảng cuối cùng bên Mị Nương. Con đê liền một dải ôm trọn làng.",
+     "tieng": "Trống đồng mở bừng, đá chạm đất rầm rầm, sóng vỡ òa phía ngoài đê."
+    },
+    {
+     "loai": "hinh",
+     "giay": 3.5,
+     "hinh": "Nằm trong vòng tay Queenie trên nền đất cao, Hush thở ra. Chữ STOP bé xíu trôi về phía Mị Nương đang ngẩng lên lấy hơi.",
+     "tieng": "Một tiếng thở dài nhẹ nhõm, nhạc rút hết, sấm lại cuộn lên từ xa."
+    },
+    {
+     "loai": "loi",
+     "ai": "minuong",
+     "en": "STOP!",
+     "vi": "DỪNG LẠI!",
+     "dien": "Take a deep breath and shout over the thunder.",
+     "hinh": "Mị Nương đứng thẳng trên đê, tiếng gọi vượt qua đầu sóng đến tận chỗ Thủy Tinh.",
+     "giay": 2
+    },
+    {
+     "loai": "hinh",
+     "giay": 5,
+     "hinh": "Thủy Tinh nhìn xuống, lần đầu thấy cả làng đứng bên Mị Nương. Chàng từ từ hạ hai tay, mặt nước hạ theo qua từng ngọn tre.",
+     "tieng": "Tiếng gọi vọng lại một lần, sấm tan đi, mưa thưa dần thành từng giọt."
+    },
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Thủy Tinh cúi chào Mị Nương rồi trôi xa theo dòng sông. Một vệt nắng chạy dọc mặt đê đến chỗ gà vàng trong tay Quân.",
+     "tieng": "Nước chảy êm, gà khẽ cục tác rồi vươn cổ gáy đón nắng."
+    }
+   ]
+  },
+  {
+   "so": 6,
+   "noi": "dike",
+   "ten": "Chiếc bánh đầu tiên",
+   "y": "Mị Nương gửi gà vàng theo ba bạn, còn chiếc bánh chưng trên đê mở đường đến câu chuyện về một hoàng tử nghèo.",
+   "noi_sang": "Vòng sáng trên mai Quy đón ba bạn cùng gà vàng, tiếng nhai bánh của Hush còn theo sang đầu tập sau.",
+   "nhac": "River theo dòng nước rút, chuyển sang Happy thật nhẹ lúc chia bánh rồi Wonder trở lại bằng nét nhạc quen của chiếc mai rùa.",
+   "nhip": [
+    {
+     "loai": "loi",
+     "ai": "nar",
+     "en": "Every rainy season, Thuy Tinh comes back.",
+     "vi": "Cứ đến mùa mưa, Thủy Tinh lại trở về.",
+     "dien": "Let the old tale linger, gentle and unhurried.",
+     "hinh": "Dọc con đê mới, người nông dân tiếp tục bê đá, phía xa núi Tản Viên soi bóng xuống sông.",
+     "giay": 4
+    },
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Gà vàng nhảy từ tay Quân sang bên Mị Nương. Nghe tiếng gà gọi, ba bạn đang đi bỗng đứng lại.",
+     "tieng": "Tiếng gà gọi từng tiếng ngắn, gió nhẹ lùa qua tre bên đê."
+    },
+    {
+     "loai": "loi",
+     "ai": "minuong",
+     "en": "He's singing for you! Take him!",
+     "vi": "Nó đang gáy tặng các em đấy! Mang nó theo nhé!",
+     "dien": "Offer the rooster warmly, softening on the goodbye.",
+     "hinh": "Mị Nương bế gà vàng trao cho Queenie.",
+     "giay": 3.5
+    },
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Người mẹ đưa thúng bánh Quy chở qua sân đến mời ba bạn. Quân ăn ngay một miếng bánh chưng xanh.",
+     "tieng": "Lá bánh sột soạt, tiếng nhai nho nhỏ, tiếng bụng Hush réo khe khẽ."
+    },
+    {
+     "loai": "loi",
+     "ai": "quan",
+     "en": "Yummy! Who made the first rice cake?",
+     "vi": "Ngon quá! Ai làm ra chiếc bánh chưng đầu tiên nhỉ?",
+     "dien": "Finish a bite, then ask with sudden curiosity.",
+     "hinh": "Quân giơ phần bánh còn lại lên ngắm, ngay dưới đám mây nhỏ đang đói bụng.",
+     "giay": 3.5
+    },
+    {
+     "loai": "hinh",
+     "giay": 3.5,
+     "hinh": "Hush nuốt gọn chiếc bánh trên tay Quân rồi chuồn ra sau mai Quy, bụng vuông chằn chặn. Quân vẫn há miệng trước hai bàn tay trống trơn.",
+     "tieng": "Một tiếng ngoạm gọn lỏn, một tiếng ực no nê, rồi tiếng gió vút qua."
+    },
+    {
+     "loai": "loi",
+     "ai": "quy",
+     "en": "A poor prince! Come on! Let's meet him!",
+     "vi": "Một hoàng tử nghèo! Đi nào! Mình đi gặp chàng nhé!",
+     "dien": "Answer brightly and invite everyone along.",
+     "hinh": "Vòng sáng trên mai Quy mở rộng đón Quân và Queenie đang ôm gà vàng, phía sau là Mị Nương vẫy chào.",
+     "giay": 4
+    }
+   ]
+  }
+ ],
+ "cho_cuoi": [
+  "Quân lấy mai Quy làm ô, Quy cúi xuống phản đối khiến cả mai nước dội đúng lên đầu Quân.",
+  "Vua ngủ quên ngồi lên mai Quy, bốn chân Quy chạy tại chỗ dưới vạt áo vua.",
+  "Hush nuốt bánh chưng, bụng thành hình vuông rồi chuồn mất, để Quân há miệng trước hai bàn tay trống."
+ ],
+ "ghi_chu": [
+  "Hai tiếng gõ lên đá xuất hiện đúng ba lần. Lần đầu cả hai vị thần đều không nghe, lần hai Sơn Tinh quay lại, lần cuối cả làng cùng quay lại. Giữ cùng âm sắc và khoảng cách giữa hai tiếng gõ.",
+  "Ở đoạn mất chữ, tách are và ing khỏi We are building a wall! Giữ nguyên build, không để phụ đề Việt lộ đáp án trong ba giây chờ. Ba bạn cùng thu câu ARE BUILDING! trên một nhịp thoại của Quân.",
+  "Hush ăn tiếng gáy, tiếng sấm, chữ STOP rồi vô tình hút mất are và ing khi cố nhả STOP. Rút màu bối cảnh, trang phục và đồ vật, giữ nguyên màu da và mặt búp bê. Chỉ ba bạn cử động trong đoạn tương tác.",
+  "Câu Come on, everyone! Bring rocks! We're building a wall! được tách để dành phần sau cho cao trào và dùng dạng đầy đủ We are building a wall! Giữ nguyên Yummy! Who made the first rice cake? làm câu nối tập, đây là ngoại lệ duy nhất về thì. Các câu học mẫu còn lại được giữ nguyên.",
+  "Lễ vật thể hiện bằng hình nổi và đoàn rước, gồm trăm ván cơm nếp, trăm nệp bánh chưng, voi chín ngà, gà chín cựa, ngựa chín hồng mao, mỗi loại vật một đôi. Quân và Queenie luôn ở nền đất cao khi nước dâng, chỉ người lớn trực tiếp đắp đê."
+ ]
+}

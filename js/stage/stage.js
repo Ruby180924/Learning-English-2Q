@@ -5,6 +5,7 @@ import { Chibi } from './chibi.js';
 import { Beast, isBeastName } from './beast.js';
 import { Particles } from './fx.js';
 import { SETS } from './sets.js';
+import { Mau } from './mau.js';
 import { VAT, CANH } from './tap.js'; Object.assign(SETS, CANH); // đồ vật, bối cảnh riêng của từng tập
 const SKYV = 'varying vec3 p; void main(){ p=normalize(position); vec4 q=projectionMatrix*mat4(mat3(modelViewMatrix))*vec4(position,1.); gl_Position=q.xyww; }';
 const SKYF = `varying vec3 p; uniform vec3 a,b,c,s,sc; uniform float st,env; void main(){ float h=p.y; vec3 k=mix(b,a,smoothstep(.02,.55,h)); k=mix(c,k,smoothstep(-.06,.16,h)); float d=max(dot(p,normalize(s)),0.); k+=sc*(pow(d,220.)*1.6+pow(d,14.)*.28); if(st>0.){ vec2 g=floor(vec2(atan(p.x,p.z)*60.,h*60.)); float r=fract(sin(dot(g,vec2(12.98,78.2)))*43758.5); k+=step(.985,r)*st*smoothstep(.05,.4,h)*(.5+.5*r); } if(env>0.){ k=mix(c*.55,k,smoothstep(-.3,.05,h)); k+=sc*smoothstep(.93,.985,d)*3.; k+=vec3(.7,.8,1.)*smoothstep(.86,.95,dot(p,normalize(vec3(-.8,.35,.35))))*.9; } gl_FragColor=vec4(k,1.);
@@ -19,7 +20,7 @@ export class Stage {
     this.hemi = new THREE.HemisphereLight('#fff', '#fff', 1); this.sun = new THREE.DirectionalLight('#fff', 2); this.sun.castShadow = true; const m = this.lite ? 1024 : 2048; this.sun.shadow.mapSize.set(m, m); Object.assign(this.sun.shadow.camera, { left: -4.2, right: 4.2, top: 4.6, bottom: -2.6, near: .5, far: 22 }); this.sun.shadow.normalBias = .022; this.sun.shadow.bias = -.0004; this.sun.shadow.radius = 5; this.scene.add(this.hemi, this.sun, this.sun.target);
     const u = this.skyU = { a: { value: col('#6cc6f0') }, b: { value: col('#c9eef7') }, c: { value: col('#e8f7ef') }, s: { value: V3(1, 1, 1) }, sc: { value: col('#fff') }, st: { value: 0 }, env: { value: 0 } };
     this.sky = new THREE.Mesh(new THREE.SphereGeometry(50, 32, 20), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, depthTest: true, fog: false, uniforms: u, vertexShader: SKYV, fragmentShader: SKYF })); this.sky.frustumCulled = false; this.sky.renderOrder = -10; this.scene.add(this.sky);
-    this.pmrem = new THREE.PMREMGenerator(r); this.fx = { add: new Particles(true), nor: new Particles(false) }; this.scene.add(this.fx.nor, this.fx.add); this.actors = {}; this.t = 0; this.setGroup = new THREE.Group(); this.scene.add(this.setGroup); this.sets = {}; this.ray = new THREE.Raycaster(); this.onframe = null; this.resize();
+    this.pmrem = new THREE.PMREMGenerator(r); this.fx = { add: new Particles(true), nor: new Particles(false) }; this.scene.add(this.fx.nor, this.fx.add); this.actors = {}; this.t = 0; this.setGroup = new THREE.Group(); this.scene.add(this.setGroup); this.sets = {}; this.ray = new THREE.Raycaster(); this.onframe = null; this.mau = new Mau(this); this.dung = 0; this.resize();
   }
   resize() { const w = this.canvas.clientWidth || 300, h = this.canvas.clientHeight || 200; if (w === this._w && h === this._h) return; this._w = w; this._h = h; this.dpr = Math.min(devicePixelRatio || 1, this.maxDpr); this.r.setPixelRatio(this.dpr); this.r.setSize(w, h, false); this.cam.aspect = w / h; this.fit(); const s = h * this.dpr / (2 * Math.tan(this.cam.fov * Math.PI / 360)); this.fx.add.material.uniforms.uS.value = this.fx.nor.material.uniforms.uS.value = s; }
   // màn dọc (điện thoại): lùi góc nhìn để vẫn thấy đủ nhân vật
@@ -37,9 +38,9 @@ export class Stage {
   shot(c, snap) { // [x,y,z, nhìn x,y,z, fov]
     this.baseFov = c[6] || 30; this.fit(); if (snap) { this.cam.position.set(c[0], c[1], c[2]); this.look.set(c[3], c[4], c[5]); } }
   frame(dt) {
-    dt = Math.min(dt, .1); this.t += dt; TIME.value = this.t; this.resize(); this.set?.update?.(dt, this.t); this.onframe?.(dt); for (const f of [this.fx.add, this.fx.nor]) f.update(dt);
+    dt = Math.min(dt, .1); const im = this.dung; this.dung = 0; this.mau.tan = this.mau.x = null; this.mau.chup = 0; if (!im) { this.t += dt; TIME.value = this.t; } this.resize(); if (!im) this.set?.update?.(dt, this.t); this.onframe?.(dt); if (!this.dung) for (const f of [this.fx.add, this.fx.nor]) f.update(dt); // dung: phim đang đứng hình, cả thế giới ngừng thở
     const s = this.shake > .001 ? this.shake : 0; this.shake *= Math.pow(.02, dt); const c = this.cam, P = c.position; if (s) { P.x += Math.sin(this.t * 61) * s * .05; P.y += Math.sin(this.t * 73) * s * .05; } c.lookAt(this.look);
-    this.sun.target.position.set(this.look.x, 0, this.look.z); this.sun.position.copy(this.sunDir || V3(1, 2, 1)).add(this.sun.target.position); this.sky.position.copy(P); if (this.low && !this.r.shadowMap.autoUpdate) this.r.shadowMap.needsUpdate = (this._sf = (this._sf || 0) + 1) % 3 === 0; this.r.render(this.scene, c); if (s) { P.x -= Math.sin(this.t * 61) * s * .05; P.y -= Math.sin(this.t * 73) * s * .05; }
+    this.sun.target.position.set(this.look.x, 0, this.look.z); this.sun.position.copy(this.sunDir || V3(1, 2, 1)).add(this.sun.target.position); this.sky.position.copy(P); if (this.low && !this.r.shadowMap.autoUpdate) this.r.shadowMap.needsUpdate = (this._sf = (this._sf || 0) + 1) % 3 === 0; this.r.render(this.scene, c); this.mau.ve(c); if (s) { P.x -= Math.sin(this.t * 61) * s * .05; P.y -= Math.sin(this.t * 73) * s * .05; }
   }
   pick(x, y, list) { const b = this.canvas.getBoundingClientRect(); this.ray.setFromCamera(new THREE.Vector2((x - b.left) / b.width * 2 - 1, 1 - (y - b.top) / b.height * 2), this.cam); const h = this.ray.intersectObjects(list, true); return h[0]; }
   // chỉ chạy khi đang nhìn thấy

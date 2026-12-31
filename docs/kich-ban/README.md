@@ -4,6 +4,11 @@ Bản nháp để duyệt lời trước khi dựng. Chưa đưa vào app: app v
 
 - `ep01-beginner.json`: Thánh Gióng, mức Beginner. ChatGPT viết, hai vòng. Mỗi `nhip` là một câu (`loai: "loi"`, có `dien` là chỉ đạo giọng) hoặc một đoạn không lời (`loai: "hinh"`), `giay` đã gồm khoảng nghỉ.
 
+  **Người dùng đã duyệt** ngày 31/12/2026. Đã dựng: `tools/content/ep01a.py`.
+- `ep02-beginner.json` Sơn Tinh Thủy Tinh, `ep03-beginner.json` Bánh chưng bánh giầy, `ep04-beginner.json` Mai An Tiêm, `ep05-beginner.json` Sự tích Hồ Gươm: ChatGPT viết, hai vòng, ngày 31/12/2026. **CHƯA DUYỆT, chưa được dựng.** Người dùng duyệt tập nào thì phiên chính ghi "Người dùng đã duyệt" vào dòng của tập đó.
+
+Cách dựng: `docs/PHIM-MOI.md`. Đề bài gửi ChatGPT và máy đếm câu, từ, giây: `tools/kich_ban.py`.
+
 Hướng làm: chia theo trình độ Beginner, Intermediate, Advanced thay cho độ tuổi. Lời ít, hình và tiếng động kể chuyện, người kể tối đa 3 câu, cảnh sau nối cảnh trước bằng một vật hoặc một tiếng động.
 
-Khi dựng cần thêm ở `js/stage/film.js`: nhịp không lời, và mất màu, đứng hình lúc Hush nuốt chữ. Các câu phải giữ nguyên văn vì bài học dùng lại nằm trong `content/ep01.lesson.json`; số thứ tự câu (`b`) trong đó phải nối lại theo phim mới.
+Các câu phải giữ nguyên văn vì bài học dùng lại nằm trong `content/ep01.lesson.json`; số thứ tự câu (`b`) trong đó phải nối lại theo phim mới.

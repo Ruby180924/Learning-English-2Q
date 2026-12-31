@@ -1,6 +1,8 @@
 """Dựng tiếng cho một tập: lời (thu.py) + nhạc (nhac/) + tiếng thật quanh cảnh (tieng/) ⇒ audio/<tập>/{a,b}.mp3 (đủ), {a,b}-v.mp3 (chỉ lời), {a,b}.json (mốc câu, từ, miệng)
   python tron.py <tập> phim a|b     |     python tron.py <tập> bai   (extra.mp3 + words.mp3 + dict.json)
-  RA = thư mục xuất (mặc định audio/<tập>) · CANH=1,2 chỉ ghép các cảnh này để nghe thử"""
+  RA = thư mục xuất (mặc định audio/<tập>) · CANH=1,2 chỉ ghép các cảnh này để nghe thử
+  LOI = thư mục lời thu sẵn, mỗi câu hai tệp <số câu có lời>.wav và .json {t: lời, w: [[đầu, cuối] từng từ]}: dùng khi giọng không thu bằng thu.py. Nhịp không lời (không có ô a, b) thì dài theo ô giay
+  CHIMOC = 1 chỉ ghi tệp mốc thời gian, không trộn tiếng. Không có LOI thì ước thời gian từng từ: đủ để dàn cảnh khi chưa thu giọng"""
 import sys, os, json, re, hashlib, subprocess, numpy as np
 from scipy.ndimage import uniform_filter1d
 from scipy.signal import butter, sosfilt, fftconvolve, resample_poly
@@ -77,6 +79,11 @@ def tu_kich_ban(E, sc, lv, ten):  # mưa, mực nước: đọc thẳng từ ô 
         P.append((max(0, z['t'] - .05), 0., .3))
         for b, c in zip(s['beats'], z['b']): P += [(max(z['t'], moc(o, c, lv)), float(o['rain'] if ten == 'rain' else o['level']), o.get('dur') or .5) for o in b.get('do', []) if (ten == 'rain' and 'rain' in o) or (ten == 'water' and o.get('o') == 'water' and 'level' in o)]
     return P
+def san(i, text):  # lời thu sẵn trong thư mục LOI; ghép nhiều giọng thì ghi vào json ô gop: [số tệp...]
+    p = f"{os.environ['LOI']}/{i}"; J = json.load(open(p + '.json')); return level(hp(rd(p + '.wav'), 70), -19 + J.get('to', 0)), J['w']
+def uoc(tx, giay, pre):  # chưa thu giọng: ước câu dài bao lâu, từng từ ở đâu, đủ để dàn cảnh. Có giọng thật thì chạy lại là khớp
+    W = tx.split(); L = np.array([len(re.sub(r'\W', '', w)) + 2.2 + (3.5 if w[-1] in '.!?…' and i < len(W) - 1 else 0) for i, w in enumerate(W)]); d = min(sum(L) * .062 + .2, max(.5, giay - pre - .25)); c = np.cumsum([0, *L]) / L.sum() * d; n = int(d * SR)
+    return np.sin(np.arange(n) / SR * 2 * np.pi * 180) * (.25 + .2 * np.abs(np.sin(np.arange(n) / SR * 2 * np.pi * 2.1))), [[round(float(a), 2), round(float(a + (b - a) * .86), 2)] for a, b in zip(c, c[1:])]
 def film(ep, lv):
     E = json.load(open(f'{ROOT}/content/{ep}.json')); t = 0.; V = []; sc = []; log = []; R = CN.RIENG.get(ep, {}); i = 0
     for j, s in enumerate(E['scenes']):
@@ -86,9 +93,15 @@ def film(ep, lv):
     for s in E['scenes']:
         a0 = t; B = []
         for b in s['beats']:
-            tx = b[lv][0]; a, v, k = speech(b['w'], b.get('dien'), tx, lv, R.get('giong', {}).get(b['i'], 0)); w, acc, heard = words(a, tx); log.append((b['i'], b['w'], v, k, round(acc, 2), '' if acc > .75 else heard)); pre = b.get('pre', .22); post = b.get('post', nghi(tx, lv)); q = t + pre; d = len(a) / SR; hop = SR // 20
+            tx = (b.get(lv) or [''])[0]
+            if not tx: B.append(dict(t=round(t, 3), q=round(t, 3), d=0, e=round(t + b['giay'], 3), w=[], m='')); t += b['giay']; continue
+            if os.environ.get('CHIMOC') and not os.environ.get('LOI'): a, w = uoc(tx, b['giay'], b.get('pre', .22)); acc, heard, v, k = 1, '', 0, 0
+            elif os.environ.get('LOI'): a, w = san(b['cau'], tx); acc, heard, v, k = 1, '', 0, 0; a = a * 10 ** (R.get('giong', {}).get(b['i'], 0) / 20)
+            else: a, v, k = speech(b['w'], b.get('dien'), tx, lv, R.get('giong', {}).get(b['i'], 0)); w, acc, heard = words(a, tx)
+            log.append((b['i'], b['w'], v, k, round(acc, 2), '' if acc > .75 else heard)); pre = b.get('pre', .22); q = t + pre; d = len(a) / SR; hop = SR // 20; post = max(b.get('post', nghi(tx, lv)), b.get('giay', 0) - pre - d)
             en = np.array([np.sqrt((a[i:i + hop] ** 2).mean()) for i in range(0, len(a), hop)]); en = np.clip(en / (np.percentile(en, 92) + 1e-6), 0, 1); B.append(dict(t=round(t, 3), q=round(q, 3), d=round(d, 3), e=round(q + d + post, 3), w=w, m=''.join(chr(48 + int(x * 9.99)) for x in en))); V.append((q, a, b, s)); t = q + d + post
         sc.append(dict(t=round(a0, 3), e=round(t, 3), b=B))
+    if os.environ.get('CHIMOC'): ra = os.environ.get('RA', f'{ROOT}/audio/{ep}'); os.makedirs(ra, exist_ok=True); json.dump(dict(d=round(t + .5, 2), s=sc), open(f'{ra}/{lv}.json', 'w'), separators=(',', ':')); return print(ep, lv, round(t, 1), 'giây, chỉ ghi mốc')  # dàn cảnh cần mốc trước, trộn sau
     n = int((t + 1.0) * SR); dry = np.zeros(n); vo = np.zeros((2, n)); amb = np.zeros((2, n)); fx = np.zeros((2, n)); mu = np.zeros((2, n)); C = {b['i']: c for s, z in zip(E['scenes'], sc) for b, c in zip(s['beats'], z['b'])}
     for q, a, b, s in V:
         i = int(q * SR); m = min(len(a), n - i); dry[i:i + m] += a[:m]; p = CN.CHO.get(b['w'], 0); K = room(R.get('vang', {}).get(b['i']) or CN.canh(ep, s['j'], s).get('vang')); wet = [fftconvolve(a, r) for r in K]; z = min(len(wet[0]), n - i)
@@ -122,6 +135,7 @@ def film(ep, lv):
     loi = sosfilt(butter(2, (300, 4000), 'band', fs=SR, output='sos'), vo.mean(0)); sau = sosfilt(butter(2, (300, 4000), 'band', fs=SR, output='sos'), (mu + amb + fx).mean(0)); P = []  # kéo tay như người trộn phim: câu nào lời chưa nổi đủ trên nền thì hạ nền riêng câu đó
     for s, z in zip(E['scenes'], sc):
         for b, c in zip(s['beats'], z['b']):
+            if not c['d']: continue
             u, v = int(c['q'] * SR), int((c['q'] + c['d']) * SR); r = np.sqrt(uniform_filter1d(loi[u:v] ** 2, 882)); on = r > r.max() * .15; thieu = CN.canh(ep, s['j'], s).get('noi', 13) - 10 * np.log10((loi[u:v][on] ** 2).mean() / ((sau[u:v][on] ** 2).mean() + 1e-12))
             if thieu > .3: P += [(c['q'] - .3, -min(14, thieu), .28), (c['q'] + c['d'], 0, .4)]
     g = duong(P, n); mu *= g; amb *= g; fx *= np.sqrt(g)

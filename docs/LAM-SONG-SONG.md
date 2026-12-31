@@ -1,5 +1,7 @@
 # Nhiều tài khoản cùng làm phim
 
+> **Dựng lại phim tập 1 đến 5 theo kiểu mới (từ 31/12/2026): đọc `docs/PHIM-MOI.md` trước.** Chỗ nào hai tệp khác nhau thì theo tệp đó.
+
 Dành cho Claude ở các phiên khác nhau, mỗi phiên làm trọn một tập. Đọc hết tệp này trước, rồi đọc `docs/DEV.md`, `docs/LAM-TAP-MOI.md`, `README.md`, `tools/content/ep01.py`, `tools/content/lesson01.py`, `content/ep01.json`, `content/ep01.lesson.json`.
 
 ## Chia tập

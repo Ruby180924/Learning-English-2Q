@@ -29,6 +29,7 @@ Tất cả bản thu dưới đây đều có giấy phép CC0 1.0. Bạn đư�
 | gay | Gậy gãy (tiếng cắn giòn đã hạ cao độ, thêm tiếng nứt tự tạo) | BigSoundBank 1114 | quanh chỗ to nhất |
 | phun-lua | Phun lửa (tiếng lửa bùng lên, thêm tiếng gió trầm) | BigSoundBank 0989, 0146 | 40 tới 43, 20 tới 23 |
 | lap-lanh, lon-len, cong-phep | Lấp lánh, lớn lên, cổng thời gian | Tự tạo bằng `synth.py` | |
+| moc, keng, giap, tre, xeo, giot, tho | Gõ mai rùa, thìa gõ bát, áo giáp, bụi tre lay, hơi nước, giọt nước, hít vào | Tự tạo bằng `synth.py` | |
 | mua-to | Mưa rào ở Mũi Né, Việt Nam | [Freesound 748463](https://freesound.org/people/Marschal/sounds/748463/), Marschal | 10 tới 56 |
 | mua-giot | Giọt mưa to rơi trên sân hiên | BigSoundBank 1019 | 13 tới 45 |
 | sam-ren | Sấm rền dài | BigSoundBank 3181 | 0 tới 16 |

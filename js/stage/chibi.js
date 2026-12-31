@@ -41,6 +41,7 @@ export class Chibi extends THREE.Group {
     this.t += dt; this.at = (this.at || 0) + dt * this.speed; this.prevT = (this.prevT || 0) + dt; if (this.mix < 1) this.mix = Math.min(1, this.mix + dt / this.fade);
     const A = ACTIONS[this.act](this.at, this.t, this), P = this.mix < 1 && this.prev ? ACTIONS[this.prev](this.prevT, this.t, this) : null, k = this.mix * this.mix * (3 - 2 * this.mix), Z = [0, 0, 0];
     for (const b in this.bone) { const a = A[b] || Z, p = P ? P[b] || Z : a, c = this.cur[b]; for (let i = 0; i < 3; i++) c[i] = p[i] + (a[i] - p[i]) * k; this.bone[b].rotation.set(c[0], c[1], c[2]); }
+    const co = (A.co || 0) + ((P ? P.co || 0 : A.co || 0) - (A.co || 0)) * (1 - k); if (co || this._co) for (const b of ['head', 'arm1L', 'arm1R', 'leg1L', 'leg1R']) this.bone[b]?.scale.setScalar(Math.max(.02, 1 - co)); this._co = co; // co: rụt đầu, tay, chân vào mai
     this._look.lerp(this.look, Math.min(1, dt * 6)); this.bone.head.rotation.y += this._look.x; this.bone.head.rotation.x += this._look.y;
     const g = n => { const a = A[n] || 0, p = P ? P[n] || 0 : a; return p + (a - p) * k; }; const sq = g('sq'); this.rig.position.set(g('x'), g('y'), g('z')); this.rig.rotation.set(g('rx'), g('ry'), g('rz')); this.rig.scale.set(1 - sq * .5, 1 + sq, 1 - sq * .5);
     if (!this.eyesT) return;

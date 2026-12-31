@@ -1,0 +1,640 @@
+{
+ "y_tuong": "Ngày giận con, nhà vua đẩy chiếc bát của An Tiêm ra xa bát mình, còn ngoài đảo, có miếng dưa ngon đầu tiên, An Tiêm lại để phần cha. Muốn hai chiếc bát được về bên nhau, ba người bạn nhỏ phải tìm lại hai chữ nằm trong bụng một đám mây đói.",
+ "canh": [
+  {
+   "so": 1,
+   "noi": "bank",
+   "ten": "Ai cười thế nhỉ",
+   "y": "Một quả dưa có vị mặn trên vỏ đưa ba bạn ngược dòng thời gian đi tìm người khắc mặt cười.",
+   "noi_sang": "Vành vỏ dưa xoay tròn dưới chân ba bạn rồi thu nhỏ thành vành chiếc bát trên mâm cơm nhà vua.",
+   "nhac": "Wonder mở bằng vài nốt thưa trên tiếng nước vỗ bờ, nhấc lên theo quả dưa lăn rồi ngân dài khi Quy mở đường.",
+   "nhip": [
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Một quả xanh tròn dạt vào bờ cỏ bên ba bạn. Quả xoay thêm nửa vòng, để lộ một khuôn mặt cười khắc trên vỏ.",
+     "tieng": "Nước óc ách, cỏ sột soạt, một tiếng bộp mềm."
+    },
+    {
+     "loai": "loi",
+     "ai": "quan",
+     "en": "Look! It's smiling at me!",
+     "vi": "Nhìn này! Nó cười với tớ đấy!",
+     "dien": "Bend down and greet it with delight.",
+     "hinh": "Quân cúi xuống cười đáp lại khuôn mặt trên quả.",
+     "giay": 2.5
+    },
+    {
+     "loai": "loi",
+     "ai": "queenie",
+     "en": "A watermelon! Who's it from?",
+     "vi": "Dưa hấu này! Của ai gửi thế nhỉ?",
+     "dien": "Look closer and let curiosity take over.",
+     "hinh": "Queenie nghiêng quả dưa, để lộ một hàng chữ bị gặm nham nhở dưới mặt cười.",
+     "giay": 3
+    },
+    {
+     "loai": "hinh",
+     "giay": 3.5,
+     "hinh": "Quân kéo một bên vỏ theo đường nứt có sẵn. Quả dưa tách đôi, ruột đỏ mở ra trước mặt ba bạn.",
+     "tieng": "Vỏ nứt rắc một tiếng, tiếp đến là ba tiếng cắn giòn tan."
+    },
+    {
+     "loai": "loi",
+     "ai": "quan",
+     "en": "So sweet! Oh... the skin's salty!",
+     "vi": "Ngọt quá! Ơ... vỏ lại mặn!",
+     "dien": "Enjoy the fruit, then pause at the salty taste.",
+     "hinh": "Quân ăn sát đến vỏ, phía sau nửa quả của Quy có một đám mây nhỏ lẻn tới.",
+     "giay": 3.5
+    },
+    {
+     "loai": "loi",
+     "ai": "quy",
+     "en": "There's a name! An Tiem! Let's find him!",
+     "vi": "Có tên này! An Tiêm! Đi tìm chú ấy nào!",
+     "dien": "Read slowly, then brighten with excitement.",
+     "hinh": "Quy nâng nửa vỏ dưa lên, hai chữ An Tiem còn nguyên giữa những vệt muối trắng.",
+     "giay": 4
+    },
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Từ vệt muối dưới má Quy, một vòng sóng sáng mở rộng. Ba bạn và Hush trôi vào giữa vòng sóng.",
+     "tieng": "Sóng biển dâng lên rồi lùi xa, một tiếng sành chạm gỗ vang rất gần."
+    }
+   ]
+  },
+  {
+   "so": 2,
+   "noi": "court",
+   "ten": "Hai chiếc bát",
+   "y": "An Tiêm quá đỗi tự tin vào đôi tay mình, khiến vua cha tủi thân và trong cơn giận bảo con ra đảo.",
+   "noi_sang": "Tiếng đáy bát trượt trên mâm kéo dài thành tiếng đáy thuyền trượt trên cát đảo.",
+   "nhac": "Court ấm và thong thả như một bữa cơm quen thuộc, hụt mất nốt cuối khi vua hỏi con rồi im hẳn lúc hai chiếc bát rời nhau.",
+   "nhip": [
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Hai chiếc bát đặt sát nhau trên mâm, bát của con đầy cơm hơn bát của cha. Bên cột trong điện, Queenie bế Quy lên cho cậu nhìn qua vai Quân.",
+     "tieng": "Hai vành bát khẽ chạm nhau, chim hót ngoài sân điện."
+    },
+    {
+     "loai": "loi",
+     "ai": "king",
+     "en": "More rice, my son?",
+     "vi": "Thêm cơm nhé con?",
+     "dien": "Offer him more with a fond little smile.",
+     "hinh": "Vua nâng chiếc muôi đầy cơm về phía con.",
+     "giay": 2.5
+    },
+    {
+     "loai": "loi",
+     "ai": "antiem",
+     "en": "No, thank you, Father. I have enough.",
+     "vi": "Thôi ạ, con cảm ơn cha. Con đủ rồi.",
+     "dien": "Bow politely, sounding quite pleased with yourself.",
+     "hinh": "An Tiêm cúi chào cha trước những bao gạo vua dành cho mình.",
+     "giay": 3.5
+    },
+    {
+     "loai": "loi",
+     "ai": "antiem",
+     "en": "I can grow my own rice. I...",
+     "vi": "Con tự trồng lúa được mà. Con...",
+     "dien": "Raise your hands proudly and get cut off mid-sentence.",
+     "hinh": "An Tiêm giơ cao hai bàn tay tròn, miệng cười đầy tự tin.",
+     "giay": 3
+    },
+    {
+     "loai": "loi",
+     "ai": "king",
+     "en": "You don't need me?",
+     "vi": "Con không cần cha nữa à?",
+     "dien": "Cut in sharply, then let your voice fall.",
+     "hinh": "Chiếc muôi trong tay vua từ từ hạ xuống.",
+     "giay": 2.5
+    },
+    {
+     "loai": "hinh",
+     "giay": 4.5,
+     "hinh": "An Tiêm hạ hai tay, nụ cười tắt dần. Cha vẫn chờ, con cúi đầu nhìn xuống mâm cơm.",
+     "tieng": "Một hơi hít vào rồi ngập ngừng, tiếng chim ngoài sân nghe rõ dần."
+    },
+    {
+     "loai": "loi",
+     "ai": "king",
+     "en": "Then go! Go to the island!",
+     "vi": "Thế thì đi đi! Ra đảo mà ở!",
+     "dien": "Raise your voice, pushing through the hurt.",
+     "hinh": "Vua đẩy chiếc bát của con ra tận đầu kia chiếc mâm.",
+     "giay": 3.5
+    },
+    {
+     "loai": "loi",
+     "ai": "quan",
+     "en": "Wait! We're coming with you!",
+     "vi": "Đợi với! Bọn cháu đi cùng cô chú!",
+     "dien": "Rush after them and call out without thinking.",
+     "hinh": "Quân chạy theo hai vợ chồng ra cửa điện, Queenie vẫn bế Quy theo sau.",
+     "giay": 2.5
+    },
+    {
+     "loai": "hinh",
+     "giay": 5,
+     "hinh": "Cửa điện đã vắng người. Vua kéo chiếc bát của con về được nửa đường thì dừng.",
+     "tieng": "Bước chân xa dần, đáy bát miết trên mâm, tiếng cát sạn dần chen vào."
+    }
+   ]
+  },
+  {
+   "so": 3,
+   "noi": "dusk",
+   "ten": "Trên đảo có gì",
+   "y": "Từ một bãi biển vắng, cả nhóm tìm được nước ngọt và thức ăn để bắt đầu cuộc sống trên đảo.",
+   "noi_sang": "Ngôi sao Quy chỉ trên đỉnh núi nhạt dần trong ánh sớm, một cánh chim trắng bay qua đúng chỗ ấy.",
+   "nhac": "River trôi nhẹ dưới tiếng sóng, sáng lên khi tìm thấy nước, ngắt đúng lúc chiếc giày chạy rồi dịu xuống cùng đêm đảo.",
+   "nhip": [
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Bên chiếc thuyền vừa chạm cát, Quân chạy một vòng quanh mỏm đá, gọi thật to vào khoảng đảo vắng.",
+     "tieng": "Đáy thuyền nghiến trên cát, tiếng hú dài của Quân vọng lại từ vách đá."
+    },
+    {
+     "loai": "loi",
+     "ai": "queenie",
+     "en": "There's a beach. Is there a house?",
+     "vi": "Có bãi biển này. Có nhà không nhỉ?",
+     "dien": "Start your list, then call after Quan.",
+     "hinh": "Queenie đặt viên sỏi đầu tiên lên một tấm lá rộng.",
+     "giay": 3.5
+    },
+    {
+     "loai": "loi",
+     "ai": "quan",
+     "en": "No! There isn't a house!",
+     "vi": "Không! Chẳng có nhà nào cả!",
+     "dien": "Call back loudly, a little out of breath.",
+     "hinh": "Quân chạy về từ phía bên kia mỏm đá.",
+     "giay": 2.5
+    },
+    {
+     "loai": "loi",
+     "ai": "mother",
+     "en": "Is there any water?",
+     "vi": "Có nước uống không cháu?",
+     "dien": "Lift the empty jug and ask with quiet concern.",
+     "hinh": "Vợ An Tiêm nghiêng chiếc vò, giọt nước cuối cùng rơi xuống cát.",
+     "giay": 2.5
+    },
+    {
+     "loai": "hinh",
+     "giay": 4.5,
+     "hinh": "Quy chạy theo tiếng róc rách đến một khe đá. Dưới chân cậu, nước trong từ trên cao đổ xuống một vũng nhỏ đầy cá.",
+     "tieng": "Tiếng suối nổi dần lên trên tiếng biển, cá quẫy sát bờ."
+    },
+    {
+     "loai": "loi",
+     "ai": "antiem",
+     "en": "There's water. There are fish. We can do it!",
+     "vi": "Có nước. Có cá. Mình làm được mà!",
+     "dien": "Call everyone over, growing more hopeful with each phrase.",
+     "hinh": "An Tiêm nâng chiếc vò đầy nước lên cho vợ xem.",
+     "giay": 4.5
+    },
+    {
+     "loai": "loi",
+     "ai": "quan",
+     "en": "Aah! There's a crab in my shoe!",
+     "vi": "Á! Có con cua trong giày cháu!",
+     "dien": "Yelp, then stare down in complete disbelief.",
+     "hinh": "Chiếc giày trống bên chân Quân bỗng mọc tám cái chân và chạy ngang qua cát.",
+     "giay": 3.5
+    },
+    {
+     "loai": "hinh",
+     "giay": 3.5,
+     "hinh": "Quân vẫn ngồi chìa một chân chờ. Chiếc giày chạy lùi về, dừng vừa khít dưới bàn chân ấy.",
+     "tieng": "Tám chân cua lạo xạo mỗi lúc một gần, chiếc giày rơi phịch xuống cát."
+    },
+    {
+     "loai": "hinh",
+     "giay": 4.5,
+     "hinh": "Đêm xuống, Quy chỉ ngôi sao vừa lên tới đỉnh núi cho cả nhà biết đã đến giờ ngủ. Sau lưng cậu, An Tiêm còn ngồi hướng về đất liền.",
+     "tieng": "Một tiếng ngáp dài, sóng vỗ đều, xa xa có tiếng chim đầu ngày."
+    }
+   ]
+  },
+  {
+   "so": 4,
+   "noi": "island",
+   "ten": "Một hạt thôi",
+   "y": "Một con chim trắng để lại vừa đủ một hạt giống cho vụ dưa đầu tiên trên đảo.",
+   "noi_sang": "Giọt nước rơi xuống chiếc lá non, chiếc lá đã lớn kín màn hình khi giọt tiếp theo rơi đến.",
+   "nhac": "Dawn mở bằng tiếng sáo đáp tiếng chim, thưa dần khi Hush ở lại một mình rồi ấm lên theo những lần tưới nước.",
+   "nhip": [
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Một con chim trắng đáp xuống bên Quân đang ngủ. Hush bụng lép lẽo đẽo bay theo tiếng hót của nó.",
+     "tieng": "Cánh chim phành phạch, hai tiếng hót trong veo, một tiếng bụng réo nhỏ xíu."
+    },
+    {
+     "loai": "loi",
+     "ai": "queenie",
+     "en": "Look, a white bird!",
+     "vi": "Nhìn kìa, chim trắng!",
+     "dien": "Wake Quan with an excited whisper.",
+     "hinh": "Queenie cúi xuống sát bên Quân, mắt vẫn dõi theo con chim.",
+     "giay": 2.5
+    },
+    {
+     "loai": "loi",
+     "ai": "queenie",
+     "en": "There are seeds on the sand!",
+     "vi": "Trên cát có mấy hạt này!",
+     "dien": "Look down and brighten at the discovery.",
+     "hinh": "Mấy hạt đen từ mỏ chim rơi xuống dấu chân Quân trên cát.",
+     "giay": 3
+    },
+    {
+     "loai": "loi",
+     "ai": "quan",
+     "en": "We eat these at Tet! They're...",
+     "vi": "Tết nhà cháu hay ăn hạt này! Hạt...",
+     "dien": "Sit up and almost give the secret away.",
+     "hinh": "Quân bật dậy ngay cạnh Quy đang ngủ.",
+     "giay": 2.5
+    },
+    {
+     "loai": "loi",
+     "ai": "quy",
+     "en": "Shh! Let him try!",
+     "vi": "Suỵt! Để chú ấy thử xem!",
+     "dien": "Cut in sleepily, then turn to An Tiem.",
+     "hinh": "Quy giơ một bàn tay tròn lên trước miệng khi An Tiêm đến gần.",
+     "giay": 2
+    },
+    {
+     "loai": "hinh",
+     "giay": 4.5,
+     "hinh": "Chim ăn những hạt quanh chân, để sót một hạt đen lấp lánh dưới đáy dấu chân. Bóng chim bay khuất, bóng Hush còn lơ lửng một mình trên cát.",
+     "tieng": "Mỏ chim gõ cốc cốc, tiếng hót xa dần rồi mất hút."
+    },
+    {
+     "loai": "hinh",
+     "giay": 5,
+     "hinh": "An Tiêm phủ một lớp cát mềm lên hạt. Qua nhiều lượt nắng lên rồi tắt, một mầm xanh nhú lên dưới dòng nước từ vò của Queenie.",
+     "tieng": "Cát xào xạo, tiếng nước rót lặp lại qua mấy buổi sớm, lá non rung khẽ."
+    }
+   ]
+  },
+  {
+   "so": 5,
+   "noi": "melons",
+   "ten": "Phần của cha",
+   "y": "Miếng dưa đầu mùa khiến An Tiêm ân hận và nghĩ ra cách gửi quà về làm lành với cha.",
+   "noi_sang": "Cánh buồm hiện trong bóng nước tưới dưới chân Queenie rồi nhô lên khỏi ngọn sóng ngoài bờ đảo.",
+   "nhac": "Happy nảy theo bước chân đếm dưa, chậm lại ở miếng dưa dành cho cha, nhường một khoảng lặng cho tiếng bát rồi trở lại theo quả dưa nổi trên nước.",
+   "nhip": [
+    {
+     "loai": "loi",
+     "ai": "quan",
+     "en": "Wow! One, two, three... There are eleven big ones!",
+     "vi": "Ôi! Một, hai, ba... Có mười một quả to!",
+     "dien": "Count eagerly, pause to check the row, then cheer.",
+     "hinh": "Quân chạy dọc luống có mười một quả dưa, đến cuối luống còn thấy một khối tròn xanh dưới lá.",
+     "giay": 4.5
+    },
+    {
+     "loai": "loi",
+     "ai": "quy",
+     "en": "Hey! My shell isn't a watermelon!",
+     "vi": "Này! Mai tớ có phải quả dưa hấu đâu!",
+     "dien": "Pop out and squeak in flustered protest.",
+     "hinh": "Từ khối tròn xanh Quân vừa ôm lên, đầu và bốn chân Quy bật ra cùng lúc.",
+     "giay": 3
+    },
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Vợ An Tiêm kéo hai nửa quả dưa chín đầu tiên ra theo vết nứt. Giữa lớp vỏ xanh là ruột đỏ mọng lấm tấm hạt đen.",
+     "tieng": "Vỏ dưa nứt giòn, một hơi hít vào đầy ngạc nhiên rồi tiếng cắn ngập răng."
+    },
+    {
+     "loai": "loi",
+     "ai": "antiem",
+     "en": "Father loves sweet things.",
+     "vi": "Cha thích ăn ngọt lắm.",
+     "dien": "Smile over the first bite, then grow quiet.",
+     "hinh": "An Tiêm nhìn miếng dưa thứ hai còn nguyên trên tấm lá.",
+     "giay": 3
+    },
+    {
+     "loai": "hinh",
+     "giay": 5.5,
+     "hinh": "Hai chiếc bát đặt sát nhau, mỗi bát một miếng dưa đỏ. An Tiêm đưa một bát sang phía đối diện, bên kia chỉ có biển.",
+     "tieng": "Hai vành bát khẽ chạm nhau, tiếng gió luồn qua lá dưa, sóng vỗ xa xa."
+    },
+    {
+     "loai": "loi",
+     "ai": "antiem",
+     "en": "I'm sorry, Father. I do need you.",
+     "vi": "Con xin lỗi cha. Con cần cha mà.",
+     "dien": "Speak toward the empty place, barely above a whisper.",
+     "hinh": "An Tiêm cúi đầu trước phần dưa dành cho cha.",
+     "giay": 4.5
+    },
+    {
+     "loai": "loi",
+     "ai": "mother",
+     "en": "But there isn't a boat.",
+     "vi": "Nhưng mình đâu có thuyền.",
+     "dien": "Look out to sea and speak very gently.",
+     "hinh": "Vợ An Tiêm ngồi xuống sát bên chồng, trước mặt là một mảnh vỏ dưa trôi trên dòng nước tưới.",
+     "giay": 3
+    },
+    {
+     "loai": "loi",
+     "ai": "antiem",
+     "en": "Look! Melons can swim!",
+     "vi": "Em nhìn này! Dưa biết bơi đấy!",
+     "dien": "Follow the rind and laugh with sudden hope.",
+     "hinh": "Quả dưa An Tiêm vừa đặt vào vũng nước nổi bồng bềnh bên mảnh vỏ.",
+     "giay": 2.5
+    },
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "An Tiêm ép khuôn gỗ lớn lên vỏ dưa. Khi khuôn nhấc lên, dưới tên An Tiem hiện hai dòng chữ There are people here. There is food!",
+     "tieng": "Một tiếng cộp chắc gọn, những tiếng cộp tiếp theo xa dần dọc luống dưa."
+    },
+    {
+     "loai": "hinh",
+     "giay": 3.5,
+     "hinh": "Quân áp khuôn mặt cười lên quả cuối cùng. Trong vũng nước dưới chân Queenie đang tưới luống bên cạnh hiện ra bóng một cánh buồm.",
+     "tieng": "Khuôn gỗ chạm vỏ dưa, tiếng nước rót ngừng giữa chừng, gió phần phật ngoài khơi."
+    }
+   ]
+  },
+  {
+   "so": 6,
+   "noi": "shore",
+   "ten": "Hai chữ ngoài khơi",
+   "y": "Thuyền buôn đi qua vì mất đầu lời nhắn, buộc ba bạn phải tìm lại There are và đưa quả dưa cuối cùng tới tận mạn thuyền.",
+   "noi_sang": "Quả dưa mặt cười xoay trong chiếc lưới đang được kéo lên rồi lăn tiếp trên nền điện đến chân nhà vua.",
+   "nhac": "River theo những quả dưa ra biển, Storm nổi lên khi cánh buồm đi xa rồi tắt tuyệt đối lúc Hush nuốt chữ. Sau tiếng hô, Peak mở rộng theo đường bơi của Quy và ngân dài khi thuyền quay lại.",
+   "nhip": [
+    {
+     "loai": "loi",
+     "ai": "queenie",
+     "en": "Look! There's a ship!",
+     "vi": "Nhìn kìa! Có thuyền!",
+     "dien": "Look up from the water and call out excitedly.",
+     "hinh": "Queenie vẫy hai tay về phía chiếc thuyền buôn đang đi ngang đảo.",
+     "giay": 2.5
+    },
+    {
+     "loai": "loi",
+     "ai": "quan",
+     "en": "There are ten melons! And there's my smile!",
+     "vi": "Có mười quả dưa! Có cả mặt cười của cháu!",
+     "dien": "Count proudly, then delight in spotting your own work.",
+     "hinh": "Quân chạy dọc hàng dưa tới quả có mặt cười bên chân Quy.",
+     "giay": 4
+    },
+    {
+     "loai": "hinh",
+     "giay": 3.5,
+     "hinh": "Hush bụng lép bay sát hàng dưa. Cậu há miệng đón từng dòng There are people here. đang tỏa sáng trên những quả đầu hàng.",
+     "tieng": "Bụng réo, mấy tiếng gặm khe khẽ lẫn trong tiếng sóng."
+    },
+    {
+     "loai": "loi",
+     "ai": "antiem",
+     "en": "Go, little melons! Swim! Find my father!",
+     "vi": "Đi nhé, dưa ơi! Bơi đi! Tìm cha giúp ta!",
+     "dien": "Send them off playfully, then call from the heart.",
+     "hinh": "An Tiêm đẩy hàng dưa theo con nước, riêng quả mặt cười mắc lại giữa hai hòn đá.",
+     "giay": 4
+    },
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Một chiếc lưới kéo quả dưa lên mạn thuyền. Trên vỏ chỉ còn dòng There is food! dưới một vệt gặm nham nhở.",
+     "tieng": "Dây lưới rít trên gỗ, tiếng bổ dưa và tiếng ăn giòn tan vọng xuống."
+    },
+    {
+     "loai": "hinh",
+     "giay": 4.5,
+     "hinh": "Qua hai cánh tay đang vẫy của An Tiêm, cánh buồm cứ nhỏ dần. Hai tay chàng từ từ buông xuống.",
+     "tieng": "Một mảnh vỏ rơi tõm xuống biển, tiếng gió lấn dần tiếng người trên thuyền."
+    },
+    {
+     "loai": "hinh",
+     "giay": 3.5,
+     "hinh": "Bên chân Quy, Hush nuốt đúng hai chữ There are trên quả cuối cùng. Hai má cậu phồng lên, cả bờ biển mất màu và đứng im giữa một con sóng.",
+     "tieng": "Bụng réo một tiếng rất gần, một tiếng ực, mọi âm thanh tắt phụt."
+    },
+    {
+     "loai": "hinh",
+     "giay": 2.5,
+     "hinh": "Giọt nước treo trên đầu quả dưa. Giữa màn hình xám hiện thật lớn dòng ____ ____ people here.",
+     "tieng": "Im lặng tuyệt đối."
+    },
+    {
+     "loai": "loi",
+     "ai": "queenie",
+     "en": "Two words! They're in Hush's tummy!",
+     "vi": "Hai từ! Ở trong bụng Hush kìa!",
+     "dien": "Break the silence softly, then speak with sudden certainty.",
+     "hinh": "Queenie chỉ vào hai khối chữ cuộn tròn, sáng mờ trong bụng Hush.",
+     "giay": 3
+    },
+    {
+     "loai": "loi",
+     "ai": "quy",
+     "en": "People! That's more than one!",
+     "vi": "People! Tức là nhiều người mà!",
+     "dien": "Start in a panic, then stress the clue.",
+     "hinh": "Quy dang hai tay về phía cả nhà An Tiêm đang đứng im trên bờ.",
+     "giay": 2.5
+    },
+    {
+     "loai": "loi",
+     "ai": "quan",
+     "en": "Can you say it with us?",
+     "vi": "Các bạn hô cùng bọn mình nhé?",
+     "dien": "Turn to the viewer and invite everyone in.",
+     "hinh": "Quân nhìn thẳng người xem bên hai ô trống trước chữ people.",
+     "giay": 3
+    },
+    {
+     "loai": "hinh",
+     "giay": 3,
+     "hinh": "Giữ nguyên dòng ____ ____ people here. trên màn hình. Ba bạn cùng chờ, hai tay Queenie giơ cao làm hiệu.",
+     "tieng": "Đúng ba giây im lặng hoàn toàn cho người xem tự nghĩ."
+    },
+    {
+     "loai": "loi",
+     "ai": "quan",
+     "en": "THERE ARE!",
+     "vi": "CÓ!",
+     "dien": "Shout both words together with Queenie and Quy.",
+     "hinh": "Ba bạn cùng hô, hai chữ bật khỏi miệng Hush vào đúng ô trống, màu xanh từ vỏ dưa lan ra bờ cát.",
+     "giay": 1.5
+    },
+    {
+     "loai": "loi",
+     "ai": "antiem",
+     "en": "There are people here. There is food!",
+     "vi": "Ở đây có người. Có cả thức ăn!",
+     "dien": "Read clearly, then call across the water with hope.",
+     "hinh": "An Tiêm nâng quả dưa có đủ lời nhắn lên giữa bờ biển vừa bừng màu trở lại.",
+     "giay": 4
+    },
+    {
+     "loai": "hinh",
+     "giay": 3.5,
+     "hinh": "Quân ép mạnh khuôn chữ lớn vào đúng vết cũ trên quả dưa đặt trên cát. Những nét chữ lún sâu xuống lớp vỏ xanh.",
+     "tieng": "Khuôn nện cộp một tiếng, Hush thở phào, tiếng sóng trở lại đầy đặn."
+    },
+    {
+     "loai": "hinh",
+     "giay": 6,
+     "hinh": "Quy bơi đẩy quả dưa vượt qua ngọn sóng, thẳng tới mạn thuyền. Trên bờ, Quân và Queenie chỉ còn là hai chấm nhỏ bên nhau.",
+     "tieng": "Nước rẽ mạnh hai bên mai rùa, trống dồn lên, quả dưa gõ ba tiếng vào mạn gỗ."
+    },
+    {
+     "loai": "hinh",
+     "giay": 4.5,
+     "hinh": "Chiếc lưới nâng quả dưa mặt cười lên, hàng chữ trọn vẹn xoay về phía boong thuyền. Sau lưng Quy, cánh buồm căng ngược về phía đảo.",
+     "tieng": "Dây buồm vun vút, một hồi tù và dài đáp lại từ trên thuyền."
+    }
+   ]
+  },
+  {
+   "so": 7,
+   "noi": "court",
+   "ten": "Ăn cơm với cha",
+   "y": "Nhận được lời nhắn của con, nhà vua cho thuyền đón An Tiêm về và tự tay khép lại khoảng cách giữa hai chiếc bát.",
+   "noi_sang": "Ánh sáng trong hạt dưa An Tiêm trao cho Quy mở thành một vòng nước trên mặt hồ.",
+   "nhac": "Court trở lại bằng nét nhạc còn bỏ dở ở bữa cơm đầu phim, Dawn dâng theo cánh buồm rồi lắng hẳn trước tiếng bát chạm nhau. Nốt cuối của câu nhạc đầu phim chỉ vang lên khi hai cha con ôm nhau.",
+   "nhip": [
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Quả dưa mặt cười lăn đến chân nhà vua. Hai chữ An Tiem dừng ngay trước mắt ông.",
+     "tieng": "Tiếng tù và còn vọng lại, tiếng lăn trầm trên nền gạch rồi một tiếng cộp."
+    },
+    {
+     "loai": "loi",
+     "ai": "king",
+     "en": "An Tiem... Is there a ship?",
+     "vi": "An Tiêm... Có thuyền không?",
+     "dien": "Read his name under your breath, then call out urgently.",
+     "hinh": "Vua ôm quả dưa vào lòng, mắt hướng ra cửa điện.",
+     "giay": 3.5
+    },
+    {
+     "loai": "loi",
+     "ai": "king",
+     "en": "Quick! Bring my son home!",
+     "vi": "Mau! Đón con ta về!",
+     "dien": "Call through the doors, full of sudden hope.",
+     "hinh": "Ngoài cửa điện, cánh buồm lớn mang dấu hiệu của vua mở căng trong gió.",
+     "giay": 2.5
+    },
+    {
+     "loai": "hinh",
+     "giay": 5,
+     "hinh": "Cánh buồm lướt kín màn hình rồi qua đi, để lộ hai vợ chồng An Tiêm ở ngưỡng cửa điện. Quân vừa chạy vào trước đã dừng lại bên Queenie đang bế Quy.",
+     "tieng": "Gió căng buồm hòa vào tiếng cửa điện mở, mấy bước chân nhỏ dừng trên nền gạch."
+    },
+    {
+     "loai": "loi",
+     "ai": "antiem",
+     "en": "Father?",
+     "vi": "Cha ơi?",
+     "dien": "Stay at the door and call very softly.",
+     "hinh": "An Tiêm cúi chào cha, hai bàn tay tròn khép trước ngực.",
+     "giay": 2
+    },
+    {
+     "loai": "hinh",
+     "giay": 5,
+     "hinh": "Trên chiếc mâm cũ, vua kéo bát của con đi nốt quãng đường còn lại. Lần này hai vành bát chạm hẳn vào nhau.",
+     "tieng": "Đáy bát miết trên mâm, một tiếng chạm sành trong và rõ, rồi một khoảng yên."
+    },
+    {
+     "loai": "loi",
+     "ai": "king",
+     "en": "I'm sorry, my son. Eat with me.",
+     "vi": "Cha xin lỗi con. Ăn cơm với cha nhé.",
+     "dien": "Open your arms and make the invitation almost shyly.",
+     "hinh": "An Tiêm chạy ùa vào vòng tay rộng mở của cha.",
+     "giay": 4.5
+    },
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Quân đưa một miếng dưa tới miệng Hush. Hush há miệng thật to, nuốt mất tiếng cắn giòn từ miếng dưa của Quân, còn miếng của mình vẫn nguyên.",
+     "tieng": "Một tiếng rắc bị nuốt mất nửa chừng, tiếp theo là tiếng ợ bé xíu."
+    },
+    {
+     "loai": "loi",
+     "ai": "antiem",
+     "en": "There's one seed for you. Plant it!",
+     "vi": "Có một hạt tặng các cháu đây. Gieo nhé!",
+     "dien": "Kneel beside the friends and share a little secret.",
+     "hinh": "An Tiêm trao cho Quy một hạt dưa đen lấp lánh nằm giữa lòng bàn tay tròn.",
+     "giay": 3.5
+    }
+   ]
+  },
+  {
+   "so": 8,
+   "noi": "lakeside",
+   "ten": "Ai gọi Quy",
+   "y": "Lời chia tay vừa dứt, một giọng già từ dưới hồ gọi đúng tên Quy.",
+   "noi_sang": "Giữ vòng nước cuối cùng lan ra từ tiếng gọi của cụ Rùa để mở đầu tập sau.",
+   "nhac": "Wonder ngân một nốt mỏng theo ánh hạt dưa rồi rút hẳn trước tiếng gọi từ lòng hồ.",
+   "nhip": [
+    {
+     "loai": "hinh",
+     "giay": 4.5,
+     "hinh": "Từ bờ cỏ bên hồ, Quân vẫy chào hai cha con An Tiêm qua vòng sáng đang khép lại. Queenie đứng bên Quy đang ôm hạt dưa.",
+     "tieng": "Tiếng chim sân điện tan vào tiếng nước hồ. Từ sâu dưới mặt nước, giọng già trầm, chậm và ấm của cụ Rùa gọi vọng lên một tiếng rõ tên, Quy..."
+    },
+    {
+     "loai": "loi",
+     "ai": "quy",
+     "en": "Shh! Where's that voice? Is it in the lake?",
+     "vi": "Suỵt! Tiếng ai thế nhỉ? Ở dưới hồ à?",
+     "dien": "Hush the others, then listen in growing wonder.",
+     "hinh": "Quy nghiêng đầu về phía vòng nước Queenie đang chỉ từ trên bờ cỏ.",
+     "giay": 4.5
+    },
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Một vòng nước lớn hơn lan tới bờ, ôm lấy bóng ba người bạn trên mặt hồ.",
+     "tieng": "Giọng già của cụ Rùa từ dưới hồ gọi lần nữa, gần hơn và ngân dài, Quy... Rồi chỉ còn tiếng nước rung thật sâu."
+    }
+   ]
+  }
+ ],
+ "cho_cuoi": [
+  "Chiếc giày của Quân mọc tám chân cua, chạy ngang rồi chạy lùi về đúng chỗ cậu vẫn chìa chân chờ.",
+  "Đếm đủ mười một quả dưa, Quân hí hửng ôm thêm một quả xanh thì đầu và bốn chân Quy bật ra phản đối.",
+  "Quân mời Hush ăn dưa, Hush há miệng đón cả miếng nhưng chỉ nuốt được tiếng cắn giòn tan."
+ ],
+ "ghi_chu": [
+  "Truyền thuyết gắn với vùng Nga Sơn, Thanh Hóa. Hai vợ chồng đại diện gia đình An Tiêm. Kể chuyện thuyền buôn qua lưới, buồm và tiếng động ngoài hình, không thêm mẫu nhân vật thủy thủ.",
+  "Ba lần nhấn hình ảnh hai chiếc bát dùng cùng góc máy nhìn xuống và cùng tiếng chạm sành. Lần đầu cha đẩy bát con ra xa rồi kéo về nửa đường, lần hai con để phần cha trước biển, lần cuối cha kéo bát con về sát bát mình.",
+  "Dưa tách theo vết nứt có sẵn, chữ và mặt cười được ép bằng khuôn gỗ lớn, không dùng dao. Chỉ Quy xuống biển. Khi mất màu, phủ hiệu ứng lên toàn khung hình, giữ nguyên vật liệu da và mặt búp bê.",
+  "Tách câu chim trắng và hạt trên cát thành hai lượt. Giữ nguyên các câu về nước và cá, cua trong giày, mười một quả dưa, mười quả dưa có mặt cười và lời gửi dưa tìm cha. Bỏ cặp câu dưa to và dưa nhỏ để dành thời gian cho lời hối hận của An Tiêm. Thay câu kể thuyền vua đón An Tiêm bằng lệnh của vua và cảnh đoàn tụ.",
+  "Ở cao trào, hai ô trống và people here. chiếm giữa màn hình điện thoại. Hai khối chữ trong bụng Hush chưa đọc được, phụ đề chưa hiện đáp án. Giữ đủ ba giây chờ rồi thu ba giọng đồng thanh THERE ARE! trên nhịp mang mã quan. Tiếng cụ Rùa cuối phim là âm thanh ngoài hình, dùng đúng giọng già của tập sau."
+ ]
+}

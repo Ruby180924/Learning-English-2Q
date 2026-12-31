@@ -1,0 +1,621 @@
+{
+ "y_tuong": "Lang Liêu nghĩ mình chẳng có gì để dâng cha, cho đến khi ba người bạn nhỏ cùng chàng thức một đêm làm bánh. Ba lần Lang Liêu ngửa đôi tay lên, lần đầu chỉ có một nhúm gạo, lần sau có tay của những người bạn đỡ bên dưới, lần cuối có đôi tay cha đón lấy.",
+ "canh": [
+  {
+   "so": 1,
+   "noi": "bosong",
+   "ten": "Chiếc bánh trở về",
+   "y": "Hush nhả lại chiếc bánh nguyên lành, còn Quy đưa hai bạn đi gặp hoàng tử Lang Liêu.",
+   "noi_sang": "Tiếng trống từ kinh thành gọi cả bốn chạy dọc con đê, đến tiếng trống thứ ba thì họ đã ở trong điện vua Hùng.",
+   "nhac": "River lững thững theo dòng nước, ngừng một nhịp khi chiếc bánh rơi rồi nhanh dần theo bước chân ba bạn.",
+   "nhip": [
+    {
+     "loai": "hinh",
+     "giay": 3,
+     "hinh": "Trên con đê ven sông, Hush nhăn mặt nhả ra nguyên chiếc bánh. Quân đứng ngay bên dưới, hai tay giơ cao.",
+     "tieng": "Nước vỗ bờ, một tiếng ọc kéo dài rồi bụp một cái."
+    },
+    {
+     "loai": "hinh",
+     "giay": 3,
+     "hinh": "Chiếc bánh bay quá tay Quân, đáp ngay ngắn lên mai Quy. Quân vừa cúi xuống định ăn thì cả chiếc mai chạy mất.",
+     "tieng": "Bánh đáp đánh bộp, hai hàm răng Quân va vào nhau đánh cạch."
+    },
+    {
+     "loai": "loi",
+     "ai": "quy",
+     "en": "Hey! My shell isn't a plate!",
+     "vi": "Này! Mai tớ có phải cái đĩa đâu!",
+     "dien": "Scurry away, then squeak in protest.",
+     "hinh": "Quy chạy thẳng tới chỗ Queenie đang giơ hai tay đón bánh.",
+     "giay": 3
+    },
+    {
+     "loai": "loi",
+     "ai": "hush",
+     "en": "Cake? No! Words!",
+     "vi": "Bánh á? Không! Chữ cơ!",
+     "dien": "Wince at the cake, then plead softly.",
+     "hinh": "Hush ôm cái bụng xẹp lép trước chiếc bánh trong tay Queenie.",
+     "giay": 2
+    },
+    {
+     "loai": "loi",
+     "ai": "queenie",
+     "en": "Quy, who's that?",
+     "vi": "Quy ơi, ai kia thế?",
+     "dien": "Look down the path and ask with interest.",
+     "hinh": "Queenie chỉ về phía một chàng trai áo vải đang đi lên đê cùng con trâu.",
+     "giay": 2
+    },
+    {
+     "loai": "loi",
+     "ai": "quy",
+     "en": "Prince Lang Lieu! Come on!",
+     "vi": "Hoàng tử Lang Liêu đấy! Đi nào!",
+     "dien": "Recognize him warmly, then hurry your friends along.",
+     "hinh": "Quy vẫy gọi Lang Liêu, Quân đã chạy vượt lên trước.",
+     "giay": 3
+    },
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Lang Liêu vừa cúi chào ba bạn thì tiếng trống từ xa vọng tới. Cả bốn chạy dọc con đê về phía kinh thành, Hush bay theo sau.",
+     "tieng": "Hai tiếng trống cách nhau một quãng, tiếng chân trên cỏ dần chuyển thành tiếng chân trên nền cứng."
+    }
+   ]
+  },
+  {
+   "so": 2,
+   "noi": "feast",
+   "ten": "Quà cho cha",
+   "y": "Vua Hùng muốn chọn người nối ngôi qua món quà của các con, còn Lang Liêu chẳng tìm thấy thứ gì sánh được với vàng của anh.",
+   "noi_sang": "Tiếng vàng lách cách trong rương nhỏ dần, hòa vào tiếng gạo chảy qua đôi tay Lang Liêu ở nhà.",
+   "nhac": "Court mở ra cùng tiếng trống thứ ba, Contest nhún nhẹ dưới lời khoe của người anh rồi thưa dần khi đến lượt Lang Liêu.",
+   "nhip": [
+    {
+     "loai": "hinh",
+     "giay": 3,
+     "hinh": "Lang Liêu đứng vào cuối hàng các hoàng tử. Quy dẫn Quân và Queenie tới ngồi bên chân cột gần chàng.",
+     "tieng": "Tiếng trống thứ ba ngân dài giữa điện, tiếng chuyện trò lắng xuống."
+    },
+    {
+     "loai": "loi",
+     "ai": "king",
+     "en": "My sons, who has a gift for me?",
+     "vi": "Các con, ai có quà cho cha nào?",
+     "dien": "Walk among your sons and ask with a warm smile.",
+     "hinh": "Vua Hùng bước xuống giữa các con, dừng bên người con cả.",
+     "giay": 4.5
+    },
+    {
+     "loai": "loi",
+     "ai": "king",
+     "en": "The one with the best gift becomes king.",
+     "vi": "Ai có món quà quý nhất sẽ nối ngôi cha.",
+     "dien": "Speak gently, then slow down on the last two words.",
+     "hinh": "Vua đặt bàn tay tròn lên vai con cả, mắt nhìn lần lượt các con.",
+     "giay": 4
+    },
+    {
+     "loai": "loi",
+     "ai": "prince1",
+     "en": "Easy! I have gold. And a big boat, too!",
+     "vi": "Dễ thôi ạ! Con có vàng. Có cả thuyền to nữa!",
+     "dien": "Step forward proudly and let each boast grow bigger.",
+     "hinh": "Hoàng tử cả dang rộng hai tay bên chiếc rương đầy vàng.",
+     "giay": 4.5
+    },
+    {
+     "loai": "hinh",
+     "giay": 3,
+     "hinh": "Hoàng tử thứ hai đứng bên con cá lớn, vui vẻ vẫy em út đến đứng cùng. Lang Liêu vẫn ở cuối hàng.",
+     "tieng": "Tiếng cười thân mật của các hoàng tử, vài tiếng vỗ tay rồi lặng dần."
+    },
+    {
+     "loai": "loi",
+     "ai": "prince2",
+     "en": "Little brother, do you have a gift?",
+     "vi": "Thế em út, em có quà chưa?",
+     "dien": "Lean closer, playful at first, then gently curious.",
+     "hinh": "Người anh cúi xuống gần em, nụ cười dịu đi khi thấy Lang Liêu cúi đầu.",
+     "giay": 3
+    },
+    {
+     "loai": "loi",
+     "ai": "lang",
+     "en": "No. I don't have gold. I just have rice.",
+     "vi": "Chưa ạ. Em không có vàng. Em chỉ có gạo thôi.",
+     "dien": "Answer quietly and almost swallow the last word.",
+     "hinh": "Lang Liêu nhìn xuống hai bàn tay khép trước bụng, Queenie im lặng nhìn theo.",
+     "giay": 5
+    },
+    {
+     "loai": "hinh",
+     "giay": 3,
+     "hinh": "Lang Liêu cúi chào cha rồi lui ra cửa. Quân chạy theo chàng, phía sau là Queenie và Quy.",
+     "tieng": "Vàng trong rương khẽ lách cách, một tiếng rào rào nhỏ dần nổi lên."
+    }
+   ]
+  },
+  {
+   "so": 3,
+   "noi": "village",
+   "ten": "Một nhúm gạo",
+   "y": "Ba bạn tìm đến gian bếp của vị hoàng tử nghèo và quyết định ở lại khi chàng thiếp đi bên thùng gạo.",
+   "noi_sang": "Hạt gạo trắng bên má Lang Liêu nhòa thành một đám mây trên đỉnh núi trong giấc mơ.",
+   "nhac": "Village chỉ còn vài nốt thưa dưới tiếng gạo rơi, Wonder khẽ vào khi gian bếp chìm trong bóng tối.",
+   "nhip": [
+    {
+     "loai": "hinh",
+     "giay": 5,
+     "hinh": "Bên thùng gạo trong gian bếp nhỏ, Lang Liêu ngửa đôi bàn tay tròn. Gạo chảy qua khe giữa hai tay, chỉ còn một nhúm nằm lại.",
+     "tieng": "Gạo rơi rào rào rồi thưa đến mức nghe rõ từng hạt chạm đáy thùng."
+    },
+    {
+     "loai": "loi",
+     "ai": "lang",
+     "en": "What do I have for Father?",
+     "vi": "Mình có gì để tặng cha đây?",
+     "dien": "Look at the rice and ask yourself under your breath.",
+     "hinh": "Lang Liêu quay sang con trâu ngoài cửa như chờ một câu trả lời.",
+     "giay": 3
+    },
+    {
+     "loai": "hinh",
+     "giay": 5,
+     "hinh": "Con trâu lặng lẽ áp đầu vào vai Lang Liêu. Ngoài ngõ, ba người bạn nhỏ dừng lại bên cửa bếp.",
+     "tieng": "Trâu thở phì thật nhẹ, tiếng dế bắt đầu râm ran trong vườn."
+    },
+    {
+     "loai": "loi",
+     "ai": "queenie",
+     "en": "He doesn't have a gift.",
+     "vi": "Anh ấy vẫn chưa có quà.",
+     "dien": "Look around the little kitchen and lower your voice.",
+     "hinh": "Queenie nhìn từ thùng gạo sang chỗ ngồi duy nhất bên cửa.",
+     "giay": 3
+    },
+    {
+     "loai": "loi",
+     "ai": "quy",
+     "en": "He has a buffalo.",
+     "vi": "Anh ấy có một chú trâu mà.",
+     "dien": "Look at the buffalo and offer a little comfort.",
+     "hinh": "Quy ngồi xuống bên con trâu vẫn đang tựa đầu vào vai chàng.",
+     "giay": 3
+    },
+    {
+     "loai": "hinh",
+     "giay": 6,
+     "hinh": "Nắng cuối ngày rời khỏi nền bếp, Lang Liêu đã ngủ bên thùng gạo. Quân vừa bước tới thì Quy giơ tay suỵt, một làn mây trắng từ bên má chàng trôi qua cả ba.",
+     "tieng": "Tiếng chân Quân dừng lại, hơi thở đều đều của Lang Liêu hòa vào tiếng gió trên cao."
+    }
+   ]
+  },
+  {
+   "so": 4,
+   "noi": "peak",
+   "ten": "Trời và đất",
+   "y": "Cụ già trong mơ giúp Lang Liêu nhận ra hạt gạo quý đến nhường nào, nhưng chàng còn ngại phải làm bánh một mình.",
+   "noi_sang": "Chiếc bánh vuông xanh hạ xuống trước mặt Queenie, vừa chạm đất đã thành chồng lá trong gian bếp.",
+   "nhac": "Wonder mở rộng theo tầng mây, Peak dâng lên khi hai chiếc bánh hiện giữa trời đất rồi lắng xuống ở câu hỏi cuối của Lang Liêu.",
+   "nhip": [
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Mây tách ra, một cụ già ngồi cạnh Lang Liêu trên đỉnh núi. Quân kéo Quy lên khỏi tầng mây thấp bên chỗ Queenie đứng.",
+     "tieng": "Gió lướt qua đỉnh núi, tiếng lúa xào xạc vọng lên từ rất xa."
+    },
+    {
+     "loai": "loi",
+     "ai": "elder",
+     "en": "Lang Lieu, what do you have?",
+     "vi": "Lang Liêu, con có gì nào?",
+     "dien": "Sit beside him and ask without any hurry.",
+     "hinh": "Cụ già nhìn về phía những thửa ruộng trải dài dưới chân núi.",
+     "giay": 3
+    },
+    {
+     "loai": "loi",
+     "ai": "lang",
+     "en": "Rice. But my brothers have gold!",
+     "vi": "Gạo ạ. Nhưng các anh con có vàng!",
+     "dien": "Murmur the first word, then let your worry spill out.",
+     "hinh": "Lang Liêu ngẩng lên nhìn cụ, hai vai chùng xuống.",
+     "giay": 3
+    },
+    {
+     "loai": "loi",
+     "ai": "elder",
+     "en": "What does your father eat?",
+     "vi": "Thế cha con ăn gì nào?",
+     "dien": "Turn to him and ask with gentle curiosity.",
+     "hinh": "Cụ già nghiêng đầu chờ, Queenie cũng quay sang Lang Liêu.",
+     "giay": 3
+    },
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Lang Liêu nhìn xuống cánh đồng lúa chín. Quân định đáp hộ, Quy khẽ kéo bạn lại.",
+     "tieng": "Gió trên núi ngừng một thoáng, tiếng lúa dưới đồng nghe gần hơn."
+    },
+    {
+     "loai": "loi",
+     "ai": "lang",
+     "en": "Rice. We all eat rice!",
+     "vi": "Cơm ạ. Ai cũng ăn cơm mà!",
+     "dien": "Answer slowly, then brighten as the thought grows.",
+     "hinh": "Lang Liêu quay lại nhìn cụ già, lần đầu tiên mỉm cười.",
+     "giay": 3
+    },
+    {
+     "loai": "loi",
+     "ai": "elder",
+     "en": "Make a round cake and a square cake.",
+     "vi": "Con làm một chiếc bánh tròn, một chiếc bánh vuông.",
+     "dien": "Raise your arms and give each shape its own beat.",
+     "hinh": "Theo tay cụ, hai chiếc bánh từ trong mây bay ra trước mặt Lang Liêu.",
+     "giay": 4
+    },
+    {
+     "loai": "hinh",
+     "giay": 6,
+     "hinh": "Bánh tròn trắng nằm giữa vòm trời, bánh vuông xanh vừa khít những thửa ruộng bên dưới. Lang Liêu đứng giữa khoảng trời đất rộng mênh mông, ba bạn nhỏ ở ngay sau lưng chàng.",
+     "tieng": "Gió dâng thành một đợt dài, tiếng đồng vọng ngân xa giữa các ngọn núi."
+    },
+    {
+     "loai": "loi",
+     "ai": "lang",
+     "en": "Two cakes? All by myself?",
+     "vi": "Hai chiếc bánh ạ? Một mình con sao?",
+     "dien": "Turn back to the elder, suddenly unsure again.",
+     "hinh": "Chỗ cụ già ngồi chỉ còn mây trắng, chiếc bánh vuông từ từ hạ xuống trước hai tay Queenie.",
+     "giay": 3
+    }
+   ]
+  },
+  {
+   "so": 5,
+   "noi": "village",
+   "ten": "Anh còn có bọn em",
+   "y": "Câu hỏi trong mơ có lời đáp khi Lang Liêu thức dậy giữa ba người bạn và cùng các bạn làm bánh suốt đêm.",
+   "noi_sang": "Tiếng chày cuối đêm nhường chỗ cho tiếng trống sớm, mâm bánh đi qua cửa bếp rồi tiếp tục đi giữa hai hàng hoàng tử.",
+   "nhac": "Village trở lại thật khẽ, Forge bắt nhịp từ tiếng lạt kéo rồi tiếng chày giã, Dawn mở ra sau một nhịp ngáy của Quy.",
+   "nhip": [
+    {
+     "loai": "hinh",
+     "giay": 3,
+     "hinh": "Queenie đặt chồng lá xanh xuống cạnh thùng gạo. Lang Liêu mở mắt, trước mặt chàng là ba bạn nhỏ bên phần đậu và thịt Quy vừa đem tới.",
+     "tieng": "Lá chạm nền sột soạt, tiếng dế ngoài sân trở lại."
+    },
+    {
+     "loai": "loi",
+     "ai": "quan",
+     "en": "You have rice! You have beans! You have meat!",
+     "vi": "Anh có gạo! Anh có đậu! Anh có thịt!",
+     "dien": "Point things out, getting more excited with each one.",
+     "hinh": "Quân chạy từ thùng gạo sang chỗ đậu và thịt, dừng ngay bên phần đậu.",
+     "giay": 4
+    },
+    {
+     "loai": "loi",
+     "ai": "queenie",
+     "en": "And you have us!",
+     "vi": "Anh còn có bọn em nữa!",
+     "dien": "Come closer and answer his question warmly.",
+     "hinh": "Queenie ngồi xuống trước mặt Lang Liêu, sát bên Quân và Quy.",
+     "giay": 2
+    },
+    {
+     "loai": "hinh",
+     "giay": 5,
+     "hinh": "Lang Liêu ngửa đôi tay có nhúm gạo như lúc chiều. Máy quay lùi ra thật chậm, bên dưới đã có những bàn tay tròn của Quân, Queenie và hai chân trước bé xíu của Quy.",
+     "tieng": "Một tiếng chạm khẽ, rồi tiếng Lang Liêu hít vào thật sâu giữa khoảng lặng."
+    },
+    {
+     "loai": "loi",
+     "ai": "lang",
+     "en": "I have rice! I have friends! I have a plan!",
+     "vi": "Anh có gạo! Anh có bạn! Anh có cách rồi!",
+     "dien": "Start softly, look up at your friends, then burst with joy.",
+     "hinh": "Lang Liêu ngẩng mặt lên nhìn ba bạn, ánh mắt dừng lại ở chồng lá xanh.",
+     "giay": 5
+    },
+    {
+     "loai": "hinh",
+     "giay": 3,
+     "hinh": "Quân ôm chồng lá sạch, cúi xuống ăn vụng một hạt đậu chín. Cả chồng lá tuột khỏi tay, xòe tung trên nền đất.",
+     "tieng": "Một tiếng nhóp nhép bé xíu, tiếp theo là cả tràng lá rơi phành phạch."
+    },
+    {
+     "loai": "loi",
+     "ai": "lang",
+     "en": "Quan, do you have the leaves?",
+     "vi": "Quân ơi, em có lá chưa?",
+     "dien": "Call over your shoulder, unaware of the mishap.",
+     "hinh": "Lang Liêu đứng bên thùng gạo, lưng vẫn quay về phía Quân.",
+     "giay": 3
+    },
+    {
+     "loai": "loi",
+     "ai": "quan",
+     "en": "Yes, I do! They're big and green!",
+     "vi": "Có ạ! Lá to, xanh mướt luôn!",
+     "dien": "Answer a little too brightly and hurry away.",
+     "hinh": "Quân ôm chồng lá chạy ngược ra sân rửa lại.",
+     "giay": 3
+    },
+    {
+     "loai": "loi",
+     "ai": "queenie",
+     "en": "One more leaf here. Now pull!",
+     "vi": "Thêm một chiếc lá ở đây. Giờ anh kéo đi!",
+     "dien": "Study the loose corner, then give a bright, clear cue.",
+     "hinh": "Queenie chỉ vào hai dải lạt đặt chéo dưới gói bánh có một góc lá còn hở.",
+     "giay": 3
+    },
+    {
+     "loai": "hinh",
+     "giay": 3,
+     "hinh": "Lang Liêu kéo hai đầu lạt đã luồn sẵn, gói bánh vuông gọn lại. Bên cạnh là một chiếc bánh chưng nhỏ cũng buộc lạt như thế.",
+     "tieng": "Lạt trượt soàn soạt rồi siết gọn, lá ướt còn nhỏ nước tí tách."
+    },
+    {
+     "loai": "hinh",
+     "giay": 3,
+     "hinh": "Lang Liêu giã xôi bên chiếc cối, phía sau là nồi bánh đang sôi. Qua ba nhịp chày, khối xôi trắng nhòa thành chiếc bánh giầy tròn mịn.",
+     "tieng": "Nước sôi lục bục dưới ba tiếng chày thình, thình, thình."
+    },
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Quy ngồi tận ngoài cửa canh nồi từ xa, đầu gật theo tiếng chày. Chày ngừng, đầu Quy vẫn gật thêm hai cái rồi rụt vào mai.",
+     "tieng": "Tiếng chày dứt, hai tiếng cộc nhỏ lọt vào khoảng trống rồi một tiếng ngáy."
+    },
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Nắng sớm trải qua chỗ ba bạn ngủ tựa vào nhau ngoài cửa. Lang Liêu bê mâm bánh phủ lá đi qua, chiếc bánh chưng nhỏ nằm riêng bên mép mâm.",
+     "tieng": "Gà gáy ngoài ngõ, tiếng trống từ kinh thành vọng tới giữa tiếng chân trên đất."
+    }
+   ]
+  },
+  {
+   "so": 6,
+   "noi": "feast",
+   "ten": "Điều con không có",
+   "y": "Hush nuốt mất chữ don't khiến vua tưởng con có vàng, ba bạn giúp Lang Liêu nói trọn lời thật và dâng lên cha hai chiếc bánh.",
+   "noi_sang": "Vòng sáng trên lạt chiếc bánh chưng nhỏ trong tay Quân nhòa thành một vòng nước ở bến sông.",
+   "nhac": "Court đón mâm bánh vào điện, Contest dồn lên khi vua đòi xem vàng rồi tắt tuyệt đối. Sau tiếng hô DON'T, Peak trở lại cùng hình ảnh trời đất, Dawn lắng thật êm dưới đôi tay cha con.",
+   "nhip": [
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Lang Liêu bê mâm bánh phủ lá đi qua rương vàng và con cá lớn của hai anh. Ba bạn nhỏ đi sát sau chàng, Hush mệt mỏi trôi ngang tầm vai Quy.",
+     "tieng": "Tiếng chân vang trên nền điện, tiếng trống dứt khi Lang Liêu dừng trước cha."
+    },
+    {
+     "loai": "loi",
+     "ai": "king",
+     "en": "And you, my son? Do you have gold?",
+     "vi": "Còn con thì sao? Con cũng có vàng à?",
+     "dien": "Look at the covered tray and ask with fond curiosity.",
+     "hinh": "Vua bước xuống đón con út bên chiếc rương vàng của người anh.",
+     "giay": 4
+    },
+    {
+     "loai": "hinh",
+     "giay": 2,
+     "hinh": "Lang Liêu lấy hơi thưa cha, dòng chữ I don't have gold. hiện lên ngang mâm bánh. Hush ngước nhìn dòng chữ.",
+     "tieng": "Một hơi hít vào, bụng Hush réo thành hai tiếng ngắn."
+    },
+    {
+     "loai": "loi",
+     "ai": "lang",
+     "en": "I ... have gold.",
+     "vi": "Con... có vàng ạ.",
+     "dien": "Lose a beat, then sound startled by your own words.",
+     "hinh": "Hush đớp mất chữ don't giữa câu, để lại dòng I ___ have gold.",
+     "giay": 3
+    },
+    {
+     "loai": "loi",
+     "ai": "king",
+     "en": "You do? Let me see!",
+     "vi": "Con có à? Cho cha xem nào!",
+     "dien": "Brighten in surprise and reach forward eagerly.",
+     "hinh": "Vua vui mừng với tay về phía mâm bánh còn phủ kín lá.",
+     "giay": 2.5
+    },
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Một chiếc lá trượt khỏi mâm rồi đứng im giữa không trung, cả gian điện mất màu. Tay vua dừng ngay trước tay con, dòng I ___ have gold. nằm rõ giữa màn hình.",
+     "tieng": "Tiếng lá và nhạc cùng tắt giữa chừng, sau đó im lặng tuyệt đối."
+    },
+    {
+     "loai": "loi",
+     "ai": "queenie",
+     "en": "Wait! He doesn't have gold!",
+     "vi": "Khoan! Anh ấy đâu có vàng!",
+     "dien": "Study the gap, then whisper with sudden urgency.",
+     "hinh": "Queenie nhìn từ rương vàng của người anh sang khoảng trống trước chữ have.",
+     "giay": 3
+    },
+    {
+     "loai": "loi",
+     "ai": "quy",
+     "en": "Look! Hush has the...",
+     "vi": "Kìa! Hush có cái chữ...",
+     "dien": "Spot the letters and rush ahead until Quan cuts in.",
+     "hinh": "Quy chỉ vào những nét chữ cuộn lại trong bụng Hush.",
+     "giay": 2
+    },
+    {
+     "loai": "loi",
+     "ai": "quan",
+     "en": "Quick! What's the missing word?",
+     "vi": "Nhanh nào! Thiếu chữ gì thế các bạn?",
+     "dien": "Cut in and call straight to the viewer.",
+     "hinh": "Quân bước lên trước hai bạn, nhìn thẳng vào người xem.",
+     "giay": 3
+    },
+    {
+     "loai": "hinh",
+     "giay": 3,
+     "hinh": "Giữ nguyên dòng I ___ have gold. trên nền điện xám đứng im. Ba bạn chờ người xem, đến cuối nhịp mới cùng giơ hai tay lấy đà.",
+     "tieng": "Im lặng trọn ba giây, không nhạc, không tiếng đếm."
+    },
+    {
+     "loai": "loi",
+     "ai": "quan",
+     "en": "DON'T!",
+     "vi": "KHÔNG!",
+     "dien": "Shout with Queenie and Quy in one strong voice.",
+     "hinh": "Theo tiếng hô của cả ba, chữ don't bật khỏi miệng Hush vào đúng khoảng trống.",
+     "giay": 1.5
+    },
+    {
+     "loai": "hinh",
+     "giay": 3,
+     "hinh": "Màu xanh từ chiếc lá đang rơi lan khắp gian điện. Hush xẹp xuống, nép bên chiếc mai của Quy.",
+     "tieng": "Một tiếng trống đồng vang sâu, tiếng lá rơi và hơi thở trở lại cùng lúc."
+    },
+    {
+     "loai": "loi",
+     "ai": "lang",
+     "en": "I don't have gold.",
+     "vi": "Con không có vàng ạ.",
+     "dien": "Meet your father's eyes and stress DON'T clearly.",
+     "hinh": "Lang Liêu đứng thẳng trước cha, dòng I don't have gold. sáng rõ rồi tan đi.",
+     "giay": 3
+    },
+    {
+     "loai": "loi",
+     "ai": "lang",
+     "en": "Father, I have two small cakes.",
+     "vi": "Thưa cha, con có hai chiếc bánh nhỏ.",
+     "dien": "Lift the tray, steady at first, then quietly proud.",
+     "hinh": "Lang Liêu nâng cao mâm bánh vừa lộ ra dưới chiếc lá cuối cùng.",
+     "giay": 3.5
+    },
+    {
+     "loai": "hinh",
+     "giay": 5,
+     "hinh": "Nhìn từ dưới lên, bánh giầy trắng nằm giữa vòm điện cao, bánh chưng xanh vừa khít những ô vuông trên nền. Trong thoáng chốc, sau lưng Lang Liêu lại là trời rộng và đồng lúa trong mơ.",
+     "tieng": "Tiếng gió trên đỉnh núi và tiếng lúa xào xạc trở về dưới một hồi trống dài."
+    },
+    {
+     "loai": "loi",
+     "ai": "lang",
+     "en": "This one's the sky. This one's the earth.",
+     "vi": "Chiếc này là trời. Chiếc này là đất ạ.",
+     "dien": "Look up for sky, pause, then soften your voice for earth.",
+     "hinh": "Lang Liêu đưa mâm bánh lại gần để cha nhìn rõ cả hai chiếc.",
+     "giay": 4
+    },
+    {
+     "loai": "hinh",
+     "giay": 3,
+     "hinh": "Vua ăn một miếng bánh chưng. Ông nhìn thật lâu phần nhân đậu vàng giữa lớp nếp trắng.",
+     "tieng": "Một tiếng nhai khẽ, tiếng trống lùi xa rồi tắt."
+    },
+    {
+     "loai": "hinh",
+     "giay": 6,
+     "hinh": "Lang Liêu ngửa đôi bàn tay dưới mâm, đúng như lúc chỉ có nhúm gạo trong bếp. Đôi tay cha từ từ luồn xuống đón cả mâm lẫn tay con.",
+     "tieng": "Mâm khẽ chạm vào tay vua, sau đó chỉ còn tiếng thở rất gần của hai cha con."
+    },
+    {
+     "loai": "loi",
+     "ai": "king",
+     "en": "My son, you have a good heart.",
+     "vi": "Con trai của cha, con có tấm lòng thật đẹp.",
+     "dien": "Hold his hands and speak very softly to him alone.",
+     "hinh": "Vua vẫn đỡ đôi tay con, Lang Liêu từ từ ngẩng mặt lên.",
+     "giay": 3.5
+    },
+    {
+     "loai": "loi",
+     "ai": "king",
+     "en": "Lang Lieu, you are the new king!",
+     "vi": "Lang Liêu, con sẽ nối ngôi cha!",
+     "dien": "Turn to the hall and let pride fill your voice.",
+     "hinh": "Vua đưa Lang Liêu đứng bên mình trước các hoàng tử.",
+     "giay": 4
+    },
+    {
+     "loai": "hinh",
+     "giay": 5,
+     "hinh": "Giữa tiếng vỗ tay của hai người anh, Lang Liêu quay về ôm cha, mặt tựa vào vai ông. Ở chân cột, ba bạn nhỏ ngồi sát bên nhau.",
+     "tieng": "Tiếng reo dâng đầy gian điện rồi lùi xa, chỉ còn một hơi thở nhẹ nhõm."
+    },
+    {
+     "loai": "loi",
+     "ai": "lang",
+     "en": "Thank you, my friends. This little cake is yours.",
+     "vi": "Cảm ơn các em. Chiếc bánh nhỏ này là của các em.",
+     "dien": "Kneel beside your friends and soften as you say goodbye.",
+     "hinh": "Lang Liêu quỳ xuống trao chiếc bánh chưng nhỏ buộc lạt cho Quân trước mặt Queenie và Quy.",
+     "giay": 4.5
+    },
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Quân ôm chiếc bánh đang tỏa ánh sáng ấm vào lòng. Qua vai Quân, Queenie và Quy vẫy chào Lang Liêu đứng bên cha.",
+     "tieng": "Một tiếng ngân trong trẻo lan xa, cuối tiếng ngân có nước khẽ vỗ bờ."
+    }
+   ]
+  },
+  {
+   "so": 7,
+   "noi": "bosong",
+   "ten": "Ngược dòng",
+   "y": "Ở bến sông, ba bạn nhận ra một quả xanh tròn to đang trôi ngược dòng về phía mình.",
+   "noi_sang": "Quả xanh chạm bờ, tiếng sóng biển vọng lên từ phía hạ nguồn dẫn vào tập sau.",
+   "nhac": "River trở lại với giai điệu đầu phim chậm hơn, một nốt Wonder ngân lửng khi hai vệt nước đi ngược chiều nhau.",
+   "nhip": [
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Vòng sáng quanh lạt bánh tan thành vòng nước ở bến sông. Quân ngồi trên bờ rửa lá, bên cạnh là chiếc nồi nguội đã rửa sạch và Quy đang trông bánh.",
+     "tieng": "Nước róc rách, lá ướt quệt nhẹ trên mặt nước."
+    },
+    {
+     "loai": "loi",
+     "ai": "queenie",
+     "en": "Quan, look at that leaf.",
+     "vi": "Quân ơi, nhìn chiếc lá kia kìa.",
+     "dien": "Follow the leaf and grow puzzled halfway through.",
+     "hinh": "Queenie chỉ theo một chiếc lá trôi sang phải, ngay bên một vệt nước đang rẽ sang trái.",
+     "giay": 3
+    },
+    {
+     "loai": "hinh",
+     "giay": 5,
+     "hinh": "Một quả xanh tròn to nổi lên ở bên phải khung hình, trôi ngược chiều chiếc lá về phía bờ. Quân vẫn giơ tay theo hướng chiếc lá vừa đi.",
+     "tieng": "Nước ục lên một tiếng, hai đợt sóng nhỏ vỗ ngược vào nhau."
+    },
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Quả xanh nhẵn bóng chạm bờ ngay trước mặt Quy. Một giọt nước bắn lên miệng cậu, Quy ngẩng đầu nhìn về phía hạ nguồn.",
+     "tieng": "Một tiếng chạm bờ rất êm, rồi tiếng sóng biển xa dần hiện rõ giữa tiếng sông."
+    }
+   ]
+  }
+ ],
+ "cho_cuoi": [
+  "Chiếc bánh Hush nhả ra đáp lên mai Quy, Quân vừa cúi xuống ăn thì cái đĩa bốn chân chạy mất.",
+  "Quân ăn vụng đúng một hạt đậu, đánh rơi cả chồng lá sạch rồi vừa khoe lá to xanh vừa ôm đi rửa lại.",
+  "Quy ngủ gật theo nhịp chày giã bánh, chày ngừng mà đầu vẫn gật thêm hai nhịp mới rụt vào mai."
+ ],
+ "ghi_chu": [
+  "Ba lần ngửa tay dùng cùng góc máy gần, cùng độ cao và cùng hướng sáng. Lần thứ hai dùng một tư thế đỡ tay đã đặt sẵn rồi lùi máy để lộ ba bạn. Giữ nguyên màu da và màu mặt nhân vật, đoạn mất màu dùng hiệu ứng trên toàn khung hình.",
+  "Chữ don't dùng lớp chữ động trên hình. Khi điện vua đứng im, chỉ ba bạn được cử động để hỏi người xem. Giữ kín đáp án trong bụng Hush suốt ba giây chờ. Lượt DON'T! ghi mã quan, thu đồng thanh cả ba.",
+  "Rút lời khoe vàng và thuyền, lời Queenie động viên, lời giải thích trời đất và lời tặng bánh. Thay câu báo giấc mơ bằng hình Quy suỵt và mây trôi vào bếp, bỏ câu reo Hush chạy mất để đám mây nhỏ được ở lại bên Quy.",
+  "Riêng câu Lang Liêu reo trong bếp giữ nguyên lời bài học khi thu âm, tách phụ đề thành hai thẻ liên tiếp với thẻ đầu là I have rice! I have friends! và thẻ sau là I have a plan! Từ bean dùng nhãn từ vựng trên hạt đậu chín ở nhịp Quân ăn vụng.",
+  "Lang Liêu là người lớn duy nhất đến gần nồi nóng và chày giã. Ba bạn phụ việc với nguyên liệu nguội, Quy canh từ ngoài cửa. Dùng các trạng thái bánh dựng sẵn để chuyển giữa các công đoạn. Quả xanh cuối phim giữ nguyên bề mặt nhẵn, không chữ, không nét mặt, không gọi tên."
+ ]
+}

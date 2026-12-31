@@ -1,0 +1,642 @@
+{
+ "y_tuong": "Quân mượn một chiếc nón, Lê Lợi mượn một thanh gươm, còn Hush đói bụng lại nuốt mất lời chỉ chỗ trả gươm. Ba lần đôi bàn tay tròn mở ra, lần đầu để trả nón, lần thứ hai để trả gươm, lần cuối để đón một món quà được giữ mãi.",
+ "canh": [
+  {
+   "so": 1,
+   "noi": "lake",
+   "ten": "Tiếng gọi dưới hồ",
+   "y": "Quy tìm thấy cụ Rùa Vàng và biết thanh gươm của cụ vẫn còn ở chỗ Lê Lợi.",
+   "noi_sang": "Vòng nước quanh mai cụ mở rộng thành vòng nước quanh một tấm lưới vừa chạm mặt sông.",
+   "nhac": "Wonder mở bằng hai nốt thưa như tiếng gọi từ xa, ngân rộng khi cụ nổi lên rồi thu lại thành hai nốt ấy lúc bóng gươm hiện ra.",
+   "nhip": [
+    {
+     "loai": "loi",
+     "ai": "kimquy",
+     "en": "Quy... Quy...",
+     "vi": "Quy ơi... Quy ơi...",
+     "dien": "Call from far away, then a little closer.",
+     "hinh": "Quy chạy dọc bờ hồ theo tiếng gọi, Quân và Queenie theo sau.",
+     "giay": 3.5
+    },
+    {
+     "loai": "hinh",
+     "giay": 3.5,
+     "hinh": "Quân chạy vượt lên trước tìm quanh gốc cây. Một hàng bong bóng dưới hồ dừng ngay bên bóng Quy in trên mặt nước.",
+     "tieng": "Tiếng chân trên cỏ thưa dần, tiếng ù trầm từ dưới nước nghe mỗi lúc một gần."
+    },
+    {
+     "loai": "loi",
+     "ai": "queenie",
+     "en": "Quy! It's under the water!",
+     "vi": "Quy ơi! Tiếng gọi ở dưới nước kìa!",
+     "dien": "Follow the bubbles and call Quy over in surprise.",
+     "hinh": "Queenie chỉ về phía hàng bong bóng đang lớn dần.",
+     "giay": 3
+    },
+    {
+     "loai": "hinh",
+     "giay": 5,
+     "hinh": "Một chiếc đầu vàng từ từ nhô lên trước mặt Quy. Máy quay lùi xa đến khi thấy cả chiếc mai lớn như một hòn đảo nhỏ.",
+     "tieng": "Bong bóng vỡ lụp bụp, nước đổ ào xuống hai bên mai rồi lắng dần."
+    },
+    {
+     "loai": "loi",
+     "ai": "quy",
+     "en": "Grandpa! You're here! You're so big!",
+     "vi": "Cụ ơi! Cụ đây rồi! Cụ to quá!",
+     "dien": "Cry out with delight, then slow down in wonder.",
+     "hinh": "Quy ôm lấy má cụ vừa hạ xuống ngang bãi cỏ.",
+     "giay": 3.5
+    },
+    {
+     "loai": "loi",
+     "ai": "kimquy",
+     "en": "Quy, where's my sword?",
+     "vi": "Quy này, gươm của cụ đâu rồi?",
+     "dien": "Enjoy the hug, then ask very gently.",
+     "hinh": "Cụ nhìn xuống khoảng nước trống giữa hai chân trước.",
+     "giay": 3
+    },
+    {
+     "loai": "loi",
+     "ai": "queenie",
+     "en": "Who has it, Grandpa?",
+     "vi": "Ai đang giữ gươm hả cụ?",
+     "dien": "Sit beside Quy and ask with quiet interest.",
+     "hinh": "Queenie ngồi xuống bên Quy đang ngơ ngác nhìn cụ.",
+     "giay": 2.5
+    },
+    {
+     "loai": "loi",
+     "ai": "kimquy",
+     "en": "Le Loi! But it's still my sword!",
+     "vi": "Lê Lợi! Nhưng gươm vẫn là của cụ đấy nhé!",
+     "dien": "Say his name warmly, then stress MY with a chuckle.",
+     "hinh": "Trên mặt hồ hiện bóng Lê Lợi cầm một thanh gươm sáng.",
+     "giay": 4
+    },
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Bóng lưỡi gươm và chuôi gươm trôi về hai phía. Quy giậm chân, vòng sáng cuốn cả ba bạn cùng Hush đang ngủ trên cỏ vào giữa hai vệt nước.",
+     "tieng": "Hai tiếng ngân tách xa nhau, một tiếng thình êm rồi tiếng lưới xòe phạch."
+    }
+   ]
+  },
+  {
+   "so": 2,
+   "noi": "river",
+   "ten": "Chiếc nón đi đâu",
+   "y": "Quân trả nón cho bác Lê Thận đúng lúc bác kéo lên một lưỡi gươm không có chuôi.",
+   "noi_sang": "Tiếng sắt chạm đáy giỏ bên sông vang thêm một lần khi chiếc giỏ chạm nền nhà bác Lê Thận.",
+   "nhac": "River nhún nhẹ theo dây lưới, ngắt một nhịp khi Quy đứng dậy rồi nhường chỗ cho tiếng ngân từ miếng sắt.",
+   "nhip": [
+    {
+     "loai": "hinh",
+     "giay": 3.5,
+     "hinh": "Ba bạn hiện ra trên bãi cỏ phía sau bác Lê Thận đang kéo lưới. Quân đội ngay chiếc nón bên giỏ cá, vành nón sụp xuống che kín mắt.",
+     "tieng": "Dây lưới sàn sạt, cá quẫy trong giỏ, nan nón sột soạt."
+    },
+    {
+     "loai": "loi",
+     "ai": "quan",
+     "en": "Where's the fish?",
+     "vi": "Cá đâu rồi nhỉ?",
+     "dien": "Listen for the fish and ask eagerly.",
+     "hinh": "Quân ngồi phịch xuống chiếc mai tròn cạnh giỏ.",
+     "giay": 2
+    },
+    {
+     "loai": "loi",
+     "ai": "quy",
+     "en": "Hey! My shell isn't a chair!",
+     "vi": "Này! Mai tớ có phải cái ghế đâu!",
+     "dien": "Stand up with a grunt, then squeal in protest.",
+     "hinh": "Bốn chân Quy bật dậy, chở cả Quân lẫn chiếc nón đi mấy bước.",
+     "giay": 3.5
+    },
+    {
+     "loai": "hinh",
+     "giay": 4.5,
+     "hinh": "Queenie chỉ về phía bác Lê Thận đang nheo mắt dưới nắng. Quân đứng trước bác, đưa nón bằng hai tay rồi mở hai tay ra khi bác nhận lấy.",
+     "tieng": "Tiếng chân Quy dừng lại, nan nón khẽ kêu, dây lưới bỗng căng đánh phựt."
+    },
+    {
+     "loai": "loi",
+     "ai": "fisher",
+     "en": "And what's this? Iron! It's in my net again!",
+     "vi": "Còn gì đây? Miếng sắt! Lại vào lưới của bác rồi!",
+     "dien": "Look into the net, then sigh in disbelief.",
+     "hinh": "Bác Lê Thận kéo lên một miếng sắt dài còn phủ đầy rong.",
+     "giay": 5
+    },
+    {
+     "loai": "loi",
+     "ai": "queenie",
+     "en": "It's a sword! But where's the handle?",
+     "vi": "Là gươm đấy! Nhưng chuôi đâu rồi?",
+     "dien": "Recognize the blade, then pause at the empty end.",
+     "hinh": "Queenie chỉ vào chỗ vệt sáng trên lưỡi gươm đột ngột dừng lại.",
+     "giay": 4
+    },
+    {
+     "loai": "hinh",
+     "giay": 3.5,
+     "hinh": "Bác đặt lưỡi gươm còn bọc lưới vào giỏ. Qua những khe tre, ánh vàng hắt lên khuôn mặt ba bạn đang đứng nhìn.",
+     "tieng": "Một tiếng cộp dưới đáy giỏ, tiếng ngân mỏng kéo dài qua tiếng nước sông."
+    }
+   ]
+  },
+  {
+   "so": 3,
+   "noi": "hut",
+   "ten": "Hai tiếng ngân",
+   "y": "Lưỡi gươm sáng lên khi Lê Lợi tới và gọi một ánh sáng khác từ phía cây đa.",
+   "noi_sang": "Tiếng ngân ngoài cửa đáp lại tiếng gươm trong nhà rồi dẫn thẳng tới những chiếc lá đang rung trên cây đa.",
+   "nhac": "Wonder giữ một nốt rất khẽ dưới lời kể, sau đó để hai tiếng ngân gần xa thay nhau dẫn đường.",
+   "nhip": [
+    {
+     "loai": "loi",
+     "ai": "nar",
+     "en": "Le Loi and Le Than fight the invaders.",
+     "vi": "Lê Lợi và Lê Thận cùng nhau chống giặc.",
+     "dien": "Tell this part quietly, with steady resolve.",
+     "hinh": "Lê Lợi bước vào nhà bác Lê Thận, chiếc giỏ ở góc nhà bỗng sáng lên.",
+     "giay": 4.5
+    },
+    {
+     "loai": "loi",
+     "ai": "quan",
+     "en": "Oh! Where's that light? Is it under the bed?",
+     "vi": "Ơ! Ánh sáng ở đâu thế? Dưới gầm giường à?",
+     "dien": "Kneel down and ask quickly into the dark.",
+     "hinh": "Quân quỳ xuống nhìn vệt vàng chạy ngang gầm giường tre.",
+     "giay": 4.5
+    },
+    {
+     "loai": "loi",
+     "ai": "queenie",
+     "en": "No! It's in the corner! It's the sword!",
+     "vi": "Không! Ở góc nhà kìa! Là thanh gươm!",
+     "dien": "Trace the light back and call out excitedly.",
+     "hinh": "Queenie chỉ về chiếc giỏ đang hắt ánh vàng lên hai vách nhà.",
+     "giay": 4
+    },
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Bác Lê Thận nâng lưỡi gươm còn bọc lưới trước mặt Lê Lợi. Hai chữ Thuận Thiên hiện rõ giữa hoa văn giống hệt trên mai cụ Rùa Vàng.",
+     "tieng": "Lưới tre cọ nhẹ trên sắt, hai tiếng ngân trong vắt vang lên."
+    },
+    {
+     "loai": "hinh",
+     "giay": 3.5,
+     "hinh": "Quy chạy ra cửa theo tiếng ngân đáp lại. Qua vai cậu, một đốm vàng lóe lên giữa tán đa xa xa.",
+     "tieng": "Một tiếng ngân từ xa vọng tới, gió lùa qua lá đa."
+    }
+   ]
+  },
+  {
+   "so": 4,
+   "noi": "banyan",
+   "ten": "Dưới một chiếc lá",
+   "y": "Quy nhận ra tiếng gươm gọi và Queenie tìm thấy chuôi gươm nạm ngọc trên cây đa.",
+   "noi_sang": "Viên ngọc trên chuôi gươm chạm khóa thắt lưng Lê Lợi, tiếng cạch ấy theo bước ông ra đầu cánh đồng.",
+   "nhac": "Wonder lắng xuống dưới tiếng chân giặc từ xa, để trống một khoảng cho chiếc lá của Quân rồi trở lại bằng hai nốt sáng trên cành đa.",
+   "nhip": [
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Lê Lợi đứng khuất sau thân đa cùng ba bạn. Qua khoảng trống giữa hai rễ lớn, hai bóng lính giặc đi xa dần bên kia cánh đồng.",
+     "tieng": "Tiếng chân diễu đều đều nhỏ dần, một chiếc lá khô sột soạt ngay gần máy quay."
+    },
+    {
+     "loai": "loi",
+     "ai": "queenie",
+     "en": "Shh! Where's Quan?",
+     "vi": "Suỵt! Quân đâu rồi?",
+     "dien": "Look beside Quy and whisper with sudden concern.",
+     "hinh": "Queenie nhìn khoảng trống bên Quy.",
+     "giay": 2.5
+    },
+    {
+     "loai": "loi",
+     "ai": "quan",
+     "en": "I'm under this leaf! You can't see me!",
+     "vi": "Tớ ở dưới lá này! Đố cậu thấy tớ!",
+     "dien": "Whisper back, very proud of your hiding place.",
+     "hinh": "Quân ngồi ngay trước mặt Queenie, chiếc lá chỉ vừa đủ che hai mắt.",
+     "giay": 4
+    },
+    {
+     "loai": "hinh",
+     "giay": 3.5,
+     "hinh": "Queenie ngồi xuống ngang mặt Quân. Chiếc lá trong tay Quân từ từ hạ xuống, hai đứa nhìn thẳng vào nhau.",
+     "tieng": "Lá khẽ sột soạt, tiếng chân giặc mất hẳn rồi một tiếng ngân rơi từ trên cao xuống."
+    },
+    {
+     "loai": "loi",
+     "ai": "quy",
+     "en": "Grandpa's sword! Where's the light?",
+     "vi": "Tiếng gươm của cụ! Ánh sáng đâu rồi?",
+     "dien": "Recognize the sound and look up in a rush.",
+     "hinh": "Quy chạy theo một đốm vàng đang lay trên rễ đa.",
+     "giay": 3
+    },
+    {
+     "loai": "loi",
+     "ai": "queenie",
+     "en": "There it is! It's in the tree!",
+     "vi": "Kia rồi! Ở trên cây kìa!",
+     "dien": "Spot it through the leaves and call softly.",
+     "hinh": "Queenie chỉ lên một chuôi gươm nạm ngọc nằm giữa hai cành thấp.",
+     "giay": 3.5
+    },
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Lê Lợi với lấy chuôi gươm trên cành thấp. Cận cảnh viên ngọc sáng lên bên khóa thắt lưng ông.",
+     "tieng": "Cành đa bật nhẹ trở lên, ngọc chạm khóa đánh cạch, tiếng bước chân trên cỏ."
+    }
+   ]
+  },
+  {
+   "so": 5,
+   "noi": "field",
+   "ten": "Chú cũng hứa",
+   "y": "Hai nửa gươm thần tìm lại nhau, còn chiếc nón của bác Lê Thận giúp Quân và Lê Lợi cùng hiểu lời hứa trả gươm.",
+   "noi_sang": "Vệt nắng chạy dọc thanh gươm Lê Lợi giơ cao rồi trải thành một dải sáng trên mặt hồ bên thuyền rồng.",
+   "nhac": "Peak lớn dần từ tiếng ngọc chạm sắt, lắng xuống dưới lời hứa rồi mở rộng cùng tiếng trống và gió đồng.",
+   "nhip": [
+    {
+     "loai": "loi",
+     "ai": "fisher",
+     "en": "Where's the handle?",
+     "vi": "Chuôi gươm đâu rồi?",
+     "dien": "Look at Le Loi's empty hands and ask eagerly.",
+     "hinh": "Bác Lê Thận đứng bên chiếc giỏ ở đầu bờ đón Lê Lợi.",
+     "giay": 2.5
+    },
+    {
+     "loai": "loi",
+     "ai": "quy",
+     "en": "It's on his belt! Where's the sword?",
+     "vi": "Ở thắt lưng chú ấy! Còn gươm đâu bác?",
+     "dien": "Point proudly, then turn and ask at once.",
+     "hinh": "Quy chỉ vào viên ngọc sáng bên thắt lưng Lê Lợi.",
+     "giay": 3.5
+    },
+    {
+     "loai": "loi",
+     "ai": "quan",
+     "en": "It's in the basket!",
+     "vi": "Ở trong giỏ này!",
+     "dien": "Spot the glow and call out at once.",
+     "hinh": "Quân chỉ về phía ánh vàng đang lọt qua những khe tre.",
+     "giay": 2.5
+    },
+    {
+     "loai": "hinh",
+     "giay": 5,
+     "hinh": "Lê Lợi đưa chuôi ngọc tới gần lưỡi gươm trong giỏ. Hai nửa tự hút vào nhau, một làn sáng vàng lướt qua cả cánh đồng lúa.",
+     "tieng": "Hai tiếng ngân hòa làm một, tiếng khớp chắc nịch rồi gió ào qua đồng."
+    },
+    {
+     "loai": "hinh",
+     "giay": 3.5,
+     "hinh": "Lê Lợi đỡ ngang thanh gươm đã tra vào vỏ. Quân vội ôm thử phần giữa, cả người nghiêng theo sức nặng của nó.",
+     "tieng": "Vỏ gươm sượt nhẹ trên tay áo, Quân hít vào một hơi ngắn."
+    },
+    {
+     "loai": "loi",
+     "ai": "quan",
+     "en": "Can I keep it?",
+     "vi": "Cháu giữ luôn được không ạ?",
+     "dien": "Look up at Le Loi and ask hopefully.",
+     "hinh": "Quân ôm sát vỏ gươm vẫn nằm chắc trên tay Lê Lợi.",
+     "giay": 2.5
+    },
+    {
+     "loai": "loi",
+     "ai": "queenie",
+     "en": "Quan, remember the hat?",
+     "vi": "Quân này, nhớ cái nón không?",
+     "dien": "Catch his eye and remind him very softly.",
+     "hinh": "Queenie nhìn sang chiếc nón trên đầu bác Lê Thận.",
+     "giay": 3
+    },
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Quân nhìn chiếc nón một lúc rồi lùi khỏi thanh gươm. Lê Lợi nhìn theo ánh mắt cậu tới chỗ bác Lê Thận.",
+     "tieng": "Vải áo khẽ sột soạt, gió luồn qua lúa, tiếng trống đầu tiên vọng lại từ xa."
+    },
+    {
+     "loai": "loi",
+     "ai": "leloi",
+     "en": "I can give it back, too. I promise.",
+     "vi": "Chú cũng trả lại được mà. Chú hứa.",
+     "dien": "Nod to Quan, then make the promise quietly.",
+     "hinh": "Lê Lợi cúi xuống ngang tầm mắt Quân.",
+     "giay": 4
+    },
+    {
+     "loai": "hinh",
+     "giay": 5.5,
+     "hinh": "Lê Lợi giơ cao thanh gươm trước cánh đồng rộng, ba bạn đứng trên bờ cỏ vẫy theo. Qua mấy lượt lúa xanh rồi vàng, con đường xa dần vắng bóng giặc.",
+     "tieng": "Trống vang rộng, tiếng bước chân xa dần, một đàn chim bay lên trong gió."
+    }
+   ]
+  },
+  {
+   "so": 6,
+   "noi": "kingboat",
+   "ten": "Trả gươm ở đâu",
+   "y": "Hush nuốt mất lời chỉ chỗ trả gươm, ba bạn phải tìm lại ba chữ ấy để nhà vua giữ được lời hứa.",
+   "noi_sang": "Vệt nước sau mai cụ Rùa Vàng khép thành vòng sáng đưa ba bạn về bãi cỏ nơi Quy nghe tiếng gọi đầu phim.",
+   "nhac": "Court khoan thai theo mái chèo, chậm dần qua ba lần đặt gươm sai rồi tắt hẳn khi hình đứng lại. Sau tiếng hô, Peak trở về bằng một tiếng trống trầm rồi nhường chỗ cho tiếng nước.",
+   "nhip": [
+    {
+     "loai": "loi",
+     "ai": "nar",
+     "en": "The invaders are gone. Le Loi is king.",
+     "vi": "Giặc đã lui. Lê Lợi lên ngôi vua.",
+     "dien": "Let the relief settle before naming the king.",
+     "hinh": "Dải nắng trên hồ lướt qua thuyền rồng, ba bạn ngồi trên sàn rộng bên chân vua Lê Lợi.",
+     "giay": 4.5
+    },
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Quy đang tựa vào Quân bỗng ngồi thẳng dậy. Hàng bong bóng quen thuộc chạy dọc mạn thuyền tới chỗ Queenie ngồi.",
+     "tieng": "Mái chèo khua nước hai lần rồi dừng, bong bóng vỡ lụp bụp."
+    },
+    {
+     "loai": "loi",
+     "ai": "kimquy",
+     "en": "Hello, my king! Where's my sword?",
+     "vi": "Chào bệ hạ! Gươm của ta đâu rồi?",
+     "dien": "Bow in greeting, then ask like an old friend.",
+     "hinh": "Cụ Rùa Vàng nhô lên bên thuyền, cúi đầu chào nhà vua.",
+     "giay": 3.5
+    },
+    {
+     "loai": "loi",
+     "ai": "leloi",
+     "en": "It's on my belt.",
+     "vi": "Gươm ở thắt lưng ta đây.",
+     "dien": "Answer readily, then soften as you look down.",
+     "hinh": "Nhà vua nhìn viên ngọc trên chuôi gươm thật lâu.",
+     "giay": 3
+    },
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Nhà vua bắt gặp ánh mắt Quân đang ngước lên chờ. Ông gật đầu với cậu như giữa cánh đồng ngày nào.",
+     "tieng": "Khóa thắt lưng khẽ bật, tiếng sóng vỗ mạn thuyền nghe rõ hơn."
+    },
+    {
+     "loai": "hinh",
+     "giay": 3,
+     "hinh": "Hush bụng lép trôi ra từ dưới vành nón trên ghế. Một cái ngáp thật rộng hướng về phía cụ Rùa Vàng.",
+     "tieng": "Bụng réo khe khẽ, tiếng ngáp kéo dài thành tiếng hút hơi."
+    },
+    {
+     "loai": "loi",
+     "ai": "kimquy",
+     "en": "Put the sword...",
+     "vi": "Xin đặt gươm...",
+     "dien": "Begin clearly and lose the last words mid-breath.",
+     "hinh": "Hush nuốt ực ba chữ in the water vừa bay tới, trên hình chỉ còn Put the sword ___!",
+     "giay": 3
+    },
+    {
+     "loai": "hinh",
+     "giay": 2.5,
+     "hinh": "Nhà vua thử đặt thanh gươm trong vỏ lên mái thuyền thấp. Cụ Rùa Vàng lắc đầu.",
+     "tieng": "Một tiếng cộc trên mái gỗ, nhạc hụt một nhịp."
+    },
+    {
+     "loai": "hinh",
+     "giay": 2.5,
+     "hinh": "Nhà vua thử đặt gươm dưới ghế. Cụ lại lắc đầu.",
+     "tieng": "Một tiếng cạch dưới gầm ghế, nhạc chậm thêm một nhịp."
+    },
+    {
+     "loai": "hinh",
+     "giay": 3,
+     "hinh": "Nhà vua đặt gươm vào chiếc nón ngửa trên ghế. Hai đầu gươm thò hẳn ra ngoài, chính giữa là chiếc nón bé tí.",
+     "tieng": "Nan nón kêu rộp, một tiếng ngân chao đi rồi tắt."
+    },
+    {
+     "loai": "hinh",
+     "giay": 3,
+     "hinh": "Dòng Put the sword ___! đứng im trên mặt hồ mất màu. Nhà vua khựng lại với thanh gươm ôm trước ngực, một giọt nước treo bên má cụ.",
+     "tieng": "Im lặng tuyệt đối, không nhạc, không sóng, không hơi thở."
+    },
+    {
+     "loai": "loi",
+     "ai": "queenie",
+     "en": "Hush has the words!",
+     "vi": "Hush nuốt mất mấy chữ rồi!",
+     "dien": "Study the gap, then whisper in sudden recognition.",
+     "hinh": "Queenie chỉ vào ba đốm sáng mờ trong bụng Hush.",
+     "giay": 2.5
+    },
+    {
+     "loai": "loi",
+     "ai": "quy",
+     "en": "Hush, please! Grandpa needs...",
+     "vi": "Hush ơi, làm ơn! Cụ tớ cần...",
+     "dien": "Reach for Hush and plead until Quan cuts in.",
+     "hinh": "Quy đỡ Hush đang cố há miệng nhả chữ.",
+     "giay": 2.5
+    },
+    {
+     "loai": "loi",
+     "ai": "quan",
+     "en": "I know! Where's Grandpa?",
+     "vi": "Tớ biết rồi! Cụ đang ở đâu?",
+     "dien": "Cut in excitedly, then ask the viewer directly.",
+     "hinh": "Quân chỉ về phía cụ đang nổi giữa mặt nước.",
+     "giay": 3
+    },
+    {
+     "loai": "hinh",
+     "giay": 3,
+     "hinh": "Queenie chỉ khoảng trống trong câu. Cả ba nhìn thẳng ra ngoài màn hình chờ người xem, phía sau vẫn là giọt nước đứng im.",
+     "tieng": "Trọn ba giây im lặng, không nhạc, không đếm, không đọc gợi ý."
+    },
+    {
+     "loai": "loi",
+     "ai": "quan",
+     "en": "IN THE WATER!",
+     "vi": "XUỐNG NƯỚC!",
+     "dien": "Shout all three words together with Queenie and Quy.",
+     "hinh": "Tiếng hô của ba bạn đẩy ba chữ sáng khỏi miệng Hush vào đúng khoảng trống.",
+     "giay": 2
+    },
+    {
+     "loai": "loi",
+     "ai": "kimquy",
+     "en": "Put the sword in the water!",
+     "vi": "Xin đặt gươm xuống nước!",
+     "dien": "Say the whole line warmly, with a strong IN.",
+     "hinh": "Màu xanh từ chữ in lan khắp mặt hồ đúng lúc giọt nước bên má cụ rơi xuống.",
+     "giay": 3.5
+    },
+    {
+     "loai": "hinh",
+     "giay": 6,
+     "hinh": "Nhà vua quỳ bên mạn thuyền, hai tay nâng ngang thanh gươm xuống mặt nước. Khi cụ Rùa Vàng ngậm lấy gươm, hai bàn tay vua từ từ mở ra.",
+     "tieng": "Một tiếng trống đồng trầm, tiếng gươm ngân dài đến khi chạm nước rồi chỉ còn sóng vỗ."
+    },
+    {
+     "loai": "loi",
+     "ai": "leloi",
+     "en": "Thank you, Golden Turtle.",
+     "vi": "Đa tạ Rùa Vàng.",
+     "dien": "Bow deeply and speak with quiet gratitude.",
+     "hinh": "Nhà vua vẫn quỳ, cúi đầu trước cụ đang ngậm gươm.",
+     "giay": 3
+    },
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Quy ôm Hush đứng giữa Quân và Queenie đang vẫy chào nhà vua. Vòng nước sau mai cụ khép lại quanh ba bạn rồi mở ra trên bãi cỏ ven hồ.",
+     "tieng": "Nước rẽ sang hai bên, tiếng mái chèo lùi xa trong tiếng lá ven hồ."
+    }
+   ]
+  },
+  {
+   "so": 7,
+   "noi": "swordlake",
+   "ten": "Lần này được giữ",
+   "y": "Quy nhận món quà của cụ, lảng tránh câu hỏi về Hush rồi cùng hai bạn nhìn thấy một mảnh vỏ trứng khổng lồ nổi lên.",
+   "noi_sang": "Tiếng rạn từ lòng vỏ trứng còn vang trên mặt hồ khi hình tối dần để nối sang tập sau.",
+   "nhac": "Dawn khẽ nhắc lại hai nốt gọi Quy đầu phim, rút hết trước câu hỏi của cụ và chỉ trở lại bằng một nốt Wonder ngân lửng bên mảnh vỏ trứng.",
+   "nhip": [
+    {
+     "loai": "loi",
+     "ai": "queenie",
+     "en": "Hey, I know this lake! It's in Hanoi!",
+     "vi": "Ơ, tớ biết hồ này! Ở Hà Nội mà!",
+     "dien": "Look across the lake and brighten with recognition.",
+     "hinh": "Queenie nhận ra ngọn tháp giữa hồ qua màn sương mỏng.",
+     "giay": 4
+    },
+    {
+     "loai": "loi",
+     "ai": "quan",
+     "en": "It's Sword Lake!",
+     "vi": "Hồ Gươm!",
+     "dien": "See the sword and say the name in wonder.",
+     "hinh": "Quân nhìn thanh gươm cụ đang ngậm ngay trước bóng tháp in trên hồ.",
+     "giay": 2.5
+    },
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Thanh gươm nằm yên trên mặt nước sáng dưới cằm cụ. Một chiếc vảy xanh ngọc rời khỏi mai cụ, trôi tới trước ngực Quy.",
+     "tieng": "Nước róc rách trên mai, một tiếng ngân nhỏ như tiếng viên ngọc trên chuôi gươm."
+    },
+    {
+     "loai": "loi",
+     "ai": "kimquy",
+     "en": "Where's my green scale, Quy?",
+     "vi": "Vảy xanh của cụ đâu rồi, Quy nhỉ?",
+     "dien": "Look at Quy and ask with playful tenderness.",
+     "hinh": "Cụ nghiêng mai về phía Quy để lộ một chỗ trống.",
+     "giay": 3
+    },
+    {
+     "loai": "loi",
+     "ai": "quy",
+     "en": "It's in my hand! Here, Grandpa!",
+     "vi": "Ở trong tay cháu! Của cụ đây ạ!",
+     "dien": "Find it in surprise and offer it back at once.",
+     "hinh": "Quy đưa chiếc vảy về phía cụ bằng hai tay như nhà vua vừa làm.",
+     "giay": 3.5
+    },
+    {
+     "loai": "hinh",
+     "giay": 4.5,
+     "hinh": "Cụ khẽ dùng má đẩy đôi tay Quy trở về trước ngực cậu. Hai bàn tay tròn từ từ mở ra, chiếc vảy vẫn nằm giữa hai tay.",
+     "tieng": "Một hơi thở ấm của cụ, tiếng sóng nhỏ tràn lên rồi rút khỏi mép cỏ."
+    },
+    {
+     "loai": "loi",
+     "ai": "kimquy",
+     "en": "Keep it. It's yours.",
+     "vi": "Cháu giữ đi. Cụ tặng cháu đấy.",
+     "dien": "Speak close to him and let the last word linger.",
+     "hinh": "Quy ôm chiếc vảy vào ngực, áp má vào má cụ.",
+     "giay": 3
+    },
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Hush trôi tới rúc vào khoảng dưới cằm Quy, vừa khít như vẫn thường nằm ở đó. Cụ nhìn sang Quân và Queenie đang ngồi ngắm hồ.",
+     "tieng": "Hush thở khò khè thật nhỏ, hai nốt nhạc cuối tan dần."
+    },
+    {
+     "loai": "loi",
+     "ai": "kimquy",
+     "en": "Quy... Do they know?",
+     "vi": "Quy này... Hai bạn ấy biết chưa?",
+     "dien": "Lean close and ask so only Quy can hear.",
+     "hinh": "Cụ nhìn xuống Hush đang ngủ trong vòng tay Quy.",
+     "giay": 3.5
+    },
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Quy ôm Hush sát hơn, mắt nhìn hai bạn rồi trở về phía cụ. Cụ vẫn chờ.",
+     "tieng": "Chỉ có tiếng lá cọ nhau và hơi thở đều đều của Hush."
+    },
+    {
+     "loai": "loi",
+     "ai": "quy",
+     "en": "Um... Bye-bye, Grandpa! Oh, look at the lake!",
+     "vi": "Ơ... Cháu chào cụ ạ! Ô, nhìn mặt hồ kìa!",
+     "dien": "Hesitate, then turn away and speak much louder.",
+     "hinh": "Quy quay về phía mặt hồ tránh ánh mắt cụ.",
+     "giay": 4.5
+    },
+    {
+     "loai": "hinh",
+     "giay": 5.5,
+     "hinh": "Cụ ngậm lại thanh gươm rồi lặn xuống giữa hồ. Ánh vàng của gươm chìm sâu dần cho tới khi mặt nước tối hẳn.",
+     "tieng": "Một tiếng nước sâu và êm, tiếng gươm ngân xa dần rồi im."
+    },
+    {
+     "loai": "hinh",
+     "giay": 4,
+     "hinh": "Từ chính chỗ gươm vừa chìm, một mảnh vỏ trứng khổng lồ nổi lên giữa hồ. Mảnh vỏ nghiêng theo sóng, để lộ lòng vỏ màu xanh dương.",
+     "tieng": "Nước chảy ào khỏi lòng vỏ, một tiếng rạn khe khẽ vọng ra từ bên trong."
+    },
+    {
+     "loai": "loi",
+     "ai": "queenie",
+     "en": "Whose egg is this?",
+     "vi": "Trứng của ai thế nhỉ?",
+     "dien": "Stare at the shell and ask in hushed wonder.",
+     "hinh": "Trong lòng vỏ xanh phản chiếu ba cái đầu nhỏ đang cùng nghiêng về một phía.",
+     "giay": 3.5
+    }
+   ]
+  }
+ ],
+ "cho_cuoi": [
+  "Bên sông, Quân đội nón che kín mắt rồi ngồi nhầm lên mai Quy, cái ghế bỗng mọc bốn chân chở cậu đi.",
+  "Dưới gốc đa, Quân tin chắc mình đã trốn kín trong khi chiếc lá chỉ che vừa hai mắt, hạ lá xuống đã thấy Queenie ngồi ngay trước mặt.",
+  "Trên thuyền, nhà vua lần lượt thử mái thuyền, gầm ghế và chiếc nón, cuối cùng thanh gươm dài nằm ngang chiếc nón bé tí."
+ ],
+ "ghi_chu": [
+  "Giữ cùng góc máy ngang ngực ở ba lần đôi bàn tay mở ra khi trả nón, trả gươm và nhận vảy. Mỗi lần giữ hình lâu hơn để người xem nhận ra sự thay đổi.",
+  "Câu khuyết Put the sword ___! nằm giữa màn hình, tách khỏi vùng phụ đề. Trong ba giây chờ, không hiện đáp án ở cả hai ngôn ngữ. Nhịp hô mang mã quan thu chồng cả ba giọng.",
+  "Thay câu về giỏ và thắt lưng bằng lời đối đáp của Quy và Quân. Bỏ câu đứng trên đầu người lớn, câu đuổi Hush khỏi nón và câu tả gươm trong miệng cụ. Chia câu nhận ra Hồ Gươm cho Queenie và Quân.",
+  "Đổi câu về vảy thành hỏi đáp để Quy tự trả thử. Đổi hàng kem thành lời đánh trống lảng về mặt hồ để giữ khoảng lặng sau câu hỏi của cụ.",
+  "Lê Lợi luôn đỡ chắc thanh gươm đã tra vào vỏ khi Quân ôm thử. Cảnh mất màu chỉ rút màu bối cảnh và đạo cụ, giữ nguyên màu da và mặt búp bê. Ba bạn và Hush được cử động trở lại khi Queenie phát hiện chữ mất."
+ ]
+}

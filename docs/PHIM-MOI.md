@@ -1,0 +1,101 @@
+# Dựng lại phim tập 2 đến 5 theo kiểu mới
+
+Dành cho Claude ở các phiên làm song song. Người dùng xem phim cũ và chê: "mạch phim bị nhanh, bị cụt, không chuyển mượt mà. Cảm giác xem phim nhưng thuần túy là cần đưa ra các câu". Tập 1 (Thánh Gióng) đã viết và dựng lại theo kiểu mới, là **tập mẫu**. Việc của bạn: dựng lại tập của mình cho cùng một tay nghề.
+
+**Đây là dựng lại phim, không phải làm lại từ đầu.** Nhân vật, bối cảnh, đồ vật, cử động, bài học của tập giữ nguyên và dùng tiếp. Phần làm mới là dàn cảnh: ai đứng đâu, làm gì, máy quay ở đâu, cảnh nối cảnh ra sao.
+
+Chỗ nào tệp này khác `docs/LAM-SONG-SONG.md`, `docs/LAM-TAP-MOI.md` thì theo tệp này. Mục không nhắc tới (kho công khai, không ghi dữ liệu học sinh, nguồn truyện, bảo khí) vẫn giữ nguyên.
+
+## Ai làm gì
+
+| Phiên | Việc |
+|---|---|
+| **Phiên chính** | Tập 1. Kịch bản cả 5 tập (ChatGPT viết, người dùng duyệt). Thu giọng, trộn tiếng cả 5 tập. Gộp vào app |
+| **Phiên dựng hình** | Mỗi lần một tập: dàn cảnh, đồ vật riêng, quay bản xem thử không tiếng, bàn giao |
+
+Phiên dựng hình **không** viết lại lời, **không** thu giọng, **không** trộn tiếng, **không** đưa lên app. Nhờ vậy năm tập cùng một giọng văn, cùng một dàn giọng, và không tốn credit hai lần.
+
+## Bắt đầu
+
+```bash
+git fetch origin claude/sharp-hamilton-b9wpfx && git merge --no-edit FETCH_HEAD
+```
+
+1. Làm trên nhánh riêng của phiên. Gộp nhánh trên vào trước, sau này thấy phiên chính báo có bản mới thì gộp lại.
+2. Đọc hết: tệp này, `docs/kich-ban/epNN-beginner.json` (lời, nhịp, hình, tiếng đã duyệt), `docs/kich-ban/ep01-beginner.json` và `tools/content/ep01a.py` (tập mẫu), phần đầu `js/stage/film.js`, `docs/ban-giao/epNN.md` (nhân vật, đồ vật tập của bạn đã có gì).
+3. Kịch bản chưa có dòng "Người dùng đã duyệt" ở `docs/kich-ban/README.md` thì **dừng, báo người dùng**, đừng dựng.
+4. Xem tập mẫu chạy: chụp vài nhịp của `ep01a` bằng lệnh ở mục Xem thử.
+
+## Phim kiểu mới khác gì
+
+- **Hình kể chuyện, lời chỉ nói điều hình không nói được.** Khoảng một phần ba số nhịp là nhịp im. Nhịp im phải có chuyện xảy ra: một cử chỉ, một ánh mắt, một trò đùa.
+- **Mỗi nhịp một hành động chính.** Đọc ô `hinh`, chọn điều quan trọng nhất, cho máy quay nhìn đúng vào đó.
+- **Góc máy nối nhau.** Góc cuối nhịp trước trùng hoặc gần góc đầu nhịp sau thì cảnh trôi mượt. Muốn cắt thì cắt hẳn sang góc khác rõ rệt (khác cỡ cảnh hoặc lệch hơn 30 độ).
+- **Đổi cỡ cảnh theo cảm xúc.** Toàn cảnh khi sang nơi mới, trung cảnh khi nói chuyện, cận mặt khi xúc động hay buồn cười. Đừng để cả phim một cỡ.
+- **Cảnh nối cảnh bằng thứ nhìn thấy được**, theo ô `noi_sang` của kịch bản: `noi=dict(vong=[x, y], dur=1.0)` mở ra từ một vòng tròn, `noi='tan'` tan vào nhau, `noi='cat'` cắt thẳng khi hai hình khớp nhau. Không ghi thì tối đi rồi sáng lại, chỉ dùng khi thời gian trôi qua lâu.
+- **Mọi người trong khung đều sống.** Ai không nói thì nghe, nhìn, phản ứng. Ba bạn luôn có việc.
+- **Hình ảnh chủ đạo lặp lại ba lần** thì cùng góc máy, cùng cỡ cảnh.
+- **Đoạn mất chữ**: màu rút hết, mọi thứ đứng im, chỉ ba bạn, Hush và chữ còn màu. Chữ to ở nửa trên màn hình, chừa phụ đề ở dưới. Ba giây chờ không hiện đáp án. Xem nhịp 40 đến 48 của `ep01a.py`.
+
+## Điều cấm về hình
+
+- **Không tô đen, đổi màu da hay màu mặt nhân vật**, kể cả để gây cười (người dùng đã bắt sửa). Cũng xem lại cảnh ánh sáng cam, cảnh đêm: da không được sậm thành màu khác.
+- Không che mặt nhân vật đang diễn, không cắt mất đầu, không để chữ đè lên mắt.
+- Đồ cầm trên tay phải chạm tay, vật nặng phải có người đỡ, không lơ lửng, không xuyên qua mặt.
+- Tay tròn không ngón, không khóc ra nước mắt. Không tả chết chóc. Trẻ em không làm việc nguy hiểm.
+
+## Dựng
+
+Tệp của tập: `tools/content/epNNa.py` sinh ra `content/epNNa.json`. Chép khung đầu tệp `ep01a.py` (các hàm `canh`, `B`, `O`, `C`), đổi tên kịch bản. Lời, thời lượng lấy thẳng từ kịch bản, không gõ lại.
+
+- `canh(bối cảnh, nhạc, dict(vai=dict(p=[x, z], r=hướng, act=…)), noi=…)` mở một cảnh. `B(số nhịp, [góc đầu, góc cuối], …việc…, cuts=[…])` là một nhịp, số nhịp đếm liền từ 0.
+- Mốc: `s` giây từ đầu nhịp, `chu=[từ thứ mấy]` đúng lúc từ đó vang lên, `tu`, `het`, `at`. Trò đùa, phản ứng thì bám `chu` để lúc có giọng thật vẫn khớp. Kịch bản chỉ có một mức nên ghi `ch(3)`.
+- Đi tới: `to=[x, z], dur=`. Thêm `lui=1` thì vừa di chuyển vừa giữ nguyên hướng mặt và cử động. `dur=.001` là đặt lại chỗ ngay lúc cắt cảnh.
+- Mặt: `face=[mắt, miệng]`, nhìn sang: `look`. Cử động có sẵn: xem các tên trong `js/stage/actions.js`, có cả những cái mới như `gocui` (cúi nhìn), `kneel`, `apma` (áp tay vào má), `nghieng`, `apla` (áp vật vào má), `quyom` (quỳ ôm), `carry`, `cheer`, `shrug`, `hips`.
+- Đứng hình và mất màu: `dict(dung=1, tru=[vai còn cử động], s=…)`, `dict(dung=0, …)`, `dict(xam=1, tai='hush', dur=…)`, `dict(xam=0, tai=[x, y, z], dur=…, giu=[…])`.
+- Chữ nổi: trong `js/stage/epNN.js` viết `import { chuNoi } from './ep01.js'; VAT.chuAre = chuNoi('are', 1);` rồi dùng như một vai. `lo` là khung nét đứt ở chỗ chữ bị nuốt.
+- Mưa: `dict(rain=1, …)`. Trời sầm: `dict(dark=1, …)`. Rung: `dict(shake=.5, …)`. Hiệu ứng: `dict(fx='dust' | 'spark' | 'smoke' | 'splash' | 'fire' | 'glow', …)`.
+- Đồ vật, cử động mới: đặt trong `js/stage/epNN.js` (chưa có thì tạo, thêm một dòng import vào `js/stage/tap.js`). Mẫu ở `js/stage/ep01.js`, `ep03.js`.
+
+## Xem thử
+
+Chưa có giọng vẫn dựng được: máy ước thời gian từng từ.
+
+```bash
+tools/xem/xem.sh ep03a /tmp/xem/canh1.jpg 640x360 4 b0-9 b4:.3 b4:.9
+```
+
+Chụp **mọi nhịp** ít nhất một lần, nhịp có trò đùa hay di chuyển thì chụp hai ba thời điểm. Nhìn từng ảnh và tự hỏi: ai đang làm gì, có hiểu không cần đọc lời không, có gì che, lơ lửng, cắt đầu không. Sửa rồi chụp lại, thường cần 3 vòng.
+
+Rồi quay cả phim để xem chuyển động (chạy nền, khoảng 15 đến 25 phút):
+
+```bash
+node tools/xem/quay.cjs $PWD/content/ep03a.json /tmp/moc/ep03a/a.json khong /tmp/xem/ep03a.mp4 --kho 960x540 --phan 3
+```
+
+Tách mp4 thành ảnh mỗi giây một tấm để soát chỗ giật, chỗ đứng đờ, chỗ chuyển cảnh. Xong **gửi mp4 cho người dùng xem**.
+
+## Không giẫm chân nhau
+
+- Chỉ tạo và sửa tệp mang mã tập của mình: `tools/content/epNNa.py`, `content/epNNa.json`, `js/stage/epNN.js`, `docs/ban-giao/epNNa.md`.
+- Tệp chung `js/stage/film.js`, `stage.js`, `actions.js`, `chibi.js`, `sets*.js`, `ep01.js`, `tools/voice/**`, `tools/xem/**`: **không sửa**. Thiếu gì thì viết trong `js/stage/epNN.js`. Thật sự phải đổi tệp chung thì sửa ít nhất có thể, ghi rõ vào phần bàn giao.
+- Không đụng `content/catalog.json`, `sw.js`, `audio/**`, `img/**`, phim cũ `content/epNN.json`, bài học `content/epNN.lesson.json`.
+- Không đẩy vào nhánh app `claude/eager-tesla-n0pqu5`, không mở pull request.
+- Thấy lời thoại chưa ổn khi dựng: ghi lại đề nghị, hỏi người dùng, không tự sửa. Lời đã duyệt.
+- Đẩy lên nhánh riêng sau mỗi cảnh xong, để hết lượt giữa chừng thì phiên khác nối tiếp được.
+
+## Giọng và tiếng (phiên chính làm)
+
+Giọng thử thu bằng ElevenLabs trong tài khoản của người dùng, mỗi vai một giọng cố định cho cả 5 tập, ghi ở `tools/voice/ngoai/`. **Tệp tiếng ElevenLabs không được đưa vào kho và không phát cho học sinh** khi ElevenLabs chưa đồng ý bằng văn bản: điều khoản của họ cấm dùng trong sản phẩm hướng tới người dưới 18 tuổi. Nhạc và tiếng động đều miễn phí hoặc tự tạo, khai ở `tools/voice/canh.py`.
+
+Phiên dựng hình giúp phần tiếng bằng cách ghi trong bàn giao: nhịp nào, giây thứ mấy, có tiếng gì (cửa đóng lúc 1,2 giây ở nhịp 14).
+
+## Bàn giao: `docs/ban-giao/epNNa.md`
+
+- Đã dựng những cảnh nào, nhịp nào còn chưa ưng và vì sao.
+- Bảng tiếng động: nhịp, giây, tiếng gì, to hay nhỏ.
+- Đồ vật, cử động đã thêm. Tệp chung đã sửa (nếu có).
+- Đề nghị đổi lời (nếu có), chỗ nào khác kịch bản.
+- Đã kiểm: số nhịp đã chụp, có lỗi trang không, có xem khổ dọc 390x560 không.
+
+Đẩy nhánh, báo người dùng tên nhánh. Phiên chính thu giọng, trộn, gộp, rồi gửi người dùng bản có tiếng.
