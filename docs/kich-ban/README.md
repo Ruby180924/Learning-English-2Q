@@ -5,7 +5,8 @@ Bản nháp để duyệt lời trước khi dựng. Chưa đưa vào app: app v
 - `ep01-beginner.json`: Thánh Gióng, mức Beginner. ChatGPT viết, hai vòng. Mỗi `nhip` là một câu (`loai: "loi"`, có `dien` là chỉ đạo giọng) hoặc một đoạn không lời (`loai: "hinh"`), `giay` đã gồm khoảng nghỉ.
 
   **Người dùng đã duyệt** ngày 31/12/2026. Đã dựng: `tools/content/ep01a.py`.
-- `ep02-beginner.json` Sơn Tinh Thủy Tinh, `ep03-beginner.json` Bánh chưng bánh giầy, `ep04-beginner.json` Mai An Tiêm, `ep05-beginner.json` Sự tích Hồ Gươm: ChatGPT viết, hai vòng, ngày 31/12/2026. **CHƯA DUYỆT, chưa được dựng.** Người dùng duyệt tập nào thì phiên chính ghi "Người dùng đã duyệt" vào dòng của tập đó.
+- `ep02-beginner.json` Sơn Tinh Thủy Tinh, `ep04-beginner.json` Mai An Tiêm: ChatGPT viết, hai vòng, ngày 31/12/2026. **Người dùng đã duyệt** ngày 31/12/2026.
+- `ep03-beginner.json` Bánh chưng bánh giầy, `ep05-beginner.json` Sự tích Hồ Gươm: ChatGPT viết, hai vòng, ngày 31/12/2026. **CHƯA DUYỆT, chưa được dựng.** Người dùng duyệt tập nào thì phiên chính ghi "Người dùng đã duyệt" vào dòng của tập đó.
 
 Cách dựng: `docs/PHIM-MOI.md`. Đề bài gửi ChatGPT và máy đếm câu, từ, giây: `tools/kich_ban.py`.
 
