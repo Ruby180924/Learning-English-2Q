@@ -1,6 +1,7 @@
 // Nhân vật: tủ đồ 3D đổi bằng hạt gạo, cấp độ, tiếng trống trong tuần, huy hiệu
 import { $, $$, h, ic, esc, ring, me, save, sfx, level, toast, doneAll, wide } from '../ui.js';
 import { STEPS } from '../app.js';
+import { xong } from '../khoa.js';
 
 // ---------- đầu chibi vẽ phẳng theo đúng trang phục: dùng cho thẻ tên, bảng điểm, ô chọn đồ
 const DEF = { quan: { shirt: '#ffbf2f', strap: '#157a6d', hair: '#3a2a2c' }, queenie: { shirt: '#2aa7c9', strap: '#2aa7c9', hair: '#5a3324' } };
@@ -36,7 +37,7 @@ const art = x => x.k === 'shirt' ? dressSvg([x.v, x.s]) : x.k === 'shoes' ? shoe
 const key = x => x.k + ':' + x.v, owned = x => !x.p || !!me.own?.[key(x)];
 // ---------- huy hiệu: chỉ nói điều đã làm được và cách có, không đếm lỡ hẹn
 const D = id => Math.max(0, ...doneAll().map(p => p[id] || 0)), W = () => Object.values(me.words || {});
-export const BADGES = [['Vào rạp', 'Xem hết một phim', 'film', '#e94b3c', () => D('watch') > 0], ['Tám hạt giống', 'Có 8 từ trong Sổ từ', 'cards', '#5fb944', () => W().filter(w => !w.demo).length >= 8], ['Lúa vàng', 'Một từ chín vàng', 'rice', '#d98f07', () => W().some(w => w.box >= 5 && !w.demo)], ['Tai thính', 'Đủ 3 sao phần Nghe', 'ear', '#2f97d3', () => D('listen') >= 3], ['Giọng vang', 'Xong phần Nói', 'mic', '#d9597d', () => D('speak') > 0], ['Cây bút nhỏ', 'Xong phần Viết', 'pen', '#3f8a2b', () => D('write') > 0], ['Năm tiếng trống', 'Học 5 ngày trong một tuần', 'drum', '#c4701f', () => me.week.filter(Boolean).length >= 5], ['Dâng núi', 'Chơi một trận ở Đấu trường', 'flag', '#12998a', () => !!(me.arena?.n || me.arena?.solo)], ['Trả lại chữ', 'Hoàn thành cả 9 phần của một phim', 'star', '#5b4a86', () => doneAll().some(p => STEPS.every(s => p[s.id] > 0))]];
+export const BADGES = [['Vào rạp', 'Xem hết một phim', 'film', '#e94b3c', () => D('watch') > 0], ['Tám hạt giống', 'Có 8 từ trong Sổ từ', 'cards', '#5fb944', () => W().filter(w => !w.demo).length >= 8], ['Lúa vàng', 'Một từ chín vàng', 'rice', '#d98f07', () => W().some(w => w.box >= 5 && !w.demo)], ['Tai thính', 'Đủ 3 sao phần Nghe', 'ear', '#2f97d3', () => D('listen') >= 3], ['Giọng vang', 'Xong phần Nói', 'mic', '#d9597d', () => D('speak') > 0], ['Cây bút nhỏ', 'Xong phần Viết', 'pen', '#3f8a2b', () => D('write') > 0], ['Năm tiếng trống', 'Học 5 ngày trong một tuần', 'drum', '#c4701f', () => me.week.filter(Boolean).length >= 5], ['Dâng núi', 'Chơi một trận ở Đấu trường', 'flag', '#12998a', () => !!(me.arena?.n || me.arena?.solo)], ['Trả lại chữ', 'Hoàn thành cả 9 phần của một phim', 'star', '#5b4a86', () => doneAll().some(p => STEPS.every(s => xong(p, s.id)))]];
 const medal = (icon, c, on) => `<span class="p-medal ${on ? 'on' : ''}" style="--c:${c}"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="ry">${Array.from({ length: 14 }, (_, i) => `<path d="M50 1l8 17H42z" transform="rotate(${i * 360 / 14} 50 50)"/>`).join('')}</g><circle class="rm" cx="50" cy="50" r="37"/><circle class="fc" cx="50" cy="50" r="30"/></svg>${ic(icon)}</span>`;
 const DAYS = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
 

@@ -1,6 +1,6 @@
 # Khung chương trình 24 tập
 
-**Bản đề xuất ngày 31/12/2026, đang chờ người dùng duyệt.** Đã chốt: ngữ pháp và truyện của tập 1 đến 5, bảo khí tập 1 và 2. Từ tập 6 trở đi, mạch bí mật của Hush và câu nối cuối tập 5 chưa chốt, đừng làm trước khi người dùng đồng ý. Đi kèm `content/khung.json` (cùng nội dung, cho máy) và `tools/check_khung.py` (máy soát).
+**Người dùng xem bản đề xuất ngày 31/12/2026 và trả lời "Ok": làm theo khung này**, gồm mạch bí mật của Hush và câu nối cuối tập 5. Họ nhắn đổi truyện nào thì sửa tập đó. Đi kèm `content/khung.json` (cùng nội dung, cho máy) và `tools/check_khung.py` (máy soát).
 
 Mức a: 6 đến 10 tuổi. Mức b: 11 đến 15 tuổi.
 
@@ -16,7 +16,7 @@ Mục lục: 1 Nguyên tắc · 2 Mạch cả mùa · 3 Độ khó theo chặng 
 
 - **Tập 3.** Mở đầu Hush nhả nguyên chiếc bánh nó nuốt ở cuối tập 2: "Cake? No! Words!". Mức a dạy cả doesn't have như một cụm. Cuối phim ba bạn ra bến sông rửa lá, quả xanh trôi **ngược dòng** theo triều lên.
 - **Tập 4.** Mức a thêm lỗi "a seed black", sửa thành "a black seed". Bảo khí là hạt dưa nằm trên miếng dưa đỏ tam giác, để nhìn bóng là nhận ra.
-- **Tập 5** (chờ người dùng duyệt, chưa duyệt thì để câu nối cuối phim lại làm sau). Cuối phim **không** mở sang Hai Bà Trưng mà là một mảnh vỏ trứng khổng lồ nổi lên giữa hồ, nối sang tập 6 Con Rồng cháu Tiên. Chiếc vảy đổi sang xanh ngọc viền vàng, có hình thanh gươm in chìm.
+- **Tập 5.** Cuối phim **không** mở sang Hai Bà Trưng mà là một mảnh vỏ trứng khổng lồ nổi lên giữa hồ, nối sang tập 6 Con Rồng cháu Tiên. Chiếc vảy đổi sang xanh ngọc viền vàng, có hình thanh gươm in chìm.
 - Bài nghe là lời mới, không phát lại câu trong phim.
 - Ý "Hush nuốt gì" là gợi ý. Đã có ý hay hơn thì giữ, miễn Hush nuốt đúng điểm ngữ pháp mới.
 
@@ -1189,6 +1189,8 @@ Lịch sử, năm 1835 đến 1837 · Thế Miếu, Huế · Gợi ý mới · *
 | Viết | Viết chuyện của Hush, hoặc của một người em nhớ, 6 câu, khoảng 42 từ. *Once upon a time, there was a little sound. It was the sound that nobody heard. It was sad, so it ate words. Then came a turtle who said sorry. The turtle told it a story. Now it's the friend who listens.* | Viết chương cuối do em chọn, hoặc thư trả lời Hush, 10 câu, khoảng 100 từ. *Dear Hush, I wish I could… When I first met you, I thought…* |
 
 ## 9. Việc cần chốt và chỗ chưa chắc
+
+Mục 1 và 2 dưới đây: người dùng đã trả lời "Ok" ngày 31/12/2026.
 
 ### Cần người dùng quyết
 
