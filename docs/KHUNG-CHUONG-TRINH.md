@@ -2,7 +2,7 @@
 
 **Người dùng xem bản đề xuất ngày 31/12/2026 và trả lời "Ok": làm theo khung này**, gồm mạch bí mật của Hush và câu nối cuối tập 5. Họ nhắn đổi truyện nào thì sửa tập đó. Đi kèm `content/khung.json` (cùng nội dung, cho máy) và `tools/check_khung.py` (máy soát).
 
-Mức a: 6 đến 10 tuổi. Mức b: 11 đến 15 tuổi.
+Mức a: 6 đến 10 tuổi. Mức b: 11 đến 15 tuổi. Từ 31/12/2026, app không ghi tuổi nữa: mức a hiện là Beginner, mức b là Intermediate.
 
 **Truyện đổi được. Thứ tự ngữ pháp thì không.** Người dùng tự lên ý tưởng truyện, truyện trong khung là gợi ý và tập nào cũng có một truyện thay thế dạy được cùng điểm ngữ pháp. Muốn đổi điểm ngữ pháp, đổi chỗ hai tập hoặc thêm bớt tập thì **phải hỏi người dùng trước**.
 

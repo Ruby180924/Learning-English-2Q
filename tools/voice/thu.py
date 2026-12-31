@@ -17,7 +17,7 @@ import sys, os, json, re, time, hashlib, subprocess, shutil, glob
 import numpy as np, soundfile as sf
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); ROOT = os.path.abspath(os.path.join(H, '../..')); T = os.environ.get('TAKES', '/tmp/takes'); os.makedirs(T, exist_ok=True)
 PB = 'vd1'  # đổi cách thu thì đổi số này, bản cũ không bị lấy nhầm
-SAY = [(r'\bGiong\b', 'Zawng'), (r'\bQuy\b', 'Kwee'), (r'\bQuan\b', 'Kwahn'), (r'\bPhu Dong\b', 'Foo Dohng'), (r'\bHung\b', 'Hoong'), (r'\bSoc\b', 'Sawk'), (r'\bSon Tinh\b', 'Sun Ting'), (r'\bThuy Tinh\b', 'Twee Ting'), (r'\b(My|Mi) Nuong\b', 'Mee Noong'), (r'\bTan Vien\b', 'Tahn Vee-en'),
+SAY = [(r'\bGiong\b', 'Zawng'), (r'\bQuy\b', 'Kwee'), (r'\bQu[aâ]n\b', 'Kwahn'), (r'\bPhu Dong\b', 'Foo Dohng'), (r'\bHung\b', 'Hoong'), (r'\bSoc\b', 'Sawk'), (r'\bSon Tinh\b', 'Sun Ting'), (r'\bThuy Tinh\b', 'Twee Ting'), (r'\b(My|Mi) Nuong\b', 'Mee Noong'), (r'\bTan Vien\b', 'Tahn Vee-en'),
        (r'\bLang Lieu\b', 'Lahng Lyew'), (r'\bLieu\b', 'Lyew'), (r'\bAn Tiem\b', 'Ahn Tyem'), (r'\bTiem\b', 'Tyem'), (r'\bMai\b', 'My'), (r'\bLe Than\b', 'Lay Tahn'), (r'\bLe Loi\b', 'Lay Loy'), (r'\bLoi\b', 'Loy'), (r'\bThuan Thien\b', 'Twahn Tee-en'), (r'\bHoan Kiem\b', 'Hwahn Kyem'), (r'\bLam\b', 'Lahm')]
 def say(s):
     for a, b in SAY: s = re.sub(a, b, s)
@@ -36,7 +36,7 @@ def to(w, d, lv):  # câu này to hay nhỏ hơn bình thường bao nhiêu dB, 
 bai = lambda J, k, w: J.get('dien', {}).get(k) or vai(w).get('bai')  # câu luyện tập: ô dien riêng của câu trong <tập>.lesson.json, không có thì lấy cách đọc bài của vai
 def cau(ep, part):
     if part == 'phim':
-        E = json.load(open(f'{ROOT}/content/{ep}.json')); C = os.environ.get('CANH'); L = [dict(w=b['w'], d=b.get('dien'), t=b[l][0], lv=l) for i, s in enumerate(E['scenes']) if not C or str(i) in C.split(',') for l in 'ab' for b in s['beats'] if l in b]
+        E = json.load(open(f'{ROOT}/content/{ep}.json')); C = os.environ.get('CANH'); L = [dict(w=v, d=b.get('dien'), t=b[l][0], lv=l) for i, s in enumerate(E['scenes']) if not C or str(i) in C.split(',') for l in 'ab' for b in s['beats'] if l in b for v in [b['w'], *b.get('cung', [])]]
     else: J = json.load(open(f'{ROOT}/content/{ep}.lesson.json')); L = [dict(w=w, d=bai(J, k, w), t=t, lv='a') for k, (t, w) in J['lines'].items()]
     V, M = os.environ.get('VAI'), os.environ.get('MUC'); L = [x for x in L if (not V or x['w'] in V.split(',')) and (not M or x['lv'] == M)]; R = {}
     for x in L: x['ma'] = ma(x['w'], x['d'], x['t'], x['lv']); R.setdefault(x['ma'], x)

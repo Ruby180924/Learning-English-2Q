@@ -23,7 +23,7 @@ export const me = Object.assign({ role: null, lv: 'a', name: 'Bạn nhỏ', hero
 for (const k of ['done', 'words', 'look']) if (!me[k] || typeof me[k] !== 'object') me[k] = {}; for (const k of ['xp', 'rice']) me[k] = +me[k] || 0; if (!Array.isArray(me.week) || me.week.length !== 7) me.week = [0, 0, 0, 0, 0, 0, 0]; // dữ liệu cũ hoặc hỏng vẫn mở được
 export const save = () => store.set('me', me);
 // ---- danh mục phim: content/catalog.json là nơi duy nhất kê mức học, chủ đề, tập phim. Thiếu tệp hoặc thiếu ô nào thì dùng giá trị dưới đây, app vẫn mở
-const EP0 = 'ep01', CAT0 = { levels: [{ id: 'a', vi: '6 đến 10 tuổi', short: '6 đến 10', say: 'Dễ' }, { id: 'b', vi: '11 đến 15 tuổi', short: '11 đến 15', say: 'Dài hơn', teen: true }], topics: [{ id: 'legend', vi: 'Truyền thuyết' }], episodes: [{ id: EP0, topic: 'legend', en: 'The Boy Who Grew', vi: 'Thánh Gióng', ready: true }] };
+const EP0 = 'ep01', CAT0 = { levels: [{ id: 'a', vi: 'Beginner', short: 'Beginner', say: 'Dễ' }, { id: 'b', vi: 'Intermediate', short: 'Intermediate', say: 'Dài hơn', teen: true }], topics: [{ id: 'legend', vi: 'Truyền thuyết' }], episodes: [{ id: EP0, topic: 'legend', en: 'The Boy Who Grew', vi: 'Thánh Gióng', ready: true }] };
 const list = v => Array.isArray(v) ? v.filter(x => x && typeof x === 'object') : [], txt = v => v == null ? '' : String(v), hex = (v, d) => /^#[0-9a-f]{6}$/i.test(v) ? v : d; let CAT = tidy(CAT0);
 function tidy(c) {
   const uniq = (L, s = new Set()) => L.filter(x => !x.id || !s.has(x.id) && s.add(x.id)), lv = uniq(list(c?.levels).filter(l => l.id).map(l => ({ ...l, id: txt(l.id), vi: txt(l.vi || l.short || l.id), short: txt(l.short || l.vi || l.id) }))), levels = lv.length ? lv : CAT0.levels, ids = levels.map(l => l.id), T = uniq(list(c?.topics).filter(t => t.id).map(t => ({ ...t, id: txt(t.id), vi: txt(t.vi || t.id), color: hex(t.color, '#12998a'), icon: P[t.icon] ? t.icon : 'film', eps: [] })));
@@ -37,7 +37,9 @@ const lvAt = id => Math.max(0, CAT.levels.findIndex(l => l.id === id)); export c
 export const lvOf = (ep = epNow(), lv = me.lv) => { const L = epOf(ep)?.levels || CAT.levels.map(l => l.id); return L.includes(lv) ? lv : [...L].sort((a, b) => Math.abs(lvAt(a) - lvAt(lv)) - Math.abs(lvAt(b) - lvAt(lv)))[0]; };
 export const doneOf = (ep = epNow(), lv = lvOf(ep)) => me.done[ep + lv] || {}, doneAll = () => Object.values(me.done); // phần đã xong của một tập; của mọi tập
 export const topicOf = id => CAT.topics.find(t => t.id === epOf(id)?.topic), epNo = e => `Tập ${e.no} · ${CAT.topics.find(t => t.id === e.topic)?.vi || ''}`;
-export const still = (i, ep = dict.ep || epNow()) => url(`${epOf(ep)?.stills || 'img/' + ep}/${String(i).padStart(2, '0')}.webp`), cover = e => e?.cover ? url(e.cover) : e?.id ? still(0, e.id) : '', artOf = k => CAT.art[k] ? url(CAT.art[k]) : '';
+// một mức có thể có phim riêng: ô phim trong danh mục, ví dụ {"a": {"id": "ep01a"}} là content/ep01a.json, ảnh từng nhịp ở img/ep01a. Bài học và tiếng vẫn theo mã tập
+export const phimOf = (ep, lv) => epOf(ep)?.phim?.[lv] || null;
+export const still = (i, ep = dict.ep || epNow(), lv) => url(`${phimOf(ep, lv) ? 'img/' + phimOf(ep, lv).id : epOf(ep)?.stills || 'img/' + ep}/${String(i).padStart(2, '0')}.webp`), cover = e => e?.cover ? url(e.cover) : e?.id ? still(0, e.id) : '', artOf = k => CAT.art[k] ? url(CAT.art[k]) : '';
 // me.week là 7 ngày gần nhất (ô theo thứ): sang ngày mới thì xoá dấu của đúng thứ đó tuần trước
 export const today = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 export function newDay() { const t = today(); if (me.wd === t) return; const n = me.wd ? Math.min(7, Math.round((new Date(t + 'T00:00') - new Date(me.wd + 'T00:00')) / 864e5)) : 0; for (let i = 0; i < n; i++) { const d = new Date(); d.setDate(d.getDate() - i); me.week[(d.getDay() + 6) % 7] = 0; } me.wd = t; save(); }

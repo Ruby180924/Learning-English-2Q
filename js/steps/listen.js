@@ -1,9 +1,9 @@
 // Nghe: chọn đúng cảnh, xếp cảnh theo truyện, đúng hay sai, chọn đúng câu.
 // Sai lần đầu thì gợi ý rồi chọn lại, sai lần hai mới hiện đáp án; câu nào chưa đúng ngay thì quay lại ở cuối
-import { $, $$, h, ic, esc, still, artOf, epOf, shuffle, sfx, wait } from '../ui.js';
+import { $, $$, h, ic, esc, still, artOf, epOf, phimOf, shuffle, sfx, wait } from '../ui.js';
 import { T3 } from '../three3d.js';
 import { soundBar, say, hush, level, clipOf, round, praise, hint } from '../speech.js';
-const focus = (ctx, i) => epOf(ctx.epId)?.focus?.[i] ?? 24; // chỗ cần thấy trong ảnh khi điện thoại cắt ảnh thành dải ngang (phần trăm từ trên xuống), ghi ở ô "focus" của danh mục phim
+const focus = (ctx, i) => (phimOf(ctx.epId, ctx.lv) || epOf(ctx.epId))?.focus?.[i] ?? 24; // chỗ cần thấy trong ảnh khi điện thoại cắt ảnh thành dải ngang (phần trăm từ trên xuống), ghi ở ô "focus" của danh mục phim
 export async function run(ctx) {
   const { el, lv, beats: B } = ctx, Q = ctx.L.listen.map(it => ({ it })), N = Q.length; let miss = 0; ctx.onleave(hush); Q.forEach(({ it }) => clipOf(it.k === 'pic' ? { beat: B[it.b], lv } : { x: it.x }));
   for (let i = 0; i < Q.length; i++) {
@@ -23,7 +23,7 @@ const pick = (ctx, r, S, right, replay, onno) => new Promise(res => {
 const KIND = {
   // nghe một câu trong phim, chọn cảnh có câu đó
   async pic(ctx, it, again, r) {
-    const { el, lv, beats: B } = ctx, b = B[it.b], bar = soundBar({ beat: b, lv }), O = shuffle(it.o); el.innerHTML = `${head('Nghe rồi chọn cảnh', '', again)}<div class="ls-bar"></div><div class="ls-pics">${O.map((x, j) => `<button class="k-shot" data-j="${j}" style="--i:${j};--y:${focus(ctx, x)}%" aria-label="Cảnh ${j + 1}"><img src="${still(x)}" alt="" draggable="false"><b class="k-mk"></b></button>`).join('')}</div>`; $('.ls-bar', el).append(bar.el); const S = $$('.k-shot', el), X = b => $('.k-mk', b).innerHTML = ic('x'); r.after(380, () => bar.go());
+    const { el, lv, beats: B } = ctx, b = B[it.b], bar = soundBar({ beat: b, lv }), O = shuffle(it.o); el.innerHTML = `${head('Nghe rồi chọn cảnh', '', again)}<div class="ls-bar"></div><div class="ls-pics">${O.map((x, j) => `<button class="k-shot" data-j="${j}" style="--i:${j};--y:${focus(ctx, x)}%" aria-label="Cảnh ${j + 1}"><img src="${still(x, ctx.epId, lv)}" alt="" draggable="false"><b class="k-mk"></b></button>`).join('')}</div>`; $('.ls-bar', el).append(bar.el); const S = $$('.k-shot', el), X = b => $('.k-mk', b).innerHTML = ic('x'); r.after(380, () => bar.go());
     const a = await pick(ctx, r, S, O.indexOf(it.b), () => bar.go(.75), X); S.forEach((s, k) => { s.disabled = true; const w = O[k] === it.b; s.classList.add(w ? 'ok' : k === a.k ? 'no' : 'k-dim'); if (w) $('.k-mk', s).innerHTML = ic('check'); else if (k === a.k) X(s); }); a.ok ? r.after(250, () => praise(ctx)) : r.after(500, () => bar.go());
     await ctx.verdict(a.ok, `<span lang="en">${esc(b.en)}</span>`, esc(b.vi)); return a.first;
   },
@@ -31,7 +31,7 @@ const KIND = {
   async order(ctx, it, again, r) {
     const { el, lv, beats: B } = ctx, R = it.b; let A = shuffle(R); while (A.every((x, i) => x === R[i])) A = shuffle(R);
     el.innerHTML = `${head('Xếp cảnh theo truyện', 'Chạm để nghe. Kéo để đổi chỗ.', again)}<div class="ls-line" data-n="${A.length}"></div><p class="ls-say en" lang="en" aria-live="polite"></p>`; const G = $('.ls-line', el), txt = $('.ls-say', el), C = {}; let sel = null, drag = null, lock = false;
-    for (const b of A) { const c = C[b] = h(`<div class="k-shot k-ord" tabindex="0" role="button" aria-label="Cảnh"><img src="${still(b)}" alt="" draggable="false"><b class="no"></b><button class="k-mv l" tabindex="-1" aria-label="Đưa lên trước">${ic('back')}</button><button class="k-mv r" tabindex="-1" aria-label="Đưa ra sau">${ic('next')}</button><b class="k-mk"></b></div>`); c._b = b; G.append(c); }
+    for (const b of A) { const c = C[b] = h(`<div class="k-shot k-ord" tabindex="0" role="button" aria-label="Cảnh"><img src="${still(b, ctx.epId, lv)}" alt="" draggable="false"><b class="no"></b><button class="k-mv l" tabindex="-1" aria-label="Đưa lên trước">${ic('back')}</button><button class="k-mv r" tabindex="-1" aria-label="Đưa ra sau">${ic('next')}</button><b class="k-mk"></b></div>`); c._b = b; G.append(c); }
     const num = () => A.forEach((b, i) => { $('.no', C[b]).textContent = i + 1; C[b].setAttribute('aria-label', `Cảnh số ${i + 1}. ${B[b].vi}`); }), flip = f => { const P = A.map(b => [C[b], C[b].getBoundingClientRect()]); f(); A.forEach(b => G.append(C[b])); num(); for (const [c, p] of P) { if (drag?.c === c) continue; const q = c.getBoundingClientRect(), dx = p.left - q.left, dy = p.top - q.top; if (dx || dy) c.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,1.2,.4,1)' }); } };
     const move = (b, to) => { to = Math.max(0, Math.min(A.length - 1, to)); const i = A.indexOf(b); if (i === to) return; flip(() => { A.splice(i, 1); A.splice(to, 0, b); }); for (const k in C) C[k].classList.remove('ok', 'no'); sfx('tap', .35); };
     const tap = b => { for (const k in C) C[k].classList.toggle('sel', +k === b); sel = b; const W = B[b].en.split(' '); txt.innerHTML = W.map(w => `<span>${esc(w)}</span>`).join(' '); const s = $$('span', txt); return say({ beat: B[b], lv }, { onword: i => s.forEach((x, j) => x.className = i < 0 ? '' : j === i ? 'now' : '') }); }; num();

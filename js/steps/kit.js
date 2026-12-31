@@ -97,7 +97,7 @@ async function hear(q) {
   return choose(q, L, () => { say(.78); if (vn) $('.dq-vi', q.box).hidden = false; return vn ? 'Đọc câu tiếng Anh rồi nghe lại nhé.' : 'Quy đọc chậm lại. Em nghe từng từ nhé.'; }, async (b, ok) => { say(1); return ok ? q.right(`<span lang="en">${esc(it.t)}</span>`, it.why || (vn ? it.o[it.a] : '')) : q.tell(`<span lang="en">${esc(it.t)}</span>`, it.why || it.o[it.a]); });
 }
 async function pic(q) {
-  const { it, ctx } = q, b = ctx.beats[it.b], L = shuffle(it.o).map(i => ({ i, ok: i === it.b })); q.add(`<h2 class="dq-t sm">Nghe rồi chọn đúng tranh</h2>${EAR}<p class="dq-vi" lang="en" hidden>${esc(b.en)}</p><div class="dq-pics">${L.map((x, i) => `<button class="dq-p" data-i="${i}" aria-label="Tranh ${i + 1}"><img src="${still(x.i)}" alt=""><kbd aria-hidden="true">${i + 1}</kbd></button>`).join('')}</div>`); const say = ears(q, r => sayBeat(b, ctx.lv, { rate: r }));
+  const { it, ctx } = q, b = ctx.beats[it.b], L = shuffle(it.o).map(i => ({ i, ok: i === it.b })); q.add(`<h2 class="dq-t sm">Nghe rồi chọn đúng tranh</h2>${EAR}<p class="dq-vi" lang="en" hidden>${esc(b.en)}</p><div class="dq-pics">${L.map((x, i) => `<button class="dq-p" data-i="${i}" aria-label="Tranh ${i + 1}"><img src="${still(x.i, ctx.epId, ctx.lv)}" alt=""><kbd aria-hidden="true">${i + 1}</kbd></button>`).join('')}</div>`); const say = ears(q, r => sayBeat(b, ctx.lv, { rate: r }));
   return choose(q, L, () => { say(.82); $('.dq-vi', q.box).hidden = false; return 'Đọc câu ở trên rồi nghe lại nhé.'; }, (x, ok) => ok ? q.right(`<span lang="en">${esc(b.en)}</span>`, b.vi) : q.tell(`<span lang="en">${esc(b.en)}</span>`, b.vi));
 }
 async function tf(q) {

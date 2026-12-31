@@ -97,7 +97,9 @@ def film(ep, lv):
             if not tx: B.append(dict(t=round(t, 3), q=round(t, 3), d=0, e=round(t + b['giay'], 3), w=[], m='')); t += b['giay']; continue
             if os.environ.get('CHIMOC') and not os.environ.get('LOI'): a, w = uoc(tx, b['giay'], b.get('pre', .22)); acc, heard, v, k = 1, '', 0, 0
             elif os.environ.get('LOI'): a, w = san(b['cau'], tx); acc, heard, v, k = 1, '', 0, 0; a = a * 10 ** (R.get('giong', {}).get(b['i'], 0) / 20)
-            else: a, v, k = speech(b['w'], b.get('dien'), tx, lv, R.get('giong', {}).get(b['i'], 0)); w, acc, heard = words(a, tx)
+            else:
+                H = [speech(x, b.get('dien'), tx, lv, R.get('giong', {}).get(b['i'], 0)) for x in (b['w'], *b.get('cung', []))]; a, v, k = H[0]; w, acc, heard = words(a, tx)
+                if len(H) > 1: a = np.sum([np.pad(z[0], (0, max(len(y[0]) for y in H) - len(z[0]))) for z in H], 0) * .72  # nhiều bạn cùng hô
             log.append((b['i'], b['w'], v, k, round(acc, 2), '' if acc > .75 else heard)); pre = b.get('pre', .22); q = t + pre; d = len(a) / SR; hop = SR // 20; post = max(b.get('post', nghi(tx, lv)), b.get('giay', 0) - pre - d)
             en = np.array([np.sqrt((a[i:i + hop] ** 2).mean()) for i in range(0, len(a), hop)]); en = np.clip(en / (np.percentile(en, 92) + 1e-6), 0, 1); B.append(dict(t=round(t, 3), q=round(q, 3), d=round(d, 3), e=round(q + d + post, 3), w=w, m=''.join(chr(48 + int(x * 9.99)) for x in en))); V.append((q, a, b, s)); t = q + d + post
         sc.append(dict(t=round(a0, 3), e=round(t, 3), b=B))

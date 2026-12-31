@@ -5,10 +5,22 @@ Muốn cảnh trôi liền mạch thì góc cuối nhịp trước trùng góc �
 import json, os
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..'); K = json.load(open(f'{R}/docs/kich-ban/ep01-beginner.json'))
 N = [b for s in (K.get('scenes') or K['canh']) for b in (s.get('beats') or s.get('nhip'))]; S = []; cau = [0]
+# Lời chỉ đạo diễn từng câu, theo ô dien của kịch bản nhưng tả giọng cho máy đọc hiểu (thu.py). "cung": nhiều bạn cùng hô một câu
+DIEN = ["Half asleep, then squealing in comic outrage as he pops out of his shell.", "Stunned for a beat, then blurts it out, thrilled.", "Proud, chest out, introducing himself like a tiny king.", "Uneasy and hushed, eyes on something strange behind her friend.",
+    "Startled, pointing, nearly out of breath with alarm.", "Shouting to his friends while already jumping, urgent and excited.", "Opening a bedtime story. Warm, slow and inviting, with a smile.", "Kneeling beside a small boy, gentle and curious, smiling.",
+    "Smiles at his name, then slower and softer, a little sad by the end.", "Leaning close to her little son, slow and coaxing, full of hope.", "Calling down a village lane, loud, urgent, out of breath.", "His very first words. Slow and clear, completely sure of himself.",
+    "Looking up, bold and certain, like a tiny general giving an order.", "Growing bolder with each thing, then suddenly very polite on please.", "Worried and puzzled, voice rising at the question.", "Holding out an empty bowl, sweet, eager and hopeful.",
+    "Hearty, calling the neighbours over, a laugh in the voice.", "Rushing in, boasting, very pleased with himself.", "Careful and amazed at first, then laughing with joy.", "Almost a whisper, loving and afraid, looking into his eyes.",
+    "Calling down from the horse, warm and proud, a grin in the voice.", "Gasping in amazement, thrilled.", "Struggling to find a lost word, confused, voice fading away.", "Startled and urgent, pointing up at it.",
+    "Starting to panic, voice wobbling, cut off in the middle.", "Fast and eager, calling straight to the audience for help.", "Shouting one word at the top of the voice, strong and joyful.", "Stresses the word can, a strong, triumphant cry.",
+    "Reaching down to friends, a warm laugh, inviting them up.", "Low and tender, already missing his mother.", "Breathless with wonder, looking up at the sky.", "Calling across a wide valley, then loving on the last words.",
+    "Gentle, handing over something precious, a small warm smile.", "Sharing an old village tale, warm, unhurried, a smile at the end.", "Giving a present slowly, then brightening with encouragement.", "Full of wonder, then bursting with pride on the last words.",
+    "Startled, looking up, then calling out loudly over heavy rain."]
+CUNG = {26: ['queenie', 'quy']}
 def canh(set, music, cast, noi=None): S.append(dict(set=set, music=music, **({'noi': noi} if noi else {}), cast=cast, beats=[]))
 def B(i, cam, *do, cuts=None, camd=None, **k):
     n = N[i]; b = dict(w=n.get('ai') or 'nar', giay=n['giay'])
-    if n.get('en'): b['a'] = [n['en'], n['vi']]; b['cau'] = cau[0]; cau[0] += 1
+    if n.get('en'): b['a'] = [n['en'], n['vi']]; b['cau'] = k0 = cau[0]; b['dien'] = DIEN[k0]; k0 in CUNG and b.update(cung=CUNG[k0]); cau[0] += 1
     b.update(cam=cam, do=list(do)); cuts and b.update(cuts=cuts); camd and b.update(camd=camd); b.update(k); assert len(S) and i == sum(len(s['beats']) for s in S), i; S[-1]['beats'].append(b)
 def O(o, **k): return dict(o=o, **k)
 def C(cam, **k): return dict(cam=cam, **k)

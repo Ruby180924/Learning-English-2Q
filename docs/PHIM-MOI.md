@@ -104,6 +104,15 @@ Giọng thử thu bằng ElevenLabs trong tài khoản của người dùng, m�
 
 Phiên dựng hình giúp phần tiếng bằng cách ghi trong bàn giao: nhịp nào, giây thứ mấy, có tiếng gì (cửa đóng lúc 1,2 giây ở nhịp 14).
 
+## Nối vào app (phiên chính làm, xem mẫu ở tập 1)
+
+1. Tiếng: `tron.py epNNa phim a` với `RA=audio/epNN`, ra `a.mp3`, `a-v.mp3`, `a.json`. Tiếng và bài học vẫn để theo mã tập `epNN`, chỉ kịch bản và ảnh mang mã `epNNa`.
+2. Danh mục `content/catalog.json`, dòng của tập: thêm `"phim": { "a": { "id": "epNNa" } }`. Mức không khai thì dùng phim chung như cũ.
+3. Ảnh từng nhịp: `TIENG=epNN node tools/anh_canh.cjs epNNa a`, ra `img/epNNa/00.webp`…
+4. Bài học mức a: mọi số cảnh (`b`, `o`) đếm theo phim riêng, kể cả nhịp không lời. Từ mới trong lời phim cần có nghĩa (`vi`) và tiếng (`words.mp3`, `dict.json`).
+   Tập 1: sửa thẳng `content/ep01.lesson.json`, giữ nguyên các mã câu `x…` vì đã có tiếng. Chạy lại `lesson01.py` sẽ đánh số lại, tiếng câu luyện sẽ lệch.
+5. Tăng `CODE`, `MEDIA` trong `sw.js`, rồi chạy `python3 tools/check_ep.py epNN` và mở thử 9 phần học ở hai mức.
+
 ## Bàn giao: `docs/ban-giao/epNNa.md`
 
 - Đã dựng những cảnh nào, nhịp nào còn chưa ưng và vì sao.

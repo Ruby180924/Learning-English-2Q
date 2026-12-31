@@ -1,11 +1,11 @@
 // Khung app: điều hướng, màn chọn vai, bản đồ hành trình, khung bài học
-import { $, $$, h, ic, esc, ring, logo, me, save, store, toast, sheet, closeSheets, sfx, sayX, audioOn, loadDict, useDict, url, level, stopSound, gain, wait, today, loadCat, levels, topics, readyEps, epOf, epNow, epNo, topicOf, lvOf, lvName, isTeen, cover, doneOf, wide } from './ui.js';
+import { $, $$, h, ic, esc, ring, logo, me, save, store, toast, sheet, closeSheets, sfx, sayX, audioOn, loadDict, useDict, url, level, stopSound, gain, wait, today, loadCat, levels, topics, readyEps, epOf, epNow, epNo, topicOf, lvOf, lvName, phimOf, isTeen, cover, doneOf, wide } from './ui.js';
 import { T3 } from './three3d.js';
 import * as CAI from './caiapp.js';
 import * as NGHI from './nghi.js'; // giờ học: giới hạn mỗi ngày, giờ nghỉ
 import { myWork, readNote, report, due } from './mywork.js';
 import * as KM from './khoa-man.js'; // khoá tập: luật ở khoa.js, phần nhìn thấy ở khoa-man.js
-export const app = { id: '', ep: null, lesson: null, tl: {}, T3, get lv() { return lvOf(app.id); } }; // tập đang mở, app.lv: mức học của em trong tập đó
+export const app = { id: '', ep: null, phim: {}, lesson: null, tl: {}, T3, get lv() { return lvOf(app.id); } }; // tập đang mở, app.lv: mức học của em trong tập đó
 if (me.role === 'parent') { me.role = null; save(); } // máy cũ còn chọn vai Phụ huynh, vai này đã bỏ
 const view = $('#view'); let leave = null;
 // ---- các bước của một tập
@@ -17,23 +17,23 @@ async function setView(html, cls = '') { leave?.(); leave = null; stopSound(); T
 // ---- dữ liệu của một tập: content/<mã>.json, content/<mã>.lesson.json, audio/<mã>/. Tải một lần, đổi tập thì thay cả bộ
 const packs = {}, get = p => fetch(url(p)).then(r => { if (!r.ok) throw Object.assign(Error(p + ' ' + r.status), { st: r.status }); return r.json(); });
 export const pack = id => packs[id] ||= (async () => {
-  const E = epOf(id), L = E?.levels || levels().map(l => l.id), [ep, lesson, dict, ...T] = await Promise.all([get(`content/${id}.json`), get(`content/${id}.lesson.json`), loadDict(id), ...L.map(l => get(`audio/${id}/${l}.json`).catch(x => { if (x.st !== 404) throw x; return null; /* mức này chưa thu tiếng; mất mạng thì báo lỗi để lần sau tải lại */ }))]), tl = {}; L.forEach((l, i) => { if (T[i] && lesson[l]) tl[l] = T[i]; }); if (!Object.keys(tl).length) throw Error('Tập ' + id + ' chưa có tiếng'); if (E) E.levels = Object.keys(tl); return { id, ep, lesson, dict, tl };
+  const E = epOf(id), L = E?.levels || levels().map(l => l.id), [ep, lesson, dict, ...T] = await Promise.all([get(`content/${id}.json`), get(`content/${id}.lesson.json`), loadDict(id), ...L.map(l => get(`audio/${id}/${l}.json`).catch(x => { if (x.st !== 404) throw x; return null; /* mức này chưa thu tiếng; mất mạng thì báo lỗi để lần sau tải lại */ }))]), tl = {}; L.forEach((l, i) => { if (T[i] && lesson[l]) tl[l] = T[i]; }); if (!Object.keys(tl).length) throw Error('Tập ' + id + ' chưa có tiếng'); if (E) E.levels = Object.keys(tl); const phim = {}; await Promise.all(Object.keys(tl).map(async l => { const f = phimOf(id, l); phim[l] = f ? await get(`content/${f.id}.json`) : ep; })); return { id, ep, phim, lesson, dict, tl }; // phim: kịch bản của từng mức
 })().catch(e => { delete packs[id]; throw e; });
 let want = ''; async function data(id = epNow()) {
   want = id; if (app.id === id) return; const p = await pack(id); if (want !== id) return; // em vừa mở tập khác
-  Object.assign(app, { id, ep: p.ep, lesson: p.lesson, tl: p.tl }); useDict(p.dict); if (T3.film) { const F = T3.film; Object.values(F.pool).forEach(a => a?.removeFromParent?.()); F.pool = {}; F.scene = -1; } // vai trong phim trùng tên nhưng có thể khác người
+  Object.assign(app, { id, ep: p.ep, phim: p.phim, lesson: p.lesson, tl: p.tl }); useDict(p.dict); if (T3.film) { const F = T3.film; Object.values(F.pool).forEach(a => a?.removeFromParent?.()); F.pool = {}; F.scene = -1; } // vai trong phim trùng tên nhưng có thể khác người
 }
 app.data = data; app.pack = pack;
 // trên GitHub Pages: nhờ sw.js giữ trọn bộ phim em vừa mở, để lần sau mất mạng vẫn xem được
 const SW = location.pathname.startsWith('/Learning-English-2Q/') && 'serviceWorker' in navigator, keepFilm = id => { if (SW) navigator.serviceWorker.ready.then(r => r.active?.postMessage({ film: id })); };
-export const beatsOf = lv => { const o = []; app.ep.scenes.forEach((s, i) => s.beats.forEach((b, j) => o.push({ ...app.tl[lv].s[i].b[j], who: b.w, en: b[lv][0], vi: b[lv][1], idx: o.length, tap: b.tap }))); return o; };
+export const beatsOf = lv => { const o = []; app.phim[lv].scenes.forEach((s, i) => s.beats.forEach((b, j) => o.push({ ...app.tl[lv].s[i].b[j], who: b.w, en: b[lv]?.[0] || '', vi: b[lv]?.[1] || '', idx: o.length, tap: b.tap }))); return o; }; // nhịp không lời: en trống
 
 async function start() {
   const e = await setView(`<div class="start"><header>${logo(74)}<div><h1>2Q English</h1><p>Học tiếng Anh qua phim hoạt hình 3D</p></div></header><div class="doors"><button data-r="student"><b>Học sinh</b><span>Xem phim, chơi, nói tiếng Anh</span></button><button data-r="teacher"><b>Giáo viên</b><span>Soạn phim, giao bài, theo dõi lớp</span></button></div><p class="note">${CAI.btn('btn sm paper', 'Cài app lên máy')}Bản mẫu. Tên học sinh và số liệu lớp chỉ để minh họa.</p></div>`, 'start-scr');
   CAI.bind(e); $$('[data-r]', e).forEach(b => b.onclick = () => { audioOn(); sfx('tap'); me.role = b.dataset.r; save(); if (me.role === 'student') pickLevel(); else go(me.role); });
   if (T3.init()) { T3.clear(); T3.mount(null); const S = T3.S; await S.use('museum'); const L = [['quan', -1.25, .5, .3, 'wave'], ['queenie', 1.25, .5, -.3, 'cheer'], ['quy', 0, .9, 0, 'wave']]; const A = []; for (const [m, x, z, r, a] of L) { const c = await S.actor('st_' + m, { m, seed: x + 3 }); c.position.set(x, 0, z); c.rotation.y = r; c.scale.setScalar(1); c.action(a, { snap: 1 }); S.scene.add(c); A.push(c); } S.onframe = dt => { A.forEach(a => a.update(dt)); const p = S.cam.aspect < 1; if (p !== A.p) { A.p = p; (p ? [[-.66, .1], [.66, .1], [0, 1.0]] : [[-1.25, .5], [1.25, .5], [0, .9]]).forEach(([x, z], i) => A[i].position.set(x, 0, z)); } S.shot(p ? [0, 1.5, 6.2, 0, -.12, 0, 24] : [0, 1.1, 5.6, 0, .28, 0, 32], 1); }; S.set.win.visible = false; }
 }
-function pickLevel() { const s = sheet(`<h2 style="font-size:28px">Độ tuổi</h2><p class="muted" style="margin:6px 0 16px">Cùng một phim, lời thoại và bài tập tùy độ tuổi. Em có thể đổi bất cứ lúc nào.</p><div class="opts lvs">${levels().map(l => `<button class="opt" data-l="${esc(l.id)}">${l.img ? `<img src="${url(l.img)}" alt="">` : ''}<span><b>${esc(l.vi)}</b>${l.note ? `<small>${esc(l.note)}</small>` : ''}</span></button>`).join('')}</div>`); $$('[data-l]', s.el).forEach(b => b.onclick = () => { me.lv = b.dataset.l; save(); sfx('ok'); s.close(); go('home'); }); }
+function pickLevel() { const s = sheet(`<h2 style="font-size:28px">Chọn mức học</h2><p class="muted" style="margin:6px 0 16px">Cùng một truyện, lời thoại và bài tập tùy mức học. Em có thể đổi mức bất cứ lúc nào.</p><div class="opts lvs">${levels().map(l => `<button class="opt" data-l="${esc(l.id)}">${l.img ? `<img src="${url(l.img)}" alt="">` : ''}<span><b>${esc(l.vi)}</b>${l.note ? `<small>${esc(l.note)}</small>` : ''}</span></button>`).join('')}</div>`); $$('[data-l]', s.el).forEach(b => b.onclick = () => { me.lv = b.dataset.l; save(); sfx('ok'); s.close(); go('home'); }); }
 
 export const DOCK = [['home', 'Hành trình', 'map'], ['words', 'Sổ từ', 'cards'], ['arena', 'Đấu trường', 'trophy'], ['me', 'Nhân vật', 'face']];
 export const dock = on => `<nav class="dock" aria-label="Các mục chính">${DOCK.map(([k, n, i]) => `<a href="#${k}" class="${k === on ? 'on' : ''}" ${k === on ? 'aria-current="page"' : ''}>${ic(i)}${n}</a>`).join('')}</nav>`;
@@ -43,7 +43,7 @@ export function settings() {
   const s = sheet(`<h2>Cài đặt</h2>
     <button class="c-gio" data-gio>${ic('clock')}<span>Giờ học</span><small>${NGHI.muc()}</small></button>
     <section><div class="c-hang"><h3>Tiếng khi bấm nút</h3>${NGHI.congTac('snd', !me.mute, 'Tiếng khi bấm nút')}</div><p class="muted">Tắt tiếng này, em vẫn nghe được giọng đọc trong bài.</p></section>
-    <section><label class="l" for="nick">Biệt danh (không dùng tên thật)</label><input class="f" id="nick" maxlength="16" value="${esc(me.name)}"><p class="l" style="margin:16px 0 8px;font-weight:800">Độ tuổi</p><div class="seg wrap">${levels().map(l => `<button data-l="${esc(l.id)}" class="${me.lv === l.id ? 'on' : ''}">${esc(l.short)}</button>`).join('')}</div></section>
+    <section><label class="l" for="nick">Biệt danh (không dùng tên thật)</label><input class="f" id="nick" maxlength="16" value="${esc(me.name)}"><p class="l" style="margin:16px 0 8px;font-weight:800">Mức học</p><div class="seg wrap">${levels().map(l => `<button data-l="${esc(l.id)}" class="${me.lv === l.id ? 'on' : ''}">${esc(l.short)}</button>`).join('')}</div></section>
     <section class="c-doi"><button class="btn sm paper" data-sw-vai>${ic('swap')}Đổi vai</button>${CAI.btn()}</section>
     <section><button class="btn sm paper wide" data-re>${ic('replay')}Học từ đầu</button><p class="muted">Xóa phần đã học và sao của từng tập. Em vẫn giữ biệt danh, gạo và từ đã học.</p></section>
     <section class="c-xoa"></section>

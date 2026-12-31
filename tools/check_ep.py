@@ -31,18 +31,22 @@ class Soat:
         C = s.file('content/catalog.json') or {}; lv = [l['id'] for l in C.get('levels', []) if l.get('id')]; e = next((e for e in C.get('episodes', []) if e.get('id') == s.ma), None); s.lv = lv or ['a', 'b']; s.anh, s.mo = f'img/{s.ma}', False
         if not e: return s.sai('content/catalog.json: chưa có dòng nào ghi "id": "' + s.ma + '", app sẽ không thấy tập này.')
         if sum(x.get('id') == s.ma for x in C['episodes']) > 1: s.sai(f'content/catalog.json: có hai dòng cùng "id": "{s.ma}", app chỉ nhận dòng đầu. Đổi mã hoặc bỏ bớt.')
-        s.mo = bool(e.get('ready')); s.cam = e.get('tieng') is False; o = 'content/catalog.json'; s.anh = e.get('stills') or s.anh; s.lv = [l for l in e.get('levels') or lv if s.trong(l, lv, o, 'mức học')] or s.lv; s.trong(e.get('topic'), [t.get('id') for t in C.get('topics', [])], o, 'chủ đề'); s.chu(e.get('en'), f'{o}: tên tiếng Anh'); s.chu(e.get('vi'), f'{o}: tên tiếng Việt')
+        s.mo = bool(e.get('ready')); s.cam = e.get('tieng') is False; o = 'content/catalog.json'; s.anh = e.get('stills') or s.anh; s.rieng = {l: v['id'] for l, v in (e.get('phim') or {}).items() if v.get('id')}; s.lv = [l for l in e.get('levels') or lv if s.trong(l, lv, o, 'mức học')] or s.lv; s.trong(e.get('topic'), [t.get('id') for t in C.get('topics', [])], o, 'chủ đề'); s.chu(e.get('en'), f'{o}: tên tiếng Anh'); s.chu(e.get('vi'), f'{o}: tên tiếng Việt')
         for k, t in (('place', 'nơi diễn ra (place)'), ('tease', 'câu giới thiệu (tease)')): e.get(k) or s.nen(f'{o}: chưa viết {t}.')
         if not e.get('cover'): s.nen(f'{o}: chưa có ảnh bìa (cover).')
         elif not os.path.exists(P(e['cover'])): s.sai(f'{o}: không thấy ảnh bìa {e["cover"]}.')
         if not s.mo: s.nen(f'{o}: tập đang để "sắp có". Xong hết thì đổi "ready" thành true.')
     # ---- 2. kịch bản
     def phim(s):
-        s.B = []; E = s.file(f'content/{s.ma}.json')
+        s.P = {}  # mức: (kịch bản, các câu, mã phim)
+        for l, m in s.rieng.items(): s.mot_phim(m, [l]); s.P[l] = (s.E, s.B, m)
+        s.mot_phim(s.ma, s.lv); [s.P.setdefault(l, (s.E, s.B, s.ma)) for l in s.lv]
+    def mot_phim(s, ma, muc):
+        s.B = []; s.E = None; s.lvs = muc; E = s.file(f'content/{ma}.json'); rieng = ma != s.ma
         if not E: return
-        o = 'Kịch bản'; E.get('id') == s.ma or s.sai(f'{o}: "id" đang là {E.get("id")}, phải là {s.ma}.'); [s.chu(t, f'{o}: tên phim') for t in (E.get('title') or [''])]; ai = {}; so = 0
+        o = f'Kịch bản {ma}' if rieng else 'Kịch bản'; E.get('id') == ma or s.sai(f'{o}: "id" đang là {E.get("id")}, phải là {ma}.'); [s.chu(t, f'{o}: tên phim') for t in (E.get('title') or [''])]; ai = {}; so = 0
         for i, c in enumerate(E.get('scenes') or []):
-            q = f'Cảnh {i + 1}'; s.trong(c.get('set'), N['sets'], q, 'nơi chốn'); s.trong(c.get('music'), N['nhac'], q, 'nhạc'); K = c.get('cast') or {}
+            q = f'{ma}, cảnh {i + 1}' if rieng else f'Cảnh {i + 1}'; s.trong(c.get('set'), N['sets'], q, 'nơi chốn'); s.trong(c.get('music'), N['nhac'], q, 'nhạc'); K = c.get('cast') or {}
             for k, v in K.items():
                 m = v.get('m') or k; s.trong(m, N['nv'], q, 'nhân vật')
                 if k in N['nv'] and k != m: s.sai(f'{q}: "{k}" là tên của một nhân vật khác, đừng dùng làm tên phụ cho "{m}". Đặt tên như {m}2.')
@@ -55,7 +59,7 @@ class Soat:
                 w = f'{q}, câu số {so}'; so += 1; b['cast'] = K; b['ai'] = (K.get(b.get('w')) or {}).get('m') or b.get('w'); s.B.append(b)
                 if b.get('w') != 'nar': s.trong(b.get('w'), list(K), w, 'người nói không có mặt trong cảnh,')
                 if b.get('w') not in N['giong']: s.nen(f'{w}: vai "{b.get("w")}" chưa có giọng riêng, máy sẽ dùng giọng người kể. Giọng khai ở tools/voice/giong/giong.json.')
-                for l in s.lv:
+                for l in muc if not rieng or b.get(muc[0]) else []:  # phim riêng có nhịp không lời, khi đó phải ghi số giây
                     t = b.get(l) or []; s.chu(t[0] if t else '', f'{w}, mức {l}, tiếng Anh'); s.chu(t[1] if len(t) > 1 else '', f'{w}, mức {l}, tiếng Việt')
                 if len((b.get('a') or [''])[0].split()) > 14 and 'a' in s.lv: s.nen(f'{w}: câu mức a dài {len(b["a"][0].split())} từ, nên dưới 14.')
                 if b.get('sfx'): s.trong(b['sfx'], N['sfx'], w, 'tiếng động')
@@ -73,7 +77,7 @@ class Soat:
                     if x in VAT.get(c.get('set'), ()) and x not in K: any(k in d for k in ('level', 'rise', 'build', 'go', 'show', 'k')) or s.sai(f'{w}: "{x}" chưa ghi giá trị (level, rise, build, go hoặc show).'); continue
                     if x and x != 'drum' and not s.trong(x, list(K), w, 'nhân vật'): continue
                     m = (K.get(x) or {}).get('m') or x
-                    for k in ('act', 'then'): d.get(k) and s.trong(d[k], N['thu'] if m in THU else N['act'], f'{w}, {x}', 'cử động')
+                    for k in ('act', 'then'): d.get(k) and s.trong(d[k], N['thu'] if m in THU else [*N['act'], *N['vat']] if m in N['rieng'] else N['act'], f'{w}, {x}', 'cử động')
                     if d.get('hold'): s.trong(d['hold'], N['cam'], f'{w}, {x}', 'đồ cầm tay')
                     if d.get('ride'): s.trong(d['ride'], list(K), f'{w}, {x}', 'con vật để cưỡi')
                     if d.get('face'): f = d['face']; s.trong(f[0], N['mat'], f'{w}, {x}', 'mắt'); len(f) > 1 and s.trong(f[1], N['mieng'], f'{w}, {x}', 'miệng')
@@ -82,9 +86,14 @@ class Soat:
         s.E = E; len(s.B) < 12 and s.nen(f'{o}: mới có {len(s.B)} câu, một phim nên có 25 đến 35 câu.')
     def moc(s, d, b, w):
         """mốc chu = [thứ tự từ ở mức a, ở mức b]: phải có từ đó trong câu"""
-        for i, n in enumerate(d.get('chu') or []): l = 'ab'[i]; n < len((b.get(l) or [''])[0].split()) or s.sai(f'{w}: mốc chu={d["chu"]} trỏ tới từ không có ở mức {l}.')
+        for i, n in enumerate(d.get('chu') or []):
+            l = 'ab'[i]
+            if l not in s.lvs: continue
+            n < len((b.get(l) or [''])[0].split()) or s.sai(f'{w}: mốc chu={d["chu"]} trỏ tới từ không có ở mức {l}.')
     # ---- 3. bài học
-    def cau(s, o, i): return isinstance(i, int) and 0 <= i < len(s.B) or s.sai(f'{o}: câu số {i} không có trong phim (phim có câu 0 đến {len(s.B) - 1}).')
+    def cau(s, o, i):
+        if o.startswith('Mức '): s.B = s.P[o[4]][1]
+        return isinstance(i, int) and 0 <= i < len(s.B) or s.sai(f'{o}: câu số {i} không có trong phim (phim có câu 0 đến {len(s.B) - 1}).')
     def ma_cau(s, o, x): return x in s.J.get('lines', {}) or s.sai(f'{o}: mã câu {x} không có trong "lines", sẽ không có tiếng thu.')
     def hinh(s, o, m): return s.trong(m, HINH, o, 'hình 3D', 0)
     def hoi(s, o, q):
@@ -139,7 +148,7 @@ class Soat:
             for r, ten in F.get('must') or []: re.search(r, F['model'], re.I) or s.sai(f'{o}: bài mẫu chưa có "{ten}" như đề yêu cầu.')
         [s.chu(t, f'{q}, bài đọc nhịp') for t in L['chant']]; len(L.get('chantx') or []) == len(L['chant']) or s.sai(f'{q}: số mã câu của bài đọc nhịp (chantx) không khớp.'); [s.ma_cau(f'{q}, bài đọc nhịp', x) for x in L.get('chantx') or []]
     def nghia(s):
-        J = s.J; T = [(b.get(l) or [''])[0] for b in s.B for l in s.lv]
+        J = s.J; T = [(b.get(l) or [''])[0].replace('â', 'a') for l in s.lv for b in s.P[l][1]]
         for l in s.lv: L = J.get(l) or {}; T += [p.get('t') or '' for p in (L.get('read') or {}).get('pages') or []] + [w.get('w') or '' for w in L.get('words') or []] + ((L.get('sound') or {}).get('tail') or {}).get('words', [])
         s.tu = tu_trong(T); m = [w for w in s.tu if not str(J['vi'].get(w) or '').strip() or '???' in J['vi'][w]]; m and s.sai(f'{len(m)} từ chưa có nghĩa tiếng Việt: {", ".join(m)}.')
         w = s.file(f'content/{s.ma}.words.json'); w is not None and set(s.tu) - set(w) and s.sai(f'content/{s.ma}.words.json cũ rồi, thiếu {len(set(s.tu) - set(w))} từ. Chạy lại tệp bài học.')
@@ -147,15 +156,16 @@ class Soat:
     def tiengvang(s):
         bao = s.sai if s.mo and not getattr(s, 'cam', 0) else s.nen; d = f'audio/{s.ma}'; co = lambda p, k=2000: os.path.exists(P(p)) and os.path.getsize(P(p)) > k or bao(f'Chưa có {p}.')
         for l in s.lv if s.B else []:
+            E, B, _ = s.P[l]
             if not all([co(f'{d}/{l}.mp3'), co(f'{d}/{l}-v.mp3'), co(f'{d}/{l}.json', 50)]): continue
-            TL = s.file(f'{d}/{l}.json') or {}; X = [b for c in TL.get('s', []) for b in c['b']]; C = [len(c['beats']) for c in s.E['scenes']]
-            if [len(c['b']) for c in TL.get('s', [])] != C: s.nen(f'{d}/{l}.json: mốc thời gian có {len(X)} câu, kịch bản có {len(s.B)} câu. Tiếng cũ hơn kịch bản, cần dựng lại.') if not s.mo else s.sai(f'{d}/{l}.json: mốc thời gian có {len(X)} câu, kịch bản có {len(s.B)} câu. Dựng lại tiếng.'); continue
-            le = [i for i, (x, b) in enumerate(zip(X, s.B)) if len(x['w']) != len((b.get(l) or [''])[0].split())]; le and s.nen(f'{d}/{l}.json: câu {", ".join(map(str, le))} có số từ khác kịch bản, chữ sẽ sáng lệch tiếng. Dựng lại tiếng mức {l}.')
+            TL = s.file(f'{d}/{l}.json') or {}; X = [b for c in TL.get('s', []) for b in c['b']]; C = [len(c['beats']) for c in E['scenes']]
+            if [len(c['b']) for c in TL.get('s', [])] != C: s.nen(f'{d}/{l}.json: mốc thời gian có {len(X)} câu, kịch bản có {len(B)} câu. Tiếng cũ hơn kịch bản, cần dựng lại.') if not s.mo else s.sai(f'{d}/{l}.json: mốc thời gian có {len(X)} câu, kịch bản có {len(B)} câu. Dựng lại tiếng.'); continue
+            le = [i for i, (x, b) in enumerate(zip(X, B)) if len(x['w']) != len((b.get(l) or [''])[0].split())]; le and s.nen(f'{d}/{l}.json: câu {", ".join(map(str, le))} có số từ khác kịch bản, chữ sẽ sáng lệch tiếng. Dựng lại tiếng mức {l}.')
         if s.J and all([co(f'{d}/dict.json', 50), co(f'{d}/words.mp3'), co(f'{d}/extra.mp3')]):
             D = s.file(f'{d}/dict.json') or {}; m = [w for w in getattr(s, 'tu', []) if w not in D.get('w', {})]; x = [k for k in s.J['lines'] if k not in D.get('x', {})]
             m and s.nen(f'{len(m)} từ chưa thu tiếng (app dùng giọng máy): {", ".join(m[:12])}.'); x and s.nen(f'{len(x)} câu luyện tập chưa thu tiếng (app dùng giọng máy): {", ".join(x[:12])}.')
             v = [w for w in getattr(s, 'tu', []) if s.J['vi'].get(w) and not D.get('vi', {}).get(w)]; v and s.nen(f'{d}/dict.json thiếu nghĩa của {len(v)} từ. Chạy lại: python3 tools/voice/tron.py {s.ma} bai')
-        t = [i for i in range(len(s.B)) if not os.path.exists(P(f'{s.anh}/{i:02}.webp'))]; t and bao(f'Thiếu {len(t)} ảnh trong {s.anh}: ' + ', '.join(f'{i:02}.webp' for i in t[:10]) + (' và các ảnh sau' if len(t) > 10 else '') + '. Mỗi câu một ảnh, đánh số từ 00.')
+        for B, anh in [(s.B, s.anh), *((s.P[l][1], f'img/{m}') for l, m in s.rieng.items())]: t = [i for i in range(len(B)) if not os.path.exists(P(f'{anh}/{i:02}.webp'))]; t and bao(f'Thiếu {len(t)} ảnh trong {anh}: ' + ', '.join(f'{i:02}.webp' for i in t[:10]) + (' và các ảnh sau' if len(t) > 10 else '') + '. Mỗi câu một ảnh, đánh số từ 00.')
     def chay(s):
         s.J = s.E = None; s.danh_muc(); s.phim(); s.bai(); s.tiengvang(); one = lambda L: list(dict.fromkeys(L)); L, X = one(s.loi), one(s.xem)
         if s.cho: L.insert(0, f'Còn {sum(s.cho.values())} chỗ chưa viết (???). ' + ', '.join(f'{k} ({v})' for k, v in s.cho.items()) + '.')

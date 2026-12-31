@@ -12,7 +12,7 @@
 //     for (const k of await caches.keys()) if (k.startsWith('2q-')) await caches.delete(k);
 //     await self.registration.unregister(); for (const c of await self.clients.matchAll()) c.navigate(c.url);
 //   })()));
-const CODE = '2q-code-13', MEDIA = '2q-media-8', SLOW = 4000;
+const CODE = '2q-code-14', MEDIA = '2q-media-9', SLOW = 4000;
 const ROOT = new URL('./', self.location).href, at = p => new URL(p, ROOT).href;
 const STEPS = ['watch', 'words', 'listen', 'sound', 'speak', 'read', 'grammar', 'write', 'quiz'].map(s => `js/steps/${s}.js`); // app.js mở các tệp này theo tên ghép
 const COMMON = ['props', 'quan', 'queenie', 'quy', 'hush', 'buffalo', 'king', 'horse', 'giong', 'giongkid', 'foe', 'smith']; // nhân vật dùng ở Sổ từ, Đấu trường, tủ đồ, thẻ từ của mọi phim (T3.build)
@@ -36,8 +36,9 @@ const json = async (p, o) => { const r = await fetch(at(p), o); if (!r.ok) throw
 const busy = {}; async function film(id) {
   const cat = await json('content/catalog.json', { cache: 'no-cache' }).catch(() => ({})), all = (Array.isArray(cat.episodes) ? cat.episodes : []).filter(e => e?.ready && e.id), e = id ? all.find(e => e.id === id) : all[0]; if (!e || busy[e.id] || navigator.connection?.saveData && !id) return; busy[e.id] = 1;
   try {
-    const [ep] = await Promise.all([json(`content/${e.id}.json`), json(`content/${e.id}.lesson.json`)]), lv = e.levels || (cat.levels || []).map(l => l.id), n = ep.scenes.reduce((s, x) => s + x.beats.length, 0), m = new Set(ep.scenes.flatMap(s => Object.entries(s.cast || {}).map(([k, c]) => c.m || k))), c = await caches.open(MEDIA);
-    const L = [...lv.flatMap(l => [`${l}.json`, `${l}.mp3`, `${l}-v.mp3`]), 'dict.json', 'words.mp3', 'extra.mp3'].map(f => `audio/${e.id}/${f}`).concat(Array.from({ length: n }, (_, i) => `${e.stills || 'img/' + e.id}/${String(i).padStart(2, '0')}.webp`), [...new Set([...COMMON, ...m])].map(k => `models/${k}.json`), e.cover || []);
+    const lv = e.levels || (cat.levels || []).map(l => l.id), rieng = lv.map(l => e.phim?.[l]?.id).filter(Boolean), [ep, , ...them] = await Promise.all([json(`content/${e.id}.json`), json(`content/${e.id}.lesson.json`), ...rieng.map(f => json(`content/${f}.json`))]), c = await caches.open(MEDIA); // rieng: mức có phim riêng
+    const P = [[ep, e.stills || 'img/' + e.id], ...them.map((x, i) => [x, 'img/' + rieng[i]])], m = new Set(P.flatMap(([x]) => x.scenes.flatMap(s => Object.entries(s.cast || {}).map(([k, c]) => c.m || k)))), anh = P.flatMap(([x, thu]) => Array.from({ length: x.scenes.reduce((s, z) => s + z.beats.length, 0) }, (_, i) => `${thu}/${String(i).padStart(2, '0')}.webp`));
+    const L = [...lv.flatMap(l => [`${l}.json`, `${l}.mp3`, `${l}-v.mp3`]), 'dict.json', 'words.mp3', 'extra.mp3'].map(f => `audio/${e.id}/${f}`).concat(anh, [...new Set([...COMMON, ...m])].map(k => `models/${k}.json`), e.cover || []);
     while (L.length) await Promise.allSettled(L.splice(0, 3).map(async p => { if (await c.match(at(p))) return; const r = await fetch(at(p)); if (r.status === 200) await c.put(at(p), r); }));
   } finally { delete busy[e.id]; }
 }
