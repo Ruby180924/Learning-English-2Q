@@ -50,8 +50,8 @@ export class Film {
     S.set.cue?.(t, s.X, this); // đồ vật riêng của bối cảnh, lời dặn { vat }
     // máy quay
     const [c0, c1] = b.cam || [[0, 1.1, 5, 0, .65, 0, 32], [0, 1.1, 4.7, 0, .65, 0, 32]], u = ez((t - b.t) / (b.e - b.t)) * .75 + .25 * Math.min(1, (t - b.t) / (b.e - b.t)); const cm = c0.map((v, i) => lp(v, (c1 || c0)[i], u));
-    // màn dọc: lia về phía người đang nói (và vật sắp phải chạm) để không bị cắt mất
-    if (S.cam.aspect < 1) { const L = [b.who && this.pool[b.who], b.tap && this.pool[b.tap]].filter(a => a?.isObject3D && a.visible && a.parent === S.scene && Math.abs(a.position.x - cm[3]) < .42 * Math.hypot(cm[0] - cm[3], cm[1] - cm[4], cm[2] - cm[5])), to = L.length ? Math.max(-1.3, Math.min(1.3, L.reduce((q, a) => q + a.position.x, 0) / L.length - cm[3])) * .8 : 0; this._px = live && this._px != null ? this._px + (to - this._px) * Math.min(1, dt * 3) : to; cm[0] += this._px; cm[3] += this._px; }
+    // màn dọc: lia về phía người đang nói (và vật cần thấy, ô nhin) để không bị cắt mất
+    if (S.cam.aspect < 1) { const L = [b.who && this.pool[b.who], b.nhin && this.pool[b.nhin]].filter(a => a?.isObject3D && a.visible && a.parent === S.scene && Math.abs(a.position.x - cm[3]) < .42 * Math.hypot(cm[0] - cm[3], cm[1] - cm[4], cm[2] - cm[5])), to = L.length ? Math.max(-1.3, Math.min(1.3, L.reduce((q, a) => q + a.position.x, 0) / L.length - cm[3])) * .8 : 0; this._px = live && this._px != null ? this._px + (to - this._px) * Math.min(1, dt * 3) : to; cm[0] += this._px; cm[3] += this._px; }
     S.shot(cm, 1);
     // hiệu ứng
     let dk = 0, pt = 0, fl = 0, rn = 0; if (S.set.hit) S.set.hit = 0; for (const x of s.X) { if (t < x.t) break; const u2 = (t - x.t) / x.d, inn = u2 <= 1, first = live && t - dt < x.t; const P = x.on ? this.pool[x.on] : null;

@@ -10,6 +10,10 @@ Nội dung: `content/catalog.json` (độ tuổi, chủ đề, danh sách tập)
 `loadCat`, `levels`, `topics`, `readyEps`, `epOf(id)`, `epNow`, `lvOf`, `doneOf`, `still(tập, số câu)`, `cover`, `artOf`. `me.ep`, `me.topic` = tập và chủ đề đang mở. `app.data(id)` chuyển sang tập khác, `app.pack(id)` đọc một tập mà không chuyển. Link vào bài: `#lesson-<bước>?ep=<tập>&lv=<mức>`.
 Trong bước bài học: `ctx.epId`, `ctx.teen` (dùng `ctx.teen`, KHÔNG so `lv === 'b'`). Ô tuỳ chọn của bài học: `names`, `parent`, `speak.call.set`, `grammar.kind`, `grammar.reel`, `sound.tips`.
 
+**Mở tập khi chưa thu giọng**: `python3 tools/chua_tieng.py epNN` ghi mốc thời gian ước, tệp câm và nghĩa từ vào `audio/epNN/`, danh mục ghi `"ready": true, "tieng": false`. Thu giọng xong: chạy `tools/voice` như thường (ghi đè), bỏ `"tieng": false`, chụp lại ảnh bằng `tools/anh_canh.cjs`, tăng số `MEDIA` trong `sw.js` (bắt buộc, vì máy của em đã lưu tệp câm).
+
+**Màn dọc**: ô `nhin` ở một câu thoại là vật cần lọt vào khung cùng người nói (thay ô `tap` cũ, không dừng phim).
+
 ## Bối cảnh 3D
 Mỗi bối cảnh là một hàm trong `SETS` (`js/stage/sets.js`). Cảnh vật sống: `const life = new Life(S, g, H)`, trả về trong `life`, gọi `life.tick(t)` ở `update`. Mỗi bối cảnh giữ dưới khoảng 430 nghìn tam giác, 125 lượt vẽ; máy yếu tự giảm chi tiết.
 
