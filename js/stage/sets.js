@@ -179,3 +179,10 @@ SETS.map = async (S, D = ['village', 'mount', 'rice', 'beach', 'camp', 'bamboo',
   const L = []; for (let i = 0; i < Math.max(30, N * 3.8); i++) { const s = i % 2 ? 1 : -1; L.push([i % 2, s * (4.6 + R() * 4.5), -.5 + R() * .25, 3 - i * 1.0 - R(), .8 + R() * .8, .05]); } const cl = clouds(pk, L.filter(a => Math.abs(a[1]) > 4.4)); g.add(cl); const pads = []; for (let i = 0; i < Math.max(26, N * 3.3); i++) { const x = (R() - .5) * 7.5, z = 3 - R() * Math.max(26, N * 3.2); if (nodes.some(n => Math.hypot(n.p[0] - x, n.p[2] - z) < 1.55)) continue; pads.push([x, -.60, z, R() * 6, .8 + R() * .7, R()]); } g.add(scatter(pk, 'lotus', pads, { cast: false }));
   let n = 0; const o = { g, nodes, P, H: () => 0, sky: { a: '#3fa6dc', b: '#bfeaf0', c: '#fdf0d8', sun: [.8, 1.25, .8], sunCol: '#fff0d2', int: 2.7, hemi: ['#e8f6ff', '#d8c08e'], hi: 1.0, glow: .5, fog: [9, 26] }, now: 0, update(dt, t) { cl.tick(dt * .4); nodes.forEach((q, i) => { q.drum.position.y = .10 + (i === o.now ? Math.abs(Math.sin(t * 2.4)) * .05 : 0); q.drum.top.rotation.z = i === o.now ? t * .35 : 0; }); if ((n += dt) > .35) { n = 0; const q = nodes[o.now].p; FX.glitter(S.fx, [q[0], q[1] + .25, q[2], .5, .3, .4]); } } }; return o;
 };
+// tập 5
+SETS.lake = async S => (await import('./ep05.js')).lake(S);
+SETS.kingboat = async S => (await import('./ep05.js')).kingboat(S);
+SETS.swordlake = async S => (await import('./ep05.js')).swordlake(S);
+SETS.river = async S => (await import('./ep05.js')).river(S);
+SETS.hut = async S => (await import('./ep05.js')).hut(S);
+SETS.banyan = async S => (await import('./ep05.js')).banyan(S);
