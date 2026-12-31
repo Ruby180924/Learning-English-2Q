@@ -182,6 +182,7 @@ SETS.map = async (S, D = ['village', 'mount', 'rice', 'beach', 'camp', 'bamboo',
 };
 // tập 4: bối cảnh nằm ở ep04.js
 SETS.bank = EP04.bank;
+SETS.court = EP04.court;
 SETS.dusk = EP04.dusk;
 SETS.island = EP04.island;
 SETS.melons = EP04.melons;

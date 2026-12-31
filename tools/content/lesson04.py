@@ -29,7 +29,7 @@ A = dict(
     S.dung_sai('There are three birds on the sand.', False, 'There is one white bird. There are seeds on the sand.', 'Có ba con chim trên cát.'),
     S.dung_sai('There is a smile on the melon.', True, 'Quan can draw. There is a smile on the melon.', 'Có một nụ cười trên quả dưa.')],
   sound=dict(title='ship và sheep', vi='Hai âm này nghe gần giống nhau. Em nghe từng từ và chú ý xem âm giữa ngắn hay dài.',
-    tips=['Ship là con tàu. Đọc âm giữa thật ngắn, thả lỏng môi.', 'Sheep là con cừu. Kéo dài âm giữa, hơi kéo môi sang hai bên.'],
+    tips=['Ship là con tàu. Đọc âm giữa thật ngắn, thả lỏng môi.', 'Sheep là con cừu. Em kéo dài âm i, môi hơi mở sang hai bên.'],
     pairs=[cap('Look at the ship!', 'Look at the sheep!', 0), cap('They can slip here.', 'They can sleep here.', 1), cap('Fill this bowl, please.', 'Feel this bowl, please.', 0), cap('We live on Sunday.', 'We leave on Sunday.', 1)],
     tail=dict(title='Âm /s/ cuối từ', vi='Trong từ ships, chữ s cuối đọc là /s/. Em nhớ đọc rõ âm này nhé.', words=['rocks', 'gifts', 'ships', 'plants'])),
   speak=dict(role='antiem',
@@ -50,7 +50,7 @@ A = dict(
       S.chon('What does "garden" mean?', ['A place for plants', 'A place for ships', 'A big white bird'], 0, '“Garden” nghĩa là gì?', 'We have a garden. There are watermelons in it.'),
       S.chon('Why does Mai need a boat?', ['There is no school on the island.', 'There are no birds here.', 'She has a white ship.'], 0, 'Vì sao Mai cần thuyền?', 'There are ten houses, but there is no school.'),
       S.chon('What does Mai ask you to do?', ['Write to her', 'Visit her island', 'Send her a melon'], 0, 'Mai nhờ em làm gì?', 'Please write to me!')]),
-  grammar=dict(kind='free', title='There is, There are', rule='Có một vật hoặc có nước, cát thì dùng There is. Có từ hai vật trở lên thì dùng There are, tên vật thường thêm s. Khi nói không có, em thêm no sau is hoặc are như trong There is no boat, There are no melons. Muốn hỏi thì đưa is hoặc are lên đầu câu.',
+  grammar=dict(kind='free', title='There is, There are', rule='Dùng There is với một vật hoặc với nước, cát. Dùng There are với hai vật trở lên, tên vật thường thêm s. Khi nói không có, em thêm no sau is hoặc are như trong There is no boat, There are no melons. Muốn hỏi thì đưa is hoặc are lên đầu câu.',
     pat=[['There are', 'can'], ['ten', 'who'], ['melons', 'verb']], reel=[['There are'], ['two', 'five', 'ten', 'many'], ['melons']],
     show=[
       S.mau('ship', '', 'There is a ship.', 'Có một con tàu.'),
@@ -113,7 +113,7 @@ B = dict(
     pairs=[cap("He wasn't sleeping.", 'He was sleeping.', 1), cap('I was listening.', "I wasn't listening.", 1), cap('The king was smiling.', "The king wasn't smiling.", 0), cap('We were working.', "We weren't working.", 1)],
     tail=dict(title='Giữ âm /s/ ở cuối', vi='Cả bốn từ đều kết thúc bằng âm /s/. Riêng once có âm /n/ ngay trước âm /s/.', words=['miss', 'juice', 'serious', 'once'])),
   speak=dict(role='antiem',
-    lines=[noi(13, 'quan', 'I was carrying wood when a crab climbed into my shoe!', 'Mình đang vác củi thì con cua chui vào giày!'), noi(17, 'antiem', "I'm going to plant them!", 'Ta sẽ gieo chúng!'), noi(28, 'antiem', 'I was carving my name! My wife was watering the plants!', 'Ta đang khắc tên mình! Vợ ta đang tưới cây!'), noi(35, 'king', 'I was wrong, my son. Please forgive me.', 'Ta sai rồi, con ạ. Con tha lỗi cho ta nhé.')],
+    lines=[noi(13, 'quan', 'I was carrying wood when a crab climbed into my shoe!', 'Mình đang vác củi thì một con cua chui vào giày mình!'), noi(17, 'antiem', "I'm going to plant them!", 'Ta sẽ gieo chúng!'), noi(28, 'antiem', 'I was carving my name! My wife was watering the plants!', 'Ta đang khắc tên mình! Vợ ta đang tưới cây!'), noi(35, 'king', 'I was wrong, my son. Please forgive me.', 'Ta sai rồi, con ạ. Con tha lỗi cho ta nhé.')],
     call=dict(who='antiem', name='An Tiêm', set='island', b=12, turns=[
       goi('Hello! I was watering my melons when you called. What were you doing before this lesson?', 'Chào cháu! Chú đang tưới dưa thì cháu gọi. Trước khi vào bài học này, cháu đang làm gì?', ['I was having a snack.', 'I was playing with my friends.', 'I was doing my homework.'], 'That sounds nice!', 'Nghe thích đấy!'),
       goi('Last night, the wind was singing and I was looking at the stars. What was your family doing last night?', 'Tối qua, gió thổi vi vu còn chú đang ngắm sao. Tối qua, cả nhà cháu đang làm gì?', ['My father was cooking dinner.', 'We were watching a film.', 'My sister was sleeping.'], 'Thank you. Now I can picture your home.', 'Cảm ơn cháu. Giờ chú hình dung ra nhà cháu rồi.'),
@@ -130,7 +130,7 @@ B = dict(
       S.chon('What does "arguing" mean?', ['Talking in an angry way', 'Eating at the same table', 'Swimming very fast'], 0, '“Arguing” nghĩa là gì?', 'I was angry about one small fish.'),
       S.chon('Why did the name on the melon matter to Lam?', ['It showed that someone was there before him.', 'It showed that the melon was sweet.', 'It showed him the way home.'], 0, 'Vì sao cái tên trên quả dưa quan trọng với anh Lâm?', 'Somebody carved it, so somebody was here before me.'),
       S.chon('What is the main reason for this letter?', ['Lam wants someone to find him.', 'Lam wants to sell melons.', 'Lam wants to learn to fish.'], 0, 'Anh Lâm viết thư này chủ yếu để làm gì?', 'Look for an island with one tall tree. Come soon!')]),
-  grammar=dict(kind='free', title='Thì quá khứ tiếp diễn', rule='Dùng was hoặc were + động từ thêm -ing để kể việc đang diễn ra tại một thời điểm trong quá khứ. I, he, she, it đi với was, còn we, you, they đi với were. Khi một việc khác xen vào, ta thường dùng thì quá khứ đơn cho việc đó và nối hai ý bằng when hoặc while. Khi đặt câu hỏi, đưa was hoặc were lên trước chủ ngữ.',
+  grammar=dict(kind='free', title='Thì quá khứ tiếp diễn', rule='Dùng was hoặc were + động từ thêm -ing để kể việc đang diễn ra vào một lúc trong quá khứ. I, he, she, it đi với was, còn we, you, they đi với were. Khi một việc khác xen vào, ta thường dùng thì quá khứ đơn cho việc đó và nối hai ý bằng when hoặc while. Khi đặt câu hỏi, đưa was hoặc were lên trước chủ ngữ.',
     pat=[['I', 'who'], ['was carving', 'can'], ['my name', 'verb']], reel=[['I', 'He', 'She', 'An Tiem'], ['was carving'], ['a name', 'a smile', 'a melon']],
     show=[
       S.mau('carve', '', 'He was carving his name.', 'Chú đang khắc tên mình.'),
@@ -221,6 +221,6 @@ they're|chúng là, họ đang;three|ba;tiem|Tiêm (tên người);tiny|bé xíu
 watermelons|những quả dưa hấu;we're|chúng ta đang;week|tuần;west|phía tây;western|của phía tây;where|ở đâu;while|trong khi;white|trắng;whoa|ồ;wife|vợ;woke|đã thức dậy;wood|gỗ, củi;work|làm việc;write|viết;
 wrong|sai;yours|của bạn;'''
 if __name__ == '__main__':
-    S.xong('ep04', dict(a=A, b=B), NGHIA, cham=dict(hush=['Tap Hush!', 'Chạm vào Hush'], quan=['Tap Quan!', 'Chạm vào Quân'], king=['Tap the king!', 'Chạm vào nhà vua'], antiem=['Tap An Tiem!', 'Chạm vào An Tiêm']),
+    S.xong('ep04', dict(a=A, b=B), NGHIA,
       names=dict(antiem='An Tiêm', king='Vua Hùng', mother='Vợ An Tiêm', nar='Người kể'), home=HOME, parent=PARENT)
     for l, m in (('a', A), ('b', B)): print(f'mức {l}: bài đọc {sum(len(p["t"].split()) for p in m["read"]["pages"])} từ, {len(m["quiz"])} + {len(m["quiz2"])} câu kiểm tra')
