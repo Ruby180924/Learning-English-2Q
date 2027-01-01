@@ -27,11 +27,18 @@ TRANG = [
  [(33, '33', 'bui', [1.0, 1.08, 0, 0], (4, -4, 50, '')), (34, '34', 'bui', [1.0, 1.08, 0, 0], (4, -3, 56, 'tph'))],
  [(35, '35', 'bui', [1.0, 1.12, 0, 0], None), (36, '36b', 'la', [1.0, 1.06, 0, 0], (60, 3, 38, 'bl'))],
  [(37, '36p', 'lua', [1.0, 1.08, 0, 0], (8, -3, 84, ''))],
+ [(38, '38', 'lua', [1.0, 1.06, 0, 0], (8, 3, 70, 'b')), (39, '39', 'lua', [1.0, 1.06, 0, 0], (3, -3, 60, ''))],
+ [(40, '40', 'lua', [1.0, 1.06, 0, 0], None, ('can', 67, 38, 2.1)), (41, '41', '', [1.0, 1.08, 0, 0], (3, 3, 40, 'br'))],
+ [(42, '42', '', [1.0, 1.1, 0, 0], None, ('can', 76, 55, 1.5)), (43, '43', '', [1.0, 1.06, 0, 0], (1.5, 1.5, 60, 'bl'), ('can', 73, 39.5, 1.2))],
+ [(44, '44', '', [1.0, 1.05, 0, 0], (28, 2, 54, 'b')), (45, '45', '', [1.0, 1.05, 0, 0], (10, 4, 84, 'b'))],
+ [(46, '46', '', [1.0, 1.08, 0, 0], None), (47, '47', 'sang', [1.0, 1.1, 0, 0], (42, 3, 30, 'b'))],
+ [(48, '48', 'la', [1.0, 1.06, 0, 0], (2, 3, 32, 'br')), (49, '49', 'la', [1.0, 1.06, 0, 0], (3, -3, 94, ''))],
 ]
 RONG = {'18p': '18', '36p': '36'}      # khung cả trang dùng tranh đứng, màn rộng dùng tranh ngang
-def khung(n, tranh, hat, may, bong):
+def khung(n, tranh, hat, may, bong, chu=None):      # chu: từ bay trong tranh (chữ, x %, y %, cỡ em), vì tranh vẽ không có chữ
     if n is None: return dict(tranh=tranh, rong=RONG.get(tranh, ''), hat=hat, may=may)
     b, t = B[n]; k = dict(tranh=tranh, rong=RONG.get(tranh, ''), hat=hat, may=may, t=round(t['t'] - T0, 2), e=round(t['e'] - T0, 2), vai=b['w'])
+    if chu: k['chu'] = chu
     if b.get('a'): k.update(en=b['a'][0], vi=b['a'][1], q=round(t['q'] - T0, 2), w=t['w'], bong=bong)
     return k
 json.dump(dict(ten=K['title'], tieng='ep01/tieng.mp3', bia='bia', trang=[[khung(*k) for k in p] for p in TRANG]), open(os.path.join(G, 'ep01/truyen.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

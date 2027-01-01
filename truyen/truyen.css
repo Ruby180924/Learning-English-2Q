@@ -61,3 +61,7 @@ body{margin:0;overflow:hidden;color-scheme:dark;background:radial-gradient(ellip
 #tua{flex:none;height:22px;width:min(560px,100% - 40px);margin:4px auto 0;display:grid;align-items:center;cursor:pointer;touch-action:none;border-radius:8px}#tua::before{content:"";grid-area:1/1;height:6px;border-radius:9px;background:#fff3d62b}#tua i{grid-area:1/1;height:6px;border-radius:9px;background:#ffd34d;width:0}
 .canh .lop{object-position:50% 25%}
 @media(orientation:portrait){#phim{aspect-ratio:3/2;width:min(100cqw - 16px,(100cqh - 16px)*1.5)}#cu{object-fit:contain!important}}
+/* từ tiếng Anh bay trong tranh */
+.chu{position:absolute;translate:-50% -50%;font:800 1em/1 'Baloo 2',sans-serif;color:#f4ffe6;text-shadow:0 0 .12em #1f7a12,0 0 .3em #3fd81f,0 0 .6em #6bff3a;pointer-events:none;transition:opacity .6s;animation:bay 1.8s ease-in-out infinite alternate}.cho .chu{opacity:0}
+@keyframes bay{to{transform:translateY(-.14em) scale(1.06)}}@media(prefers-reduced-motion:reduce){.chu{animation:none}}
+#mang{font-size:calc(min(100cqw - 24px,(100cqh - 16px)*16/9)/23)}

@@ -4,12 +4,12 @@ const sach = $('#sach'), ban = $('#ban'), IT = matchMedia('(prefers-reduced-moti
 const N = R.trang.length, KH = R.trang.flatMap((p, i) => p.map((k, j) => ({ ...k, p: i + 1, j }))), DAU = R.trang.map(p => p[0].t ?? Infinity);     // trang 0 là bìa, 1..N là truyện, N+1 là bìa sau
 const P2 = R.trang.at(-1)[0], HET = KH.filter(k => k.e).at(-1).e; let kieu = 'truyen', doi = 1, W = 0, H = 0, cho = 0, dang = 0, chay = 0, el = [], cuoi = 0, rate = 1, mot = 0;
 const LAP = ['bia', '36', '36p'], lop = k => `<video class="lop" muted playsinline preload="none" data-h="${k}" ${LAP.includes(k) ? 'loop' : ''} poster="ep01/hinh/${k}.webp" data-src="ep01/hinh/${k}.mp4" style="background-image:url(ep01/hinh/${k}.webp)"></video>`;   // tranh tĩnh nằm dưới phim, phim chưa tải kịp thì không bị ô trống
-const bong = k => !k.en ? '' : `<div class="bt an ${k.vai === 'nar' ? 'nar' : k.bong[3]}" role="button" tabindex="0" lang="en" style="left:${k.bong[0]}%;${k.bong[1] < 0 ? `bottom:${-k.bong[1]}` : `top:${k.bong[1]}`}%;max-width:${k.bong[2]}%">${k.en.split(' ').map(w => `<i>${esc(w)}</i>`).join(' ')}<small lang="vi">${esc(k.vi)}</small>${k.vai === 'nar' || !k.bong[3] ? '' : '<svg viewBox="0 0 24 18"><path d="M2 0C4 8 3 13 -2 18C8 16 15 9 17 0"/></svg>'}</div>`;
+const chu = (k, f = y => y) => k.chu ? `<b class="chu" lang="en" style="left:${k.chu[1]}%;top:${f(k.chu[2])}%;font-size:${k.chu[3]}em">${k.chu[0]}</b>` : '', bong = k => !k.en ? '' : `<div class="bt an ${k.vai === 'nar' ? 'nar' : k.bong[3]}" role="button" tabindex="0" lang="en" style="left:${k.bong[0]}%;${k.bong[1] < 0 ? `bottom:${-k.bong[1]}` : `top:${k.bong[1]}`}%;max-width:${k.bong[2]}%">${k.en.split(' ').map(w => `<i>${esc(w)}</i>`).join(' ')}${k.vi === k.en ? '' : `<small lang="vi">${esc(k.vi)}</small>`}${k.vai === 'nar' || !k.bong[3] ? '' : '<svg viewBox="0 0 24 18"><path d="M2 0C4 8 3 13 -2 18C8 16 15 9 17 0"/></svg>'}</div>`;
 function trang(i) {
   const d = document.createElement('div'); d.className = 'tr'; d.dataset.i = i;
   if (i === 0) { d.className += ' bia'; d.innerHTML = `<div class="kh" style="height:100%;border:0">${lop('bia')}</div><h1 lang="en">${esc(R.ten[0])}<small lang="vi">${esc(R.ten[1])}</small></h1><button id="mo" aria-label="Mở sách"><svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg></button>`; }
   else if (i > N) { d.className += ' giay het'; d.innerHTML = `<button data-lai>Đọc lại từ đầu</button>`; }
-  else { const p = R.trang[i - 1], to = p.length === 1; if (to) d.className += ' tran to'; d.innerHTML = p.map((k, j) => `<div class="kh cho" data-j="${j}" style="${to ? 'height:100%' : 'flex:1 1 0'}">${lop(k.tranh)}<canvas></canvas>${bong(k)}</div>`).join(''); }
+  else { const p = R.trang[i - 1], to = p.length === 1; if (to) d.className += ' tran to'; d.innerHTML = p.map((k, j) => `<div class="kh cho" data-j="${j}" style="${to ? 'height:100%' : 'flex:1 1 0'}">${lop(k.tranh)}<canvas></canvas>${chu(k)}${bong(k)}</div>`).join(''); }
   return d;
 }
 const giay = () => { const d = document.createElement('div'); d.className = 'tr giay'; return d; };
@@ -94,11 +94,11 @@ sach.onpointerup = e => {
 onkeydown = e => { if (e.key === 'ArrowRight') $('#toi').click(); else if (e.key === 'ArrowLeft') $('#lui').click(); else if (e.key === ' ' && e.target === document.body) { e.preventDefault(); $('#phat').click(); } else if (e.key === 'Enter' && e.target.matches?.('.bt')) { x0 = 0; } };
 /* xem từng cảnh khổ ngang, chạy cùng tệp tiếng nên đổi kiểu vẫn đúng giây đang xem */
  const phim = $('#phim'), mang = $('#mang'), pde = $('#pde'), CHU = { truyen: 'Tự lật theo lời đọc, chạm thoại để nghe lại.', moi: 'Xem từng cảnh tranh khổ ngang, có phụ đề.' };
-const CANH = KH.map(k => { const d = document.createElement('div'), m = k.tranh; d.className = 'canh'; d.innerHTML = lop(k.rong || m); mang.append(d); return d; }); let dangChieu = -1, dangCau = null;
+const CANH = KH.map(k => { const d = document.createElement('div'), m = k.tranh; d.className = 'canh'; d.innerHTML = lop(k.rong || m) + chu(k, y => (y - 7.8) / .844); mang.append(d); return d; }); let dangChieu = -1, dangCau = null;
 function chieu(t, n) {
   let i = KH.findIndex(k => t < (k.e ?? 1e9)); if (cuoi || t >= HET - .05) i = KH.length - 1;
   nap($('video', CANH[i])); if (CANH[i + 1]) nap($('video', CANH[i + 1])); khopPhim($('video', CANH[i]), { t: KH[i].t ?? HET, e: KH[i].e ?? 1e9 }, t); if (i !== dangChieu) { dangChieu = i; CANH.forEach((c, j) => c.classList.toggle('on', j === i)); } const k = KH[i], t0 = k.t ?? HET; may(CANH[i], { may: k.may.map((z, j) => j < 2 ? 1 + (z - 1) * 1.1 : z || (j === 2 ? (i % 2 ? 1 : -1) : 0)) }, k.e ? Math.max(0, Math.min(1, (t - t0) / (k.e - t0))) : (1 - Math.cos(n / 5000)) / 2); hat($('#bayhat'), k.hat, n);
-  const c = !cuoi ? KH.find(k => k.en && t >= k.q - .15 && t < k.e) : null; if (c !== dangCau) { dangCau = c; pde.innerHTML = c ? `<b>${c.en.split(' ').map(w => `<i>${esc(w)}</i>`).join(' ')}</b><small lang="vi">${esc(c.vi)}</small>` : ''; } if (c) sang(pde, c, t);
+  const c = !cuoi ? KH.find(k => k.en && t >= k.q - .15 && t < k.e) : null; if (c !== dangCau) { dangCau = c; pde.innerHTML = c ? `<b>${c.en.split(' ').map(w => `<i>${esc(w)}</i>`).join(' ')}</b>${c.vi === c.en ? '' : `<small lang="vi">${esc(c.vi)}</small>`}` : ''; } if (c) sang(pde, c, t);
 }
 function doi_(k) {
   if (dang || k === kieu) return; kieu = k; document.body.dataset.kieu = k; document.querySelectorAll('#kieu [data-k]').forEach(b => b.setAttribute('aria-selected', b.dataset.k === k)); $('#chu').textContent = CHU[k]; phim.hidden = k === 'truyen'; sach.hidden = k !== 'truyen'; el.forEach(x => x.querySelectorAll('video').forEach(v => v.pause())); dangCau = null; pde.innerHTML = '';
