@@ -40,28 +40,34 @@ P={'10':"the mother's hand now gently strokes the boy's head and her face tilts 
 '36':"the horse is in the next phase of its leap: front legs reaching a bit further, cape and mane streaming in a slightly different wave, flames from the mouth a bit longer",
 '36p':"the horse is in the next phase of its leap: front legs reaching a bit further, cape and mane streaming in a slightly different wave, flames from the mouth a bit longer",
 '18p':"", 'bia':"the cloud horse has reared slightly higher, flames and cape streaming in a slightly different wave, the child's bib strings and hair move in the wind"}
-SH['18p']=SH['18'];SH['36p']=SH['36'];DD={'18p','36p','bia'}
+SH['18p']=SH['18'];SH['36p']=SH['36'];DD={'18p','36p','bia','47p','58p'}
+from canh01 import CANH,V2,P2,MAUPHU,DOT
+SH.update({k:c[1] for k,c in CANH.items()});V.update(V2);P.update(P2);HET=[]                       # HET: ChatGPT báo hết lượt thì dừng cả mẻ
 def mot(a):
     kieu,i=a; ra=f'{S}/{kieu}{i}.png'
-    if os.path.exists(ra): return
+    if os.path.exists(ra) or HET: return
     if kieu=='v':
         nguon=f'{S}/d{i}.png'; de=f'''EDIT the attached picture. Output exactly the same picture, same size and orientation, same framing, same pixels, same positions, same light: nothing may move or change except the following. 1) Every person's eyes are gently closed, as in the middle of a natural blink. 2) {V[i]} No other change.'''; anh=[nguon]
     elif i=='22' and kieu=='d':
         de='''EDIT the first attached picture: replace ONLY the young warrior in iron armour walking out of the gate on the right by the royal ENVOY, the sixth character of the second attached picture: man in his forties with moustache and goatee, golden headband with brown feathers, dark red robe with bronze drum motifs, round bronze breastplate, no weapon, no staff, walking out with a grave nod. Everything else stays exactly the same: camera, framing, all other people, set, light, size.'''; anh=[f'{S}/bo/d22s.png',f'{S}/dmau.png']
     elif kieu=='p':
         de=f'''Here is one frame of a 3D animated film. Draw the frame half a second LATER in the same shot: identical camera, framing, set, light, characters, clothes and style, same size and orientation, every object in the same place. The only change is a small natural movement: {P[i]}. Keep the change modest so that the two frames can be played one after the other. No text.'''; anh=[f'{S}/d{i}.png']
+    elif i=='phu': de,anh=MAUPHU,[f'{S}/dmau.png']+[f'{S}/{x}.png' for x in ('a23','a28','a40','d36')]
     elif i=='mau': de,anh=MAU,[f'{S}/../r03.png' if 0 else os.path.join(S,x) for x in ('r03.png','r13.png','r36.png','mau.png')]
     else:
         doc=i in DD
         de=f"""Create ONE image, {'portrait 1024x1536' if doc else 'landscape 1536x1024'}. Use the attached character sheet for faces, hair, clothes and colours, they must be recognisably the same people.
 {STY[kieu]}
-{W}
+{CANH[i][0] if i in CANH else W}
 SCENE: {SH[i]}
 {'' if doc or kieu=='c' else 'Cinematic widescreen composition, keep all heads fully inside the frame and away from the top and bottom 12 percent.'} Every hand has five natural fingers. Full-bleed picture: no frame, no border, no panels, no speech bubbles, no text or letters anywhere."""
-        anh=[f'{S}/mau.png' if kieu=='c' else f'{S}/dmau.png']
+        anh=[f'{S}/mau.png' if kieu=='c' else f'{S}/dmau.png']; them=CANH[i][2].split() if i in CANH else []
+        anh+=[f'{S}/dphu.png' if x=='phu' else f'{S}/{x}.png' for x in them]
+        if 'phu' in them: de+=' The second attached picture is the cast sheet for the supporting roles; draw only the characters named in SCENE.'
+        if any(x!='phu' for x in them): de+=' The last attached picture is an earlier frame of the same film: keep its set, props, light and costumes consistent, but make the new composition described in SCENE.'
     for x in anh:
         h=time.time()
-        while not os.path.exists(x) and time.time()-h<420: time.sleep(2)
+        while not os.path.exists(x) and not HET and time.time()-h<900: time.sleep(2)
         if not os.path.exists(x): print(kieu+i,'thiếu',x,flush=True); return
     d=f'{S}/w_{kieu}{i}'; os.makedirs(d,exist_ok=True); home=f'{d}/h'; t=time.time()
     L=['codex','exec','--json','--ephemeral','--skip-git-repo-check','-s','workspace-write']
@@ -71,7 +77,8 @@ SCENE: {SH[i]}
         except subprocess.TimeoutExpired: print(kieu+i,'quá giờ',flush=True); continue
         m=re.search(r'"thread_id":"([0-9a-f-]+)"',r.stdout); f=glob.glob(os.path.expanduser(f'~/.codex/generated_images/{m.group(1)}/*.png')) if m else []
         if f: shutil.copy(f[0],ra); print(kieu+i,'xong',round(time.time()-t),flush=True); return
+        if 'usage limit' in r.stdout+r.stderr: HET.append(1); print(kieu+i,'HẾT LƯỢT',(re.findall(r'try again[^"]*',r.stdout+r.stderr) or [''])[0][:60],flush=True); return
         print(kieu+i,'HỎNG',r.stdout[-500:],flush=True)
 if __name__=='__main__':
-    VIEC=[(x[0],x[1:]) for x in sys.argv[1:]]
+    VIEC=[(x[0],x[1:]) for y in sys.argv[1:] for x in DOT.get(y,y).split()]
     with ThreadPoolExecutor(7) as e: list(e.map(mot,VIEC))
