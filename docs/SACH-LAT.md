@@ -18,3 +18,11 @@ Mở: `truyen/index.html`. Tiếng, lời, mốc từng từ lấy nguyên từ 
 - Bóng thoại không che mặt người đang nói.
 
 Gói ChatGPT Plus có giới hạn lượt vẽ: một đoạn 51 giây dùng khoảng 45 hình thì hết lượt, phải chờ vài giờ.
+
+## Giao diện cả app theo kiểu sách (người dùng yêu cầu 01/01/2027)
+
+- `css/sach.css` nạp sau cùng, đổi màu và vật liệu toàn app: bàn gỗ, giấy ngà, viền mực. Sửa màu chung ở đây.
+- `js/sach.js`: bảng `TRANH` cho biết tập nào đã có tranh mới (`img/sach/<tập>-<cảnh>.webp`) và cảnh nào đại diện cho từng phần học. Tập chưa có thì tự lấy ảnh cũ.
+- Hành trình: trang trái là tranh lớn, trang phải là chín phần học xếp như một trang truyện chín khung, phần chưa mở là nét chì. Kệ sách ở dưới thay bản đồ đảo 3D.
+- Sổ từ và cổng Đấu trường không dựng cảnh 3D nữa. Còn hình 3D cũ: phim, hình trong các bài học, trong trận đấu, tủ đồ nhân vật, tập 2 đến 5.
+- Vẽ xong đủ 69 nhịp của tập 1 thì cho `still()` trong `js/ui.js` trỏ sang tranh mới để bài Nghe, Đọc đổi theo một lượt, không để lẫn hai kiểu trong cùng câu hỏi.

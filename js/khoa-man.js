@@ -36,7 +36,7 @@ export function gon(l, n, can, t) {
   if (c) { l.style.transform = `translate(${q.x | 0}px,${Math.max(q.y, t - 14) | 0}px) translate(-50%,-50%)`; l.style.opacity = 1; l.style.pointerEvents = 'auto'; } return c;
 }
 export const oKhoa = `<i class="kh-o" aria-hidden="true">${ic('lock')}</i>`;
-export const the = (E, note, tag) => `${note}<div class="r kh-bia"><img src="${cover(E)}" alt="" onerror="this.remove()">${oKhoa}</div><div class="tx">${tag}<h2>${esc(E.en)}</h2><p class="muted">${esc(E.vi)}</p></div><button class="btn big paper" data-khoa>${ic('lock')}Cách mở tập này</button>`;
+export const the = (E, note, tag) => `${note}<div class="tx">${tag}</div><p class="s-ke">${esc(E.tease)}</p><button class="btn big paper" data-khoa>${ic('lock')}Cách mở tập này</button>`;
 export const trongGiao = (W, ep) => W.filter(x => x.ep === ep && (!x.lv || lvOf(ep, x.lv) === lvOf(ep))).flatMap(x => x.steps); // phần cô giao còn phải làm, đúng mức của em
 // chạm một tập đang khoá: còn thiếu gì, đi tới đúng việc đó
 export async function khoaTo(E) {
