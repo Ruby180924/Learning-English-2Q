@@ -15,7 +15,7 @@ html = open(G + '/index.html', encoding='utf-8').read()
 css = '\n'.join(open(f'{G}/{c}', encoding='utf-8').read() for c in re.findall(r'href="(css/[^"]+)"', html))
 os.makedirs(RA + '/css', exist_ok=True); open(RA + '/css/app.css', 'w', encoding='utf-8').write(css)
 bia = {e.get('cover') for e in json.load(open(G + '/content/catalog.json', encoding='utf-8'))['episodes']}
-giu = lambda p: p in bia or not re.match(r'img/(ep0[2-9]/|icon)', p)      # tập 2 trở đi còn khoá, chỉ cần ảnh bìa
+giu = lambda p: p in bia or not re.match(r'img/(ep0[2-9]a?/|icon)', p)      # tập 2 trở đi còn khoá, chỉ cần ảnh bìa
 goi = {os.path.relpath(f, G): base64.b64encode(open(f, 'rb').read()).decode() for f in sorted(glob.glob(G + '/img/**/*.*', recursive=True)) if giu(os.path.relpath(f, G))}
 json.dump(goi, open(RA + '/anh.json', 'w'))
 html = re.sub(r'<link rel="(?:stylesheet|manifest|icon|apple-touch-icon)"[^>]*>', '', html).replace('</head>', '<link rel="stylesheet" href="css/app.css"></head>')
