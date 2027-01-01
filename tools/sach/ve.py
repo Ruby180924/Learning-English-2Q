@@ -53,7 +53,7 @@ def tap(kieu,i):              # lời tả cho hình gốc của tập 2 trở �
     m=TAP[i[0]]
     if i[2:]=='mau': return m.MAU[0],[f'{S}/dmau.png']+[f'{S}/{x}.png' for x in m.MAU[1]]
     k=m.CANH[i] if kieu=='d' else (lambda q:(q[1],q[2],q[3],*(['doc'] if q[0]=='d' else [])))(bai01.M[i]); doc='doc' in k[3:]; them=k[2].split(); anh=[f'{S}/dmau.png']+[f'{S}/d{x}.png' for x in them]
-    ten=['the main cast sheet']+['the supporting cast sheet' if x=='phu' else m.TENMAU if x.endswith('mau') else 'an EARLIER FRAME of the same film (keep its set, props, light and costumes consistent, but make the new composition described in SCENE)' for x in them]
+    ten=['the main cast sheet']+['the supporting cast sheet' if x=='phu' else TAP[x[0]].TENMAU.replace('this episode','another episode' if x[0]!=i[0] else 'this episode') if x.endswith('mau') else 'an EARLIER FRAME of the same film (keep its set, props, light and costumes consistent, but make the new composition described in SCENE)' for x in them]
     return f'''Create ONE image, {'portrait 1024x1536' if doc else 'landscape 1536x1024'}. Attached pictures, in order: {'; '.join(f'{n+1}) {t}' for n,t in enumerate(ten))}. Characters must be recognisably the same people as on the cast sheets: faces, hair, clothes, colours, body proportions.
 {STY['d']}
 {k[0]}

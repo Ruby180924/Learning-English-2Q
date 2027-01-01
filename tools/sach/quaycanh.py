@@ -126,12 +126,12 @@ def quayb(a):
     ten,k,n=a;im=k.endswith(' im');b=dict([b for s in json.load(open(R+'audio/ep01/b.json'))['s'] for b in s['b']][n])
     if im: b['m']=''
     os.makedirs(R+'truyen/ep01b/hinh',exist_ok=True);quay(k.split()[0],R+'truyen/ep01b/hinh/'+ten,b)
-# tập 2 trở đi: quay02.py, quay03.py… mỗi tệp có C (mã '2-09': như bảng C ở trên, thêm n = nhịp nếu khác số trong mã)
+# tập 2 trở đi: quay02.py, quay03.py… mỗi tệp có C (như bảng C ở trên, thêm n = nhịp nếu khác số trong mã, den = nhịp cuối khi một tranh dùng cho mấy nhịp liền)
 def tap(t):                                                  # python3 quaycanh.py 2 [mã...]: phim câm của tập 2, tự bỏ qua hình chưa có
     global C,TL,RA
-    C=__import__(f'quay0{t}').C;TL=[b for s in json.load(open(R+f'audio/ep0{t}/a.json'))['s'] for b in s['b']];RA=R+f'truyen/ep0{t}/hinh/';os.makedirs(RA,exist_ok=True)
+    C={f'{t}-{k}':v for k,v in __import__(f'quay0{t}').C.items()};TL=[b for s in json.load(open(R+f'audio/ep0{t}/a.json'))['s'] for b in s['b']];RA=R+f'truyen/ep0{t}/hinh/';os.makedirs(RA,exist_ok=True)
 def quayt(a):
-    t,k=a;tap(t);quay(k,RA+k[2:],TL[C[k].get('n',int(k[2:4]))])
+    t,k=a;tap(t);n=C[k].get('n') or int(k[2:4]);b=dict(TL[n]);b['e']=TL[C[k].get('den',n)]['e'];quay(k,RA+k[2:],b)
 co=lambda k,c:all(os.path.exists(f'{S}/tuthe/{x}{c.get("src",k)}.webp') for x in ['d']+['p']*('p' in c)+['v']*bool(c.get('mat')))
 if __name__=='__main__' and sys.argv[1:2] and sys.argv[1] in '2345678':
     t=sys.argv[1];tap(t);K=[k for k in C if (not sys.argv[2:] or k[2:] in sys.argv[2:]) and co(k,C[k])];print(len(K),'cảnh, thiếu hình:',[k for k in C if not co(k,C[k])])
