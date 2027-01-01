@@ -10,7 +10,7 @@ Nội dung: `content/catalog.json` (độ tuổi, chủ đề, danh sách tập)
 `loadCat`, `levels`, `topics`, `readyEps`, `epOf(id)`, `epNow`, `lvOf`, `doneOf`, `still(tập, số câu)`, `cover`, `artOf`. `me.ep`, `me.topic` = tập và chủ đề đang mở. `app.data(id)` chuyển sang tập khác, `app.pack(id)` đọc một tập mà không chuyển. Link vào bài: `#lesson-<bước>?ep=<tập>&lv=<mức>`.
 Trong bước bài học: `ctx.epId`, `ctx.teen` (dùng `ctx.teen`, KHÔNG so `lv === 'b'`). Ô tuỳ chọn của bài học: `names`, `speak.call.set`, `grammar.kind`, `grammar.reel`, `sound.tips`.
 
-**Mở tập khi chưa thu giọng**: `python3 tools/chua_tieng.py epNN` ghi mốc thời gian ước, tệp câm và nghĩa từ vào `audio/epNN/`, danh mục ghi `"ready": true, "tieng": false`. Thu giọng xong: chạy `tools/voice` như thường (ghi đè), bỏ `"tieng": false`, chụp lại ảnh bằng `tools/anh_canh.cjs`, tăng số `MEDIA` trong `sw.js` (bắt buộc, vì máy của em đã lưu tệp câm).
+**Mở tập khi chưa thu giọng**: `python3 tools/chua_tieng.py epNN` ghi mốc thời gian ước, tệp câm và nghĩa từ vào `audio/epNN/`, danh mục ghi `"ready": true, "tieng": false`. Thu giọng xong: chạy `tools/voice` như thường (ghi đè), bỏ `"tieng": false` (mới thu xong mức a thì ghi `"tieng": ["a"]`, mức còn lại vẫn hiện nhãn đọc phụ đề), chụp lại ảnh bằng `tools/anh_canh.cjs`, tăng số `MEDIA` trong `sw.js` (bắt buộc, vì máy của em đã lưu tệp câm).
 
 **Màn dọc**: ô `nhin` ở một câu thoại là vật cần lọt vào khung cùng người nói (thay ô `tap` cũ, không dừng phim).
 

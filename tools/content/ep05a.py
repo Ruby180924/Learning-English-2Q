@@ -157,12 +157,12 @@ B(22, [[.05, .92, 2.95, .02, .66, .2, 31], [.12, .90, 2.70, .10, .66, .2, 31]],
 # 23 · 4 giây · quan: I'm under this leaf! You can't see me!  (Whisper back, very proud of your hiding place.)
 #   Hình: Quân ngồi ngay trước mặt Queenie, chiếc lá chỉ vừa đủ che hai mắt.
 B(23, [[.10, .74, 3.55, .06, .46, .9, 31], [.08, .70, 3.35, .05, .44, .9, 31]],
-  D('queenie', .52, .72, turn=-.80, act='cuinhin', face=['wow', 'tiny']), D('quy', .98, .52, turn=-.8, act='idle', face=['wow', 'o']), D('leloi', -1.0, -.05, turn=.6), D('quan', -.32, 1.02, turn=.42, act='chela', face=['shut', 'grin']), O('latrum', show=1, act='chequan', s=0), O('quan', chu=ch(6), look=.2), O('queenie', act='idle', chu=ch(6), face=['half', 'flat']), pre=.35, post=.35)
+  D('queenie', .52, .72, turn=-.80, act='cuinhin', face=['wow', 'tiny']), D('quy', .98, .52, turn=-.8, act='idle', face=['wow', 'o']), D('leloi', -1.0, -.05, turn=.6), D('quan', -.32, 1.02, turn=.42, act='chela', face=['shut', 'grin']), O('latrum', show=1, act='chequan', s=0), O('quan', chu=ch(6), look=.2), O('queenie', act='idle', chu=ch(6), face=['half', 'shut']), pre=.35, post=.35)
 # 24 · 3.5 giây · KHÔNG LỜI
 #   Hình: Queenie ngồi xuống ngang mặt Quân. Chiếc lá trong tay Quân từ từ hạ xuống, hai đứa nhìn thẳng vào nhau.
 #   Tiếng: Lá khẽ sột soạt, tiếng chân giặc mất hẳn rồi một tiếng ngân rơi từ trên cao xuống.
 B(24, [[.14, .66, 3.1, .12, .42, .9, 30], [.16, .62, 2.75, .13, .44, .9, 30]],
-  D('quan', -.32, 1.02, turn=.85, act='chela', face=['wow', 'grin']), D('queenie', .52, .92, turn=-.85, act='idle', face=['open', 'flat']), D('quy', 1.25, .45, turn=-.8), O('queenie', act='ngoiday', s=.15, face=['open', 'tiny']), O('quan', act='hala', s=.75), O('latrum', act='quan', s=.75), O('quan', s=1.8, face=['wow', 'tiny']), O('quan', s=2.35, face=['happy', 'grin']), O('queenie', s=2.65, face=['happy', 'smile']), O('domvang', show=1, s=2.5), O('quan', s=3.0, look=.1, face=['wow', 'o']), O('queenie', s=3.05, face=['wow', 'o']), post=.2)
+  D('quan', -.32, 1.02, turn=.85, act='chela', face=['wow', 'grin']), D('queenie', .52, .92, turn=-.85, act='idle', face=['open', 'shut']), D('quy', 1.25, .45, turn=-.8), O('queenie', act='ngoiday', s=.15, face=['open', 'tiny']), O('quan', act='hala', s=.75), O('latrum', act='quan', s=.75), O('quan', s=1.8, face=['wow', 'tiny']), O('quan', s=2.35, face=['happy', 'grin']), O('queenie', s=2.65, face=['happy', 'smile']), O('domvang', show=1, s=2.5), O('quan', s=3.0, look=.1, face=['wow', 'o']), O('queenie', s=3.05, face=['wow', 'o']), post=.2)
 # 25 · 3 giây · quy: Grandpa's sword! Where's the light?  (Recognize the sound and look up in a rush.)
 #   Hình: Quy chạy theo một đốm vàng đang lay trên rễ đa.
 B(25, [[.85, .95, 3.7, .75, .56, .2, 32], [-.60, .95, 3.4, -.72, .62, .0, 32]],
@@ -217,12 +217,12 @@ B(33, [[.02, .88, 2.75, .04, .66, .4, 30], [.02, .86, 2.55, .04, .66, .4, 30]],
 # 34 · 3 giây · queenie: Quan, remember the hat?  (Catch his eye and remind him very softly.)
 #   Hình: Queenie nhìn sang chiếc nón trên đầu bác Lê Thận.
 B(34, [[-.72, .92, 3.5, -.92, .68, .4, 31], [-.84, .92, 3.2, -1.02, .70, .4, 31]],
-  D('queenie', -.72, .82, turn=.55, act='idle', face=['open', 'o']), D('fisher', -1.42, .30, turn=.7, act='idle', face=['happy', 'smile']), O('queenie', chu=ch(4), turn=-.45, face=['open', 'smile']), O('fisher', act='nheonang', chu=ch(5)), D('quy', 1.9, .5), pre=.25, post=.55)
+  D('queenie', -.72, .82, turn=.55, act='idle', face=['open', 'o']), D('fisher', -1.42, .30, turn=.7, act='idle', face=['happy', 'smile']), O('queenie', chu=ch(4), turn=-.45, face=['open', 'smile']), O('fisher', act='nheonang', chu=ch(4), tu=.35), D('quy', 1.9, .5), pre=.25, post=.55)
 # 35 · 4 giây · KHÔNG LỜI
 #   Hình: Quân nhìn chiếc nón một lúc rồi lùi khỏi thanh gươm. Lê Lợi nhìn theo ánh mắt cậu tới chỗ bác Lê Thận.
 #   Tiếng: Vải áo khẽ sột soạt, gió luồn qua lúa, tiếng trống đầu tiên vọng lại từ xa.
 B(35, [[-1.05, 1.12, 2.0, -1.28, .98, .25, 28], [-1.12, 1.10, 1.8, -1.32, .98, .25, 28]],
-  D('fisher', -1.42, .30, turn=.55, act='idle', face=['happy', 'smile']), D('queenie', 1.35, .52, turn=-.8, act='idle', face=['soft', 'smile']), D('quy', 1.80, .92, s=1.05, turn=-.8, act='idle', face=['open', 'smile']), D('quan', -.14, .42, act='omguom', s=1.05, turn=-.65, face=['open', 'flat']), O('quan', act='idle', s=2.0), O('quan', to=[-.62, .80], dur=.95, lui=1, s=2.05, face=['soft', 'smile']), O('guomvo', y=.45, dur=.4, s=2.05), O('leloi', s=2.5, turn=-.55, look=-.2, face=['open', 'smile']), O('leloi', s=3.3, face=['soft', 'smile']),
+  D('fisher', -1.42, .30, turn=.55, act='idle', face=['happy', 'smile']), D('queenie', 1.35, .52, turn=-.8, act='idle', face=['soft', 'smile']), D('quy', 1.80, .92, s=1.05, turn=-.8, act='idle', face=['open', 'smile']), D('quan', -.14, .42, act='omguom', s=1.05, turn=-.65, face=['open', 'shut']), O('quan', act='idle', s=2.0), O('quan', to=[-.62, .80], dur=.95, lui=1, s=2.05, face=['soft', 'smile']), O('guomvo', y=.45, dur=.4, s=2.05), O('leloi', s=2.5, turn=-.55, look=-.2, face=['open', 'smile']), O('leloi', s=3.3, face=['soft', 'smile']),
   cuts=[C([[-.40, 1.0, 4.1, -.42, .66, .4, 32], [-.46, .98, 3.75, -.50, .66, .4, 32]], s=1.05)])
 # 36 · 4 giây · leloi: I can give it back, too. I promise.  (Nod to Quan, then make the promise quietly.)
 #   Hình: Lê Lợi cúi xuống ngang tầm mắt Quân.
@@ -283,17 +283,17 @@ BA = [-.22, 1.28, 5.9, -.20, .86, .3, 34]          # một khung cho cả ba l�
 #   Hình: Nhà vua thử đặt thanh gươm trong vỏ lên mái thuyền thấp. Cụ Rùa Vàng lắc đầu.
 #   Tiếng: Một tiếng cộc trên mái gỗ, nhạc hụt một nhịp.
 B(45, [BA, BA],
-  *[O(w, show=0, s=0) for w in CHU], D('hush', 1.12, -.10, y=.62, turn=-.5), D('vua', .15, -.18, turn=-.4, act='doguom', face=['open', 'smile']), D('queenie', .30, .58, turn=-.8, act='idle', face=['open', 'o']), D('quan', .68, .50, turn=-.8, act='idle', face=['open', 'o']), D('quy', 1.02, .64, turn=-.8, act='idle', face=['open', 'o']), O('kimquy', s=0, act='boi', face=['open', 'flat']), O('vua', to=[-.48, -.16], dur=.4, lui=1, s=0, turn=0), O('vua', act='datlen', s=.42), O('guomvo', act='ngang', s=.85), D('guomvo', -.48, .16, s=.85, y=.54), O('vua', act='idle', s=.95, turn=-.8, face=['happy', 'smile']), O('kimquy', act='boilac', s=1.1, face=['shut', 'flat']), O('vua', s=1.9, face=['wow', 'o']))
+  *[O(w, show=0, s=0) for w in CHU], D('hush', 1.12, -.10, y=.62, turn=-.5), D('vua', .15, -.18, turn=-.4, act='doguom', face=['open', 'smile']), D('queenie', .30, .58, turn=-.8, act='idle', face=['open', 'o']), D('quan', .68, .50, turn=-.8, act='idle', face=['open', 'o']), D('quy', 1.02, .64, turn=-.8, act='idle', face=['open', 'o']), O('kimquy', s=0, act='boi', face=['open', 'shut']), O('vua', to=[-.48, -.16], dur=.4, lui=1, s=0, turn=0), O('vua', act='datlen', s=.42), O('guomvo', act='ngang', s=.85), D('guomvo', -.48, .16, s=.85, y=.54), O('vua', act='idle', s=.95, turn=-.8, face=['happy', 'smile']), O('kimquy', act='boilac', s=1.1, face=['shut', 'shut']), O('vua', s=1.9, face=['wow', 'o']))
 # 46 · 2.5 giây · KHÔNG LỜI
 #   Hình: Nhà vua thử đặt gươm dưới ghế. Cụ lại lắc đầu.
 #   Tiếng: Một tiếng cạch dưới gầm ghế, nhạc chậm thêm một nhịp.
 B(46, [BA, BA],
-  D('vua', 1.0, -.22, turn=1.2, act='doguom', face=['open', 'smile']), O('guomvo', act='vua', s=0), O('hush', show=0, s=0), O('vua', to=[1.58, -.18], dur=.4, lui=1, s=0, turn=0), O('vua', act='datthap', s=.42), O('guomvo', act='ngang', s=.9), D('guomvo', 1.58, .30, s=.9, y=.13), *[O(w, turn=.7, s=.3) for w in ('quan', 'queenie', 'quy')], O('kimquy', act='boi', s=0, face=['open', 'flat']), O('vua', act='idle', s=1.05, turn=-.8, face=['happy', 'smile']), O('kimquy', act='boilac', s=1.15, face=['shut', 'flat']), O('vua', s=1.95, face=['wow', 'o']))
+  D('vua', 1.0, -.22, turn=1.2, act='doguom', face=['open', 'smile']), O('guomvo', act='vua', s=0), O('hush', show=0, s=0), O('vua', to=[1.58, -.18], dur=.4, lui=1, s=0, turn=0), O('vua', act='datthap', s=.42), O('guomvo', act='ngang', s=.9), D('guomvo', 1.58, .30, s=.9, y=.13), *[O(w, turn=.7, s=.3) for w in ('quan', 'queenie', 'quy')], O('kimquy', act='boi', s=0, face=['open', 'shut']), O('vua', act='idle', s=1.05, turn=-.8, face=['happy', 'smile']), O('kimquy', act='boilac', s=1.15, face=['shut', 'shut']), O('vua', s=1.95, face=['wow', 'o']))
 # 47 · 3 giây · KHÔNG LỜI
 #   Hình: Nhà vua đặt gươm vào chiếc nón ngửa trên ghế. Hai đầu gươm thò hẳn ra ngoài, chính giữa là chiếc nón bé tí.
 #   Tiếng: Nan nón kêu rộp, một tiếng ngân chao đi rồi tắt.
 B(47, [BA, BA],
-  O('guomvo', act='vua', s=0), D('vua', 2.12, .14, turn=-1.2, act='doguom', face=['open', 'smile']), O('nonla', act='ngua', s=.05), O('vua', act='datlen', s=.35), O('guomvo', act='ngang', s=.80), D('guomvo', 1.58, .30, s=.80, y=.67), O('nonla', s=.80, grow=[1, .92], dur=.12), O('nonla', s=.95, grow=[.92, 1], dur=.2), O('vua', act='idle', s=1.0, turn=-.9, face=['happy', 'grin']), O('kimquy', act='boi', s=0, face=['open', 'flat']), O('kimquy', act='boilac', s=1.15, face=['shut', 'flat']), O('quan', s=1.5, face=['happy', 'grin']), O('quy', s=1.7, face=['shut', 'wavy']), O('vua', s=2.0, face=['side', 'wavy']),
+  O('guomvo', act='vua', s=0), D('vua', 2.12, .14, turn=-1.2, act='doguom', face=['open', 'smile']), O('nonla', act='ngua', s=.05), O('vua', act='datlen', s=.35), O('guomvo', act='ngang', s=.80), D('guomvo', 1.58, .30, s=.80, y=.67), O('nonla', s=.80, grow=[1, .92], dur=.12), O('nonla', s=.95, grow=[.92, 1], dur=.2), O('vua', act='idle', s=1.0, turn=-.9, face=['happy', 'grin']), O('kimquy', act='boi', s=0, face=['open', 'shut']), O('kimquy', act='boilac', s=1.15, face=['shut', 'shut']), O('quan', s=1.5, face=['happy', 'grin']), O('quy', s=1.7, face=['shut', 'wavy']), O('vua', s=2.0, face=['side', 'wavy']),
   cuts=[C([[1.62, 1.35, 3.35, 1.68, .98, .2, 30], [1.62, 1.33, 3.15, 1.68, .98, .2, 30]], s=1.9)])
 
 HOI = [-.50, 1.52, 6.9, -.50, 1.24, .6, 33]; HOID = [[-.17, 1.52, 7.0, -.17, 1.24, .6, 34]] * 2          # khung câu hỏi, giữ nguyên từ lúc dòng chữ đứng im tới lúc hô
@@ -313,7 +313,7 @@ B(50, [[.30, 1.12, 3.45, .34, .84, .6, 31], [.32, 1.08, 3.25, .36, .84, .6, 31]]
 # 51 · 3 giây · quan: I know! Where's Grandpa?  (Cut in excitedly, then ask the viewer directly.)
 #   Hình: Quân chỉ về phía cụ đang nổi giữa mặt nước.
 B(51, [[-.72, 1.22, 5.0, -.72, .86, .5, 33], [-.72, 1.20, 4.8, -.72, .86, .5, 33]],
-  O('bachu', show=0, s=0), D('hush', 1.02, .58, y=.30, turn=-.4, act='idle', face=['side', 'cat']), O('hush', scale=1.2, s=0), D('quan', .05, .66, turn=-.1, act='idle', face=['wow', 'a']), D('queenie', -.52, .52, turn=.5, act='idle', face=['open', 'o']), D('quy', .55, .54, turn=-.4, act='idle', face=['wow', 'o']), O('quan', act='shout', chu=ch(1)), O('quan', act='point', chu=ch(4), turn=-.75, face=['open', 'a']), O('quan', chu=ch(5), turn=-.05, look=0, act='nangtay', face=['open', 'a']), *[O(w, chu=ch(4), turn=-.7) for w in ('queenie', 'quy')], pre=.05, post=.3, camd=[[-.35, 1.25, 5.6, -.35, .86, .5, 34]] * 2)
+  O('bachu', show=0, s=0), D('hush', 1.02, .58, y=.30, turn=-.4, act='idle', face=['side', 'cat']), O('hush', scale=1.2, s=0), D('quan', .05, .66, turn=-.1, act='idle', face=['wow', 'a']), D('queenie', -.52, .52, turn=.5, act='idle', face=['open', 'o']), D('quy', .55, .54, turn=-.4, act='idle', face=['wow', 'o']), O('quan', act='jump', chu=ch(1)), O('quan', act='point', chu=ch(4), turn=-.75, face=['open', 'a']), *[O(w, chu=ch(4), turn=-.7) for w in ('queenie', 'quy')], pre=.05, post=.3, camd=[[-.35, 1.25, 5.6, -.35, .86, .5, 34]] * 2)
 # 52 · 3 giây · KHÔNG LỜI
 #   Hình: Queenie chỉ khoảng trống trong câu. Cả ba nhìn thẳng ra ngoài màn hình chờ người xem, phía sau vẫn là giọt nước đứng im.
 #   Tiếng: Trọn ba giây im lặng, không nhạc, không đếm, không đọc gợi ý.

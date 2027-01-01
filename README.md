@@ -89,6 +89,7 @@ Bản tóm tắt cho người không lập trình: [docs/LAM-TAP-MOI.md](docs/LA
    python3 tron.py ep02 phim a          # ghép lời, nhạc, tiếng động: mức Beginner
    python3 tron.py ep02 phim b          # mức Intermediate
    python3 tron.py ep02 bai             # từ đơn và câu trong bài
+   python3 bai.py ep02                  # hoặc: từ đơn và câu trong bài bằng giọng Kokoro, nhanh, không cần thu.py
    python3 do.py ../../audio/ep02/a-v.mp3   # mức thay đổi ngữ điệu
    ```
    Máy loại các bản thu sai lời, sai giọng nhân vật hoặc có tốc độ đọc quá nhanh hay quá chậm so với mức học. Trong số còn lại, máy chọn bản thu có ngữ điệu tự nhiên nhất và khác câu trước. Máy chỉ chấm điểm theo số liệu, không biết câu nào nghe hay. Trước khi chiếu phim, hãy nghe thử toàn bộ phim một lần. Câu nào cần chỉnh thì sửa `dien` rồi thu lại câu đó.
@@ -142,9 +143,9 @@ Cài lên máy: Chrome, Edge và Android có nút cài ở thanh địa chỉ ho
 | Thành phần | Dùng cho | Giấy phép |
 |---|---|---|
 | [three.js](https://threejs.org) | Vẽ 3D | MIT, xem `js/vendor/three.LICENSE` |
-| [ElevenLabs](https://elevenlabs.io) | Giọng các nhân vật ở phim tập 1 mức Beginner. Điều kiện dùng ghi ở `docs/PHIM-MOI.md` | Theo điều khoản ElevenLabs, không thuộc giấy phép của kho này |
-| [Qwen3-TTS 1.7B VoiceDesign](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign) | Giọng các nhân vật ở các phim còn lại. Máy tạo giọng theo mô tả bằng lời, không bắt chước giọng người thật | Apache 2.0 |
-| [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) | Giọng đọc từ đơn | Apache 2.0 |
+| [ElevenLabs](https://elevenlabs.io) | Giọng các nhân vật ở phim mức Beginner của tập 1 đến 5. Điều kiện dùng ghi ở `docs/PHIM-MOI.md` | Theo điều khoản ElevenLabs, không thuộc giấy phép của kho này |
+| [Qwen3-TTS 1.7B VoiceDesign](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign) | Giọng các nhân vật ở phim mức Intermediate của tập 1, 2, câu luyện tập của tập 1. Máy tạo giọng theo mô tả bằng lời, không bắt chước giọng người thật | Apache 2.0 |
+| [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) | Giọng đọc từ đơn ở mọi tập, câu luyện tập từ tập 2 đến 5 | Apache 2.0 |
 | [Baloo 2](https://fonts.google.com/specimen/Baloo+2), [Nunito](https://fonts.google.com/specimen/Nunito) | Phông chữ | SIL Open Font License 1.1 |
 | [ACE-Step 1.5](https://github.com/ace-step/ACE-Step-1.5) | Nhạc nền | MIT |
 | [BigSoundBank](https://bigsoundbank.com), [Freesound](https://freesound.org) | Tiếng động thực tế trong cảnh gồm tiếng gió, mưa, chim, ngựa và trống đồng. Nguồn từng tệp tại `tools/voice/tieng/NGUON.md` | CC0 |
