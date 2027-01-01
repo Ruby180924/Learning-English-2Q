@@ -12,15 +12,15 @@
 //     for (const k of await caches.keys()) if (k.startsWith('2q-')) await caches.delete(k);
 //     await self.registration.unregister(); for (const c of await self.clients.matchAll()) c.navigate(c.url);
 //   })()));
-const CODE = '2q-code-17', MEDIA = '2q-media-12', SLOW = 4000;
+const CODE = '2q-code-18', MEDIA = '2q-media-13', SLOW = 4000;
 const ROOT = new URL('./', self.location).href, at = p => new URL(p, ROOT).href;
 const STEPS = ['watch', 'words', 'listen', 'sound', 'speak', 'read', 'grammar', 'write', 'quiz'].map(s => `js/steps/${s}.js`); // app.js mở các tệp này theo tên ghép
 const COMMON = ['props', 'quan', 'queenie', 'quy', 'hush', 'buffalo', 'king', 'horse', 'giong', 'giongkid', 'foe', 'smith']; // nhân vật dùng ở Sổ từ, Đấu trường, tủ đồ, thẻ từ của mọi phim (T3.build)
-const isMedia = u => /^(audio|models|img|fonts)\//.test(u.href.slice(ROOT.length));
+const isMedia = u => /^(audio|models|img|fonts|truyen\/\w+\/hinh)\//.test(u.href.slice(ROOT.length)), boQua = u => /^truyen\/.+\.(mp4|mp3)$/.test(u.href.slice(ROOT.length)); // phim câm của sách lật nặng 45 MB: chỉ lưu tranh tĩnh, mất mạng vẫn đọc được sách
 
 // lần đầu: đọc index.html rồi lần theo các dòng import để lưu đủ mã, không phải kê tay từng tệp
 async function crawl() {
-  const c = await caches.open(CODE), seen = new Set(), todo = [ROOT, at('manifest.webmanifest'), at('content/catalog.json'), at('content/class.json'), ...STEPS.map(at)];
+  const c = await caches.open(CODE), seen = new Set(), todo = [ROOT, at('manifest.webmanifest'), at('content/catalog.json'), at('content/class.json'), at('truyen/truyen.css'), ...STEPS.map(at)];
   while (todo.length) {
     const batch = todo.splice(0, 8).map(u => u.split('#')[0]).filter(u => u.startsWith(ROOT) && !seen.has(u) && seen.add(u));
     await Promise.allSettled(batch.map(async u => {
@@ -38,7 +38,7 @@ const busy = {}; async function film(id) {
   try {
     const lv = e.levels || (cat.levels || []).map(l => l.id), rieng = lv.map(l => e.phim?.[l]?.id).filter(Boolean), [ep, , ...them] = await Promise.all([json(`content/${e.id}.json`), json(`content/${e.id}.lesson.json`), ...rieng.map(f => json(`content/${f}.json`))]), c = await caches.open(MEDIA); // rieng: mức có phim riêng
     const P = [[ep, e.stills || 'img/' + e.id], ...them.map((x, i) => [x, 'img/' + rieng[i]])], m = new Set(P.flatMap(([x]) => x.scenes.flatMap(s => Object.entries(s.cast || {}).map(([k, c]) => c.m || k)))), anh = P.flatMap(([x, thu]) => Array.from({ length: x.scenes.reduce((s, z) => s + z.beats.length, 0) }, (_, i) => `${thu}/${String(i).padStart(2, '0')}.webp`));
-    const L = [...lv.flatMap(l => [`${l}.json`, `${l}.mp3`, `${l}-v.mp3`]), 'dict.json', 'words.mp3', 'extra.mp3'].map(f => `audio/${e.id}/${f}`).concat(anh, [...new Set([...COMMON, ...m])].map(k => `models/${k}.json`), e.cover || []);
+    const L = [...lv.flatMap(l => [`${l}.json`, `${l}.mp3`, `${l}-v.mp3`]), 'dict.json', 'words.mp3', 'extra.mp3'].map(f => `audio/${e.id}/${f}`).concat(anh, [...new Set([...COMMON, ...m])].map(k => `models/${k}.json`), e.cover || []); for (const x of Object.values(e.phim || {})) if (x.sach) { const R = await json(`truyen/${x.sach}/truyen.json`); L.push(...[...new Set(['bia', ...R.trang.flat().flatMap(k => [k.tranh, k.rong])])].filter(Boolean).map(k => `truyen/${x.sach}/hinh/${k}.webp`)); }
     while (L.length) await Promise.allSettled(L.splice(0, 3).map(async p => { if (await c.match(at(p))) return; const r = await fetch(at(p)); if (r.status === 200) await c.put(at(p), r); }));
   } finally { delete busy[e.id]; }
 }
@@ -62,4 +62,4 @@ async function kept(req, ev) {
   if (range) { ev.waitUntil(fetch(req.url).then(r => r.ok && c.put(req.url, r)).catch(() => { })); return fetch(req); } // lần đầu phát ngay từ mạng, lưu bản đủ ở phía sau
   const r = await fetch(req); if (r.status === 200) ev.waitUntil(c.put(req.url, r.clone())); return r;
 }
-self.addEventListener('fetch', e => { const u = new URL(e.request.url); if (e.request.method !== 'GET' || !u.href.startsWith(ROOT)) return; e.respondWith(isMedia(u) ? kept(e.request, e) : fresh(e.request, e)); });
+self.addEventListener('fetch', e => { const u = new URL(e.request.url); if (e.request.method !== 'GET' || !u.href.startsWith(ROOT) || boQua(u)) return; e.respondWith(isMedia(u) ? kept(e.request, e) : fresh(e.request, e)); });

@@ -1,5 +1,5 @@
 // Đọc: cuốn sách tranh. Hush ăn mất chữ, em điền lại; đủ chữ thì tranh sống dậy và trang sách được đọc thành tiếng
-import { $, $$, h, ic, esc, sfx, sayX, sayWord, stopSound, url, viOf, wordCard, shuffle, norm, wait, still, cover as front, epOf, wide } from '../ui.js';
+import { $, $$, h, ic, esc, sfx, sayX, sayWord, stopSound, url, viOf, wordCard, shuffle, norm, wait, still, cover as front, epOf, phimOf, wide } from '../ui.js';
 import { T3 } from '../three3d.js';
 import { runSet, park, grab, flip, fly, burstAt, aloud, lenOf, warm, hint, calm } from './kit.js';
 // chữ gây nhiễu: mức nhỏ dùng từ khác loại, mức lớn dùng dạng nguyên mẫu của chính động từ đó
@@ -11,7 +11,7 @@ const EYES = '<i class="fog a"></i><i class="fog b"></i><i class="fog c"></i><sp
 export async function run(ctx) {
   const R = ctx.L.read, N = R.pages.length, { el, teen } = ctx, all = [...new Set(R.pages.flatMap(p => p.gap))], { app } = await import('../app.js'), pics = i => still(i, ctx.epId, ctx.lv), E = epOf(ctx.epId); if (!ctx.alive) return; warm(); let gaps = 0, clean = 0, hush = null; ctx.onleave(() => { hush?.(); T3.mode = ''; });
   el.innerHTML = `<div class="bk"><div class="bk-book"><div class="bk-l"><div class="bk-pic"><img alt=""><div class="bk-3d"></div><div class="bk-mist" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div></div><div class="bk-r onpaper"></div></div><div class="bk-cover"><div class="bk-em"><img src="${front(E)}" alt="">${sun()}</div><h1 lang="en">${esc(R.title)}</h1><p>${esc(E?.vi || app.ep.title[1])}</p></div></div>`;
-  const bk = $('.bk', el), book = $('.bk-book', el), left = $('.bk-l', el), pic = $('.bk-pic', el), img = $('img', pic), right = $('.bk-r', el), cover = $('.bk-cover', el), live = alive3d(ctx, app, $('.bk-3d', el), pic);
+  const bk = $('.bk', el), book = $('.bk-book', el), left = $('.bk-l', el), pic = $('.bk-pic', el), img = $('img', pic), right = $('.bk-r', el), cover = $('.bk-cover', el), tap = phimOf(ctx.epId, ctx.lv)?.sach, live = tap ? tranhDong(ctx, tap, $('.bk-3d', el), pic) : alive3d(ctx, app, $('.bk-3d', el), pic);
   await new Promise(r => ctx.cta(`${ic('book')}Mở sách`, r, { c: 'red', left: '<p class="bk-note">Hush ăn mất vài chữ trong sách. Bạn điền lại.</p>' })); if (!ctx.alive) return; sfx('tap'); ctx.clear(); draw(R.pages[0], 0); bk.classList.add('open'); setTimeout(() => cover.remove(), calm() ? 0 : 640); // không chờ bìa mở xong: thẻ từ bấm được ngay, kể cả lúc máy còn bận dựng 3D
   for (let i = 0; i < N; i++) { await page(R.pages[i], i); if (!ctx.alive) return; if (i < N - 1) turn(() => draw(R.pages[i + 1], i + 1)); }
   // câu hỏi đọc hiểu, tranh bên trái là trang có câu trả lời
@@ -50,6 +50,13 @@ function alive3d(ctx, app, host, pic) {
   const prep = i => { ok = false; pic.classList.remove('live'); job = job.then(async () => { await boot(); if (!F || !ctx.alive) return; T3.S.onframe = null; await F.still(B[i].q + .3); T3.S.stop(); ok = ctx.alive; }).catch(e => { console.warn('Tranh sống chưa chạy được', e); ok = false; }); return job; };
   const play = async (i, len) => { const my = ++t; pic.classList.add('zoom'); await Promise.race([job, wait(2500)]); if (!ok || my !== t || !ctx.alive) return; const b = B[i], end = b.e - .04; let at = b.q, sp = Math.max(.35, (end - b.q) / Math.max(1, len)); F._snap = 1; T3.S.onframe = dt => { if (my !== t) return; at = Math.min(end, at + dt * sp); F.tick(at, Math.min(dt, .08), true); }; T3.S.run(); pic.classList.add('live'); };
   return { prep, play, hide() { t++; pic.classList.remove('live', 'zoom'); if (F) { T3.S.onframe = null; T3.S.stop(); } }, async show(i) { t++; const my = t; await prep(i); if (my === t) play(i, 4); } };
+}
+// Tập đã vẽ tranh mới: tranh sống là phim câm của đúng cảnh đó trong truyen/, hết cảnh thì dừng ở hình cuối
+function tranhDong(ctx, tap, host, pic) {
+  const v = h('<video class="bk-v" muted playsinline aria-hidden="true"></video>'); v.muted = true; host.append(v); let R = null, t = 0; const nap = async i => { R ||= await fetch(url(`truyen/${tap}/truyen.json`)).then(r => r.json()); const q = ctx.beats[i].t, k = R.trang.flat().find(k => Math.abs(k.t - q) < .06); if (!k) throw Error('Chưa có cảnh ' + i); const s = url(`truyen/${tap}/hinh/${k.rong || k.tranh}.mp4`); if (v.dataset.s !== s) { v.dataset.s = s; v.src = s; } };
+  const prep = i => { t++; pic.classList.remove('live'); return nap(i).catch(x => console.warn('Tranh động chưa tải được', x)); };
+  const play = async i => { const my = ++t; try { await nap(i); if (my !== t || !ctx.alive || calm()) return; v.currentTime = 0; await v.play(); if (my === t) pic.classList.add('live'); } catch { } };
+  ctx.onleave(() => { v.pause(); v.removeAttribute('src'); }); return { prep, play, hide() { t++; pic.classList.remove('live', 'zoom'); v.pause(); }, async show(i) { await prep(i); play(i); } };
 }
 // mặt trời trống đồng trên bìa sách
 const sun = () => `<svg viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#ffc02e" stroke-width="2.500"><circle cx="100" cy="100" r="97"/><circle cx="100" cy="100" r="78"/></g><g fill="#ffc02e">${Array.from({ length: 14 }, (_, i) => `<path d="M100 5l7 15h-14z" transform="rotate(${i * 360 / 14} 100 100)"/>`).join('')}${Array.from({ length: 28 }, (_, i) => `<circle cx="100" cy="14" r="2.200" transform="rotate(${(i + .5) * 360 / 28 + 6} 100 100)"/>`).join('')}</g></svg>`;

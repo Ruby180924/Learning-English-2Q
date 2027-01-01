@@ -27,4 +27,13 @@ Gói ChatGPT Plus có giới hạn lượt vẽ: đo ngày 01/01/2027: khoảng 
 - `js/sach.js`: bảng `TRANH` cho biết tập nào đã có tranh mới (`img/sach/<tập>-<cảnh>.webp`) và cảnh nào đại diện cho từng phần học. Tập chưa có thì tự lấy ảnh cũ.
 - Hành trình: trang trái là tranh lớn, trang phải là chín phần học xếp như một trang truyện chín khung, phần chưa mở là nét chì. Kệ sách ở dưới thay bản đồ đảo 3D.
 - Sổ từ và cổng Đấu trường không dựng cảnh 3D nữa. Còn hình 3D cũ: phim, hình trong các bài học, trong trận đấu, tủ đồ nhân vật, tập 2 đến 5.
-- Vẽ xong đủ 69 nhịp của tập 1 thì cho `still()` trong `js/ui.js` trỏ sang tranh mới để bài Nghe, Đọc đổi theo một lượt, không để lẫn hai kiểu trong cùng câu hỏi.
+- Ảnh từng câu của mức Beginner (`img/ep01a/`) cắt từ tranh mới, nên bài Nghe, Đọc, Thử thách đổi theo. Bài Đọc dùng phim câm của đúng cảnh làm tranh động.
+- Còn hình 3D cũ ở tập 1: Từ mới, Phát âm, Nói, Ngữ pháp, Viết, màn khen cuối bài, mức Intermediate.
+
+## Sách lật trong màn Xem phim
+
+- `truyen/truyen.js` xuất hàm `mo(ô, tuỳ chọn)`, chạy trong shadow DOM nên kiểu chữ không lẫn với app. Trang `truyen/index.html` và `js/steps/watch.js` dùng chung.
+- Tập nào có sách thì thêm `"sach": "<thư mục trong truyen/>"` vào ô `phim` của mức đó trong `content/catalog.json`. Không có ô này, hoặc sách mở lỗi, thì màn Xem phim chạy phim 3D như cũ.
+- Trong app: chạm một từ để xem nghĩa, chạm phần còn lại của bóng thoại để nghe lại. Nút đầu hàng đổi giữa sách và từng cảnh.
+- Mất mạng: máy chỉ giữ tranh tĩnh (12 MB) và tiếng. Phim câm 45 MB phải có mạng mới tải, không có thì sách hiện tranh tĩnh.
+- Đổi tệp trong `truyen/<tập>/hinh/` thì tăng số MEDIA ở `sw.js`.

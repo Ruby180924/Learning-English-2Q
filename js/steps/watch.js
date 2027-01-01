@@ -1,7 +1,13 @@
-// Xem phim: hoạt cảnh 3D chạy theo tiếng, phụ đề sáng từng từ, chạm từ để tra. Phim chạy liền một mạch, không dừng giữa chừng
-import { $, $$, h, ic, esc, url, viOf, wordCard, sfx, sayX, store, wait, still as pic, topicOf, epOf } from '../ui.js';
+// Xem phim: tập đã vẽ tranh mới (ô "sach" trong content/catalog.json) thì mở sách lật truyen/, còn lại là hoạt cảnh 3D chạy theo tiếng, phụ đề sáng từng từ, chạm từ để tra. Phim chạy liền một mạch, không dừng giữa chừng
+import { $, $$, h, ic, esc, url, viOf, wordCard, sfx, sayX, store, wait, still as pic, topicOf, epOf, phimOf } from '../ui.js';
 import { T3 } from '../three3d.js';
+async function sach(ctx, tap) {
+  const { el, root, foot, lv } = ctx, { mo } = await import('../../truyen/truyen.js'); if (!ctx.alive) return; foot.remove(); root.classList.add('cinema', 'doc-sach'); el.innerHTML = '<div class="o-sach"></div>';
+  const S = await mo(el.firstChild, { nhung: true, tap, url: p => url('truyen/' + p), tieng: url(`audio/${ctx.epId}/${lv}.mp3`), vi: store.get('sub', 1), cham: store.get('rate', 1), kieu: store.get('kieu', 'truyen'), luu: (k, v) => store.set(k, v), tien: k => ctx.alive && ctx.bar(k), tu: w => wordCard(w, el, { bottom: innerHeight < 480 ? 16 : 88 }), xong: () => ctx.done(3, 15) });
+  if (!ctx.alive) return S.tat(); ctx.onleave(() => S.tat());
+}
 export async function run(ctx) {
+  const tap = phimOf(ctx.epId, ctx.lv)?.sach; if (tap) try { return await sach(ctx, tap); } catch (x) { console.warn('Chưa mở được sách, xem phim cũ', x); if (!ctx.alive) return; }
   const { el, root, foot, lv, beats, lesson } = ctx, B = beats, K = new Set(ctx.L.words.map(w => w.w)); const { app } = await import('../app.js'); if (!ctx.alive) return; foot.remove(); root.classList.add('cinema'); let sub = store.get('sub', 1), rate = store.get('rate', 1), t = 0, last = 0, drag = 0;
   el.innerHTML = `<div class="film"><div class="scrn"></div><div class="fade"></div><div class="badge"><span class="tag">${esc(topicOf(ctx.epId)?.vi || '')}</span></div>${epOf(ctx.epId)?.tieng === false ? '<p class="tag cam">Phim chưa thu giọng, bạn đọc phụ đề</p>' : ''}<button class="bigplay" aria-label="Phát">${ic('play')}</button></div><div class="cap"><div class="sub" lang="en"></div><p class="vi"></p></div><div class="ctl"><button class="btn round sm paper" data-b aria-label="Câu trước">${ic('back')}</button><button class="btn round sm" data-p aria-label="Phát hoặc dừng">${ic('play')}</button><button class="btn round sm paper" data-n aria-label="Câu sau">${ic('next')}</button><div class="seek" role="slider" tabindex="0" aria-label="Tua phim" aria-valuemin="0" aria-valuemax="100"><i></i></div><button class="btn sm paper" data-v title="Phụ đề tiếng Việt">VI</button><button class="btn sm paper" data-r title="Tốc độ">1x</button></div>`;
   const F = $('.film', el), scr = $('.scrn', el), cap = $('.sub', el), vi = $('.vi', el), sk = $('.seek', el), fill = $('i', sk), big = $('.bigplay', el), A = new Audio(), src = url(`audio/${ctx.epId}/${lv}.mp3`); A.preload = 'auto'; A.preservesPitch = true;

@@ -1,9 +1,27 @@
 // Truyện tranh lật trang: giờ của tệp tiếng quyết định mọi thứ (trang nào, khung nào lên màu, chữ nào sáng)
-const $ = (s, e = document) => e.querySelector(s), R = await (await fetch('ep01/truyen.json')).json(), A = new Audio(); A.preload = 'auto'; A.preservesPitch = true;
+// Chạy được ở hai nơi: trang riêng truyen/index.html và màn Xem phim của app (js/steps/watch.js). Nằm trong shadow DOM nên kiểu chữ, màu không lẫn với app.
+const KHUNG = `<header id="kieu"><div role="tablist" aria-label="Kiểu hình"><button role="tab" data-k="truyen" aria-selected="true">Dạng sách</button><button role="tab" data-k="moi" aria-selected="false">Từng cảnh</button></div><p id="chu"></p></header>
+<main id="ban"><div id="sach" aria-live="off"></div>
+<div id="phim" hidden><div id="mang"></div><canvas id="bayhat"></canvas><div id="pde" lang="en"></div></div></main>
+<div id="tua" role="slider" tabindex="0" aria-label="Tua" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+<nav id="dk" aria-label="Điều khiển">
+<button id="doi"><svg viewBox="0 0 24 24"><path class="a" d="M12 6c-3-2-6-2-9-1v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v13"/><path class="b" d="M3 6h18v12H3zM7 6v12M17 6v12M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></button>
+<button id="lui" aria-label="Trang trước"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button id="phat" aria-label="Đọc hoặc dừng"><svg viewBox="0 0 24 24"><path class="p" d="M8 5l11 7-11 7z"/><path class="d" d="M8 5v14M16 5v14"/></svg></button>
+<button id="toi" aria-label="Trang sau"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+<button id="vi" aria-label="Lời tiếng Việt" aria-pressed="true">VI</button>
+<button id="cham" aria-label="Tốc độ đọc">1x</button>
+</nav>`;
+/** Mở sách trong ô `cho_`. o: goc đường dẫn thư mục truyen/, tap 'ep01', tieng tệp tiếng khác, nhung đang nằm trong app, vi, cham (1 hoặc 0.75),
+ *  url đổi đường dẫn, tu(chữ, ô chữ) khi chạm một từ, tien(0..1), luu(tên, giá trị), xong() khi nghe hết. Trả về { A, doi, lat, den, hien, tat } */
+export async function mo(cho_, o = {}) {
+const U = o.url || (p => (o.goc || '') + p), G = document.createElement('div'); G.id = 'goc'; G.classList.toggle('nhung', !!o.nhung); G.innerHTML = KHUNG;
+const TAP = o.tap || 'ep01', [R, css] = await Promise.all([fetch(U(TAP + '/truyen.json')).then(r => r.json()), fetch(U('truyen.css')).then(r => r.text())]), bong_ = cho_.attachShadow({ mode: 'open' }), st = document.createElement('style'); st.textContent = css; bong_.append(st, G);
+const $ = (s, e = G) => e.querySelector(s), A = new Audio(); A.preload = 'auto'; A.preservesPitch = true; let tat = 0; const rut = [], nghe = (t, ten, f) => { t.addEventListener(ten, f); rut.push(() => t.removeEventListener(ten, f)); };
 const sach = $('#sach'), ban = $('#ban'), IT = matchMedia('(prefers-reduced-motion:reduce)').matches, esc = s => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt()};`);
 const N = R.trang.length, KH = R.trang.flatMap((p, i) => p.map((k, j) => ({ ...k, p: i + 1, j }))), DAU = R.trang.map(p => p[0].t ?? Infinity);     // trang 0 là bìa, 1..N là truyện, N+1 là bìa sau
-const P2 = R.trang.at(-1)[0], HET = KH.filter(k => k.e).at(-1).e; let kieu = 'truyen', doi = 1, W = 0, H = 0, cho = 0, dang = 0, chay = 0, el = [], cuoi = 0, rate = 1, mot = 0;
-const LAP = ['bia', '36', '36p'], lop = k => `<video class="lop" muted playsinline preload="none" data-h="${k}" ${LAP.includes(k) ? 'loop' : ''} poster="ep01/hinh/${k}.webp" data-src="ep01/hinh/${k}.mp4" style="background-image:url(ep01/hinh/${k}.webp)"></video>`;   // tranh tĩnh nằm dưới phim, phim chưa tải kịp thì không bị ô trống
+const P2 = R.trang.at(-1)[0], HET = KH.filter(k => k.e).at(-1).e; let kieu = o.kieu || 'truyen', doi = 1, W = 0, H = 0, cho = 0, dang = 0, chay = 0, el = [], cuoi = 0, rate = o.cham || 1, mot = 0;
+const LAP = ['bia', '36', '36p'], lop = k => `<video class="lop" muted playsinline preload="none" data-h="${k}" ${LAP.includes(k) ? 'loop' : ''} poster="${U(`${TAP}/hinh/${k}.webp`)}" data-src="${U(`${TAP}/hinh/${k}.mp4`)}" style="background-image:url('${U(`${TAP}/hinh/${k}.webp`)}')"></video>`;   // tranh tĩnh nằm dưới phim, phim chưa tải kịp thì không bị ô trống
 const chu = (k, f = y => y) => k.chu ? `<b class="chu" lang="en" style="left:${k.chu[1]}%;top:${f(k.chu[2])}%;font-size:${k.chu[3]}em">${k.chu[0]}</b>` : '', bong = k => !k.en ? '' : `<div class="bt an ${k.vai === 'nar' ? 'nar' : k.bong[3]}" role="button" tabindex="0" lang="en" style="left:${k.bong[0]}%;${k.bong[1] < 0 ? `bottom:${-k.bong[1]}` : `top:${k.bong[1]}`}%;max-width:${k.bong[2]}%">${k.en.split(' ').map(w => `<i>${esc(w)}</i>`).join(' ')}${k.vi === k.en ? '' : `<small lang="vi">${esc(k.vi)}</small>`}${k.vai === 'nar' || !k.bong[3] ? '' : '<svg viewBox="0 0 24 18"><path d="M2 0C4 8 3 13 -2 18C8 16 15 9 17 0"/></svg>'}</div>`;
 function trang(i) {
   const d = document.createElement('div'); d.className = 'tr'; d.dataset.i = i;
@@ -56,7 +74,7 @@ function hat(cv, loai, n) {
 const sang = (e, k, t) => { let m = -1; k.w.forEach((w, j) => { if (t >= k.q + w[0] - .03) m = j; }); if (A.paused || m >= 0 && t > k.q + k.w[m][1] + .15) m = -1; e.querySelectorAll('i').forEach((x, j) => x.classList.toggle('s', j === m)); };
 /* vẽ theo giờ t */
 function ve(ep) {
-  const t = A.currentTime, n = performance.now(); $('#tua i').style.width = Math.min(100, t / HET * 100) + '%'; if (kieu !== 'truyen') return chieu(t, n); if (!ep && dang) return;
+  const t = A.currentTime, n = performance.now(); $('#tua i').style.width = Math.min(100, t / HET * 100) + '%'; o.tien?.(Math.min(1, t / HET)); if (kieu !== 'truyen') return chieu(t, n); if (!ep && dang) return;
   const [a, b] = cap(cho); for (const i of [a, b]) {
     if (i === 0) { may(el[0].firstChild, { may: [1.02, 1.07, 0, 0] }, (Math.sin(n / 4200) + 1) / 2); khopPhim($('video', el[0])); continue; } if (i < 1 || i > N) continue;
     el[i].querySelectorAll('.kh').forEach((e, j) => {
@@ -74,39 +92,43 @@ function khopPhim(v, k, t) {
 }
 const trangCua = t => { if (t >= HET - .05) return N; let p = 1; DAU.forEach((d, i) => { if (t >= d - .05) p = i + 1; }); return p; };
 function vong() {
-  requestAnimationFrame(vong); ve();
+  if (tat) return; requestAnimationFrame(vong); ve();
   if (!A.paused) { const t = A.currentTime; if (mot && t >= mot) { mot = 0; A.pause(); } else if (!dang && !mot && kieu === 'truyen') { const c = lanCua(trangCua(t + .55)); if (c !== cho && c > cho) lat(cho + 1); } }
   else if (A.ended && cuoi && !dang && kieu === 'truyen' && cho < lanCua(N)) lat(cho + 1);
-  document.body.classList.toggle('chay', !A.paused);
+  G.classList.toggle('chay', !A.paused);
 }
 async function phat() {
   mot = 0; if (A.ended || A.currentTime >= HET - .1 || kieu === 'truyen' && cho > lanCua(N)) { A.currentTime = 0; if (kieu === 'truyen' && cho) hien(0); } cuoi = 0; A.playbackRate = rate; try { await A.play(); } catch { } if (cho === 0 && kieu === 'truyen') lat(1); }
 function den(c) { if (dang || c < 0 || c > lanCuoi()) return; const p = doi ? Math.max(1, 2 * c - 1) : Math.max(1, c), t = c === 0 ? 0 : p > N ? HET : Math.min(DAU[p - 1], HET); if (c === 0) A.pause(); mot = 0; cuoi = t >= HET ? 1 : 0; A.currentTime = t + (t && t < HET ? .01 : 0); lat(c); }
-A.onended = () => { cuoi = 1; if (kieu === 'truyen') if (cho < lanCua(N)) lat(lanCua(N)); };
-$('#phat').onclick = () => A.paused ? phat() : A.pause(); const cau = d => { const t = A.currentTime, C = KH.filter(k => k.e), i = C.findIndex(k => t < k.e - .05), j = Math.max(0, Math.min(C.length - 1, (i < 0 ? C.length : i) + d)); cuoi = 0; mot = 0; A.currentTime = C[j].t + .01; };
-$('#toi').onclick = () => kieu !== 'truyen' ? cau(1) : cho === 0 ? phat() : den(cho + 1); $('#lui').onclick = () => kieu !== 'truyen' ? cau(-1) : den(cho - 1);
-$('#vi').onclick = e => { const o = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', o); document.body.classList.toggle('khongvi', !o); };
-$('#cham').onclick = e => { rate = rate === 1 ? .75 : 1; A.playbackRate = rate; e.currentTarget.textContent = rate === 1 ? '1x' : '0,75x'; };
-let x0 = null; sach.onpointerdown = e => { x0 = e.clientX; };
+A.onended = () => { cuoi = 1; if (kieu === 'truyen') if (cho < lanCua(N)) lat(lanCua(N)); setTimeout(() => tat || o.xong?.(), 1100); };
+$('#phat').onclick = () => A.paused ? phat() : A.pause(); const CCAU = KH.filter(k => k.e), cau = d => { const t = A.currentTime, C = CCAU, i = C.findIndex(k => t < k.e - .05), j = Math.max(0, Math.min(C.length - 1, (i < 0 ? C.length : i) + d)); cuoi = 0; mot = 0; A.currentTime = C[j].t + .01; };
+$('#toi').onclick = () => { if (o.xong && (kieu === 'truyen' ? cho >= lanCua(N) : A.currentTime >= CCAU.at(-1).t)) { A.pause(); return o.xong(); } kieu !== 'truyen' ? cau(1) : cho === 0 ? phat() : den(cho + 1); }; $('#lui').onclick = () => kieu !== 'truyen' ? cau(-1) : den(cho - 1);
+$('#vi').onclick = e => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', on); G.classList.toggle('khongvi', !on); o.luu?.('sub', on ? 1 : 0); };
+const ghiCham = () => $('#cham').textContent = rate === 1 ? '1x' : '0,75x'; $('#cham').onclick = () => { rate = rate === 1 ? .75 : 1; A.playbackRate = rate; ghiCham(); o.luu?.('rate', rate); }; ghiCham(); if (o.vi === 0) { $('#vi').setAttribute('aria-pressed', 'false'); G.classList.add('khongvi'); }
+const nghelai = k => { A.currentTime = k.q; A.playbackRate = rate; mot = k.q + k.w.at(-1)[1] + .25; A.play(); }; let x0 = null; sach.onpointerdown = e => { x0 = e.clientX; };
 sach.onpointerup = e => {
   const dx = x0 === null ? 0 : e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) return dx < 0 ? $('#toi').click() : den(cho - 1); const q = e.target.closest('.bt'); if (e.target.closest('[data-lai]')) { cuoi = 0; A.currentTime = 0; A.pause(); hien(0); return phat(); } if (cho === 0) return phat();
-  if (q) { const i = +q.closest('.tr').dataset.i, k = R.trang[i - 1][+q.closest('.kh').dataset.j]; A.currentTime = k.q; A.playbackRate = rate; mot = k.q + k.w.at(-1)[1] + .25; A.play(); return; } A.paused ? phat() : A.pause();
+  if (q && o.tu && e.target.closest('.bt>i')) { A.pause(); return o.tu(e.target.closest('.bt>i').textContent, e.target.closest('.bt>i')); }
+  if (q) { const i = +q.closest('.tr').dataset.i, k = R.trang[i - 1][+q.closest('.kh').dataset.j]; return nghelai(k); } A.paused ? phat() : A.pause();
 };
-onkeydown = e => { if (e.key === 'ArrowRight') $('#toi').click(); else if (e.key === 'ArrowLeft') $('#lui').click(); else if (e.key === ' ' && e.target === document.body) { e.preventDefault(); $('#phat').click(); } else if (e.key === 'Enter' && e.target.matches?.('.bt')) { x0 = 0; } };
+nghe(window, 'keydown', e => { const m = e.composedPath()[0]; if (m.closest?.('input,textarea,.sheet')) return; if (e.key === 'ArrowRight') $('#toi').click(); else if (e.key === 'ArrowLeft') $('#lui').click(); else if (e.key === ' ' && !m.closest?.('button,[role=button]')) { e.preventDefault(); $('#phat').click(); } else if (e.key === 'Enter' && m.matches?.('.bt')) { const i = +m.closest('.tr').dataset.i; nghelai(R.trang[i - 1][+m.closest('.kh').dataset.j]); } });
 /* xem từng cảnh khổ ngang, chạy cùng tệp tiếng nên đổi kiểu vẫn đúng giây đang xem */
- const phim = $('#phim'), mang = $('#mang'), pde = $('#pde'), CHU = { truyen: 'Tự lật theo lời đọc, chạm thoại để nghe lại.', moi: 'Xem từng cảnh tranh khổ ngang, có phụ đề.' };
+const phim = $('#phim'), mang = $('#mang'), pde = $('#pde'), CHU = { truyen: 'Tự lật trang theo giọng đọc. Chạm bóng thoại để nghe lại.', moi: 'Xem từng cảnh khổ ngang, có phụ đề.' };
 const CANH = KH.map(k => { const d = document.createElement('div'), m = k.tranh; d.className = 'canh'; d.innerHTML = lop(k.rong || m) + chu(k, y => (y - 7.8) / .844); mang.append(d); return d; }); let dangChieu = -1, dangCau = null;
 function chieu(t, n) {
   let i = KH.findIndex(k => t < (k.e ?? 1e9)); if (cuoi || t >= HET - .05) i = KH.length - 1;
   nap($('video', CANH[i])); if (CANH[i + 1]) nap($('video', CANH[i + 1])); khopPhim($('video', CANH[i]), { t: KH[i].t ?? HET, e: KH[i].e ?? 1e9 }, t); if (i !== dangChieu) { dangChieu = i; CANH.forEach((c, j) => c.classList.toggle('on', j === i)); } const k = KH[i], t0 = k.t ?? HET; may(CANH[i], { may: k.may.map((z, j) => j < 2 ? 1 + (z - 1) * 1.1 : z || (j === 2 ? (i % 2 ? 1 : -1) : 0)) }, k.e ? Math.max(0, Math.min(1, (t - t0) / (k.e - t0))) : (1 - Math.cos(n / 5000)) / 2); hat($('#bayhat'), k.hat, n);
   const c = !cuoi ? KH.find(k => k.en && t >= k.q - .15 && t < k.e) : null; if (c !== dangCau) { dangCau = c; pde.innerHTML = c ? `<b>${c.en.split(' ').map(w => `<i>${esc(w)}</i>`).join(' ')}</b>${c.vi === c.en ? '' : `<small lang="vi">${esc(c.vi)}</small>`}` : ''; } if (c) sang(pde, c, t);
 }
+const tenDoi = () => { $('#doi').ariaLabel = $('#doi').title = kieu === 'truyen' ? 'Xem từng cảnh' : 'Xem dạng sách'; }; $('#doi').onclick = () => doi_(kieu === 'truyen' ? 'moi' : 'truyen');
 function doi_(k) {
-  if (dang || k === kieu) return; kieu = k; document.body.dataset.kieu = k; document.querySelectorAll('#kieu [data-k]').forEach(b => b.setAttribute('aria-selected', b.dataset.k === k)); $('#chu').textContent = CHU[k]; phim.hidden = k === 'truyen'; sach.hidden = k !== 'truyen'; el.forEach(x => x.querySelectorAll('video').forEach(v => v.pause())); dangCau = null; pde.innerHTML = '';
+  if (dang || k === kieu) return; kieu = k; G.dataset.kieu = k; o.luu?.('kieu', k); tenDoi(); G.querySelectorAll('#kieu [data-k]').forEach(b => b.setAttribute('aria-selected', b.dataset.k === k)); $('#chu').textContent = CHU[k]; phim.hidden = k === 'truyen'; sach.hidden = k !== 'truyen'; el.forEach(x => x.querySelectorAll('video').forEach(v => v.pause())); dangCau = null; pde.innerHTML = '';
   if (k === 'truyen') { mot = 0; CANH.forEach(c => $('video', c).pause()); bay(); hien(A.currentTime > .05 || !A.paused ? lanCua(trangCua(A.currentTime)) : 0); } ve(1);
 }
 $('#kieu').onclick = e => { const b = e.target.closest('[data-k]'); if (b) doi_(b.dataset.k); }; $('#chu').textContent = CHU.truyen; phim.onclick = () => A.paused ? phat() : A.pause();
 const tua = $('#tua'), keo = e => { const r = tua.getBoundingClientRect(), t = Math.max(0, Math.min(.999, (e.clientX - r.left) / r.width)) * HET; cuoi = 0; mot = 0; A.currentTime = t; if (kieu === 'truyen' && !dang) { const c = lanCua(trangCua(t)); if (c !== cho) hien(c); } }; tua.onpointerdown = e => { tua.setPointerCapture(e.pointerId); keo(e); }; tua.onpointermove = e => e.buttons && keo(e);
-new ResizeObserver(() => { if (!dang && kieu === 'truyen') bay(); }).observe(ban); document.body.dataset.kieu = kieu; bay(); vong();
+const ro = new ResizeObserver(() => { if (!dang && kieu === 'truyen') bay(); }); ro.observe(ban); G.dataset.kieu = kieu; tenDoi(); if (kieu === 'truyen') bay(); else { const k = kieu; kieu = ''; doi_(k); } vong();
 // tải trọn tệp tiếng thành blob: máy chủ không hỗ trợ tải từng đoạn vẫn tua được
-A.src = URL.createObjectURL(await (await fetch(R.tieng)).blob()); window.truyen = { A, doi: doi_, lat, den, hien, get cho() { return cho; } };
+const tieng = o.tieng || U(R.tieng), m3 = await fetch(tieng).then(r => r.ok ? r.blob() : null).catch(() => null); if (!tat) A.src = m3 ? URL.createObjectURL(m3) : tieng;
+return window.truyen = { A, R, goc: G, doi: doi_, lat, den, hien, get cho() { return cho; }, tat() { tat = 1; A.onended = null; A.pause(); rut.forEach(f => f()); ro.disconnect(); if (m3) URL.revokeObjectURL(A.src); A.removeAttribute('src'); Object.values(KHO).forEach(p => p.then(x => URL.revokeObjectURL(x)).catch(() => { })); } };
+}

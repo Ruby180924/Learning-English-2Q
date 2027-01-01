@@ -5,7 +5,7 @@ G = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')); RA, ES
 os.makedirs(RA, exist_ok=True)
 def chep(p):
     d = os.path.join(RA, p); os.makedirs(os.path.dirname(d), exist_ok=True); shutil.copy(os.path.join(G, p), d)
-tam = tempfile.mkdtemp(); shutil.copytree(G + '/js', tam + '/js')
+tam = tempfile.mkdtemp(); shutil.copytree(G + '/js', tam + '/js'); os.makedirs(tam + '/truyen'); shutil.copy(G + '/truyen/truyen.js', tam + '/truyen')
 def thay(p, a, b):
     s = open(tam + p, encoding='utf-8').read(); assert s.count(a) == 1, (p, s.count(a)); open(tam + p, 'w', encoding='utf-8').write(s.replace(a, b))
 thay('/js/ui.js', 'export const url = p => BASE + p;', 'export const url = p => self.__goi?.[p] || BASE + p;')
@@ -27,6 +27,6 @@ await import('./js/app.js');
 </script>""")
 open(RA + '/index.html', 'w', encoding='utf-8').write(html)
 for p in ['img/sach/ep01-ngang.webp', 'img/sach/ep01-bia.webp', 'content/catalog.json', 'content/class.json', 'content/khung.json'] + [f'content/{e}{x}.json' for e in ('ep01', 'ep02') for x in ('', '.lesson', '.words', 'a')]: chep(p)
-for m in ('fonts/*.woff2', 'models/*.json', 'audio/fx/*', 'audio/ep01/*', 'audio/ep02/*'):
+for m in ('fonts/*.woff2', 'models/*.json', 'audio/fx/*', 'audio/ep01/*', 'audio/ep02/*', 'truyen/truyen.css', 'truyen/ep01/truyen.json', 'truyen/ep01/hinh/*'):
     for f in glob.glob(f'{G}/{m}'): chep(os.path.relpath(f, G))
 L = sorted(os.path.relpath(os.path.join(d, f), RA) for d, _, F in os.walk(RA) for f in F); print(len(L), 'tệp', round(sum(os.path.getsize(os.path.join(RA, f)) for f in L) / 1e6, 1), 'MB'); print('\n'.join(L))
