@@ -214,5 +214,6 @@ B(69, [[.75, .98, 2.75, .30, .68, -.1, 32], [.70, .95, 2.55, .30, .68, -.15, 32]
 B(70, [[.30, 1.70, -5.0, .05, .16, -1.55, 34], [.25, 1.80, -4.85, .05, .10, -1.70, 34]],
   D('quan', -.72, -.72, turn=3.0), D('queenie', .72, -.72, turn=-3.0), D('quy', .02, -.78, turn=3.14), *[O(w, act='nhin', s=0, face=['wow', 'o']) for w in ('quan', 'queenie', 'quy')], *[x for w, x0 in (('quan', -.72), ('queenie', .72), ('quy', .02)) for x in (D('bong' + w, x0, -1.35, turn=0), O('bong' + w, show=1, act='idle', s=0))], D('vongnuocbien', .05, -2.6), O('vongnuocbien', act='lon', s=.2), O('quy', act='shock', s=2.2, face=['wow', 'o']), dict(shake=.15, s=2.0), post=.4)
 
+from tach import xep; xep('ep04a', S)
 json.dump(dict(id='ep04a', lv='a', title=['The Watermelon', 'Sự tích dưa hấu'], scenes=S), open(f'{R}/content/ep04a.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print('ep04a', len(S), 'cảnh', sum(len(s['beats']) for s in S), 'nhịp', cau[0], 'câu')

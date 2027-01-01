@@ -2,7 +2,7 @@
   python3 ngoai.py tai <trang-thai.json> <thư mục>     tải tiếng về từ kết quả creative_get_flow_run_status: raw/<mã>.mp3 và .json (mốc từng từ)
   python3 ngoai.py doan <tập> <thư mục>                liệt kê từng đoạn có tiếng của mỗi câu, để chọn chỗ cắt
   python3 ngoai.py xuat <tập> <thư mục>                cắt theo ngoai/<tập>.json ⇒ <thư mục>/cau/<số câu>.wav và .json {t, w: [[đầu, cuối] từng từ], to: dB}
-ngoai/<tập>.json: giong {vai: [mã tiếng, [số câu theo thứ tự đọc]]} · cat {câu: [từ, đến]} · thay {câu: [tệp, từ, đến]} thu lại · goc {câu: [mốc từng từ]} khi máy canh sai · to {câu: dB} · hop {câu: [các bản hô chung]} · doc {từ trong kịch bản: từ đọc}
+ngoai/<tập>.json: giong {vai: [mã tiếng, [số câu theo thứ tự đọc]]} · cat {câu: [từ, đến]} · thay {câu: [tệp, từ, đến]} thu lại · goc {câu: [mốc từng từ]} khi máy canh sai · to {câu: dB} · hop {câu: [các bản hô chung]} · doc {từ trong kịch bản: từ đọc, hoặc cách phát âm viết hoa như 'T W IY'}
 Cần: pip install soundfile pocketsphinx scipy. Tiếng ElevenLabs chỉ đưa vào kho theo điều kiện ở docs/PHIM-MOI.md (app chỉ dành cho người từ 18 tuổi trở lên)."""
 import json, subprocess, os, re, sys, urllib.request, numpy as np
 SR = 44100; H = os.path.dirname(os.path.abspath(__file__)); R = f'{H}/../..'; so = lambda s: re.sub(r"[^a-z']", '', s.lower())
@@ -42,15 +42,18 @@ def xuat(ep, D):
     import soundfile as sf; from pocketsphinx import Decoder; from scipy.signal import resample_poly
     c = cfg(ep); V = [b for s in json.load(open(f"{R}/docs/kich-ban/{c['kich_ban']}.json"))['canh'] for b in s['nhip'] if b.get('en')]; d = Decoder(samprate=16000); os.makedirs(f'{D}/cau', exist_ok=True)
     for w, p in dict(zong='Z AO NG', zongs='Z AO NG Z', kwee='K W IY', kwan='K W AA N', foo='F UW').items(): d.lookup_word(w) or d.add_word(w, p, True)
-    P = {'giong': 'zong', "giong's": 'zongs', 'quy': 'kwee', 'quân': 'kwan', 'quan': 'kwan', 'phu': 'foo', 'dong': 'dong', **c.get('doc', {})}
+    for w, p in c.get('doc', {}).items(): p.isupper() and d.add_word(w + 'vn', p, True)
+    P = {'giong': 'zong', "giong's": 'zongs', 'quy': 'kwee', 'quân': 'kwan', 'quan': 'kwan', 'phu': 'foo', 'dong': 'dong', **{w: w + 'vn' if p.isupper() else p for w, p in c.get('doc', {}).items()}}
     for who, (i, L) in c['giong'].items():
-        x = rd(f'{D}/raw/{i}.mp3')
-        for l in map(str, L):
+        x = rd(f'{D}/raw/{i}.mp3'); G = nhom(json.load(open(f'{D}/raw/{i}.json'))['words'])
+        for k, l in enumerate(map(str, L)):
             f, (a, b) = (x, c['cat'][l]) if l not in c['thay'] else (rd(f"{D}/raw/{c['thay'][l][0]}"), c['thay'][l][1:]); y = f[int(a * SR):int(b * SR)].copy(); n = int(.012 * SR), int(.06 * SR); y[:n[0]] *= np.linspace(0, 1, n[0]); y[-n[1]:] *= np.linspace(1, 0, n[1])
             for u, g in c.get('ha', {}).get(l, []): y[int((u - a) * SR):] *= 10 ** (g / 20)
             t = c.get('loi', {}).get(l) or V[int(re.match(r'\d+', l)[0])]['en']; W = t.split(); q = [P.get(so(w), so(w)) for w in W if so(w)]; z = (np.clip(resample_poly(y, 160, 441) / max(1e-6, np.abs(y).max()) * .7, -1, 1) * 32767).astype(np.int16); r = []
-            try: d.set_align_text(' '.join(q)); d.start_utt(); d.process_raw(z.tobytes(), full_utt=True); d.end_utt(); r = [(s.start_frame / 100, (s.end_frame + 1) / 100) for s in d.seg() if s.word[0] != '<']
+            try: d.set_align_text(' '.join(q)); d.start_utt(); d.process_raw(z.tobytes(), full_utt=True); d.end_utt(); r = [(s.start_frame / 100, (s.end_frame + 1) / 100) for s in d.seg() if s.word[0] not in '<[+']
             except Exception as e: print('lỗi', l, e)
+            g = [(w[1] - a, w[2] - a) for w in G[k] if so(w[0])] if len(G) == len(L) else []
+            if len(r) != len(q) and l not in c['thay'] and len(g) == len(q): r = [(max(0, v[0]), min(len(y) / SR, v[1])) for v in g]; print('mốc ElevenLabs', l)  # máy canh không ra thì lấy mốc từng từ đi kèm bản thu
             if len(r) != len(q): print('LỆCH', l, q); r = [(j * len(y) / SR / len(q), (j + 1) * len(y) / SR / len(q)) for j in range(len(q))]
             if l in c['goc']: g = [v - a for v in c['goc'][l]] + [len(y) / SR - .08]; r = [(g[j], min(g[j] + .5, g[j + 1] - .03)) for j in range(len(q))]
             o = []; j = 0

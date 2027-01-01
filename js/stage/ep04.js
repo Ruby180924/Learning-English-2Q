@@ -10,6 +10,7 @@ import { VAT, CAM, CANH, NAN, Vat } from './them.js';
 import { ACTIONS } from './actions.js';
 import { Chibi } from './chibi.js';
 import { drumFace } from './drum.js';
+import { giuaTay } from './cam.js';
 const S0 = Math.sin, C0 = Math.cos, PI = Math.PI, lp = (a, b, k) => a + (b - a) * k, cl = k => Math.min(1, Math.max(0, k)), ez = k => { k = cl(k); return k * k * (3 - 2 * k); }, sst = (a, b, x) => ez((x - a) / (b - a));
 const noise = (x, z) => S0(x * 1.3 + z * .7) * .5 + S0(x * .6 - z * 1.7 + 2) * .3 + S0(x * 2.9 + z * 2.3 + 1) * .2, memo = {}, once = (k, f) => memo[k] ||= f(), V = new THREE.Vector3(), Q = new THREE.Quaternion();
 const back = k => { k = cl(k); const c = 1.9, q = k - 1; return 1 + (c + 1) * q * q * q + c * q * q; }; // nảy nhẹ khi hiện ra
@@ -288,9 +289,9 @@ const dua = (r, ref = [0, 0], o = {}) => async st => {
 VAT.dua1 = dua(.30, [.10, -.10], { k: 'gam', nga: .22 }); VAT.dua5 = dua(.24, [0, 0], { k: 'tron' }); VAT.dua7 = dua(.27, [-1.02, 1.06], { k: 'du', nga: .26 });
 VAT.dua6 = dua(.24, [2.15, .60], { k: 'du', nga: .30 }); VAT.duayen = dua(.29, 0, { k: 'truoc', nga: .30, yen: 1 }); VAT.dualon = dua(.34, 0, { k: 'du', nga: .30, yen: 1 });
 // quả dưa trên tay: act '<kiểu vỏ>_<ai>'
-VAT.duatay = async st => { await phong(); const g = new THREE.Group(), m = mesh(mGeo(), voMat('du', st.lite)); m.scale.setScalar(.235); m.rotation.x = -.10; m.position.y = .02; g.add(m); return new Vat(g, (t, dt, v) => { const [k, b] = v.act.split('_'), a = st.actors[b]; if (VO[k] && v._k !== k) { v._k = k; m.material = voMat(k, st.lite); } if (a) giuaTay(a, v, .13, -.17); }); };
+VAT.duatay = async st => { await phong(); const g = new THREE.Group(), m = mesh(mGeo(), voMat('du', st.lite)); m.scale.setScalar(.235); m.rotation.x = -.10; m.position.y = .02; g.add(m); return new Vat(g, (t, dt, v) => { const [k, b] = v.act.split('_'), a = st.actors[b]; if (VO[k] && v._k !== k) { v._k = k; m.material = voMat(k, st.lite); } if (a) giuaTay(a, v, .13, -.16, .200, .06); }); };
 // hạt dưa lấp lánh trong lòng tay: act 'om_<ai>'
-VAT.hatsang = vat((P, g) => { const q = pip(.075); q.rotation.set(1.1, .3, 0); g.add(q); }, (t, dt, v, u, st) => { const a = st.actors[bam(v)]; if (a) giuaTay(a, v, .07, -.02); v.body.rotation.y = S0(t * 1.4) * .4; if (dt > .005 && Math.random() < dt * 12) FX.glitter(st.fx, [v.position.x, v.position.y + .02, v.position.z + .04, .09, .08, .05], '#ffe27a'); });
+VAT.hatsang = vat((P, g) => { const q = pip(.075); q.rotation.set(1.1, .3, 0); g.add(q); }, (t, dt, v, u, st) => { const a = st.actors[bam(v)]; if (a) giuaTay(a, v, .07, -.02, .045); v.body.rotation.y = S0(t * 1.4) * .4; if (dt > .005 && Math.random() < dt * 12) FX.glitter(st.fx, [v.position.x, v.position.y + .02, v.position.z + .04, .09, .08, .05], '#ffe27a'); });
 // nửa quả đứng: vòm hướng ra +z mang mặt chữ, ruột đỏ quay về -z
 const nuaGeo = () => once('nuaG', () => { const a = new THREE.SphereGeometry(1, 30, 22, 0, PI), u = a.attributes.uv; a.scale(1, .93, 1); for (let i = 0; i < u.count; i++) u.setX(i, u.getX(i) * .5); return withAO(a, (x, y) => .7 + .3 * sst(-.95, -.2, y)); });
 const matRuot = () => (half(.2), memo.fMat), ruotGeo = () => once('ruotG', () => { const q = new THREE.CircleGeometry(1, 40); q.scale(1, .93, 1); q.rotateY(PI); return withAO(q); });
@@ -299,10 +300,9 @@ const nua = (r, k, lite) => { const g = new THREE.Group(); g.add(mesh(nuaGeo(), 
 const duaBo = (r, k = 'tron') => async st => { await phong(); const g = new THREE.Group(), L = [-1, 1].map(s => { const q = nua(r, k, st.lite); q.rotation.order = 'YXZ'; g.add(q); q.s = s; return q; }); return new Vat(g, (t, dt, v) => { if (v._a !== v.act) { v._a = v.act; v.at = 0; } v.at += dt; const u = v.act === 'mo' ? cl(v.at / .55) : v.act === 'kin' ? 0 : 1, e = back(u), h = S0(u * PI) * .05, n = v.act === 'nut' ? .05 : 0; for (const q of L) { const s = q.s; if (v.act === 'nut') { q.rotation.set(0, s * PI / 2, s * -.02); q.position.set(s * .012, r * .93, 0); continue; } q.rotation.set(.62 * e, s * lp(PI / 2, PI - .30, e), 0); q.position.set(s * r * 1.12 * e, r * lp(.93, .86, e) + h, 0); } }); };
 VAT.duabo1 = duaBo(.30); VAT.duabo5 = duaBo(.27);
 // chỗ giữa hai bàn tay: vật nào đang được nâng thì bám theo
-const H1 = new THREE.Vector3(), H2 = new THREE.Vector3(), giuaTay = (a, v, len = .10, cao = 0) => { a.updateMatrixWorld(true); a.slots.handL.getWorldPosition(H1); a.slots.handR.getWorldPosition(H2); const r = a.rotation.y; v.position.set((H1.x + H2.x) / 2 + S0(r) * len, (H1.y + H2.y) / 2 + cao, (H1.z + H2.z) / 2 + C0(r) * len); v.rotation.y = r; };
 const bam = v => { const [a, b] = v.act.split('_'); return a === 'om' ? b : null; };
 // nửa vỏ dưa Quy nâng lên: act 'om_quy'
-VAT.nuavo = async st => { await phong(); const g = new THREE.Group(), q = nua(.215, 'tenmuoi', st.lite); q.rotation.x = -.12; q.position.y = .10; g.add(q); return new Vat(g, (t, dt, v) => { const a = st.actors[bam(v)]; if (a) giuaTay(a, v, .10, -.25); }); };
+VAT.nuavo = async st => { await phong(); const g = new THREE.Group(), q = nua(.215, 'tenmuoi', st.lite); q.rotation.x = -.12; q.position.y = .10; g.add(q); return new Vat(g, (t, dt, v) => { const a = st.actors[bam(v)]; if (a) giuaTay(a, v, .10, -.20, .19, .10); }); };
 // nửa quả ăn dở: ruột đỏ ngửa, đặt trên cỏ
 VAT.nuaan = vat((P, g, st) => { const q = half(.24, st.lite); g.add(q); });
 const miengGeo = { vo: [[wedge(.140, .160, .64, .048), '#3f9a3f']], cui: [[wedge(.130, .142, .63, .046), '#f6fbd6']], do: [[wedge(.001, .132, .62, .044), '#f4444a']], hat: [[-.045, -.080], [.040, -.092], [0, -.062], [-.012, -.112]].flatMap(([x, y]) => [1, -1].map(s => [ball(6, 5), '#231614', [x, y, .023 * s], [.007, .012, .004]])) };
@@ -311,7 +311,7 @@ NAN.push(pk => { for (const ten of ['miengdua', 'miengan']) for (const k in mien
   pk.parts['vonuoc.a'] = pk.parts['pot.a']; pk.geo['vonuoc.a'] = pk.geo['pot.a']; pk.parts['vonuoc.n'] = { c: '#6fd2f0', m: 'gloss' }; pk.geo['pot.a'].computeBoundingBox(); const b = pk.geo['pot.a'].boundingBox; pk.geo['vonuoc.n'] = mould([[tube(.4, .4, .02, 20), '#fff', [0, b.max.y * .93, 0], [b.max.x * .9, 1, b.max.x * .9]]]);
   pk.parts['khuonnho.a'] = { c: '#a9683c', m: 'clay' }; pk.geo['khuonnho.a'] = mould([[phien(.24, .09, .24), '#fff', [0, 0, 0]], [tube(.035, .045, .16, 12), '#fff', [0, .12, 0]], [ball(12, 8), '#fff', [0, .21, 0], .05]]);
 });
-CAM.miengan = ['R', [PI * .30 + 2.55, 0, 0], [-.05, -.07, -.10], 1.05]; CAM.miengdua = ['R', [PI * .30, 0, 0], [-.05, .10, .06], 1.15]; CAM.muoi = ['R', [PI * .42, 0, 0], [0, .02, .08], 1.0]; CAM.vonuoc = ['R', [PI * .5, 0, 0], [-.13, -.02, .04], .78]; CAM.khuonnho = ['R', [PI * .5, 0, 0], [-.11, -.05, .06], 1];
+CAM.miengan = ['R', [PI * .30 + 2.55, 0, 0], [-.05, -.07, -.10], 1.05]; CAM.miengdua = ['R', [PI * .30, 0, 0], [-.05, .10, .06], 1.15]; CAM.muoi = ['R', [-.5, 0, 0], [0, -.190, .104], .95]; CAM.vonuoc = ['R', [PI * .5, 0, 0], [-.13, -.02, .04], .78]; CAM.khuonnho = ['R', [PI * .5, 0, 0], [-.11, -.05, .06], 1];
 
 /* ---------- Cử động riêng ---------- */
 const hip4 = o => o?.pack?.bones?.hips?.[0][1] || .2, tay = (l1, l2, r1, r2) => ({ arm1L: l1, arm2L: l2, arm1R: [r1[0], -r1[1], -r1[2]], arm2R: [r2[0], -r2[1], -r2[2]] }), thoi = t => ({ spine: [S0(t * 2) * .02, 0, S0(t * .9) * .02], head: [S0(t * 2 + .6) * .025, S0(t * .7) * .06, S0(t * .9 + 1) * .03], sq: S0(t * 2) * .012 }), ngoi = o => ({ y: hip4(o) > .35 ? .065 - hip4(o) : -.135, leg1L: [-1.5, .28, 0], leg1R: [-1.5, -.28, 0], leg2L: [.12, 0, 0], leg2R: [.12, 0, 0] });

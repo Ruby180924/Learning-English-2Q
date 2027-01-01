@@ -6,6 +6,7 @@ import { ground, water, hills, clouds } from './sets.js';
 import { Life, GEO, CALM, flock, ridges, veils, mold, ball, tube, box } from './life.js';
 import { VAT, CANH, Vat } from './them.js';
 import { ACTIONS } from './actions.js';
+import { giuaTay } from './cam.js';
 import { chuNoi } from './ep01.js';
 import { doVat, guom, voTrung, hut, banyan, kingboat } from './ep05.js';
 import { tay, doi, tho, ez, hat, NGOI, QUY, prop0 } from './ep03.js';
@@ -16,7 +17,7 @@ const khoi = (L, kind = 'cloth', o = {}) => { const m = new THREE.Mesh(mold(L), 
 const vat = (f, tick) => async (st, id, o) => { const pk = await doVat(), g = new THREE.Group(), P = (k, p = [0, 0, 0], s = 1, r = 0, q = {}) => { const m = prop(pk, k, { s, p, r, ...q }); g.add(m); return m; }; const u = f(P, g, st, pk) || {}; return new Vat(g, tick && ((t, dt, v) => { v.at = (v.at || 0) + dt; tick(t, dt, v, u, st); })); };
 const TL = new THREE.Vector3(), TR = new THREE.Vector3(), Q = new THREE.Quaternion(), hinh = { sang: null };
 // đứng giữa hai bàn tay của người mang tên id, quay theo người đó
-const giua = (v, st, id, dy = 0, dz = 0) => { const a = st.actors[id]; if (!a?.slots) return null; a.updateWorldMatrix(true, true); a.slots.handL.getWorldPosition(TL); a.slots.handR.getWorldPosition(TR); TL.add(TR).multiplyScalar(.5); const c = C(a.rotation.y), s = S(a.rotation.y), k = a.scale.x; v.position.set(TL.x + s * dz * k, TL.y + dy * k, TL.z + c * dz * k); v.rotation.y = a.rotation.y; return a; };
+const giua = (v, st, id, dy = 0, dz = 0, r = 0, tay = 0) => { const a = st.actors[id]; if (!a?.slots) return null; const k = a.scale.x; giuaTay(a, v, dz * k, dy * k, r * k, tay * k); return a; };
 // mặt hồ ở y = 0: kéo vật từ đáy hồ lên mặt nước, y trong lời dặn tính từ mặt nước
 const matho = (v, st) => { v.position.y -= st.set.H?.(v.position.x, v.position.z) || 0; };
 // vật đổi tay: trượt êm từ chỗ cũ sang chỗ mới trong .35 giây, xa quá thì nhảy thẳng (lúc cắt cảnh)
@@ -187,7 +188,7 @@ VAT.lorong = async st => { const k = document.createElement('canvas'); k.width =
 VAT.bachu = vat((P, g) => ({ L: [0, 1, 2].map(i => { const m = dom(['#ffe27a', '#8dffd2', '#ffe27a'][i], .20); g.add(m); return m; }) }), (t, dt, v, u) => u.L.forEach((m, i) => { const a = t * .9 + i * 2.1; m.position.set(C(a) * .10, S(a * 1.3) * .045, .02); m.material.opacity = .50 + S(t * 4 + i) * .16; m.scale.setScalar(.13 + S(t * 3 + i * 2) * .015); }));
 
 /* ---------- Hồ Gươm ---------- */
-VAT.vay = vat((P, g) => { const k = P('scale', [0, 0, 0], .92), h = dom('#8dffd2', .55); h.position.z = -.05; g.add(h); return { k, h }; }, (t, dt, v, u, st) => { u.k.rotation.set(0, 0, 0); u.k.position.set(0, 0, 0); if (v.act === 'troi') { u.k.rotation.set(-.25, S(t * 1.5) * .5, S(t * 1.1) * .25); u.k.position.y = S(t * 2.2) * .03; } else if (v.act === 'nguc') { giua(v, st, 'quy', .06, .02); u.k.rotation.x = -.10; } else { giua(v, st, v.act, .055, .045); u.k.rotation.x = -.75; } u.h.material.opacity = .45 + S(t * 3) * .12; });
+VAT.vay = vat((P, g) => { const k = P('scale', [0, 0, 0], .92), h = dom('#8dffd2', .55); h.position.z = -.05; g.add(h); return { k, h }; }, (t, dt, v, u, st) => { u.k.rotation.set(0, 0, 0); u.k.position.set(0, 0, 0); if (v.act === 'troi') { u.k.rotation.set(-.25, S(t * 1.5) * .5, S(t * 1.1) * .25); u.k.position.y = S(t * 2.2) * .03; } else if (v.act === 'nguc') { giua(v, st, 'quy', .06, .02); u.k.rotation.x = -.10; } else { giua(v, st, v.act, .055, .045, .085); u.k.rotation.x = -.75; } u.h.material.opacity = .45 + S(t * 3) * .12; });
 // mai cụ Rùa Vàng: một vòm lớn nổi sau đầu cụ như hòn đảo nhỏ. act: tên vai cụ · 'lo'+tên: thiếu chiếc vảy xanh
 const VAY = [.78, .74];   // chỗ chiếc vảy xanh trên vòm: góc nghiêng, góc quay
 const huong = (th, ph) => [S(th) * S(ph), C(th), S(th) * C(ph)], lucdia = (r, h, th, ph, d = 1, xoay = 0) => new THREE.CylinderGeometry(r * .86, r, h, 6).rotateY(xoay).rotateX(th).rotateY(ph).translate(...huong(th, ph).map(v => v * d));

@@ -4,6 +4,7 @@ import { props, prop, clay, loadPack, withAO } from './pack.js';
 import { FX } from './fx.js';
 import { mold, ball, tube, box } from './life.js';
 import { VAT, CAM, NAN, Vat } from './them.js';
+import { giuaTay } from './cam.js';
 const S = Math.sin, C = Math.cos, PI = Math.PI, ez = k => { k = Math.min(1, Math.max(0, k)); return k * k * (3 - 2 * k); };
 const la1 = (l, w, dx = 0) => { const g = new THREE.PlaneGeometry(1, 1, 4, 12), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const v = p.getY(i) + .5, q = p.getX(i) * 2, W = w * Math.sin(Math.min(1, v * 1.25 + .06) * PI * .78) ** .8 * (1 - v ** 3); p.setXYZ(i, q * W + dx * v * v, v * l, -Math.abs(q) * W * .35 + S(v * 2.4) * l * .10); } g.computeVertexNormals(); return g; };
 
@@ -28,7 +29,7 @@ NAN.push(pk => { for (const n in DO) for (const k in DO[n]) { const [c, m, L] = 
   for (const k in pk.parts) { const [n, q] = k.split('.'); if (n === 'pot') { pk.parts['noicom.' + q] = pk.parts[k]; pk.geo['noicom.' + q] = pk.geo[k]; } if (n === 'bowl') for (const i of [0, 1]) { const g = pk.geo[k].clone(); g.translate(i ? .30 : -.02, 0, 0); pk.parts[`haibat.${q}${i}`] = pk.parts[k]; pk.geo[`haibat.${q}${i}`] = g; } } });
 
 /* ---------- Đồ cầm tay ---------- */
-CAM.thia = ['R', [PI * .55, 0, 0], [0, .02, .07], 1.15];
+CAM.thia = ['R', [-PI * .45, 0, 0], [0, -.030, .175], 1.15]; // nắm cuối cán, lòng thìa chìa ra ngoài
 CAM.gaynua = ['R', [PI / 2, 0, 0], [0, 0, .02], 1];
 CAM.chumtre = ['R', [PI / 2, 0, 0], [0, 0, .12], 1.25];
 CAM.nong = ['R', [PI / 2, 0, 0], [-.13, -.06, .06], 1.25];
@@ -57,7 +58,11 @@ VAT.la = vat((P, g) => { const q = laVang(); g.add(q); return { q }; }, (t, dt, 
 const cu = {}; // đồ cầm tay dựng riêng, không nằm trong gói đồ vật
 cu.la = laVang; CAM.la = ['R', [-.35, 0, .25], [-.09, -.02, .05], 1]; export const doTay = n => cu[n]?.();
 // bộ giáp Gióng để lại trên phiến đá
-VAT.giap = async st => { const pk = await props(), p = await loadPack('giong'), g = new THREE.Group(), r = prop(pk, 'rock', { p: [0, 0, 0], s: 1.9 }); r.scale.y = 1.2; g.add(r); const a = new THREE.Group(); for (const k of ['armor', 'pads', 'skirt', 'belt', 'bracers']) { const m = new THREE.Mesh(p.geo[k], clay(p.parts[k].c, p.parts[k].m, { side: THREE.DoubleSide })); m.castShadow = m.receiveShadow = true; a.add(m); } a.position.set(.04, .10, .02); a.rotation.set(-.16, .2, .06); a.scale.setScalar(1.05); g.add(a); return new Vat(g); };
+VAT.giap = async st => {
+  const pk = await props(), p = await loadPack('giong'), g = new THREE.Group(), r = prop(pk, 'rock', { p: [0, 0, 0], s: 1.9 }); r.scale.set(2.5, 2.1, 2.1); g.add(r); const dinh = new THREE.Box3().setFromObject(r).max.y - .03, B = new THREE.Box3();
+  const a = new THREE.Group(); for (const k of ['armor', 'pads', 'skirt', 'belt']) { const m = new THREE.Mesh(p.geo[k], clay(p.parts[k].c, p.parts[k].m, { side: THREE.DoubleSide })); m.castShadow = m.receiveShadow = true; a.add(m); } B.setFromObject(a); a.position.set(0, dinh - B.min.y * .98, -.02); a.rotation.set(-.07, .15, 0); g.add(a); // giáp ngồi hẳn lên mặt đá
+  const b = new THREE.Mesh(p.geo.bracers, clay(p.parts.bracers.c, p.parts.bracers.m, { side: THREE.DoubleSide })); b.castShadow = b.receiveShadow = true; B.setFromObject(b); b.position.set(0, dinh - .05 - B.min.y, .07); g.add(b); return new Vat(g); // hai bao tay đặt xuống hai bên
+};
 // giá treo bộ giáp trong lò rèn
 VAT.giapmoi = async st => { const p = await loadPack('giong'), g = new THREE.Group(), w = '#85523a'; g.add(new THREE.Mesh(mold([[tube(.03, .035, .80, 10), w, [0, .40, 0]], [tube(.025, .025, .46, 8), w, [0, .80, 0], null, [0, 0, PI / 2]], [tube(.20, .22, .05, 20), w, [0, .025, 0]]]), clay('#ffffff', 'clay', { vc: 1 }))); const a = new THREE.Group(); for (const k of ['armor', 'pads', 'skirt', 'belt']) { const m = new THREE.Mesh(p.geo[k], clay(p.parts[k].c, p.parts[k].m, { side: THREE.DoubleSide })); m.castShadow = m.receiveShadow = true; a.add(m); } a.position.y = .13; a.scale.setScalar(1.15); g.add(a); return new Vat(g); };
 
@@ -91,7 +96,8 @@ export function toc(a, k, u) {
 }
 
 // khóm tre vàng đã đào lên, còn nguyên bầu đất; cả ba bạn cùng nâng
-VAT.khomnang = vat(P => { P('khomvang', [0, -.04, 0], .95, 0, { side: THREE.DoubleSide }); }, (t, dt, v, u, st) => { v.body.rotation.z = S(t * 1.7) * .03; if (dt > .005 && Math.random() < dt * 5) FX.glitter(st.fx, [v.position.x, v.position.y + .4, v.position.z, .22, .30, .15]); });
+VAT.khomnang = vat(P => { P('khomvang', [0, -.04, 0], .95, 0, { side: THREE.DoubleSide }); }, (t, dt, v, u, st) => { const ai = v.act === 'om_mother' ? st.actors.mother : v.act === 'om_quy' ? st.actors.quy : null; if (ai) { u.cu ||= v.position.clone(); if (u.ai !== ai) { u.k = u.ai && dt < .05 ? 0 : 1; u.ai = ai; u.tu = u.cu.clone(); } giuaTay(ai, v, .105, -.085, .095, .050); const y = ai.rotation.y, lx = -Math.cos(y) * .085, lz = Math.sin(y) * .085; v.position.x += lx; v.position.z += lz; ai.ngoai.p.x += lx; ai.ngoai.p.z += lz; // cầm chếch một bên cho thân tre không che mặt
+   if (u.k < 1) { u.k = Math.min(1, u.k + dt / .55); const e = u.k * u.k * (3 - 2 * u.k); v.position.lerpVectors(u.tu, v.position, e); } u.cu.copy(v.position); } else u.ai = null; v.body.rotation.z = S(t * 1.7) * .03 + (ai ? .30 : 0); if (dt > .005 && Math.random() < dt * 5) FX.glitter(st.fx, [v.position.x, v.position.y + .4, v.position.z, .22, .30, .15]); });
 // nong cơm đưa ngang trước ống kính, nghiêng mặt cơm về phía người xem
 VAT.nongche = vat((P, g) => { const q = P('nong', [0, 0, 0], 2.6); q.rotation.x = 1.15; });
 // ụ đất ven đường cho ba bạn nấp

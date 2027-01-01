@@ -5,6 +5,7 @@ import { FX, portal } from './fx.js';
 import { CALM, motes } from './life.js';
 import { CAM } from './tap.js';
 import { doTay, toc } from './ep01.js';
+import { GRIP } from './cam.js';
 const ez = k => { k = Math.min(1, Math.max(0, k)); return k * k * (3 - 2 * k); }, lp = (a, b, k) => a + (b - a) * k, PI = Math.PI;
 const wrap = a => { while (a > PI) a -= 2 * PI; while (a < -PI) a += 2 * PI; return a; };
 export const HOLD = { rod: ['R', [PI / 2, 0, 0], [0, 0, .02], 1], stick: ['R', [PI / 2, 0, 0], [0, 0, .05], 1.1], spear: ['R', [PI / 2, 0, 0], [0, 0, .02], .95], hammer: ['R', [PI / 2, 0, 0], [0, 0, .04], 1.15], bowl: ['R', [PI / 2, 0, 0], [-.07, -.02, .05], 1.35], cake: ['R', [PI / 2, 0, 0], [-.10, -.01, .02], 1.25], soil: ['R', [PI / 2, 0, 0], [-.15, -.02, .02], .92], gong: ['L', [0, 0, -2.0], [.02, -.14, .02], 1.1] };
@@ -35,15 +36,19 @@ export class Film {
   at(a, t) { let r = a[0]; for (const c of a) { if (c.t <= t) r = c; else break; } return r; }
   beatAt(t) { let r = this.beats[0]; for (const b of this.beats) { if (b.t <= t + .001) r = b; else break; } return r; }
   item(n) { return doTay(n) || (n === 'soil' ? prop(this.pk, 'basket', { colors: { rice: '#8a5a38' } }) : prop(this.pk, n, n === 'khomvang' || n === 'chumtre' ? { side: THREE.DoubleSide } : {})); }
-  setHold(a, n) { if (a._h === n) return; for (const s of ['L', 'R']) a.slots['hand' + s].clear(); a._h = n; if (n) { const [s, r, p, k] = HOLD[n], o = this.item(n); o.rotation.set(...r); o.position.set(...p); o.scale.setScalar(k); o.userData.pick = n; a.slots['hand' + s].add(o); } }
+  setHold(a, n) { if (a._h === n) return; for (const s of ['L', 'R']) a.slots['hand' + s].clear(); a._h = n; if (a.cam && a.cam(n, GRIP[n] && this.item(n === 'haibat' ? 'bowl' : n))) return; if (n) { const [s, r, p, k] = HOLD[n], o = this.item(n); o.rotation.set(...r); o.position.set(...p); o.scale.setScalar(k); o.userData.pick = n; a.slots['hand' + s].add(o); } }
+  // nhát quay đang chiếu ở thời điểm t của câu b: cả câu hay một nhát cắt trong cuts
+  nhat(b, t) { let K = b, k0 = b.t, k1 = b.e; for (const q of b.cuts || []) { const u = moc(q, b, this.lv); if (t >= u) { K = q; k0 = u; } else { k1 = u; break; } } return { K, k0, k1 }; }
   // đặt sân khấu đúng thời điểm t (cảnh phải đã nạp). Cử động 'strike' chạm đe đúng lúc nghe tiếng búa (ld)
   pose(t0, dt0, live) {
     let t = t0, dt = dt0; const s = this.tracks[this.scene], b = this.beatAt(t), S = this.S; this.beat = b; const spk = t >= b.q - .05 && t <= b.q + b.d + .05 ? b.noi || b.who : null; const env = spk ? (b.m.charCodeAt(Math.max(0, Math.min(b.m.length - 1, (t - b.q) * 20 | 0))) - 48) / 10 : 0;
     const Z = s.Z.find(z => t0 >= z.t && t0 < z.e); S.dung = Z ? 1 : 0; const tua = !live && Math.abs(t - (this._pt ?? -99)) > .3; this._pt = t; // tua tới chỗ khác trong cùng một động tác: tính lại nhịp tay chân theo thời điểm mới
     const spA = spk && this.pool[spk]?.isObject3D ? this.pool[spk] : null, W = WIND.value; W.y = 0; S.set.pose?.((o, tt = Z ? Z.t : t, v = 0) => this.val(s.C, o, tt, v), Z ? Z.t : t);
+    const { K, k0, k1 } = this.nhat(b, t), doc = S.cam.aspect < 1, XE = K.xe?.[doc ? 'd' : 'n'], xo = XE?.o; // xe: xê dịch chỗ đứng riêng cho nhát quay này để đầu người này không đè lên mặt người kia (tools/xem/tach.cjs tính sẵn)
     for (const id in s.T) {
       const k = s.T[id], a = this.pool[id], c = k.c, im = Z && !Z.tru.includes(id); t = im ? Z.t : t0; dt = im ? 0 : dt0; const vis = this.at(k.vis, t).v; a.visible = vis; if (!vis) continue;
       let x = c.p[0], z = c.p[1], mvA = null; for (const m of k.mv) { if (t < m.t) break; const u = Math.min(1, (t - m.t) / m.d), e = u < 1 ? (u < .15 ? u * u / .3 : u > .85 ? 1 - (1 - u) * (1 - u) / .3 : u) : 1; const x0 = x, z0 = z; if (u < 1 && !m.lui) mvA = Math.atan2(m.to[0] - x0, m.to[1] - z0); x = lp(x0, m.to[0], e); z = lp(z0, m.to[1], e); }
+      if (xo?.[id]) { x += xo[id][0]; z += xo[id][1]; }
       const tr = this.at(k.turn, t), pi = k.turn.indexOf(tr), tp = pi ? k.turn[pi - 1].v : tr.v; let ry = tp + wrap(tr.v - tp) * ez((t - tr.t) / .35); if (mvA != null) ry = mvA; a._ry ??= ry; a._ry = live ? a._ry + wrap(ry - a._ry) * Math.min(1, dt * 9) : ry;
       const sc = this.at(k.sc, t); let sv = lp(sc.a, sc.v, ez((t - sc.t) / sc.d)); for (const p of k.pop) if (t >= p && t < p + .45) { const u = (t - p) / .45; sv *= 1 + Math.sin(u * PI * 2.2) * .22 * (1 - u) - .55 * Math.max(0, 1 - u * 5); } a.scale.setScalar(Math.max(.01, sv));
       let yy = 0; for (const q of k.y) { if (t < q.t) break; yy = lp(yy, q.v, ez((t - q.t) / q.d)); }
@@ -53,13 +58,12 @@ export class Film {
       let ac = this.at(k.act, t); let name = ac.v; if (spA === a && name === 'idle' && !isBeast(a)) name = 'talk'; if (mvA != null && yy < .2 && !isBeast(a) && !['run', 'walk', 'march'].includes(name)) name = 'walk'; if (a.act !== name || a._ct !== ac.t || tua) { a.action(name, { snap: !live, restart: 1, speed: ac.sp || 1 }); a._ct = ac.t; const ld = name === 'strike' ? .365 : 0; a.at = ld + (live ? 0 : Math.max(0, t - Math.max(ac.t, s.t)) * (ac.sp || 1)); }
       const fc = this.at(k.face, t).v; if (!isBeast(a)) { a.force = !!fc; a.mood = fc?.[0] || 'open'; a.mouthRest = fc?.[1] || 'smile'; a.speaking = spA === a; a.talk = spA === a ? env : 0; this.setHold(a, this.at(k.hold, t).v); const lk = this.at(k.look, t).v; if (lk != null) a.look.x = lk; else if (spA && spA !== a && !rd) { const dx = spA.position.x - a.position.x, dz = spA.position.z - a.position.z; a.look.x = Math.max(-.62, Math.min(.62, wrap(Math.atan2(dx, dz) - a._ry))) * .8; } else a.look.x = 0; }
       let bo = c.off || null; for (const q of k.off) if (t >= q.t) bo = q.v; if (bo !== a._off) { for (const p of a._off || []) if (a.partMesh?.[p]) a.partMesh[p].visible = true; for (const p of bo || []) if (a.partMesh?.[p]) a.partMesh[p].visible = false; a._off = bo; }
-      if (k.toc.length > 1 || a._toc) { const q = this.at(k.toc, t); toc(a, q.v, t - q.t); } a.update(live ? dt : im ? 0 : .0001);
+      if (k.toc.length > 1 || a._toc) { const q = this.at(k.toc, t); toc(a, q.v, t - q.t); } if (!live) { if (a.giuDo) { a.giuDo.bat = 0; a.giuDo.co = 0; } if (a.ngoai) a.ngoai.w = 1; if (a.blinkAt < 1) a.blinkAt = 1; } a.update(live ? dt : im ? 0 : .0001);
     }
     t = t0; dt = dt0; S.set.cue?.(t, s.X, this); // đồ vật riêng của bối cảnh, lời dặn { vat }
     // máy quay
     // cuts: cắt cảnh giữa câu [{at|s|tu|het, cam:[đầu, cuối], camd: bản màn dọc, o: người được quay}]; camd của câu hay của nhát cắt là góc máy riêng cho màn dọc, có rồi thì khỏi tự lia
-    let K = b, k0 = b.t, k1 = b.e; for (const q of b.cuts || []) { const u = moc(q, b, this.lv); if (t >= u) { K = q; k0 = u; } else { k1 = u; break; } } const doc = S.cam.aspect < 1;
-    const [c0, c1] = (doc && K.camd) || K.cam || [[0, 1.1, 5, 0, .65, 0, 32], [0, 1.1, 4.7, 0, .65, 0, 32]], v1 = (t - k0) / (k1 - k0), u = ez(v1) * .75 + .25 * Math.min(1, v1); const cm = c0.map((v, i) => lp(v, (c1 || c0)[i], u)); if (K !== this._K) { this._K = K; this._px = null; }
+    const [c0, c1] = (doc && K.camd) || K.cam || [[0, 1.1, 5, 0, .65, 0, 32], [0, 1.1, 4.7, 0, .65, 0, 32]], v1 = (t - k0) / (k1 - k0), u = ez(v1) * .75 + .25 * Math.min(1, v1); const cm = c0.map((v, i) => lp(v, (c1 || c0)[i], u)); if (XE?.f) cm[6] = (cm[6] || 30) * XE.f; if (K !== this._K) { this._K = K; this._px = null; }
     // màn dọc: lia về phía người đang nói (và vật sắp phải chạm) để không bị cắt mất
     if (doc && !K.camd) { const L = (K === b ? [b.noi || b.who, b.nhin] : [K.o]).map(o => o && this.pool[o]).filter(a => a?.isObject3D && a.visible && a.parent === S.scene && Math.abs(a.position.x - cm[3]) < .42 * Math.hypot(cm[0] - cm[3], cm[1] - cm[4], cm[2] - cm[5])), to = L.length ? Math.max(-1.3, Math.min(1.3, L.reduce((q, a) => q + a.position.x, 0) / L.length - cm[3])) * .8 : 0; this._px = live && this._px != null ? this._px + (to - this._px) * Math.min(1, dt * 3) : to; cm[0] += this._px; cm[3] += this._px; }
     S.shot(cm, 1);

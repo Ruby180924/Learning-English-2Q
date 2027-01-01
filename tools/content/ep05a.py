@@ -148,7 +148,7 @@ canh('gocda', 'wonder', dict(leloi=dict(p=[-.62, .02], r=.75, act='nepcay'), que
 #   Hình: Lê Lợi đứng khuất sau thân đa cùng ba bạn. Qua khoảng trống giữa hai rễ lớn, hai bóng lính giặc đi xa dần bên kia cánh đồng.
 #   Tiếng: Tiếng chân diễu đều đều nhỏ dần, một chiếc lá khô sột soạt ngay gần máy quay.
 B(21, [[.55, 1.10, 4.6, .55, .82, -.5, 33], [.62, 1.02, 4.1, .62, .78, -.5, 33]],
-  *[O(w, s=0, face=f) for w, f in (('leloi', ['side', 'shut']), ('queenie', ['side', 'tiny']), ('quy', ['wow', 'tiny']), ('quan', ['open', 'grin']))], O('foe', to=[1.55, -6.6], dur=5.0, s=0), O('foe2', to=[2.35, -6.9], dur=5.0, s=.1), O('quan', act='ronren', to=[-.30, 2.30], dur=1.9, s=2.0, face=['happy', 'grin']), post=.1)
+  D('leloi', -.66, .06), D('queenie', -.16, .34), D('quy', .34, .62), D('quan', .98, .66), *[O(w, s=0, face=f) for w, f in (('leloi', ['side', 'shut']), ('queenie', ['side', 'tiny']), ('quy', ['wow', 'tiny']), ('quan', ['open', 'grin']))], O('foe', to=[1.55, -6.6], dur=5.0, s=0), O('foe2', to=[2.35, -6.9], dur=5.0, s=.1), O('quan', act='ronren', to=[-.30, 2.30], dur=1.9, s=2.0, face=['happy', 'grin']), post=.1)
 # 22 · 2.5 giây · queenie: Shh! Where's Quan?  (Look beside Quy and whisper with sudden concern.)
 #   Hình: Queenie nhìn khoảng trống bên Quy.
 B(22, [[.05, .92, 2.95, .02, .66, .2, 31], [.12, .90, 2.70, .10, .66, .2, 31]],
@@ -339,7 +339,7 @@ B(56, [[-.55, 1.20, 5.4, -.55, .78, .6, 32], [-.55, 1.15, 5.1, -.55, .76, .6, 32
 #   Hình: Quy ôm Hush đứng giữa Quân và Queenie đang vẫy chào nhà vua. Vòng nước sau mai cụ khép lại quanh ba bạn rồi mở ra trên bãi cỏ ven hồ.
 #   Tiếng: Nước rẽ sang hai bên, tiếng mái chèo lùi xa trong tiếng lá ven hồ.
 B(57, [[.60, 1.12, 4.6, .55, .78, .5, 32], [.62, 1.05, 3.9, .60, .76, .5, 32]],
-  O('kimquy', show=0, s=0), O('maicu', show=0, s=0), O('guomvo', show=0, s=0), D('vua', -.55, .10, turn=.9, act='wave', face=['happy', 'smile']), D('quy', .62, .60, turn=-.1, act='omhush', face=['happy', 'smile']), O('hush', show=1, s=0), D('hush', .62, .86, y=.12, turn=0, face=['shut', 'tiny']), O('hush', scale=.72, s=0), D('quan', 1.08, .52, turn=-.55, act='wave', face=['happy', 'a']), D('queenie', .14, .54, turn=-.35, act='wave', face=['happy', 'a']), O('vongho', show=1, act='deu', s=.8), D('vongho', .6, 1.25, s=.8), *[O(w, s=2.2, turn=0) for w in ('quan', 'queenie')], post=.2)
+  O('kimquy', show=0, s=0), O('maicu', show=0, s=0), O('guomvo', show=0, s=0), D('vua', -.55, .10, turn=.9, act='wave', face=['happy', 'smile']), D('quy', .62, .60, turn=-.1, act='omhush', face=['happy', 'smile']), O('hush', show=1, s=0), D('hush', .62, .88, y=.0, turn=0, face=['shut', 'tiny']), O('hush', scale=.58, s=0), D('quan', 1.08, .52, turn=-.55, act='wave', face=['happy', 'a']), D('queenie', .14, .54, turn=-.35, act='wave', face=['happy', 'a']), O('vongho', show=1, act='deu', s=.8), D('vongho', .6, 1.25, s=.8), *[O(w, s=2.2, turn=0) for w in ('quan', 'queenie')], post=.2)
 
 # ------------------------------------------------------------------ 7. Lần này được giữ
 # Quy nhận món quà của cụ, lảng tránh câu hỏi về Hush rồi cùng hai bạn nhìn thấy một mảnh vỏ trứng khổng lồ nổi lên
@@ -410,5 +410,6 @@ B(70, [[0, 2.05, 5.0, 0, -.05, -2.6, 34], [0, 1.75, 3.9, 0, .42, -2.8, 34]],
 B(71, [[.02, .66, -.75, 0, .74, 1.0, 40], [.02, .70, -.95, 0, .76, 1.0, 38]],
   D('queenie', 0, .92, turn=3.14, act='idle', face=['wow', 'a']), D('quan', -.64, .98, turn=2.9, act='idle', face=['wow', 'o']), D('quy', .66, .98, turn=-2.95, act='omhush', face=['wow', 'o']), D('hush', .66, .72, y=.02, turn=3.14, face=['shut', 'tiny']), O('hush', scale=.50, s=0), *[O(w, act='nghieng3', chu=ch(3)) for w in ('queenie', 'quan', 'quy')], O('badau', show=1, het=-.1), pre=.15, post=2.3,
   cuts=[C([[0, 1.20, .6, 0, .85, -3.0, 32], [0, 1.15, -.2, 0, .92, -3.0, 32]], het=-.1)])
+from tach import xep; xep('ep05a', S)
 json.dump(dict(id='ep05a', lv='a', title=['The Turtle and the Sword', 'Sự tích Hồ Gươm'], scenes=S), open(f'{R}/content/ep05a.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print('ep05a', len(S), 'cảnh', sum(len(s['beats']) for s in S), 'nhịp', cau[0], 'câu')

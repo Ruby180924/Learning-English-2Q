@@ -89,6 +89,11 @@ node tools/xem/quay.cjs $PWD/content/ep03a.json /tmp/moc/ep03a/a.json khong /tmp
 
 Tách mp4 thành ảnh mỗi giây một tấm để soát chỗ giật, chỗ đứng đờ, chỗ chuyển cảnh. Xong **gửi mp4 cho người dùng xem**.
 
+## Nhân vật không đè lên nhau, cầm đồ cho thật
+
+- Xong chỗ đứng thì chạy `node tools/xem/tach.cjs epNNa <tệp mốc a.json>`: đo từng nhát quay ở khổ ngang và khổ dọc, tìm độ xê nhỏ nhất để không ai che mặt ai, ghi vào `tools/content/tach/epNNa.json`. Chạy lại `tools/content/epNNa.py` để gắn vào nội dung. Đổi lời, đổi mốc hay đổi chỗ đứng thì làm lại. Nhát xếp tay thì thêm `"khoa": 1`.
+- Đồ cầm tay khai ở `js/stage/cam.js` (bảng `GRIP`): hai bàn tay tự áp vào hai bên món đồ, món đồ đi theo tay. Món do bối cảnh đặt giữa hai tay thì gọi `giuaTay(nhân vật, món, xa, cao, bán kính, tay)`.
+
 ## Không giẫm chân nhau
 
 - Chỉ tạo và sửa tệp mang mã tập của mình: `tools/content/epNNa.py`, `content/epNNa.json`, `js/stage/epNN.js`, `docs/ban-giao/epNNa.md`, thêm một dòng import ở `js/stage/tap.js`.

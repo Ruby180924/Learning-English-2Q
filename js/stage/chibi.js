@@ -3,6 +3,7 @@ import * as THREE from '../vendor/three.module.min.js';
 import { loadPack, clay } from './pack.js';
 import { eyeTex, mouthTex, setEyes, setMouth } from './face.js';
 import { ACTIONS } from './actions.js';
+import { GRIP, giu } from './cam.js';
 const PARENT = { spine: 'hips', head: 'spine', arm1L: 'spine', arm1R: 'spine', arm2L: 'arm1L', arm2R: 'arm1R', leg1L: 'hips', leg1R: 'hips', leg2L: 'leg1L', leg2R: 'leg1R' };
 const V = new THREE.Vector3();
 export class Chibi extends THREE.Group {
@@ -36,6 +37,8 @@ export class Chibi extends THREE.Group {
   action(name, o = {}) { if (!ACTIONS[name]) name = 'idle'; if (name === this.act && !o.restart) return this; this.prev = ACTIONS[this.act] ? this.act : null; this.prevT = this.at || 0; this.act = name; this.at = 0; this.mix = o.snap ? 1 : 0; this.fade = o.fade ?? .28; this.speed = o.speed ?? 1; return this; }
   face(eyes, mouth) { if (eyes) this.mood = eyes; if (mouth) this.mouthRest = mouth; return this; }
   hold(slot, obj) { const s = this.slots[slot]; s.clear(); if (obj) s.add(obj); return this; }
+  // cầm món đồ tên n cho đúng kiểu (sổ GRIP ở cam.js); trả về false nếu món này chỉ gắn vào bàn tay như thường
+  cam(n, obj) { if (this.giuDo) { this.giuDo.o.removeFromParent(); this.giuDo = null; } const c = n && GRIP[n]; if (!c) return false; const o = new THREE.Group(); obj.position.set(0, 0, 0); obj.rotation.set(0, 0, 0); obj.scale.setScalar(c.k); if (c.kieu === 'doi') { o.add(obj, obj.clone()); } else o.add(obj); o.userData.pick = n; this.add(o); this.giuDo = { c, n, o }; return true; }
   worldHead(out = V) { return this.slots.head.getWorldPosition(out); }
   update(dt) {
     this.t += dt; this.at = (this.at || 0) + dt * this.speed; this.prevT = (this.prevT || 0) + dt; if (this.mix < 1) this.mix = Math.min(1, this.mix + dt / this.fade);
@@ -44,6 +47,7 @@ export class Chibi extends THREE.Group {
     const co = (A.co || 0) + ((P ? P.co || 0 : A.co || 0) - (A.co || 0)) * (1 - k); if (co || this._co) for (const b of ['head', 'arm1L', 'arm1R', 'leg1L', 'leg1R']) this.bone[b]?.scale.setScalar(Math.max(.02, 1 - co)); this._co = co; // co: rụt đầu, tay, chân vào mai
     this._look.lerp(this.look, Math.min(1, dt * 6)); this.bone.head.rotation.y += this._look.x; this.bone.head.rotation.x += this._look.y;
     const g = n => { const a = A[n] || 0, p = P ? P[n] || 0 : a; return p + (a - p) * k; }; const sq = g('sq'); this.rig.position.set(g('x'), g('y'), g('z')); this.rig.rotation.set(g('rx'), g('ry'), g('rz')); this.rig.scale.set(1 - sq * .5, 1 + sq, 1 - sq * .5);
+    if (this.giuDo || this.ngoai) giu(this, dt);
     if (!this.eyesT) return;
     let e = this.force ? this.mood : A.eyes || this.mood, m = this.force ? this.mouthRest : A.mouth || this.mouthRest; this.blinkAt -= dt; if (this.blinkAt < 0) { if (['open', 'sad', 'wow', 'angry', 'side', 'grump'].includes(e)) e = this.blinkAt > -.05 || this.blinkAt < -.11 ? 'half' : 'shut'; if (this.blinkAt < -.16) this.blinkAt = 1.8 + Math.random() * 3.6; }
     if (this.talk > .06) m = this.talk > .62 ? 'a' : this.talk > .36 ? (this.t * 7 % 2 < 1 ? 'o' : 'e') : this.talk > .16 ? 'e' : 'tiny'; else if (this.speaking) m = 'shut';
