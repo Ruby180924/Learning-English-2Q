@@ -1,4 +1,4 @@
-# Sách lật có tiếng (tập 1 mức Beginner, đang có cảnh 0 đến 49, phút 0:00 đến 2:58)
+# Sách lật có tiếng (tập 1 mức Beginner, trọn vẹn cảnh 0 đến 68, dài 4 phút 15 giây)
 
 Mở: `truyen/index.html`. Tiếng, lời, mốc từng từ lấy nguyên từ phim `ep01a`, không thu lại.
 

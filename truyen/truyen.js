@@ -43,12 +43,13 @@ function lat(toi) {
     if (u < 1) return requestAnimationFrame(k); dang = 0; hien(toi); xong(); })(t0); });
 }
 /* hạt bay trong khung đang đọc */
-const HAT = { la: [9, '#c9a13a', '#7f9a3c', '#dcc067'], bui: [26, '#ffe9b0', '#fff6d8'], sang: [38, '#ffe28a', '#fff8dc'], lua: [34, '#ff8a2a', '#ffc24a', '#ff5a1f'] };
+const HAT = { la: [9, '#c9a13a', '#7f9a3c', '#dcc067'], bui: [26, '#ffe9b0', '#fff6d8'], sang: [38, '#ffe28a', '#fff8dc'], lua: [34, '#ff8a2a', '#ffc24a', '#ff5a1f'], mua: [46, '#dcecff', '#a9cdf5'] };
 function hat(cv, loai, n) {
   const h = HAT[loai]; if (!h || IT) return; const dpr = Math.min(2, devicePixelRatio), w = cv.clientWidth, H_ = cv.clientHeight; if (!w) return; if (cv.width !== Math.round(w * dpr)) { cv.width = w * dpr; cv.height = H_ * dpr; } const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, H_); const s = n / 1000, rn = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
   for (let i = 0; i < h[0]; i++) {
     const v = .5 + rn(i, 1), m = h[1 + Math.floor(rn(i, 2) * (h.length - 1))]; let x, y; c.fillStyle = m;
     if (loai === 'la') { x = ((rn(i, 3) + s * .035 * v) % 1.2 - .1) * w; y = ((rn(i, 4) + s * .05 * v) % 1.2 - .1) * H_; c.save(); c.translate(x + Math.sin(s * v + i) * 12, y); c.rotate(Math.sin(s * v * 1.4 + i) * 1.3 + i); c.globalAlpha = .9; c.beginPath(); c.ellipse(0, 0, w * .016 * v, w * .0045, 0, 0, 7); c.fill(); c.restore(); continue; }
+    if (loai === 'mua') { const q = (rn(i, 4) + s * 1.5 * v) % 1; x = (rn(i, 3) * 1.15 - q * .09) * w; c.globalAlpha = .38; c.fillRect(x, q * 1.1 * H_ - H_ * .06, Math.max(1, w * .0022), H_ * .07 * v); continue; }
     const len = loai === 'bui' ? .012 : loai === 'sang' ? .03 : .11; x = ((rn(i, 3) + Math.sin(s * .4 * v + i) * .03 + (loai === 'lua' ? s * .05 * v : 0)) % 1) * w; const q = (rn(i, 4) + s * len * v) % 1; y = (1 - q) * H_; c.globalAlpha = Math.sin(q * Math.PI) * (loai === 'bui' ? .5 : .85) * (.6 + .4 * Math.sin(s * 3 * v + i * 2)); const r = w * (loai === 'bui' ? .0032 : .0045) * v; c.shadowColor = m; c.shadowBlur = r * 4; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); c.shadowBlur = 0;
   } c.globalAlpha = 1;
 }
