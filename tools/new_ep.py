@@ -3,7 +3,7 @@
   ví dụ: python3 tools/new_ep.py ep02 "The River Trap" "Ngô Quyền trên sông Bạch Đằng" history
 Máy tạo tools/content/<mã>.py (kịch bản), tools/content/<mã>_bai.py (bài học), thêm một dòng "sắp có" vào content/catalog.json. Không ghi đè tệp đã có.
 Phần đồ nghề ở dưới (phim, Bai) để hai tệp đó dùng chung, khỏi chép lại."""
-import json, os, re, sys, glob
+import json, os, re, sys, glob, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..'); CO = os.path.join(ROOT, 'content')
 doc = lambda p: json.load(open(p, encoding='utf-8'))
 def ghi(d, p): json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
@@ -138,9 +138,13 @@ def ten_co():
     sets = r(st + 'sets.js'); face = r(st + 'face.js'); t3 = r('js/three3d.js'); fx = r(st + 'film.js'); vt = lambda d, e: sorted(f[:-len(e)] for f in os.listdir(os.path.join(ROOT, d)) if f.endswith(e))
     rieng = ''.join(r(st + f) for f in sorted(os.listdir(os.path.join(ROOT, st))) if re.fullmatch(r'ep\d+\.js', f)); them = lambda k: re.findall(r'(?:^|; ?)' + k + r'\.(\w+) =', rieng, re.M)  # vai, vật, bối cảnh, đồ cầm tay riêng của từng tập
     canh = r('tools/voice/canh.py'); sys.path.insert(0, os.path.join(HERE, 'voice'))
-    return dict(sets=[x for x in re.findall(r'^  async (\w+)\s*\(', khoi(sets, 'SETS'), re.M) + re.findall(r'^SETS\.(\w+) =', sets, re.M) if x not in ('map', 'studio')] + them('CANH'), nhac=vt('tools/voice/nhac', '.mp3'), nv=[m for m in vt('models', '.json') if not re.fullmatch(r'props\d*', m)] + them('VAT'),
+    D = dict(sets=[x for x in re.findall(r'^  async (\w+)\s*\(', khoi(sets, 'SETS'), re.M) + re.findall(r'^SETS\.(\w+) =', sets, re.M) if x not in ('map', 'studio')] + them('CANH'), nhac=vt('tools/voice/nhac', '.mp3'), nv=[m for m in vt('models', '.json') if not re.fullmatch(r'props\d*', m)] + them('VAT'),
         act=re.findall(r'^  (\w+): \(', khoi(r(st + 'actions.js'), 'ACTIONS'), re.M), vat=sorted(set(re.findall(r"(?:v\.)?act === '(\w+)'", rieng))), rieng=them('VAT'), thu=sorted(set(re.findall(r"go\('(\w+)'\)", r(st + 'beast.js')))), mat=mang(face, 'EYES'), mieng=mang(face, 'MOUTHS'), cam=re.findall(r'(\w+): \[\'[LR]\'', re.search(r'export const HOLD = \{(.*)\};', fx).group(1)) + them('CAM'),
         fx=sorted(set(re.findall(r"x\.fx === '(\w+)'", fx))), sfx=re.findall(r'[\s,(](\w+)=\[\(', canh[canh.index('HIEU_UNG = dict('):]), hinh=[x for x in re.findall(r"case '(\w+)'", t3) if x != 'hero'], giong=list(doc(os.path.join(HERE, 'voice/giong/giong.json'))))
+    try: n = json.loads(subprocess.run(['node', os.path.join(HERE, 'ten_phim.mjs')], capture_output=True, text=True, timeout=60).stdout)  # hỏi thẳng mã cảnh: bắt được cả tên khai theo lối khác
+    except Exception: n = {}  # máy không có node thì dùng danh sách đọc từ chữ ở trên
+    for k, m in (('act', 'act'), ('nv', 'vat'), ('rieng', 'vat'), ('cam', 'cam'), ('sets', 'canh')): D[k] = list(dict.fromkeys([*D[k], *n.get(m, [])]))
+    return D
 def dien(t, **k):
     for a, b in k.items(): t = t.replace('{' + a + '}', b).replace('{' + a + '!r}', repr(b))
     return t

@@ -110,7 +110,7 @@ Tách mp4 thành ảnh mỗi giây một tấm để soát chỗ giật, chỗ �
 
 Điều kiện đi kèm: ElevenLabs cấm dùng trong sản phẩm hướng tới người dưới 18 tuổi khi họ chưa đồng ý bằng văn bản. Ngày nào app đổi sang cho người dưới 18 tuổi, hoặc giao cho lớp có người dưới 18 tuổi, thì gỡ hết tiếng ElevenLabs trước, thay bằng giọng mã nguồn mở (`tools/voice/thu.py`). Không lấy giọng người dưới 18 tuổi để tạo giọng.
 
-Giọng thu trong tài khoản ElevenLabs của người dùng, mỗi vai một giọng cố định cho cả 5 tập, ghi ở `tools/voice/ngoai/`. Phiên dựng song song vẫn để tập mới ở giọng mã nguồn mở; phiên đạo diễn thay tiếng ElevenLabs sau khi người dùng duyệt. Nhạc và tiếng động đều miễn phí hoặc tự tạo, khai ở `tools/voice/canh.py`.
+Giọng thu trong tài khoản ElevenLabs của người dùng, mỗi vai một giọng cố định cho cả 5 tập, ghi ở `tools/voice/ngoai/`. Phiên dựng song song vẫn để tập mới ở giọng mã nguồn mở; phiên đạo diễn thay tiếng ElevenLabs sau khi người dùng duyệt. Nhạc và tiếng động đều miễn phí hoặc tự tạo, khai ở `tools/voice/canh.py`. Tập 2 đến 5 bản mới khai riêng ở `tools/voice/rieng_moi.py`; tiếng tự tạo thêm (tù và, gươm ngân, chày giã, bong bóng, dế đêm) ở `tools/voice/synth_them.py`. Trộn xong thì kiểm ba việc: lời nổi hơn nền từ 7 dB ở mọi câu, chỗ chữ bị nuốt im hẳn, và máy nghe lại bản đã trộn vẫn ra đúng lời.
 
 Phiên dựng hình giúp phần tiếng bằng cách ghi trong bàn giao: nhịp nào, giây thứ mấy, có tiếng gì (cửa đóng lúc 1,2 giây ở nhịp 14).
 
@@ -120,7 +120,9 @@ Phiên dựng hình giúp phần tiếng bằng cách ghi trong bàn giao: nhị
 2. Danh mục `content/catalog.json`, dòng của tập: thêm `"phim": { "a": { "id": "epNNa" } }`. Mức không khai thì dùng phim chung như cũ.
 3. Ảnh từng nhịp: `TIENG=epNN node tools/anh_canh.cjs epNNa a`, ra `img/epNNa/00.webp`…
 4. Bài học mức a: mọi số cảnh (`b`, `o`) đếm theo phim riêng, kể cả nhịp không lời. Từ mới trong lời phim cần có nghĩa (`vi`) và tiếng (`words.mp3`, `dict.json`).
-   Tập 1: sửa thẳng `content/ep01.lesson.json`, giữ nguyên các mã câu `x…` vì đã có tiếng. Chạy lại `lesson01.py` sẽ đánh số lại, tiếng câu luyện sẽ lệch.
+   Cả 5 tập: sửa thẳng `content/epNN.lesson.json`, giữ nguyên các mã câu `x…` vì đã có tiếng. Đừng chạy lại `lessonNN.py`: nó ghi đè số cảnh mới và đánh số câu lại.
+   Bước Nói: câu trùng hẳn lời phim thì app phát luôn giọng trong phim, nên lấy đúng lời phim (`t`, `vi`, `who`).
+   Từ đơn và câu luyện: `python3 tools/voice/bai.py epNN` (giọng Kokoro, không tốn credit), ra `words.mp3`, `extra.mp3`, `dict.json`.
 5. Tăng `CODE`, `MEDIA` trong `sw.js`, rồi chạy `python3 tools/check_ep.py epNN` và mở thử 9 phần học ở hai mức.
 
 ## Bàn giao: `docs/ban-giao/epNNa.md`

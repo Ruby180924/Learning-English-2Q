@@ -7,9 +7,9 @@ N = [b for s in (K.get('scenes') or K['canh']) for b in (s.get('beats') or s.get
 DAN = {0: 1.0, 6: 0.5, 7: 0.5, 16: 1.9, 20: 0.5, 24: 1.4, 25: 0.5, 31: 0.7, 34: 1.5, 40: 1.9, 57: 0.5, 59: 0.2, 68: 0.4}  # lời dẫn chen vào nhịp vốn không lời: cất tiếng ở giây thứ mấy, để chừa chỗ cho tiếng động và hành động chính
 def canh(set, music, cast, noi=None): S.append(dict(set=set, music=music, **({'noi': noi} if noi else {}), cast=cast, beats=[]))
 def B(i, cam, *do, cuts=None, camd=None, **k):
-    n = N[i]; b = dict(w=n.get('ai') or 'nar', giay=n['giay']); i in DAN and b.update(pre=DAN[i])
+    n = N[i]; b = dict(w=n.get('ai') or 'nar', giay=n['giay'])
     if n.get('en'): b['a'] = [n['en'], n['vi']]; b['cau'] = cau[0]; cau[0] += 1
-    b.update(cam=cam, do=list(do)); cuts and b.update(cuts=cuts); camd and b.update(camd=camd); b.update(k); assert len(S) and i == sum(len(s['beats']) for s in S), i; S[-1]['beats'].append(b)
+    b.update(cam=cam, do=list(do)); cuts and b.update(cuts=cuts); camd and b.update(camd=camd); b.update(k); i in DAN and b.update(pre=DAN[i]); assert len(S) and i == sum(len(s['beats']) for s in S), i; S[-1]['beats'].append(b)
 def O(o, **k): return dict(o=o, **k)
 def C(cam, **k): return dict(cam=cam, **k)
 ch = lambda n: [n, n]
@@ -96,7 +96,7 @@ B(27, [[.75, 1.05, 2.70, .72, .08, 1.05, 32], [.68, .98, 2.45, .66, -.02, 1.10, 
   D('chim', .92, .80, turn=-.35), O('chim', act='mo', s=.1), O('hatden', act='roi', chu=ch(2), tu=-.1), O('chim', act='dau', chu=ch(3), turn=-.2), D('queenie', -.18, .12, turn=.75), O('queenie', act='nhin', s=0, face=['wow', 'a']), D('hush', 1.75, .1, y=.75), pre=.25,
   cuts=[C([[.50, .95, 3.05, .30, .46, .6, 31], [.55, .92, 2.85, .35, .44, .65, 31]], het=.0, o='queenie')], post=.3)
 B(28, [[.30, .92, 3.25, -.25, .55, .6, 31], [.25, .90, 2.95, -.30, .55, .6, 31]],
-  O('quan', act='batday', s=0, turn=.55, face=['wow', 'a']), O('quan', act='point', chu=ch(2), turn=.45, face=['star', 'a']), O('quan', act='up', chu=ch(5), turn=.1, face=['star', 'o']), O('quy', act='doze', s=0), O('queenie', act='idle', s=0, turn=-.6, face=['wow', 'o']), D('queenie', -.55, -.35), D('chim', 1.05, .72), O('chim', act='dau', s=0), O('hatden', act='du', s=0))
+  O('quan', act='batday', s=0, turn=.55, face=['wow', 'a']), O('quan', act='point', chu=ch(2), turn=.45, face=['star', 'a']), O('quan', act='up', chu=ch(5), turn=.1, face=['star', 'o']), O('quy', act='doze', s=0), O('queenie', act='idle', s=0, turn=-.6, face=['wow', 'o']), D('queenie', -.86, -.30), D('chim', 1.05, .72), O('chim', act='dau', s=0), O('hatden', act='du', s=0))
 B(29, [[-.35, .85, 2.95, -.72, .52, .7, 31], [-.05, .95, 3.45, -.05, .62, .5, 33]],
   O('quy', act='shh', s=.05, turn=.65, face=['angry', 'o']), O('quy', act='shh', s=.1, turn=.5), O('quan', act='idle', s=.15, turn=-.8, face=['wow', 'tiny']), O('quan', act='idle', chu=ch(1), turn=1.0, face=['open', 'smile']), D('antiem', 2.75, .15, turn=-1.2), O('antiem', act='walk', to=[1.55, .72], dur=1.9, s=0, face=['wow', 'o']), O('antiem', act='nhin', s=1.95, turn=-.85, face=['wow', 'o']), O('queenie', act='shh', chu=ch(1), turn=.4), O('chim', act='dau', s=0), O('hush', show=0, s=0), post=.35)
 B(30, [[.85, 1.35, 2.35, .72, .10, .95, 32], [.78, 1.20, 2.0, .68, .06, 1.02, 31]],
@@ -131,7 +131,7 @@ B(40, [[.62, 1.45, 3.45, .64, .46, .9, 30], [.62, 1.25, 2.95, .62, .38, 1.0, 30]
   D('antiem', .62, .58, turn=0), O('miengla', show=0, s=0), O('duayen', show=1, s=0), O('khuon', show=1, act='om_antiem', s=0), O('antiem', act='eptay', s=.15, face=['open', 'shut']), O('khuon', act='ep', s=.20), O('duayen', act='truoc', s=.85), dict(shake=.35, s=.78), FX('dust', .62, .3, 1.4, s=.8, n=8), O('antiem', act='idle', s=1.5, face=['happy', 'smile']), O('khuon', show=0, s=1.85), D('mother', 1.45, .55, turn=-.6), O('mother', act='clap', s=1.8, face=['happy', 'grin']), D('queenie', -.35, .62, turn=.6), O('queenie', act='idle', s=0, face=['wow', 'o']), D('quan', -1.1, .82, turn=.7), D('quy', 2.1, .8, turn=-.7), post=0)
 B(41, [[.25, 1.40, 3.25, .38, .42, 1.0, 31], [.35, 1.32, 3.05, .42, .40, 1.0, 31]],
   D('duayen', .30, 1.12), D('quan', .30, .60, turn=0), O('quan', hold='khuonnho', act='eptay', s=.05, face=['open', 'shut']), O('duayen', act='du', s=.62), dict(shake=.2, s=.55), FX('spark', .30, .5, 1.4, s=.66, n=10), O('quan', act='idle', hold=None, s=1.0, face=['happy', 'grin']), D('vung', 1.75, 1.42), O('vung', act='khongvo', s=0), D('queenie', 1.28, .72, turn=.35), O('queenie', hold='vonuoc', act='rotnuoc', s=0, face=['open', 'smile']), D('nuocrot', 1.52, 1.08, y=.42), O('nuocrot', show=1, act='rot', s=0), O('nuocrot', act='het', s=1.75), O('vung', act='bong', s=1.45), O('queenie', act='idle', s=1.85, turn=.3, face=['wow', 'o']), D('antiem', -.55, .55, turn=.6), D('mother', -1.15, .45, turn=.6), D('quy', -.25, .85, turn=.3), O('dua5', show=0, s=0),
-  cuts=[C([[1.65, 1.15, 3.05, 1.80, .30, 1.2, 31], [1.95, 1.20, 2.75, 2.06, .08, 1.40, 31]], s=1.35, o='queenie')])
+  cuts=[C([[1.65, 1.15, 3.05, 1.80, .30, 1.2, 31], [1.95, 1.20, 2.75, 2.06, .08, 1.40, 31]], s=1.35, o='queenie')], anh=dict(at=.82))
 
 # ------------------------------------------------------------------ 6. Hai chữ ngoài khơi (daosang)
 D6 = [2.15, .60]; KET = [1.35, -1.62]; TRU = ['quan', 'queenie', 'quy', 'hush', 'chuThere', 'chuAre4', 'chuNguoi', 'lo', 'lo2']

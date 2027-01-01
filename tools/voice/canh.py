@@ -166,6 +166,7 @@ RIENG = dict(
              (24, dict(s=0), -2, .3), (24, dict(chu=(4, 5)), 1, 2.4), (26, dict(het=.2), 2, .4), (27, dict(chu=(3, 3)), 3, 1.0), (28, dict(s=0), 0, .6), (29, dict(s=0), -4, .5), (29, dict(het=0), 3, .4), (30, dict(s=.95), -15, .1), (31, dict(s=.75), -22, .1), (31, dict(tu=0), 0, .05), (31, dict(het=-.1), -60, .3),
              (32, dict(s=.2), -14, 1.2), (33, dict(s=0), -12, 1.0), (34, dict(s=0), 0, .8)],
         giong={31: 3}, vang={16: 'vong_san', 31: 'vong'}))
+import rieng_moi as _RM; RIENG.update(_RM.RIENG); CANH.update(_RM.CANH)  # tập 2 đến 5 bản mới
 def canh(ep, j, s): return {**CANH.get(s['set'], {}), **RIENG.get(ep, {}).get('canh', {}).get(j, {})}  # tiếng của cảnh thứ j, đã sửa theo tập
 def hieu(ep, i, b): R = RIENG.get(ep, {}).get('hieu', {}); f = b.get('sfx'); return (R.get(i) or R.get(f) or HIEU_UNG.get(f, [])) if f else []
 _n = {}

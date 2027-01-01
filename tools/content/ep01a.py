@@ -20,9 +20,9 @@ DIEN = iter(DIEN); CUNG = {47: ['queenie', 'quy']}
 DAN = {4: 2.95, 9: 0.3, 11: 0.9, 23: 1.3, 30: 0.35, 33: 1.55, 37: 0.2, 39: 2.35, 49: 2.95, 52: 0.35, 53: 0.3, 59: 1.2, 60: 0.6}  # lời dẫn chen vào nhịp vốn không lời: cất tiếng ở giây thứ mấy, để chừa chỗ cho tiếng động và hành động chính
 def canh(set, music, cast, noi=None): S.append(dict(set=set, music=music, **({'noi': noi} if noi else {}), cast=cast, beats=[]))
 def B(i, cam, *do, cuts=None, camd=None, **k):
-    n = N[i]; b = dict(w=n.get('ai') or 'nar', giay=n['giay']); i in DAN and b.update(pre=DAN[i])
+    n = N[i]; b = dict(w=n.get('ai') or 'nar', giay=n['giay'])
     if n.get('en'): b['a'] = [n['en'], n['vi']]; b['cau'] = k0 = cau[0]; b['dien'] = n['dien'] if n.get('dan') else next(DIEN); i in CUNG and b.update(cung=CUNG[i]); cau[0] += 1
-    b.update(cam=cam, do=list(do)); cuts and b.update(cuts=cuts); camd and b.update(camd=camd); b.update(k); assert len(S) and i == sum(len(s['beats']) for s in S), i; S[-1]['beats'].append(b)
+    b.update(cam=cam, do=list(do)); cuts and b.update(cuts=cuts); camd and b.update(camd=camd); b.update(k); i in DAN and b.update(pre=DAN[i]); assert len(S) and i == sum(len(s['beats']) for s in S), i; S[-1]['beats'].append(b)
 def O(o, **k): return dict(o=o, **k)
 def C(cam, **k): return dict(cam=cam, **k)
 ch = lambda n: [n, n]
