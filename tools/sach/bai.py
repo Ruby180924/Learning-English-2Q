@@ -88,3 +88,4 @@ export const tranhTu = m => TU[m] || 'qu';
 export const CANH = '''+j(CANH)+''';
 ''')
 print(len(T),'tranh',len(VIEC),'tệp mới',sum(os.path.getsize(RA+f) for f in os.listdir(RA))//1024,'KB')
+json.dump({'ep01':sorted(f[:-5] for f in os.listdir(RA) if f.endswith('.webp'))},open(R+'content/tranh-bai.json','w'),separators=(',',':'))   # để sw.js giữ sẵn tranh bài học khi mất mạng
