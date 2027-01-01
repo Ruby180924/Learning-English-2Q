@@ -6,7 +6,9 @@ Bản nháp để duyệt lời trước khi dựng. Chưa đưa vào app: app v
 
   **Người dùng đã duyệt** ngày 31/12/2026. Đã dựng: `tools/content/ep01a.py`.
 - `ep02-beginner.json` Sơn Tinh Thủy Tinh, `ep04-beginner.json` Mai An Tiêm: ChatGPT viết, hai vòng, ngày 31/12/2026. **Người dùng đã duyệt** ngày 31/12/2026.
-- `ep03-beginner.json` Bánh chưng bánh giầy, `ep05-beginner.json` Sự tích Hồ Gươm: ChatGPT viết, hai vòng, ngày 31/12/2026. **CHƯA DUYỆT, chưa được dựng.** Người dùng duyệt tập nào thì phiên chính ghi "Người dùng đã duyệt" vào dòng của tập đó.
+- `ep03-beginner.json` Bánh chưng bánh giầy, `ep05-beginner.json` Sự tích Hồ Gươm: ChatGPT viết, hai vòng, ngày 31/12/2026. **Người dùng đã duyệt** ngày 31/12/2026.
+
+  Cả 4 tập đã dựng hình: `tools/content/ep02a.py` đến `ep05a.py`, bàn giao ở `docs/ban-giao/`.
 
 Cách dựng: `docs/PHIM-MOI.md`. Đề bài gửi ChatGPT và máy đếm câu, từ, giây: `tools/kich_ban.py`.
 

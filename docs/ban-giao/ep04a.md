@@ -9,12 +9,12 @@ Nhánh `claude/kind-bohr-k4pgu8`. Làm theo `docs/PHIM-MOI.md`, lời lấy đú
 | Cảnh | Nhịp | Bối cảnh |
 |---|---|---|
 | 1. Bờ sông, quả dưa trôi vào | 0 đến 6 | `bank` |
-| 2. Hai chiếc bát trong điện | 7 đến 15 | `dien` (mới) |
+| 2. Hai chiếc bát trong điện | 7 đến 15 | `dientiem` (mới) |
 | 3. Trên đảo có gì | 16 đến 24 | `daochieu` (mới, trời chiều, đêm, rạng sáng) |
 | 4. Một hạt thôi | 25 đến 31 | `daosang` (mới) |
 | 5. Phần của cha | 32 đến 41 | `ruongdua` (mới) |
 | 6. Hai chữ ngoài khơi | 42 đến 58 | `daosang` |
-| 7. Ăn cơm với cha | 59 đến 67 | `dien` |
+| 7. Ăn cơm với cha | 59 đến 67 | `dientiem` |
 | 8. Ai gọi Quy | 68 đến 70 | `lakeside` |
 
 Hình lặp lại là hai chiếc bát nhìn từ trên xuống ở nhịp 7, 15, 36, 64, cùng góc máy `TREN` và cùng cỡ hình. Hai bát chạm nhau ở nhịp 7 và 36, bị đẩy xa ở nhịp 13, kéo về dở dang ở nhịp 15, chạm lại ở nhịp 64.
@@ -117,7 +117,7 @@ Tất cả ở phần sau của `js/stage/ep04.js`, phần trước giữ nguyê
 - **Dưa**: `dua1` `dua5` `dua6` `dua7` `duayen` `dualon` lăn và nổi theo chỗ đứng, kiểu vỏ là tên cử động (`tron` `ten` `cuoi` `gam` `tenmuoi` `tin` `tinsang` `tincut` `truoc` `du` `dusang` `trong`). `duabo1` `duabo5` tự tách theo khe nứt, không dùng dao. `duatay`, `nuavo`, `nuaan`, `hangdua`, `maicuon`, `miengla`.
 - **Điện vua**: `mam`, `batcha`, `batcon`, `batduacha`, `batduacon`, `baogao`, `buomto`, `thuyenvua`.
 - **Đảo**: `thuyennho`, `momda`, `lasoi`, `nuocrot`, `khesuoi`, `giay`, `giaycua`, `concua`, `ngoisao`, `chim`, `nothat`, `dauchan`, `hatden`, `hatsang`, `maudua`, `tamvan`, `vung`, `khuon`, `haida`.
-- **Biển và hồ**: `thuyenbuon`, `maithuyen`, `luoi`, `songnho`, `vongtam`, `vongnuoc`, `bongquan`, `bongqueenie`, `bongquy`.
+- **Biển và hồ**: `thuyenbuon`, `maithuyen`, `luoi`, `songnho`, `vongtam`, `vongnuocbien`, `bongquan`, `bongqueenie`, `bongquy`.
 - **Chữ nổi**: `chuThere`, `chuAre4`, `chuNguoi`, dùng lại `chuNoi` của tập 1.
 - **Đồ cầm tay**: `miengdua` (cầm thường), `miengan` (đưa lên miệng), `muoi`, `vonuoc`, `khuonnho`.
 - **Cử động**: `nmoi` `nha` `ncui` `ntay` `nhatay` `nday` `nkeo` (ngồi bên mâm), `omdua`, `bongbe`, `duocbe`, `keovo`, `eptay`, `rotnuoc`, `ngoichia1`, `ngoicandua`, `chaptay`, `nhin`, `boi`.

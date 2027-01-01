@@ -96,6 +96,7 @@ Tách mp4 thành ảnh mỗi giây một tấm để soát chỗ giật, chỗ �
 - Không đụng `content/catalog.json`, `sw.js`, `audio/**`, `img/**`, phim cũ `content/epNN.json`, bài học `content/epNN.lesson.json`.
 - Không đẩy vào nhánh app `claude/eager-tesla-n0pqu5`, không mở pull request.
 - Thấy lời thoại chưa ổn khi dựng: ghi lại đề nghị, hỏi người dùng, không tự sửa. Lời đã duyệt.
+- Tên bối cảnh, đồ vật, cử động mới không được trùng tập khác: mọi tập nạp chung một sổ, tệp nạp sau đè tệp nạp trước. Đã từng trùng `dien`, `vongnuoc`, `bongquy`, `boi`. Tên của tập 4, tập 5 thì gắn thêm chữ riêng của tập (`dientiem`, `boibien`).
 - Đẩy lên nhánh riêng sau mỗi cảnh xong, để hết lượt giữa chừng thì phiên khác nối tiếp được.
 
 ## Giọng và tiếng (phiên chính làm)
