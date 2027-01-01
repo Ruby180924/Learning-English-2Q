@@ -10,10 +10,15 @@
    "nhac": "Wonder mở bằng vài nốt thưa trên tiếng nước vỗ bờ, nhấc lên theo quả dưa lăn rồi ngân dài khi Quy mở đường.",
    "nhip": [
     {
-     "loai": "hinh",
-     "giay": 4,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "Now it's here on the riverbank.",
+     "vi": "Giờ thì nó đã dạt vào bờ sông rồi.",
+     "dien": "Curious.",
+     "dan": 1,
      "hinh": "Một quả xanh tròn dạt vào bờ cỏ bên ba bạn. Quả xoay thêm nửa vòng, để lộ một khuôn mặt cười khắc trên vỏ.",
-     "tieng": "Nước óc ách, cỏ sột soạt, một tiếng bộp mềm."
+     "tieng": "Nước óc ách, cỏ sột soạt, một tiếng bộp mềm.",
+     "giay": 4
     },
     {
      "loai": "loi",
@@ -58,10 +63,15 @@
      "giay": 4
     },
     {
-     "loai": "hinh",
-     "giay": 4,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "Back in time we go!",
+     "vi": "Nào, cùng ngược dòng thời gian nhé!",
+     "dien": "Playful.",
+     "dan": 1,
      "hinh": "Từ vệt muối dưới má Quy, một vòng sóng sáng mở rộng. Ba bạn và Hush trôi vào giữa vòng sóng.",
-     "tieng": "Sóng biển dâng lên rồi lùi xa, một tiếng sành chạm gỗ vang rất gần."
+     "tieng": "Sóng biển dâng lên rồi lùi xa, một tiếng sành chạm gỗ vang rất gần.",
+     "giay": 4
     }
    ]
   },
@@ -74,10 +84,15 @@
    "nhac": "Court ấm và thong thả như một bữa cơm quen thuộc, hụt mất nốt cuối khi vua hỏi con rồi im hẳn lúc hai chiếc bát rời nhau.",
    "nhip": [
     {
-     "loai": "hinh",
-     "giay": 4,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "An Tiem's father is the king.",
+     "vi": "Cha của An Tiêm chính là nhà vua.",
+     "dien": "Warm.",
+     "dan": 1,
      "hinh": "Hai chiếc bát đặt sát nhau trên mâm, bát của con đầy cơm hơn bát của cha. Bên cột trong điện, Queenie bế Quy lên cho cậu nhìn qua vai Quân.",
-     "tieng": "Hai vành bát khẽ chạm nhau, chim hót ngoài sân điện."
+     "tieng": "Hai vành bát khẽ chạm nhau, chim hót ngoài sân điện.",
+     "giay": 4
     },
     {
      "loai": "loi",
@@ -156,10 +171,15 @@
    "nhac": "River trôi nhẹ dưới tiếng sóng, sáng lên khi tìm thấy nước, ngắt đúng lúc chiếc giày chạy rồi dịu xuống cùng đêm đảo.",
    "nhip": [
     {
-     "loai": "hinh",
-     "giay": 4,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "The island is their home now.",
+     "vi": "Từ nay, cả nhà sống trên đảo.",
+     "dien": "Hushed.",
+     "dan": 1,
      "hinh": "Bên chiếc thuyền vừa chạm cát, Quân chạy một vòng quanh mỏm đá, gọi thật to vào khoảng đảo vắng.",
-     "tieng": "Đáy thuyền nghiến trên cát, tiếng hú dài của Quân vọng lại từ vách đá."
+     "tieng": "Đáy thuyền nghiến trên cát, tiếng hú dài của Quân vọng lại từ vách đá.",
+     "giay": 4
     },
     {
      "loai": "loi",
@@ -189,10 +209,15 @@
      "giay": 2.5
     },
     {
-     "loai": "hinh",
-     "giay": 4.5,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "Quy knows that little sound.",
+     "vi": "Quy nhận ra tiếng róc rách quen thuộc ấy.",
+     "dien": "Warm.",
+     "dan": 1,
      "hinh": "Quy chạy theo tiếng róc rách đến một khe đá. Dưới chân cậu, nước trong từ trên cao đổ xuống một vũng nhỏ đầy cá.",
-     "tieng": "Tiếng suối nổi dần lên trên tiếng biển, cá quẫy sát bờ."
+     "tieng": "Tiếng suối nổi dần lên trên tiếng biển, cá quẫy sát bờ.",
+     "giay": 4.5
     },
     {
      "loai": "loi",
@@ -219,10 +244,15 @@
      "tieng": "Tám chân cua lạo xạo mỗi lúc một gần, chiếc giày rơi phịch xuống cát."
     },
     {
-     "loai": "hinh",
-     "giay": 4.5,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "Tonight, An Tiem misses his father.",
+     "vi": "Đêm ấy, An Tiêm nhớ cha.",
+     "dien": "Gentle.",
+     "dan": 1,
      "hinh": "Đêm xuống, Quy chỉ ngôi sao vừa lên tới đỉnh núi cho cả nhà biết đã đến giờ ngủ. Sau lưng cậu, An Tiêm còn ngồi hướng về đất liền.",
-     "tieng": "Một tiếng ngáp dài, sóng vỗ đều, xa xa có tiếng chim đầu ngày."
+     "tieng": "Một tiếng ngáp dài, sóng vỗ đều, xa xa có tiếng chim đầu ngày.",
+     "giay": 4.5
     }
    ]
   },
@@ -235,10 +265,15 @@
    "nhac": "Dawn mở bằng tiếng sáo đáp tiếng chim, thưa dần khi Hush ở lại một mình rồi ấm lên theo những lần tưới nước.",
    "nhip": [
     {
-     "loai": "hinh",
-     "giay": 4,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "Morning brings a little visitor.",
+     "vi": "Sáng ra, đảo đón một vị khách nhỏ.",
+     "dien": "Warm.",
+     "dan": 1,
      "hinh": "Một con chim trắng đáp xuống bên Quân đang ngủ. Hush bụng lép lẽo đẽo bay theo tiếng hót của nó.",
-     "tieng": "Cánh chim phành phạch, hai tiếng hót trong veo, một tiếng bụng réo nhỏ xíu."
+     "tieng": "Cánh chim phành phạch, hai tiếng hót trong veo, một tiếng bụng réo nhỏ xíu.",
+     "giay": 4
     },
     {
      "loai": "loi",
@@ -283,10 +318,15 @@
      "tieng": "Mỏ chim gõ cốc cốc, tiếng hót xa dần rồi mất hút."
     },
     {
-     "loai": "hinh",
-     "giay": 5,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "Every morning, they water the little plant.",
+     "vi": "Sáng nào cả nhóm cũng tưới cho cây nhỏ.",
+     "dien": "Curious.",
+     "dan": 1,
      "hinh": "An Tiêm phủ một lớp cát mềm lên hạt. Qua nhiều lượt nắng lên rồi tắt, một mầm xanh nhú lên dưới dòng nước từ vò của Queenie.",
-     "tieng": "Cát xào xạo, tiếng nước rót lặp lại qua mấy buổi sớm, lá non rung khẽ."
+     "tieng": "Cát xào xạo, tiếng nước rót lặp lại qua mấy buổi sớm, lá non rung khẽ.",
+     "giay": 5
     }
    ]
   },
@@ -317,10 +357,15 @@
      "giay": 3
     },
     {
-     "loai": "hinh",
-     "giay": 4,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "At last, it's time to eat!",
+     "vi": "Cuối cùng cũng đến lúc được nếm rồi!",
+     "dien": "Warm.",
+     "dan": 1,
      "hinh": "Vợ An Tiêm kéo hai nửa quả dưa chín đầu tiên ra theo vết nứt. Giữa lớp vỏ xanh là ruột đỏ mọng lấm tấm hạt đen.",
-     "tieng": "Vỏ dưa nứt giòn, một hơi hít vào đầy ngạc nhiên rồi tiếng cắn ngập răng."
+     "tieng": "Vỏ dưa nứt giòn, một hơi hít vào đầy ngạc nhiên rồi tiếng cắn ngập răng.",
+     "giay": 4
     },
     {
      "loai": "loi",
@@ -365,10 +410,15 @@
      "giay": 2.5
     },
     {
-     "loai": "hinh",
-     "giay": 4,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "There's a message for Father.",
+     "vi": "An Tiêm có lời muốn nhắn gửi cha.",
+     "dien": "Tender.",
+     "dan": 1,
      "hinh": "An Tiêm ép khuôn gỗ lớn lên vỏ dưa. Khi khuôn nhấc lên, dưới tên An Tiem hiện hai dòng chữ There are people here. There is food!",
-     "tieng": "Một tiếng cộp chắc gọn, những tiếng cộp tiếp theo xa dần dọc luống dưa."
+     "tieng": "Một tiếng cộp chắc gọn, những tiếng cộp tiếp theo xa dần dọc luống dưa.",
+     "giay": 4
     },
     {
      "loai": "hinh",
@@ -501,10 +551,15 @@
      "tieng": "Khuôn nện cộp một tiếng, Hush thở phào, tiếng sóng trở lại đầy đặn."
     },
     {
-     "loai": "hinh",
-     "giay": 6,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "Can Quy get there in time?",
+     "vi": "Liệu Quy có đến kịp không?",
+     "dien": "Warm.",
+     "dan": 1,
      "hinh": "Quy bơi đẩy quả dưa vượt qua ngọn sóng, thẳng tới mạn thuyền. Trên bờ, Quân và Queenie chỉ còn là hai chấm nhỏ bên nhau.",
-     "tieng": "Nước rẽ mạnh hai bên mai rùa, trống dồn lên, quả dưa gõ ba tiếng vào mạn gỗ."
+     "tieng": "Nước rẽ mạnh hai bên mai rùa, trống dồn lên, quả dưa gõ ba tiếng vào mạn gỗ.",
+     "giay": 6
     },
     {
      "loai": "hinh",
@@ -523,10 +578,15 @@
    "nhac": "Court trở lại bằng nét nhạc còn bỏ dở ở bữa cơm đầu phim, Dawn dâng theo cánh buồm rồi lắng hẳn trước tiếng bát chạm nhau. Nốt cuối của câu nhạc đầu phim chỉ vang lên khi hai cha con ôm nhau.",
    "nhip": [
     {
-     "loai": "hinh",
-     "giay": 4,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "At last, there's news from An Tiem!",
+     "vi": "Cuối cùng cũng có tin An Tiêm rồi!",
+     "dien": "Light.",
+     "dan": 1,
      "hinh": "Quả dưa mặt cười lăn đến chân nhà vua. Hai chữ An Tiem dừng ngay trước mắt ông.",
-     "tieng": "Tiếng tù và còn vọng lại, tiếng lăn trầm trên nền gạch rồi một tiếng cộp."
+     "tieng": "Tiếng tù và còn vọng lại, tiếng lăn trầm trên nền gạch rồi một tiếng cộp.",
+     "giay": 4
     },
     {
      "loai": "loi",
@@ -602,10 +662,15 @@
    "nhac": "Wonder ngân một nốt mỏng theo ánh hạt dưa rồi rút hẳn trước tiếng gọi từ lòng hồ.",
    "nhip": [
     {
-     "loai": "hinh",
-     "giay": 4.5,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "Our three friends are home again.",
+     "vi": "Ba người bạn của chúng ta lại về nhà rồi.",
+     "dien": "Warm.",
+     "dan": 1,
      "hinh": "Từ bờ cỏ bên hồ, Quân vẫy chào hai cha con An Tiêm qua vòng sáng đang khép lại. Queenie đứng bên Quy đang ôm hạt dưa.",
-     "tieng": "Tiếng chim sân điện tan vào tiếng nước hồ. Từ sâu dưới mặt nước, giọng già trầm, chậm và ấm của cụ Rùa gọi vọng lên một tiếng rõ tên, Quy..."
+     "tieng": "Tiếng chim sân điện tan vào tiếng nước hồ. Từ sâu dưới mặt nước, giọng già trầm, chậm và ấm của cụ Rùa gọi vọng lên một tiếng rõ tên, Quy...",
+     "giay": 4.5
     },
     {
      "loai": "loi",

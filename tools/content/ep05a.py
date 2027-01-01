@@ -4,9 +4,10 @@ import json, os
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..'); K = json.load(open(f'{R}/docs/kich-ban/ep05-beginner.json'))
 N = [b for s in K['canh'] for b in s['nhip']]; S = []; cau = [0]
 SAU = ('nonla', 'chuoi', 'guomvo')          # đồ cầm, đội: xếp sau mọi nhân vật trong vai, không thì lúc cắt cảnh chậm một khung
+DAN = {1: 0.5, 3: 1.2, 8: 0.3, 12: 1.7, 15: 1.5, 19: 1.5, 21: 1.5, 27: 0.3, 31: 2.3, 39: 1.7, 57: 0.4, 60: 1.6, 70: 0.9}  # lời dẫn chen vào nhịp vốn không lời: cất tiếng ở giây thứ mấy, để chừa chỗ cho tiếng động và hành động chính
 def canh(set, music, cast, noi=None, start=None): cast = {**{k: v for k, v in cast.items() if k not in SAU}, **{k: cast[k] for k in SAU if k in cast}}; S.append(dict(set=set, music=music, **({'noi': noi} if noi else {}), **({'start': start} if start else {}), cast=cast, beats=[]))
 def B(i, cam, *do, cuts=None, camd=None, **k):
-    n = N[i]; b = dict(w=n.get('ai') or 'nar', giay=n['giay'])
+    n = N[i]; b = dict(w=n.get('ai') or 'nar', giay=n['giay']); i in DAN and b.update(pre=DAN[i])
     if n.get('en'): b['a'] = [n['en'], n['vi']]; b['cau'] = cau[0]; cau[0] += 1
     if n.get('ai') == 'leloi' and 'vua' in S[-1]['cast']: b['noi'] = 'vua'          # cùng một người, thuyền rồng mặc áo vua
     b.update(cam=cam, do=list(do)); cuts and b.update(cuts=cuts); camd and b.update(camd=camd); b.update(k); assert len(S) and i == sum(len(s['beats']) for s in S), i; S[-1]['beats'].append(b)

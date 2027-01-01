@@ -2,7 +2,7 @@
   python3 ngoai.py tai <trang-thai.json> <thư mục>     tải tiếng về từ kết quả creative_get_flow_run_status: raw/<mã>.mp3 và .json (mốc từng từ)
   python3 ngoai.py doan <tập> <thư mục>                liệt kê từng đoạn có tiếng của mỗi câu, để chọn chỗ cắt
   python3 ngoai.py xuat <tập> <thư mục>                cắt theo ngoai/<tập>.json ⇒ <thư mục>/cau/<số câu>.wav và .json {t, w: [[đầu, cuối] từng từ], to: dB}
-ngoai/<tập>.json: giong {vai: [mã tiếng, [số câu theo thứ tự đọc]]} · cat {câu: [từ, đến]} · thay {câu: [tệp, từ, đến]} thu lại · goc {câu: [mốc từng từ]} khi máy canh sai · to {câu: dB} · hop {câu: [các bản hô chung]} · doc {từ trong kịch bản: từ đọc, hoặc cách phát âm viết hoa như 'T W IY'}
+ngoai/<tập>.json: giong {vai: [mã tiếng, [số câu theo thứ tự đọc, null: câu không dùng ở tập này]]} · cat {câu: [từ, đến]} · thay {câu: [tệp, từ, đến]} thu lại · goc {câu: [mốc từng từ]} khi máy canh sai · to {câu: dB} · hop {câu: [các bản hô chung]} · doc {từ trong kịch bản: từ đọc, hoặc cách phát âm viết hoa như 'T W IY'}
 Cần: pip install soundfile pocketsphinx scipy. Tiếng ElevenLabs chỉ đưa vào kho theo điều kiện ở docs/PHIM-MOI.md (app chỉ dành cho người từ 18 tuổi trở lên)."""
 import json, subprocess, os, re, sys, urllib.request, numpy as np
 SR = 44100; H = os.path.dirname(os.path.abspath(__file__)); R = f'{H}/../..'; so = lambda s: re.sub(r"[^a-z']", '', s.lower())
@@ -11,15 +11,15 @@ def tai(p, D):
     J = json.load(open(p)); os.makedirs(f'{D}/raw', exist_ok=True); M = {m['generation_id']: m for m in J['media']}
     for g in J['generation_links']:
         i = g['generation_id']; m = M[i]; open(f'{D}/raw/{i}.mp3', 'wb').write(urllib.request.urlopen(g['fallback_download_url']).read()); json.dump(dict(id=i, voice=m['voice']['name'], dur=m['duration_secs'], words=m['words'], prompt=m['prompt']), open(f'{D}/raw/{i}.json', 'w'), ensure_ascii=False); print(i, m['voice']['name'], m['duration_secs'])
-def nhom(W):  # bỏ lời chỉ đạo trong [ ], tách câu ở [long pause]
-    out = [[]]; tag = 0; buf = ''
+def nhom(W):  # bỏ lời chỉ đạo trong [ ], tách câu ở [long pause]; bản thu không có [long pause] thì tách ở [pause]
+    out = [[]]; tag = 0; buf = ''; moc = 'long pause]' if any('[long' == w['text'] for w in W) else ' [pause]'
     for w in W:
         if w['type'] == 'spacing': continue
         t = w['text']
         if t.startswith('['): tag = 1; buf = ''
         if tag:
             buf += ' ' + t
-            if t.endswith(']'): tag = 0; 'long pause' in buf and out.append([])
+            if t.endswith(']'): tag = 0; buf.endswith(moc) and out.append([])
             continue
         out[-1].append((t, w['start'], w['end']))
     return out
@@ -47,6 +47,7 @@ def xuat(ep, D):
     for who, (i, L) in c['giong'].items():
         x = rd(f'{D}/raw/{i}.mp3'); G = nhom(json.load(open(f'{D}/raw/{i}.json'))['words'])
         for k, l in enumerate(map(str, L)):
+            if l == 'None': continue  # câu thuộc tập khác trong một bản thu dùng chung
             f, (a, b) = (x, c['cat'][l]) if l not in c['thay'] else (rd(f"{D}/raw/{c['thay'][l][0]}"), c['thay'][l][1:]); y = f[int(a * SR):int(b * SR)].copy(); n = int(.012 * SR), int(.06 * SR); y[:n[0]] *= np.linspace(0, 1, n[0]); y[-n[1]:] *= np.linspace(1, 0, n[1])
             for u, g in c.get('ha', {}).get(l, []): y[int((u - a) * SR):] *= 10 ** (g / 20)
             t = c.get('loi', {}).get(l) or V[int(re.match(r'\d+', l)[0])]['en']; W = t.split(); q = [P.get(so(w), so(w)) for w in W if so(w)]; z = (np.clip(resample_poly(y, 160, 441) / max(1e-6, np.abs(y).max()) * .7, -1, 1) * 32767).astype(np.int16); r = []

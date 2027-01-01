@@ -4,9 +4,10 @@ Hình lặp lại: hai chiếc bát trên mâm nhìn từ trên xuống (nhịp 
 import json, os
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..'); K = json.load(open(f'{R}/docs/kich-ban/ep04-beginner.json'))
 N = [b for s in (K.get('scenes') or K['canh']) for b in (s.get('beats') or s.get('nhip'))]; S = []; cau = [0]
+DAN = {0: 1.0, 6: 0.5, 7: 0.5, 16: 1.9, 20: 0.5, 24: 1.4, 25: 0.5, 31: 0.7, 34: 1.5, 40: 1.9, 57: 0.5, 59: 0.2, 68: 0.4}  # lời dẫn chen vào nhịp vốn không lời: cất tiếng ở giây thứ mấy, để chừa chỗ cho tiếng động và hành động chính
 def canh(set, music, cast, noi=None): S.append(dict(set=set, music=music, **({'noi': noi} if noi else {}), cast=cast, beats=[]))
 def B(i, cam, *do, cuts=None, camd=None, **k):
-    n = N[i]; b = dict(w=n.get('ai') or 'nar', giay=n['giay'])
+    n = N[i]; b = dict(w=n.get('ai') or 'nar', giay=n['giay']); i in DAN and b.update(pre=DAN[i])
     if n.get('en'): b['a'] = [n['en'], n['vi']]; b['cau'] = cau[0]; cau[0] += 1
     b.update(cam=cam, do=list(do)); cuts and b.update(cuts=cuts); camd and b.update(camd=camd); b.update(k); assert len(S) and i == sum(len(s['beats']) for s in S), i; S[-1]['beats'].append(b)
 def O(o, **k): return dict(o=o, **k)

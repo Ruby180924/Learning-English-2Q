@@ -16,11 +16,12 @@ DIEN = ["Half asleep, then squealing in comic outrage as he pops out of his shel
     "Reaching down to friends, a warm laugh, inviting them up.", "Low, very slow and tender, already missing his mother, with a small catch in the voice in the middle.", "Breathless with wonder, looking up at the sky.", "Calling across a wide valley, then loving on the last words.",
     "Gentle, handing over something precious, a small warm smile.", "Sharing an old village tale, warm, unhurried, a smile at the end.", "Giving a present slowly, then brightening with encouragement.", "Slow and full of wonder at first, then big and proud, holding on to the word hero.",
     "Startled, looking up, then calling out loudly over heavy rain."]
-CUNG = {26: ['queenie', 'quy']}
+DIEN = iter(DIEN); CUNG = {47: ['queenie', 'quy']}
+DAN = {4: 2.95, 9: 0.3, 11: 0.9, 23: 1.3, 30: 0.35, 33: 1.55, 37: 0.2, 39: 2.35, 49: 2.95, 52: 0.35, 53: 0.3, 59: 1.2, 60: 0.6}  # lời dẫn chen vào nhịp vốn không lời: cất tiếng ở giây thứ mấy, để chừa chỗ cho tiếng động và hành động chính
 def canh(set, music, cast, noi=None): S.append(dict(set=set, music=music, **({'noi': noi} if noi else {}), cast=cast, beats=[]))
 def B(i, cam, *do, cuts=None, camd=None, **k):
-    n = N[i]; b = dict(w=n.get('ai') or 'nar', giay=n['giay'])
-    if n.get('en'): b['a'] = [n['en'], n['vi']]; b['cau'] = k0 = cau[0]; b['dien'] = DIEN[k0]; k0 in CUNG and b.update(cung=CUNG[k0]); cau[0] += 1
+    n = N[i]; b = dict(w=n.get('ai') or 'nar', giay=n['giay']); i in DAN and b.update(pre=DAN[i])
+    if n.get('en'): b['a'] = [n['en'], n['vi']]; b['cau'] = k0 = cau[0]; b['dien'] = n['dien'] if n.get('dan') else next(DIEN); i in CUNG and b.update(cung=CUNG[i]); cau[0] += 1
     b.update(cam=cam, do=list(do)); cuts and b.update(cuts=cuts); camd and b.update(camd=camd); b.update(k); assert len(S) and i == sum(len(s['beats']) for s in S), i; S[-1]['beats'].append(b)
 def O(o, **k): return dict(o=o, **k)
 def C(cam, **k): return dict(cam=cam, **k)
@@ -62,7 +63,7 @@ B(10, [[-.34, 1.16, 1.80, -.46, .50, 1.0, 22], [-.10, 1.02, 2.30, -.24, .50, .95
   cuts=[C([[-.10, 1.02, 2.30, -.24, .50, .95, 26], [2.35, 1.55, 5.0, .75, .62, -.1, 34]], s=.75)], pre=.35)
 B(11, [[1.75, .82, 3.95, .85, .42, .8, 32], [1.05, .74, 3.55, .55, .40, .85, 32]],
   O('mother', act='kneel', s=0, turn=1.15, hold=None), O('bat', show=1, s=0), O('giongkid', act='baby', face=['happy', 'grin'], s=.05), O('bong', to=[1.30, 1.18], dur=1.1, s=.0),
-  O('quan', act='run', to=[1.42, .98], dur=.55, s=.25, then='gocui', turn=-1.2, y=0), O('quan', act='wave', s=2.6, face=['happy', 'grin']), O('quan', act='walk', to=[1.44, .40], dur=.6, s=1.95, lui=1), O('bong', to=[.52, 1.16], dur=1.2, s=1.25), O('queenie', act='idle', s=.6, y=0, face=['open', 'smile']), O('queenie', act='walk', to=[.62, .66], dur=1.2, s=.85, turn=-1.0), O('quy', act='run', to=[1.52, 1.22], dur=.6, s=2.2, y=0, then='gocui', turn=-1.3), O('quy', act='carry', hold='bong', s=3.35, turn=-.5), O('bong', show=0, s=3.35), O('giongkid', s=2.6, look=.4))
+  O('quan', act='run', to=[1.42, .98], dur=.55, s=.25, then='gocui', turn=-1.2, y=0), O('quan', act='wave', s=2.6, face=['happy', 'grin']), O('quan', act='walk', to=[1.44, .40], dur=.6, s=1.95, lui=1), O('bong', to=[.52, 1.16], dur=1.2, s=1.25), O('queenie', act='idle', s=.6, y=0, face=['open', 'smile']), O('queenie', act='walk', to=[.62, .66], dur=1.2, s=.85, turn=-1.0), O('quy', act='run', to=[1.52, 1.22], dur=.6, s=2.2, y=0, then='gocui', turn=-1.3), O('quy', act='carry', hold='bong', s=3.35, turn=-.5), O('bong', show=0, s=3.35), O('giongkid', s=2.6, look=.4), anh=dict(s=2.45))
 B(12, [[.10, .74, 3.05, .28, .48, .82, 30], [.06, .70, 2.75, .20, .48, .84, 30]],
   O('queenie', act='kneel', to=[.60, .84], dur=.3, lui=1, turn=-.95, s=0, face=['soft', 'smile']), O('mother', face=['soft', 'smile'], look=.3), O('giongkid', act='baby', face=['open', 'smile'], look=.3), O('quy', act='carry', hold='bong', turn=-.7, to=[1.08, 1.10], dur=.001, lui=1, s=0), O('quan', to=[1.34, .50], dur=.001, lui=1, s=0, act='idle', turn=-1.2), pre=.3)
 B(13, [[-.12, .78, 3.10, -.10, .56, .86, 28], [-.14, .72, 2.80, -.12, .55, .90, 28]],

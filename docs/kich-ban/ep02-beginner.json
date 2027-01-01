@@ -10,10 +10,15 @@
    "nhac": "Storm nối nguyên nhịp cuối tập trước, lắng xuống khi vòng sáng mở ra rồi nhường chỗ cho Court dưới tiếng gà.",
    "nhip": [
     {
-     "loai": "hinh",
-     "giay": 3,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "Welcome back to Giong's village!",
+     "vi": "Lại về làng của Gióng rồi!",
+     "dien": "Warm.",
+     "dan": 1,
      "hinh": "Vẫn mái nhà lá bên ao sen làng Gióng, vẫn cánh tay Queenie đang giơ lên hỏi trời. Cả ba nhảy tránh một dòng nước lớn từ mái nhà đổ xuống sân.",
-     "tieng": "Mưa sầm sập nối liền tập trước, nước đập ào xuống sân đất."
+     "tieng": "Mưa sầm sập nối liền tập trước, nước đập ào xuống sân đất.",
+     "giay": 3
     },
     {
      "loai": "loi",
@@ -34,10 +39,15 @@
      "giay": 3
     },
     {
-     "loai": "hinh",
-     "giay": 3.5,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "Quy knows this rain.",
+     "vi": "Quy biết cơn mưa này đấy.",
+     "dien": "Warm.",
+     "dan": 1,
      "hinh": "Từ dưới hiên, ba bạn nhìn sang bên kia ao. Dưới bóng người đang giơ hai tay trên mây, nước dâng qua những chiếc lá sen.",
-     "tieng": "Nước nhỏ tong tong từ tóc Quân, một tiếng ù trầm dần lấn át tiếng mưa."
+     "tieng": "Nước nhỏ tong tong từ tóc Quân, một tiếng ù trầm dần lấn át tiếng mưa.",
+     "giay": 3.5
     },
     {
      "loai": "loi",
@@ -58,10 +68,15 @@
      "giay": 4
     },
     {
-     "loai": "hinh",
-     "giay": 4,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "Back in time we go!",
+     "vi": "Nào, cùng ngược dòng thời gian nhé!",
+     "dien": "Playful.",
+     "dan": 1,
      "hinh": "Ba bạn nhảy vào vòng sáng. Mưa bay ngược lên trời, nước rút khỏi lá sen, mặt trời lùi nhanh về phía chân núi.",
-     "tieng": "Tiếng mưa chạy ngược thành một làn gió vút, một tiếng ò ó o ngân dài."
+     "tieng": "Tiếng mưa chạy ngược thành một làn gió vút, một tiếng ò ó o ngân dài.",
+     "giay": 4
     }
    ]
   },
@@ -74,10 +89,15 @@
    "nhac": "Court mở nhẹ dưới tiếng gà, Contest tung hứng hai nét nhạc của núi và nước rồi ngừng khi Sơn Tinh ngồi xuống bên Mị Nương.",
    "nhip": [
     {
-     "loai": "hinh",
-     "giay": 3,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "It's morning at the palace.",
+     "vi": "Sáng rồi, ở trong cung vua.",
+     "dien": "Warm.",
+     "dan": 1,
      "hinh": "Gà vàng nhảy khỏi bậc đá, để lộ ba bạn vừa đáp xuống phía sau. Quy kéo Quân lại khi cậu định chạy theo gà.",
-     "tieng": "Nốt cuối tiếng gáy tan trong tiếng chim và tiếng chân nhỏ lộp cộp trên đá."
+     "tieng": "Nốt cuối tiếng gáy tan trong tiếng chim và tiếng chân nhỏ lộp cộp trên đá.",
+     "giay": 3
     },
     {
      "loai": "loi",
@@ -107,10 +127,15 @@
      "giay": 4
     },
     {
-     "loai": "hinh",
-     "giay": 4,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "But who is listening to her?",
+     "vi": "Nhưng có ai nghe nàng nói đâu?",
+     "dien": "Warm.",
+     "dan": 1,
      "hinh": "Mị Nương dùng bàn tay tròn gõ hai cái lên bậc đá. Hai vị thần vẫn đứng quay lưng về phía nàng, mắt nhìn đỉnh đồi nhô lên giữa sóng.",
-     "tieng": "Cộc, cộc rất nhỏ, chìm ngay dưới tiếng đất chuyển và nước vỗ."
+     "tieng": "Cộc, cộc rất nhỏ, chìm ngay dưới tiếng đất chuyển và nước vỗ.",
+     "giay": 4
     },
     {
      "loai": "loi",
@@ -146,10 +171,15 @@
      "giay": 3.5
     },
     {
-     "loai": "hinh",
-     "giay": 4,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "Now the princess feels better.",
+     "vi": "Giờ thì công chúa yên tâm hơn rồi.",
+     "dien": "Bright.",
+     "dan": 1,
      "hinh": "Sơn Tinh nâng một dải đất nhỏ dọc bờ sông. Mị Nương nhìn theo dải đất rồi quay lại nhìn chàng.",
-     "tieng": "Đất vun lên từng đoạn, dòng nước đổi hướng chảy êm dọc bờ."
+     "tieng": "Đất vun lên từng đoạn, dòng nước đổi hướng chảy êm dọc bờ.",
+     "giay": 4
     },
     {
      "loai": "loi",
@@ -186,10 +216,15 @@
    "nhac": "Dawn theo bước đoàn lễ vật, rút hết dưới lượt gáy đầu, trở lại rộn ràng khi vua tỉnh rồi chậm dần theo bước chân người đến muộn.",
    "nhip": [
     {
-     "loai": "hinh",
-     "giay": 4.5,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "The next morning, everyone is ready.",
+     "vi": "Sáng hôm sau, ai nấy đều sẵn sàng.",
+     "dien": "Warm.",
+     "dan": 1,
      "hinh": "Mặt trời nhô lên sau cổng, đoàn voi chín ngà và ngựa chín hồng mao chở xôi, bánh chưng đi qua. Trên lưng voi đầu đàn, gà vàng chín cựa còn đang ngủ.",
-     "tieng": "Vó ngựa lóc cóc, chân voi thình thịch, tiếng ngáy đều đều từ trong cổng."
+     "tieng": "Vó ngựa lóc cóc, chân voi thình thịch, tiếng ngáy đều đều từ trong cổng.",
+     "giay": 4.5
     },
     {
      "loai": "loi",
@@ -279,10 +314,15 @@
      "giay": 4
     },
     {
-     "loai": "hinh",
-     "giay": 4,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "But Thuy Tinh still has hope.",
+     "vi": "Nhưng Thủy Tinh vẫn còn hy vọng.",
+     "dien": "Concerned.",
+     "dan": 1,
      "hinh": "Qua vai Thủy Tinh đang chạy đến, Mị Nương và Sơn Tinh đã sánh bước bên kia cổng. Ba bạn đi cùng họ, Quân vẫn ôm gà vàng.",
-     "tieng": "Tiếng vỗ tay xa dần, tiếng chân chạy gấp và hơi thở mỗi lúc một gần."
+     "tieng": "Tiếng vỗ tay xa dần, tiếng chân chạy gấp và hơi thở mỗi lúc một gần.",
+     "giay": 4
     },
     {
      "loai": "loi",
@@ -319,10 +359,15 @@
      "giay": 3.5
     },
     {
-     "loai": "hinh",
-     "giay": 4,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "Now the village needs help.",
+     "vi": "Giờ thì cả làng cần người giúp rồi.",
+     "dien": "Warm.",
+     "dan": 1,
      "hinh": "Nước tràn qua dải đất Sơn Tinh nâng hôm trước. Trên thềm nhà cao, người mẹ ôm thúng bánh nhìn lối sang đồi chìm dần.",
-     "tieng": "Nước xô qua tre rào rào, tiếng mẹ gọi vọng qua khoảng sân ngập."
+     "tieng": "Nước xô qua tre rào rào, tiếng mẹ gọi vọng qua khoảng sân ngập.",
+     "giay": 4
     },
     {
      "loai": "loi",
@@ -367,10 +412,15 @@
      "giay": 3
     },
     {
-     "loai": "hinh",
-     "giay": 5,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "Both gods want to win.",
+     "vi": "Cả hai vị thần đều muốn thắng.",
+     "dien": "Relieved.",
+     "dan": 1,
      "hinh": "Sóng vượt ngọn tre, đồi nâng cả rặng tre lên, sóng lại cuộn cao. Giữa hai đỉnh sóng, Thủy Tinh thở dốc.",
-     "tieng": "Đất và nước gầm luân phiên, tiếng trống dồn lên cùng một tràng sấm lớn."
+     "tieng": "Đất và nước gầm luân phiên, tiếng trống dồn lên cùng một tràng sấm lớn.",
+     "giay": 5
     },
     {
      "loai": "hinh",
@@ -379,10 +429,15 @@
      "tieng": "Sấm nổ được nửa chừng thì tắt, chỉ còn tiếng ù nhỏ trong bụng Hush."
     },
     {
-     "loai": "hinh",
-     "giay": 4,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "Only the princess sees the danger.",
+     "vi": "Chỉ mình công chúa nhận ra mối nguy.",
+     "dien": "Warm.",
+     "dan": 1,
      "hinh": "Sau lưng hai vị thần, một dòng nước len qua chỗ thấp giữa hai bờ đất. Mị Nương nhìn theo dòng nước đang chảy về phía làng.",
-     "tieng": "Dưới tiếng sóng lớn nổi lên tiếng nước rít qua một khe hẹp."
+     "tieng": "Dưới tiếng sóng lớn nổi lên tiếng nước rít qua một khe hẹp.",
+     "giay": 4
     },
     {
      "loai": "loi",
@@ -497,10 +552,15 @@
      "giay": 3
     },
     {
-     "loai": "hinh",
-     "giay": 6,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "Together, they are building a safer home.",
+     "vi": "Họ cùng nhau dựng xây một mái nhà an toàn hơn.",
+     "dien": "Bright.",
+     "dan": 1,
      "hinh": "Máy quay lướt dọc con đê, qua người mẹ đang bê đá, người nông dân đang đặt đá, đến Sơn Tinh hạ tảng cuối cùng bên Mị Nương. Con đê liền một dải ôm trọn làng.",
-     "tieng": "Trống đồng mở bừng, đá chạm đất rầm rầm, sóng vỡ òa phía ngoài đê."
+     "tieng": "Trống đồng mở bừng, đá chạm đất rầm rầm, sóng vỡ òa phía ngoài đê.",
+     "giay": 6
     },
     {
      "loai": "hinh",
@@ -549,10 +609,15 @@
      "giay": 4
     },
     {
-     "loai": "hinh",
-     "giay": 4,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "But today, the village is safe.",
+     "vi": "Nhưng hôm nay, làng đã bình yên rồi.",
+     "dien": "Warm.",
+     "dan": 1,
      "hinh": "Gà vàng nhảy từ tay Quân sang bên Mị Nương. Nghe tiếng gà gọi, ba bạn đang đi bỗng đứng lại.",
-     "tieng": "Tiếng gà gọi từng tiếng ngắn, gió nhẹ lùa qua tre bên đê."
+     "tieng": "Tiếng gà gọi từng tiếng ngắn, gió nhẹ lùa qua tre bên đê.",
+     "giay": 4
     },
     {
      "loai": "loi",
@@ -564,10 +629,15 @@
      "giay": 3.5
     },
     {
-     "loai": "hinh",
-     "giay": 4,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "The mother shares her rice cakes.",
+     "vi": "Người mẹ mời cả ba bạn ăn bánh chưng.",
+     "dien": "Soft.",
+     "dan": 1,
      "hinh": "Người mẹ đưa thúng bánh Quy chở qua sân đến mời ba bạn. Quân ăn ngay một miếng bánh chưng xanh.",
-     "tieng": "Lá bánh sột soạt, tiếng nhai nho nhỏ, tiếng bụng Hush réo khe khẽ."
+     "tieng": "Lá bánh sột soạt, tiếng nhai nho nhỏ, tiếng bụng Hush réo khe khẽ.",
+     "giay": 4
     },
     {
      "loai": "loi",

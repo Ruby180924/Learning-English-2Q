@@ -58,10 +58,15 @@
      "giay": 3
     },
     {
-     "loai": "hinh",
-     "giay": 4,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "Today, the king calls his sons.",
+     "vi": "Hôm ấy, nhà vua cho gọi các con.",
+     "dien": "Excited.",
+     "dan": 1,
      "hinh": "Lang Liêu vừa cúi chào ba bạn thì tiếng trống từ xa vọng tới. Cả bốn chạy dọc con đê về phía kinh thành, Hush bay theo sau.",
-     "tieng": "Hai tiếng trống cách nhau một quãng, tiếng chân trên cỏ dần chuyển thành tiếng chân trên nền cứng."
+     "tieng": "Hai tiếng trống cách nhau một quãng, tiếng chân trên cỏ dần chuyển thành tiếng chân trên nền cứng.",
+     "giay": 4
     }
    ]
   },
@@ -74,10 +79,15 @@
    "nhac": "Court mở ra cùng tiếng trống thứ ba, Contest nhún nhẹ dưới lời khoe của người anh rồi thưa dần khi đến lượt Lang Liêu.",
    "nhip": [
     {
-     "loai": "hinh",
-     "giay": 3,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "What does he want?",
+     "vi": "Nhà vua muốn gì nhỉ?",
+     "dien": "Warm.",
+     "dan": 1,
      "hinh": "Lang Liêu đứng vào cuối hàng các hoàng tử. Quy dẫn Quân và Queenie tới ngồi bên chân cột gần chàng.",
-     "tieng": "Tiếng trống thứ ba ngân dài giữa điện, tiếng chuyện trò lắng xuống."
+     "tieng": "Tiếng trống thứ ba ngân dài giữa điện, tiếng chuyện trò lắng xuống.",
+     "giay": 3
     },
     {
      "loai": "loi",
@@ -107,10 +117,15 @@
      "giay": 4.5
     },
     {
-     "loai": "hinh",
-     "giay": 3,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "But Lang Lieu worries.",
+     "vi": "Riêng Lang Liêu lại thấy lo.",
+     "dien": "Curious.",
+     "dan": 1,
      "hinh": "Hoàng tử thứ hai đứng bên con cá lớn, vui vẻ vẫy em út đến đứng cùng. Lang Liêu vẫn ở cuối hàng.",
-     "tieng": "Tiếng cười thân mật của các hoàng tử, vài tiếng vỗ tay rồi lặng dần."
+     "tieng": "Tiếng cười thân mật của các hoàng tử, vài tiếng vỗ tay rồi lặng dần.",
+     "giay": 3
     },
     {
      "loai": "loi",
@@ -147,10 +162,15 @@
    "nhac": "Village chỉ còn vài nốt thưa dưới tiếng gạo rơi, Wonder khẽ vào khi gian bếp chìm trong bóng tối.",
    "nhip": [
     {
-     "loai": "hinh",
-     "giay": 5,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "Back home, Lang Lieu has one big question.",
+     "vi": "Về đến nhà, Lang Liêu vẫn băn khoăn một điều.",
+     "dien": "Warm.",
+     "dan": 1,
      "hinh": "Bên thùng gạo trong gian bếp nhỏ, Lang Liêu ngửa đôi bàn tay tròn. Gạo chảy qua khe giữa hai tay, chỉ còn một nhúm nằm lại.",
-     "tieng": "Gạo rơi rào rào rồi thưa đến mức nghe rõ từng hạt chạm đáy thùng."
+     "tieng": "Gạo rơi rào rào rồi thưa đến mức nghe rõ từng hạt chạm đáy thùng.",
+     "giay": 5
     },
     {
      "loai": "loi",
@@ -186,10 +206,15 @@
      "giay": 3
     },
     {
-     "loai": "hinh",
-     "giay": 6,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "His three new friends want to stay.",
+     "vi": "Ba người bạn mới muốn ở lại bên chàng.",
+     "dien": "Concerned.",
+     "dan": 1,
      "hinh": "Nắng cuối ngày rời khỏi nền bếp, Lang Liêu đã ngủ bên thùng gạo. Quân vừa bước tới thì Quy giơ tay suỵt, một làn mây trắng từ bên má chàng trôi qua cả ba.",
-     "tieng": "Tiếng chân Quân dừng lại, hơi thở đều đều của Lang Liêu hòa vào tiếng gió trên cao."
+     "tieng": "Tiếng chân Quân dừng lại, hơi thở đều đều của Lang Liêu hòa vào tiếng gió trên cao.",
+     "giay": 6
     }
    ]
   },
@@ -202,10 +227,15 @@
    "nhac": "Wonder mở rộng theo tầng mây, Peak dâng lên khi hai chiếc bánh hiện giữa trời đất rồi lắng xuống ở câu hỏi cuối của Lang Liêu.",
    "nhip": [
     {
-     "loai": "hinh",
-     "giay": 4,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "Now Lang Lieu has a dream.",
+     "vi": "Rồi Lang Liêu bước vào một giấc mơ.",
+     "dien": "Warm.",
+     "dan": 1,
      "hinh": "Mây tách ra, một cụ già ngồi cạnh Lang Liêu trên đỉnh núi. Quân kéo Quy lên khỏi tầng mây thấp bên chỗ Queenie đứng.",
-     "tieng": "Gió lướt qua đỉnh núi, tiếng lúa xào xạc vọng lên từ rất xa."
+     "tieng": "Gió lướt qua đỉnh núi, tiếng lúa xào xạc vọng lên từ rất xa.",
+     "giay": 4
     },
     {
      "loai": "loi",
@@ -259,10 +289,15 @@
      "giay": 4
     },
     {
-     "loai": "hinh",
-     "giay": 6,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "Each cake has a story to tell.",
+     "vi": "Mỗi chiếc bánh đều có một câu chuyện riêng.",
+     "dien": "Thoughtful.",
+     "dan": 1,
      "hinh": "Bánh tròn trắng nằm giữa vòm trời, bánh vuông xanh vừa khít những thửa ruộng bên dưới. Lang Liêu đứng giữa khoảng trời đất rộng mênh mông, ba bạn nhỏ ở ngay sau lưng chàng.",
-     "tieng": "Gió dâng thành một đợt dài, tiếng đồng vọng ngân xa giữa các ngọn núi."
+     "tieng": "Gió dâng thành một đợt dài, tiếng đồng vọng ngân xa giữa các ngọn núi.",
+     "giay": 6
     },
     {
      "loai": "loi",
@@ -284,10 +319,15 @@
    "nhac": "Village trở lại thật khẽ, Forge bắt nhịp từ tiếng lạt kéo rồi tiếng chày giã, Dawn mở ra sau một nhịp ngáy của Quy.",
    "nhip": [
     {
-     "loai": "hinh",
-     "giay": 3,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "The dream is over.",
+     "vi": "Giấc mơ vừa tan.",
+     "dien": "Warm.",
+     "dan": 1,
      "hinh": "Queenie đặt chồng lá xanh xuống cạnh thùng gạo. Lang Liêu mở mắt, trước mặt chàng là ba bạn nhỏ bên phần đậu và thịt Quy vừa đem tới.",
-     "tieng": "Lá chạm nền sột soạt, tiếng dế ngoài sân trở lại."
+     "tieng": "Lá chạm nền sột soạt, tiếng dế ngoài sân trở lại.",
+     "giay": 3
     },
     {
      "loai": "loi",
@@ -356,10 +396,15 @@
      "giay": 3
     },
     {
-     "loai": "hinh",
-     "giay": 3,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "They work all night.",
+     "vi": "Cả nhóm làm bánh suốt đêm.",
+     "dien": "Tender.",
+     "dan": 1,
      "hinh": "Lang Liêu kéo hai đầu lạt đã luồn sẵn, gói bánh vuông gọn lại. Bên cạnh là một chiếc bánh chưng nhỏ cũng buộc lạt như thế.",
-     "tieng": "Lạt trượt soàn soạt rồi siết gọn, lá ướt còn nhỏ nước tí tách."
+     "tieng": "Lạt trượt soàn soạt rồi siết gọn, lá ướt còn nhỏ nước tí tách.",
+     "giay": 3
     },
     {
      "loai": "hinh",
@@ -390,10 +435,15 @@
    "nhac": "Court đón mâm bánh vào điện, Contest dồn lên khi vua đòi xem vàng rồi tắt tuyệt đối. Sau tiếng hô DON'T, Peak trở lại cùng hình ảnh trời đất, Dawn lắng thật êm dưới đôi tay cha con.",
    "nhip": [
     {
-     "loai": "hinh",
-     "giay": 4,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "This morning, Lang Lieu feels ready.",
+     "vi": "Sáng nay, Lang Liêu đã thấy vững lòng.",
+     "dien": "Warm.",
+     "dan": 1,
      "hinh": "Lang Liêu bê mâm bánh phủ lá đi qua rương vàng và con cá lớn của hai anh. Ba bạn nhỏ đi sát sau chàng, Hush mệt mỏi trôi ngang tầm vai Quy.",
-     "tieng": "Tiếng chân vang trên nền điện, tiếng trống dứt khi Lang Liêu dừng trước cha."
+     "tieng": "Tiếng chân vang trên nền điện, tiếng trống dứt khi Lang Liêu dừng trước cha.",
+     "giay": 4
     },
     {
      "loai": "loi",
@@ -501,10 +551,15 @@
      "giay": 3.5
     },
     {
-     "loai": "hinh",
-     "giay": 5,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "Does the king understand?",
+     "vi": "Liệu nhà vua có hiểu không nhỉ?",
+     "dien": "Dreamy.",
+     "dan": 1,
      "hinh": "Nhìn từ dưới lên, bánh giầy trắng nằm giữa vòm điện cao, bánh chưng xanh vừa khít những ô vuông trên nền. Trong thoáng chốc, sau lưng Lang Liêu lại là trời rộng và đồng lúa trong mơ.",
-     "tieng": "Tiếng gió trên đỉnh núi và tiếng lúa xào xạc trở về dưới một hồi trống dài."
+     "tieng": "Tiếng gió trên đỉnh núi và tiếng lúa xào xạc trở về dưới một hồi trống dài.",
+     "giay": 5
     },
     {
      "loai": "loi",
@@ -577,10 +632,15 @@
    "nhac": "River trở lại với giai điệu đầu phim chậm hơn, một nốt Wonder ngân lửng khi hai vệt nước đi ngược chiều nhau.",
    "nhip": [
     {
-     "loai": "hinh",
-     "giay": 4,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "Our friends are back by the river.",
+     "vi": "Ba người bạn lại về bên bờ sông.",
+     "dien": "Warm.",
+     "dan": 1,
      "hinh": "Vòng sáng quanh lạt bánh tan thành vòng nước ở bến sông. Quân ngồi trên bờ rửa lá, bên cạnh là chiếc nồi nguội đã rửa sạch và Quy đang trông bánh.",
-     "tieng": "Nước róc rách, lá ướt quệt nhẹ trên mặt nước."
+     "tieng": "Nước róc rách, lá ướt quệt nhẹ trên mặt nước.",
+     "giay": 4
     },
     {
      "loai": "loi",
@@ -598,10 +658,15 @@
      "tieng": "Nước ục lên một tiếng, hai đợt sóng nhỏ vỗ ngược vào nhau."
     },
     {
-     "loai": "hinh",
-     "giay": 4,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "What's that floating up the river?",
+     "vi": "Cái gì đang trôi ngược dòng sông thế nhỉ?",
+     "dien": "Warm.",
+     "dan": 1,
      "hinh": "Quả xanh nhẵn bóng chạm bờ ngay trước mặt Quy. Một giọt nước bắn lên miệng cậu, Quy ngẩng đầu nhìn về phía hạ nguồn.",
-     "tieng": "Một tiếng chạm bờ rất êm, rồi tiếng sóng biển xa dần hiện rõ giữa tiếng sông."
+     "tieng": "Một tiếng chạm bờ rất êm, rồi tiếng sóng biển xa dần hiện rõ giữa tiếng sông.",
+     "giay": 4
     }
    ]
   }

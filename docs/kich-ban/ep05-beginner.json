@@ -19,10 +19,15 @@
      "giay": 3.5
     },
     {
-     "loai": "hinh",
-     "giay": 3.5,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "Our story starts with a voice.",
+     "vi": "Câu chuyện bắt đầu từ một tiếng gọi.",
+     "dien": "Inviting.",
+     "dan": 1,
      "hinh": "Quân chạy vượt lên trước tìm quanh gốc cây. Một hàng bong bóng dưới hồ dừng ngay bên bóng Quy in trên mặt nước.",
-     "tieng": "Tiếng chân trên cỏ thưa dần, tiếng ù trầm từ dưới nước nghe mỗi lúc một gần."
+     "tieng": "Tiếng chân trên cỏ thưa dần, tiếng ù trầm từ dưới nước nghe mỗi lúc một gần.",
+     "giay": 3.5
     },
     {
      "loai": "loi",
@@ -34,10 +39,15 @@
      "giay": 3
     },
     {
-     "loai": "hinh",
-     "giay": 5,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "Ah, Quy knows that voice very well!",
+     "vi": "À, giọng này thì Quy quen lắm!",
+     "dien": "Warm.",
+     "dan": 1,
      "hinh": "Một chiếc đầu vàng từ từ nhô lên trước mặt Quy. Máy quay lùi xa đến khi thấy cả chiếc mai lớn như một hòn đảo nhỏ.",
-     "tieng": "Bong bóng vỡ lụp bụp, nước đổ ào xuống hai bên mai rồi lắng dần."
+     "tieng": "Bong bóng vỡ lụp bụp, nước đổ ào xuống hai bên mai rồi lắng dần.",
+     "giay": 5
     },
     {
      "loai": "loi",
@@ -76,10 +86,15 @@
      "giay": 4
     },
     {
-     "loai": "hinh",
-     "giay": 4,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "Back in time we go!",
+     "vi": "Nào, cùng ngược dòng thời gian nhé!",
+     "dien": "Playful.",
+     "dan": 1,
      "hinh": "Bóng lưỡi gươm và chuôi gươm trôi về hai phía. Quy giậm chân, vòng sáng cuốn cả ba bạn cùng Hush đang ngủ trên cỏ vào giữa hai vệt nước.",
-     "tieng": "Hai tiếng ngân tách xa nhau, một tiếng thình êm rồi tiếng lưới xòe phạch."
+     "tieng": "Hai tiếng ngân tách xa nhau, một tiếng thình êm rồi tiếng lưới xòe phạch.",
+     "giay": 4
     }
    ]
   },
@@ -116,10 +131,15 @@
      "giay": 3.5
     },
     {
-     "loai": "hinh",
-     "giay": 4.5,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "Quan gives Le Than his hat back.",
+     "vi": "Quân trả lại chiếc nón cho bác Lê Thận.",
+     "dien": "Smiling.",
+     "dan": 1,
      "hinh": "Queenie chỉ về phía bác Lê Thận đang nheo mắt dưới nắng. Quân đứng trước bác, đưa nón bằng hai tay rồi mở hai tay ra khi bác nhận lấy.",
-     "tieng": "Tiếng chân Quy dừng lại, nan nón khẽ kêu, dây lưới bỗng căng đánh phựt."
+     "tieng": "Tiếng chân Quy dừng lại, nan nón khẽ kêu, dây lưới bỗng căng đánh phựt.",
+     "giay": 4.5
     },
     {
      "loai": "loi",
@@ -140,10 +160,15 @@
      "giay": 4
     },
     {
-     "loai": "hinh",
-     "giay": 3.5,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "What a strange day!",
+     "vi": "Hôm nay lạ thật đấy!",
+     "dien": "Warm.",
+     "dan": 1,
      "hinh": "Bác đặt lưỡi gươm còn bọc lưới vào giỏ. Qua những khe tre, ánh vàng hắt lên khuôn mặt ba bạn đang đứng nhìn.",
-     "tieng": "Một tiếng cộp dưới đáy giỏ, tiếng ngân mỏng kéo dài qua tiếng nước sông."
+     "tieng": "Một tiếng cộp dưới đáy giỏ, tiếng ngân mỏng kéo dài qua tiếng nước sông.",
+     "giay": 3.5
     }
    ]
   },
@@ -183,10 +208,15 @@
      "giay": 4
     },
     {
-     "loai": "hinh",
-     "giay": 4,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "Two words shine on the sword.",
+     "vi": "Hai chữ sáng lên trên lưỡi gươm.",
+     "dien": "Light.",
+     "dan": 1,
      "hinh": "Bác Lê Thận nâng lưỡi gươm còn bọc lưới trước mặt Lê Lợi. Hai chữ Thuận Thiên hiện rõ giữa hoa văn giống hệt trên mai cụ Rùa Vàng.",
-     "tieng": "Lưới tre cọ nhẹ trên sắt, hai tiếng ngân trong vắt vang lên."
+     "tieng": "Lưới tre cọ nhẹ trên sắt, hai tiếng ngân trong vắt vang lên.",
+     "giay": 4
     },
     {
      "loai": "hinh",
@@ -205,10 +235,15 @@
    "nhac": "Wonder lắng xuống dưới tiếng chân giặc từ xa, để trống một khoảng cho chiếc lá của Quân rồi trở lại bằng hai nốt sáng trên cành đa.",
    "nhip": [
     {
-     "loai": "hinh",
-     "giay": 4,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "Now they must be very quiet.",
+     "vi": "Giờ cả nhóm phải thật khẽ thôi.",
+     "dien": "Warm.",
+     "dan": 1,
      "hinh": "Lê Lợi đứng khuất sau thân đa cùng ba bạn. Qua khoảng trống giữa hai rễ lớn, hai bóng lính giặc đi xa dần bên kia cánh đồng.",
-     "tieng": "Tiếng chân diễu đều đều nhỏ dần, một chiếc lá khô sột soạt ngay gần máy quay."
+     "tieng": "Tiếng chân diễu đều đều nhỏ dần, một chiếc lá khô sột soạt ngay gần máy quay.",
+     "giay": 4
     },
     {
      "loai": "loi",
@@ -253,10 +288,15 @@
      "giay": 3.5
     },
     {
-     "loai": "hinh",
-     "giay": 4,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "Le Than is waiting for them.",
+     "vi": "Bác Lê Thận đang chờ cả nhóm đấy.",
+     "dien": "In wonder.",
+     "dan": 1,
      "hinh": "Lê Lợi với lấy chuôi gươm trên cành thấp. Cận cảnh viên ngọc sáng lên bên khóa thắt lưng ông.",
-     "tieng": "Cành đa bật nhẹ trở lên, ngọc chạm khóa đánh cạch, tiếng bước chân trên cỏ."
+     "tieng": "Cành đa bật nhẹ trở lên, ngọc chạm khóa đánh cạch, tiếng bước chân trên cỏ.",
+     "giay": 4
     }
    ]
   },
@@ -296,10 +336,15 @@
      "giay": 2.5
     },
     {
-     "loai": "hinh",
-     "giay": 5,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "At last, the sword is whole again.",
+     "vi": "Cuối cùng, thanh gươm lại nguyên vẹn như xưa.",
+     "dien": "Warm.",
+     "dan": 1,
      "hinh": "Lê Lợi đưa chuôi ngọc tới gần lưỡi gươm trong giỏ. Hai nửa tự hút vào nhau, một làn sáng vàng lướt qua cả cánh đồng lúa.",
-     "tieng": "Hai tiếng ngân hòa làm một, tiếng khớp chắc nịch rồi gió ào qua đồng."
+     "tieng": "Hai tiếng ngân hòa làm một, tiếng khớp chắc nịch rồi gió ào qua đồng.",
+     "giay": 5
     },
     {
      "loai": "hinh",
@@ -366,10 +411,15 @@
      "giay": 4.5
     },
     {
-     "loai": "hinh",
-     "giay": 4,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "There are those bubbles again!",
+     "vi": "Lại là những chiếc bong bóng quen thuộc kia!",
+     "dien": "Thrilled.",
+     "dan": 1,
      "hinh": "Quy đang tựa vào Quân bỗng ngồi thẳng dậy. Hàng bong bóng quen thuộc chạy dọc mạn thuyền tới chỗ Queenie ngồi.",
-     "tieng": "Mái chèo khua nước hai lần rồi dừng, bong bóng vỡ lụp bụp."
+     "tieng": "Mái chèo khua nước hai lần rồi dừng, bong bóng vỡ lụp bụp.",
+     "giay": 4
     },
     {
      "loai": "loi",
@@ -501,10 +551,15 @@
      "giay": 3
     },
     {
-     "loai": "hinh",
-     "giay": 4,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "The king keeps his promise.",
+     "vi": "Nhà vua đã giữ đúng lời hứa.",
+     "dien": "Warm.",
+     "dan": 1,
      "hinh": "Quy ôm Hush đứng giữa Quân và Queenie đang vẫy chào nhà vua. Vòng nước sau mai cụ khép lại quanh ba bạn rồi mở ra trên bãi cỏ ven hồ.",
-     "tieng": "Nước rẽ sang hai bên, tiếng mái chèo lùi xa trong tiếng lá ven hồ."
+     "tieng": "Nước rẽ sang hai bên, tiếng mái chèo lùi xa trong tiếng lá ven hồ.",
+     "giay": 4
     }
    ]
   },
@@ -535,10 +590,15 @@
      "giay": 2.5
     },
     {
-     "loai": "hinh",
-     "giay": 4,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "Now it's Quy's turn.",
+     "vi": "Giờ thì đến lượt Quy rồi.",
+     "dien": "Whispering.",
+     "dan": 1,
      "hinh": "Thanh gươm nằm yên trên mặt nước sáng dưới cằm cụ. Một chiếc vảy xanh ngọc rời khỏi mai cụ, trôi tới trước ngực Quy.",
-     "tieng": "Nước róc rách trên mai, một tiếng ngân nhỏ như tiếng viên ngọc trên chuôi gươm."
+     "tieng": "Nước róc rách trên mai, một tiếng ngân nhỏ như tiếng viên ngọc trên chuôi gươm.",
+     "giay": 4
     },
     {
      "loai": "loi",
@@ -610,10 +670,15 @@
      "tieng": "Một tiếng nước sâu và êm, tiếng gươm ngân xa dần rồi im."
     },
     {
-     "loai": "hinh",
-     "giay": 4,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "The lake has another secret.",
+     "vi": "Hồ nước vẫn còn một bí mật nữa.",
+     "dien": "Warm.",
+     "dan": 1,
      "hinh": "Từ chính chỗ gươm vừa chìm, một mảnh vỏ trứng khổng lồ nổi lên giữa hồ. Mảnh vỏ nghiêng theo sóng, để lộ lòng vỏ màu xanh dương.",
-     "tieng": "Nước chảy ào khỏi lòng vỏ, một tiếng rạn khe khẽ vọng ra từ bên trong."
+     "tieng": "Nước chảy ào khỏi lòng vỏ, một tiếng rạn khe khẽ vọng ra từ bên trong.",
+     "giay": 4
     },
     {
      "loai": "loi",

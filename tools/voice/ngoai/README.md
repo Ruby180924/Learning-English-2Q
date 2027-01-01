@@ -35,3 +35,5 @@ Vai mới chọn xong thì ghi thêm vào đây trước khi thu. Xem giá trư�
 - Viết theo cách đọc: Giong thành "Zóng", Quy thành "Kwee", Phu Dong thành "Foo Dong", Son Tinh "Sun Ting", Thuy Tinh "Twee Ting", Mi Nuong "Mee Noong", Lang Lieu "Lahng Lee-oo", An Tiem "Ahn Tee-em", Le Loi "Lay Loy", Le Than "Lay Tun". Tên mới thử một câu ngắn trước.
 - Gọi lại lệnh thu là tính tiền lại. Câu nào hỏng thì thu riêng câu đó.
 - Cắt câu: `tools/voice/ngoai.py`. Trộn: `LOI=<thư mục>/cau RA=<nơi để> python3 tools/voice/tron.py ep01a phim a`.
+- Lời dẫn chuyện chen vào nhịp vốn không lời: ghi `"dan": 1` ở nhịp đó trong `docs/kich-ban/ep0N-beginner.json`, giây cất tiếng ở bảng `DAN` trong `tools/content/ep0Na.py` (chừa chỗ cho tiếng động chính), bản thu để ở vai `nar2`, `nar3` trong cấu hình giọng. Thêm câu thì số câu phía sau đổi theo, sửa cả cấu hình. Câu ngắn ngăn nhau bằng `[pause]` cũng đủ để cắt (khoảng lặng 0,4 đến 1 giây).
+- Nghĩa từ cho năm tập mức Beginner: `docs/kich-ban/nghia-tu-beginner.json`.

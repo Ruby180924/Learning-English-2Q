@@ -43,10 +43,15 @@
      "giay": 3
     },
     {
-     "loai": "hinh",
-     "giay": 4,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "Our story starts with a hungry cloud.",
+     "vi": "Chuyện bắt đầu từ một đám mây đói bụng.",
+     "dien": "Mysterious.",
+     "dan": 1,
      "hinh": "Quân quay sang gõ chiếc trống đồng thật. Một đám mây nhỏ bụng lép trôi ra sau trống, há miệng nuốt vòng âm thanh đang lan tới.",
-     "tieng": "Trống đồng vừa ngân đã bị cắt cụt bởi một tiếng nuốt ực."
+     "tieng": "Trống đồng vừa ngân đã bị cắt cụt bởi một tiếng nuốt ực.",
+     "giay": 4
     },
     {
      "loai": "loi",
@@ -82,10 +87,15 @@
      "giay": 2.5
     },
     {
-     "loai": "hinh",
-     "giay": 2.5,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "Back in time we go!",
+     "vi": "Nào, cùng ngược dòng thời gian nhé!",
+     "dien": "Warm.",
+     "dan": 1,
      "hinh": "Queenie nhảy theo hai bạn. Hush ngáp một cái rồi bị hút vào vòng sáng cuối cùng.",
-     "tieng": "Gió vút qua, một tiếng gà gáy từ rất xa vọng lại."
+     "tieng": "Gió vút qua, một tiếng gà gáy từ rất xa vọng lại.",
+     "giay": 2.5
     }
    ]
   },
@@ -107,10 +117,15 @@
      "giay": 3.5
     },
     {
-     "loai": "hinh",
-     "giay": 4,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "A mother waits for one word.",
+     "vi": "Có một người mẹ vẫn chờ con nói một tiếng.",
+     "dien": "Playful.",
+     "dan": 1,
      "hinh": "Quân chạy tới đón một quả bóng lăn ra sân rồi lăn trả cho Gióng bé. Bóng dừng bên chân cậu, Quy chạy đến nhặt hộ.",
-     "tieng": "Gà gáy, bóng lăn trên đất, lá tre xào xạc ngoài ngõ."
+     "tieng": "Gà gáy, bóng lăn trên đất, lá tre xào xạc ngoài ngõ.",
+     "giay": 4
     },
     {
      "loai": "loi",
@@ -210,10 +225,15 @@
    "nhac": "Forge bắt nhịp theo tiếng búa, mỗi nhát búa thêm một lớp nhạc rồi tất cả cùng ngừng khi ngựa mở mắt.",
    "nhip": [
     {
-     "loai": "hinh",
-     "giay": 5,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "Now the whole village needs that horse.",
+     "vi": "Giờ cả làng đang trông chờ con ngựa ấy.",
+     "dien": "Warm.",
+     "dan": 1,
      "hinh": "Bác thợ rèn nện búa, Quân và Queenie cùng kéo bễ, Quy bê nước tới. Qua ba nhát búa lần lượt hiện ra cây gậy, bộ giáp và bốn chân ngựa sắt.",
-     "tieng": "Búa nện chắc, lửa phừng lên, nước xèo trên sắt nóng."
+     "tieng": "Búa nện chắc, lửa phừng lên, nước xèo trên sắt nóng.",
+     "giay": 5
     },
     {
      "loai": "hinh",
@@ -274,10 +294,15 @@
      "giay": 2
     },
     {
-     "loai": "hinh",
-     "giay": 6,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "Every bowl of rice makes Giong stronger.",
+     "vi": "Cứ thêm một bát cơm, Gióng lại khỏe thêm.",
+     "dien": "Tender.",
+     "dan": 1,
      "hinh": "Quân chuyền cơm, Queenie đón bát rỗng, Quy kéo cả nong tới. Mỗi lần nong cơm che kín hình rồi hạ xuống, Gióng lại cao thêm một đoạn.",
-     "tieng": "Tiếng nhai, nuốt và bát chạm nhau mỗi lúc một nhanh, tiếng dân làng trầm trồ."
+     "tieng": "Tiếng nhai, nuốt và bát chạm nhau mỗi lúc một nhanh, tiếng dân làng trầm trồ.",
+     "giay": 6
     },
     {
      "loai": "hinh",
@@ -295,10 +320,15 @@
      "giay": 4
     },
     {
-     "loai": "hinh",
-     "giay": 3,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "It's time to go.",
+     "vi": "Đến lúc lên đường rồi.",
+     "dien": "Warm.",
+     "dan": 1,
      "hinh": "Bác thợ rèn trao gậy và áo giáp. Gióng mặc giáp rồi quỳ xuống cho mắt mình ngang tầm mắt mẹ.",
-     "tieng": "Tiếng giáp sắt chạm nhau, cờ hội phần phật trên cao."
+     "tieng": "Tiếng giáp sắt chạm nhau, cờ hội phần phật trên cao.",
+     "giay": 3
     },
     {
      "loai": "loi",
@@ -335,10 +365,15 @@
    "nhac": "Battle dồn theo vó ngựa, chao đi khi Hush nuốt chữ rồi tắt hoàn toàn. Sau tiếng hô CAN, một tiếng trống đồng mở lại cả dàn nhạc, cuối trận chỉ còn tiếng gió.",
    "nhip": [
     {
-     "loai": "hinh",
-     "giay": 4,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "The village is behind him now.",
+     "vi": "Giờ đây, sau lưng Gióng là cả làng.",
+     "dien": "Brisk.",
+     "dan": 1,
      "hinh": "Ngựa sắt lao qua đồng, một luồng lửa phun xuống khoảng đất trống trước ba tên giặc. Quân kéo Queenie và Quy nấp sau bờ đất sát bụi tre.",
-     "tieng": "Vó ngựa dồn dập, ngựa hí vang, lửa phụt mạnh."
+     "tieng": "Vó ngựa dồn dập, ngựa hí vang, lửa phụt mạnh.",
+     "giay": 4
     },
     {
      "loai": "loi",
@@ -350,10 +385,15 @@
      "giay": 3
     },
     {
-     "loai": "hinh",
-     "giay": 4,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "What can Giong do now?",
+     "vi": "Giờ Gióng biết làm sao đây?",
+     "dien": "Warm.",
+     "dan": 1,
      "hinh": "Gióng vung gậy đỡ hàng giáo, gậy sắt gãy đôi. Ngựa bật lên cao, Gióng nhìn thấy bụi tre ngay dưới chân mình.",
-     "tieng": "Sắt va chát chúa, một tiếng gãy khô, gió vút lên."
+     "tieng": "Sắt va chát chúa, một tiếng gãy khô, gió vút lên.",
+     "giay": 4
     },
     {
      "loai": "hinh",
@@ -428,10 +468,15 @@
      "giay": 3
     },
     {
-     "loai": "hinh",
-     "giay": 6,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "At last, the village is safe again!",
+     "vi": "Cuối cùng, làng quê lại bình yên rồi!",
+     "dien": "Bright.",
+     "dan": 1,
      "hinh": "Gióng nhổ bật bụi tre, quét một vòng trước hàng giáo khiến cả ba tên giặc vứt giáo bỏ chạy. Lửa ngựa lướt qua hàng tre bên đường, những thân tre xanh dần ngả vàng.",
-     "tieng": "Trống đồng vang trở lại, rễ tre bật khỏi đất, tre vút qua gió, tiếng reo từ xa dâng lên."
+     "tieng": "Trống đồng vang trở lại, rễ tre bật khỏi đất, tre vút qua gió, tiếng reo từ xa dâng lên.",
+     "giay": 6
     },
     {
      "loai": "hinh",
@@ -459,16 +504,26 @@
      "giay": 4
     },
     {
-     "loai": "hinh",
-     "giay": 5,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "Here they are on Soc Mountain.",
+     "vi": "Vậy là cả nhóm đã lên tới núi Sóc.",
+     "dien": "Warm.",
+     "dan": 1,
      "hinh": "Ngựa chở cả bốn người lên đỉnh núi Sóc giữa mây hồng. Ba bạn nhảy xuống, Gióng cởi bộ giáp ngoài áo vải rồi đặt giáp trên một phiến đá.",
-     "tieng": "Vó ngựa chậm dần, tiếng giáp sắt đặt xuống đá, gió trên đỉnh núi."
+     "tieng": "Vó ngựa chậm dần, tiếng giáp sắt đặt xuống đá, gió trên đỉnh núi.",
+     "giay": 5
     },
     {
-     "loai": "hinh",
-     "giay": 4,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "Giong thinks of home.",
+     "vi": "Gióng lại nhớ nhà.",
+     "dien": "Tender.",
+     "dan": 1,
      "hinh": "Gióng nhìn về ngôi làng bé xíu bên ao sen phía xa. Chiếc lá tre vàng theo gió đáp vào hai bàn tay tròn đang đưa ra của anh.",
-     "tieng": "Gió dịu xuống, tiếng lá tre rung rất gần."
+     "tieng": "Gió dịu xuống, tiếng lá tre rung rất gần.",
+     "giay": 4
     },
     {
      "loai": "loi",
@@ -510,10 +565,15 @@
      "giay": 4.5
     },
     {
-     "loai": "hinh",
-     "giay": 4,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "His mother looks up.",
+     "vi": "Mẹ Gióng khẽ ngẩng đầu lên.",
+     "dien": "Warm.",
+     "dan": 1,
      "hinh": "Cắt về sân nhà ở Phù Đổng, gió lùa qua mái lá. Mẹ đang ngồi bên chiếc bát nhỏ bỗng ngẩng lên, mắt tìm về phía núi.",
-     "tieng": "Dư âm giọng Gióng tan trong gió, hàng tre trước sân xào xạc."
+     "tieng": "Dư âm giọng Gióng tan trong gió, hàng tre trước sân xào xạc.",
+     "giay": 4
     }
    ]
   },
@@ -526,10 +586,15 @@
    "nhac": "Dawn mở bằng nét nhạc của hai mẹ con ở cảnh làng, ấm dần khi mẹ ôm ba bạn rồi chuyển sang Storm từ giọt mưa đầu tiên.",
    "nhip": [
     {
-     "loai": "hinh",
-     "giay": 4,
+     "loai": "loi",
+     "ai": "nar",
+     "en": "The next morning, three friends return.",
+     "vi": "Sáng hôm sau, ba người bạn trở về làng.",
+     "dien": "Tense.",
+     "dan": 1,
      "hinh": "Trong nắng sớm, Quân chạy vào sân rồi dừng lại trước mẹ. Quy kéo chiếc nong sang bên để Queenie bước tới, hai tay nâng chiếc lá vàng.",
-     "tieng": "Gà gáy, chim sớm ríu rít, bước chân nhỏ dừng trên sân đất."
+     "tieng": "Gà gáy, chim sớm ríu rít, bước chân nhỏ dừng trên sân đất.",
+     "giay": 4
     },
     {
      "loai": "loi",
