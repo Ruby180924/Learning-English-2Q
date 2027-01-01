@@ -3,7 +3,7 @@ const $ = (s, e = document) => e.querySelector(s), R = await (await fetch('ep01/
 const sach = $('#sach'), ban = $('#ban'), IT = matchMedia('(prefers-reduced-motion:reduce)').matches, esc = s => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt()};`);
 const N = R.trang.length, KH = R.trang.flatMap((p, i) => p.map((k, j) => ({ ...k, p: i + 1, j }))), DAU = R.trang.map(p => p[0].t ?? Infinity);     // trang 0 là bìa, 1..N là truyện, N+1 là bìa sau
 const P2 = R.trang.at(-1)[0], HET = KH.filter(k => k.e).at(-1).e; let kieu = 'truyen', doi = 1, W = 0, H = 0, cho = 0, dang = 0, chay = 0, el = [], cuoi = 0, rate = 1, mot = 0;
-const LAP = ['bia', '36', '36p'], lop = k => `<video class="lop" muted playsinline preload="none" data-h="${k}" ${LAP.includes(k) ? 'loop' : ''} poster="ep01/hinh/${k}.webp" data-src="ep01/hinh/${k}.mp4"></video>`;
+const LAP = ['bia', '36', '36p'], lop = k => `<video class="lop" muted playsinline preload="none" data-h="${k}" ${LAP.includes(k) ? 'loop' : ''} poster="ep01/hinh/${k}.webp" data-src="ep01/hinh/${k}.mp4" style="background-image:url(ep01/hinh/${k}.webp)"></video>`;   // tranh tĩnh nằm dưới phim, phim chưa tải kịp thì không bị ô trống
 const bong = k => !k.en ? '' : `<div class="bt an ${k.vai === 'nar' ? 'nar' : k.bong[3]}" role="button" tabindex="0" lang="en" style="left:${k.bong[0]}%;${k.bong[1] < 0 ? `bottom:${-k.bong[1]}` : `top:${k.bong[1]}`}%;max-width:${k.bong[2]}%">${k.en.split(' ').map(w => `<i>${esc(w)}</i>`).join(' ')}<small lang="vi">${esc(k.vi)}</small>${k.vai === 'nar' || !k.bong[3] ? '' : '<svg viewBox="0 0 24 18"><path d="M2 0C4 8 3 13 -2 18C8 16 15 9 17 0"/></svg>'}</div>`;
 function trang(i) {
   const d = document.createElement('div'); d.className = 'tr'; d.dataset.i = i;
@@ -92,17 +92,16 @@ sach.onpointerup = e => {
   if (q) { const i = +q.closest('.tr').dataset.i, k = R.trang[i - 1][+q.closest('.kh').dataset.j]; A.currentTime = k.q; A.playbackRate = rate; mot = k.q + k.w.at(-1)[1] + .25; A.play(); return; } A.paused ? phat() : A.pause();
 };
 onkeydown = e => { if (e.key === 'ArrowRight') $('#toi').click(); else if (e.key === 'ArrowLeft') $('#lui').click(); else if (e.key === ' ' && e.target === document.body) { e.preventDefault(); $('#phat').click(); } else if (e.key === 'Enter' && e.target.matches?.('.bt')) { x0 = 0; } };
-/* hai kiểu chiếu màn rộng, chạy cùng tệp tiếng nên đổi kiểu vẫn đúng giây đang xem */
- const V = $('#cu'), phim = $('#phim'), mang = $('#mang'), pde = $('#pde'), CHU = { truyen: 'Tự lật theo lời đọc, chạm thoại để nghe lại.', moi: 'Xem từng cảnh tranh khổ ngang, có phụ đề.', cu: 'Xem bản phim 3D hiện có trong ứng dụng.' };
+/* xem từng cảnh khổ ngang, chạy cùng tệp tiếng nên đổi kiểu vẫn đúng giây đang xem */
+ const phim = $('#phim'), mang = $('#mang'), pde = $('#pde'), CHU = { truyen: 'Tự lật theo lời đọc, chạm thoại để nghe lại.', moi: 'Xem từng cảnh tranh khổ ngang, có phụ đề.' };
 const CANH = KH.map(k => { const d = document.createElement('div'), m = k.tranh; d.className = 'canh'; d.innerHTML = lop(k.rong || m); mang.append(d); return d; }); let dangChieu = -1, dangCau = null;
 function chieu(t, n) {
   let i = KH.findIndex(k => t < (k.e ?? 1e9)); if (cuoi || t >= HET - .05) i = KH.length - 1;
-  if (kieu === 'moi') { nap($('video', CANH[i])); if (CANH[i + 1]) nap($('video', CANH[i + 1])); khopPhim($('video', CANH[i]), { t: KH[i].t ?? HET, e: KH[i].e ?? 1e9 }, t); if (i !== dangChieu) { dangChieu = i; CANH.forEach((c, j) => c.classList.toggle('on', j === i)); } const k = KH[i], t0 = k.t ?? HET; may(CANH[i], { may: k.may.map((z, j) => j < 2 ? 1 + (z - 1) * 1.1 : z || (j === 2 ? (i % 2 ? 1 : -1) : 0)) }, k.e ? Math.max(0, Math.min(1, (t - t0) / (k.e - t0))) : (1 - Math.cos(n / 5000)) / 2); hat($('#bayhat'), k.hat, n); }
-  else { if (Math.abs(V.currentTime - t) > (A.paused ? .03 : .25) && V.readyState) V.currentTime = Math.min(t, (V.duration || HET) - .05); V.playbackRate = rate; if (A.paused !== V.paused) A.paused ? V.pause() : V.play().catch(() => { }); }
-  const c = kieu === 'moi' && !cuoi ? KH.find(k => k.en && t >= k.q - .15 && t < k.e) : null; if (c !== dangCau) { dangCau = c; pde.innerHTML = c ? `<b>${c.en.split(' ').map(w => `<i>${esc(w)}</i>`).join(' ')}</b><small lang="vi">${esc(c.vi)}</small>` : ''; } if (c) sang(pde, c, t);
+  nap($('video', CANH[i])); if (CANH[i + 1]) nap($('video', CANH[i + 1])); khopPhim($('video', CANH[i]), { t: KH[i].t ?? HET, e: KH[i].e ?? 1e9 }, t); if (i !== dangChieu) { dangChieu = i; CANH.forEach((c, j) => c.classList.toggle('on', j === i)); } const k = KH[i], t0 = k.t ?? HET; may(CANH[i], { may: k.may.map((z, j) => j < 2 ? 1 + (z - 1) * 1.1 : z || (j === 2 ? (i % 2 ? 1 : -1) : 0)) }, k.e ? Math.max(0, Math.min(1, (t - t0) / (k.e - t0))) : (1 - Math.cos(n / 5000)) / 2); hat($('#bayhat'), k.hat, n);
+  const c = !cuoi ? KH.find(k => k.en && t >= k.q - .15 && t < k.e) : null; if (c !== dangCau) { dangCau = c; pde.innerHTML = c ? `<b>${c.en.split(' ').map(w => `<i>${esc(w)}</i>`).join(' ')}</b><small lang="vi">${esc(c.vi)}</small>` : ''; } if (c) sang(pde, c, t);
 }
 function doi_(k) {
-  if (dang || k === kieu) return; kieu = k; document.body.dataset.kieu = k; document.querySelectorAll('#kieu [data-k]').forEach(b => b.setAttribute('aria-selected', b.dataset.k === k)); $('#chu').textContent = CHU[k]; phim.hidden = k === 'truyen'; sach.hidden = k !== 'truyen'; el.forEach(x => x.querySelectorAll('video').forEach(v => v.pause())); if (k !== 'cu') V.pause(); else nap(V); dangCau = null; pde.innerHTML = '';
+  if (dang || k === kieu) return; kieu = k; document.body.dataset.kieu = k; document.querySelectorAll('#kieu [data-k]').forEach(b => b.setAttribute('aria-selected', b.dataset.k === k)); $('#chu').textContent = CHU[k]; phim.hidden = k === 'truyen'; sach.hidden = k !== 'truyen'; el.forEach(x => x.querySelectorAll('video').forEach(v => v.pause())); dangCau = null; pde.innerHTML = '';
   if (k === 'truyen') { mot = 0; CANH.forEach(c => $('video', c).pause()); bay(); hien(A.currentTime > .05 || !A.paused ? lanCua(trangCua(A.currentTime)) : 0); } ve(1);
 }
 $('#kieu').onclick = e => { const b = e.target.closest('[data-k]'); if (b) doi_(b.dataset.k); }; $('#chu').textContent = CHU.truyen; phim.onclick = () => A.paused ? phat() : A.pause();
