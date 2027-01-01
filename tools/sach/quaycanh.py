@@ -1,5 +1,5 @@
 """dựng phim câm cho từng cảnh từ các tư thế đã vẽ: miệng theo độ to giọng đọc, chớp mắt, chuyển tư thế, gió"""
-import sys,os,json,subprocess,cv2,numpy as np
+import shutil,sys,os,json,subprocess,cv2,numpy as np
 from math import sin,cos,pi,exp
 from concurrent.futures import ProcessPoolExecutor
 S=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,S)
@@ -88,8 +88,8 @@ def quay(k,ra=None,b=None):
     cv2.setNumThreads(1);c=C[k];n=int(k[:2]) if k[:2].isdigit() else 0;ten=k;k=c.get('src',k);g=cv2.imread(f'{S}/tuthe/d{k}.webp');doc_=g.shape[0]>g.shape[1];W,H=(832,1248) if doc_ else (1152,768);a=cv2.resize(g,(W,H),interpolation=cv2.INTER_AREA)
     b=b or (TL[n] if 'lap' not in c else None);O=ra or f'{RA}{ten}';D=c.get('lap') or b['e']-b['t'];P=Noi(a,doc(f'{S}/tuthe/p{k}.webp',(W,H))) if 'p' in c else None
     V=None;f=f'{S}/tuthe/v{k}.webp'
-    if os.path.exists(f) and c.get('mat'):
-        N=Noi(a,doc(f,(W,H)));V=[N.o(i/8).astype(np.float32) for i in range(9)];mm=mem(H,W,c['mieng']) if c.get('mieng') else None;mt=[mem(H,W,e) for e in c['mat']]
+    if os.path.exists(f) and (c.get('mat') or c.get('mieng')):
+        N=Noi(a,doc(f,(W,H)));V=[N.o(i/8).astype(np.float32) for i in range(9)];mm=mem(H,W,c['mieng']) if c.get('mieng') else None;mt=[mem(H,W,e) for e in c.get('mat',[])]
     vu=None
     if 'vung' in c: vu=np.clip((c['vung']-np.arange(W)/W)/.06+.5,0,1).astype(np.float32)[None,:,None]
     X,Y=np.meshgrid(np.arange(W,dtype=np.float32),np.arange(H,dtype=np.float32));gs=lambda e:np.exp(-(((X/W-e[0])/e[2])**2+((Y/H-e[1])/e[3])**2)).astype(np.float32)
@@ -115,7 +115,7 @@ def quay(k,ra=None,b=None):
         if gi or dau is not None:
             dx=np.zeros((H,W),np.float32);dy=dx.copy()
             for w,x in gi:
-                ph=2*pi*x[6]*t;s=np.sin(ph-x[7]*(X/W*6+Y/H*3)).astype(np.float32) if x[7] else sin(ph);s2=np.cos(ph*.93-x[7]*(X/W*5)).astype(np.float32) if x[7] else sin(ph+1);dx+=w*x[4]*s;dy+=w*x[5]*s2
+                ph=2*pi*x[6]*t;s=np.sin(ph-x[7]*(X/W*6+Y/H*3)).astype(np.float32) if x[7] else sin(ph);s2=np.cos(ph*(1 if 'lap' in c else .93)-x[7]*(X/W*5)).astype(np.float32) if x[7] else sin(ph+1);dx+=w*x[4]*s;dy+=w*x[5]*s2
             if dau is not None:dx+=dau*(3*sin(1.7*t)+4*nd);dy+=dau*(2*sin(2.3*t+1)+9*nd)
             F=cv2.remap(F,X-dx,Y-dy,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
         F=np.clip(F,0,255).astype(np.uint8)
@@ -131,11 +131,22 @@ def tap(t):                                                  # python3 quaycanh.
     global C,TL,RA
     C={f'{t}-{k}':v for k,v in __import__(f'quay0{t}').C.items()};TL=[b for s in json.load(open(R+f'audio/ep0{t}/a.json'))['s'] for b in s['b']];RA=R+f'truyen/ep0{t}/hinh/';os.makedirs(RA,exist_ok=True)
 def quayt(a):
-    t,k=a;tap(t);n=C[k].get('n') or int(k[2:4]);b=dict(TL[n]);b['e']=TL[C[k].get('den',n)]['e'];quay(k,RA+k[2:],b)
-co=lambda k,c:all(os.path.exists(f'{S}/tuthe/{x}{c.get("src",k)}.webp') for x in ['d']+['p']*('p' in c)+['v']*bool(c.get('mat')))
+    t,k=a;tap(t)
+    if 'lap' in C[k]:                                        # bìa: chạy vòng lap giây (Hz của gio phải là bội của 1/lap cho khớp vòng), kèm bản ở img/sach
+        quay(k,RA+k[2:]);shutil.copy(RA+k[2:]+'.mp4',R+f'img/sach/ep0{t}-{k[2:]}.mp4');return
+    n=C[k].get('n') or int(k[2:4]);b=dict(TL[n]);b['e']=TL[C[k].get('den',n)]['e'];quay(k,RA+k[2:],b)
+def quaytb(a):                                               # python3 quaycanh.py 2b [nhịp...]: phim mức Intermediate, cảnh của từng nhịp ở bảng B trong quay02.py ('57 im': người trong cảnh không nói)
+    t,i,k=a;tap(t);k,*im=k.split();b=dict([b for s in json.load(open(R+f'audio/ep0{t}/b.json'))['s'] for b in s['b']][i])
+    if im: b['m']=''
+    ra=R+f'truyen/ep0{t}b/hinh/';os.makedirs(ra,exist_ok=True);quay(f'{t}-{k}',f'{ra}{i:02d}',b)
+co=lambda k,c:all(os.path.exists(f'{S}/tuthe/{x}{c.get("src",k)}.webp') for x in ['d']+['p']*('p' in c)+['v']*bool(c.get('mat') or c.get('mieng')))
 if __name__=='__main__' and sys.argv[1:2] and sys.argv[1] in '2345678':
-    t=sys.argv[1];tap(t);K=[k for k in C if (not sys.argv[2:] or k[2:] in sys.argv[2:]) and co(k,C[k])];print(len(K),'cảnh, thiếu hình:',[k for k in C if not co(k,C[k])])
+    t=sys.argv[1];tap(t);K=[k for k in C if (k[2]!='b' or k[2:]=='bia') and (not sys.argv[2:] or k[2:] in sys.argv[2:]) and co(k,C[k])];print(len(K),'cảnh, thiếu hình:',[k for k in C if not co(k,C[k])])
     with ProcessPoolExecutor(4) as x:list(x.map(quayt,[(t,k) for k in K]))
+elif __name__=='__main__' and sys.argv[1:2] and sys.argv[1][0] in '2345678' and sys.argv[1][1:]=='b':
+    t=sys.argv[1][0];tap(t);L=[(t,i,k) for i,k in enumerate(__import__('quay0'+t).B) if not sys.argv[2:] or f'{i:02d}' in sys.argv[2:]];d=lambda x:(lambda k:k in C and co(k,C[k]))(f'{t}-'+x[2].split()[0])
+    print('thiếu hình:',[x[1:] for x in L if not d(x)])
+    with ProcessPoolExecutor(4) as x:list(x.map(quaytb,[x for x in L if d(x)]))
 elif __name__=='__main__' and sys.argv[1:2]==['b']:             # python3 quaycanh.py b [nhịp...]: phim mức Intermediate
     L=[(f'{i:02d}',k,i) for i,k in enumerate(B2) if k]+[(t,k,n) for t,(k,n) in DUNG.items()];L=[x for x in L if not sys.argv[2:] or x[0] in sys.argv[2:]]
     with ProcessPoolExecutor(4) as x:list(x.map(quayb,L))
