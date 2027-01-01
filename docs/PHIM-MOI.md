@@ -110,7 +110,7 @@ Tách mp4 thành ảnh mỗi giây một tấm để soát chỗ giật, chỗ �
 
 Điều kiện đi kèm: ElevenLabs cấm dùng trong sản phẩm hướng tới người dưới 18 tuổi khi họ chưa đồng ý bằng văn bản. Ngày nào app đổi sang cho người dưới 18 tuổi, hoặc giao cho lớp có người dưới 18 tuổi, thì gỡ hết tiếng ElevenLabs trước, thay bằng giọng mã nguồn mở (`tools/voice/thu.py`). Không lấy giọng người dưới 18 tuổi để tạo giọng.
 
-Giọng thu trong tài khoản ElevenLabs của người dùng, mỗi vai một giọng cố định cho cả 5 tập, ghi ở `tools/voice/ngoai/`. Phiên dựng song song vẫn để tập mới ở giọng mã nguồn mở; phiên đạo diễn thay tiếng ElevenLabs sau khi người dùng duyệt. Nhạc và tiếng động đều miễn phí hoặc tự tạo, khai ở `tools/voice/canh.py`.
+Giọng thu trong tài khoản ElevenLabs của người dùng, mỗi vai một giọng cố định cho cả 5 tập, ghi ở `tools/voice/ngoai/`. Phiên dựng song song vẫn để tập mới ở giọng mã nguồn mở; phiên đạo diễn thay tiếng ElevenLabs sau khi người dùng duyệt. Nhạc và tiếng động đều miễn phí hoặc tự tạo, khai ở `tools/voice/canh.py`. Tập 2 đến 5 bản mới khai riêng ở `tools/voice/rieng_moi.py`; tiếng tự tạo thêm (tù và, gươm ngân, chày giã, bong bóng, dế đêm) ở `tools/voice/synth_them.py`. Trộn xong thì kiểm ba việc: lời nổi hơn nền từ 7 dB ở mọi câu, chỗ chữ bị nuốt im hẳn, và máy nghe lại bản đã trộn vẫn ra đúng lời.
 
 Phiên dựng hình giúp phần tiếng bằng cách ghi trong bàn giao: nhịp nào, giây thứ mấy, có tiếng gì (cửa đóng lúc 1,2 giây ở nhịp 14).
 
