@@ -16,11 +16,11 @@ const kb = '<svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="
 
 /* ---------- Đạo diễn tranh: tập đã vẽ tranh thì mỗi câu là một cảnh, nói xong thì chuyện trong câu hiện ra ---------- */
 function daoDien(ctx, host, veil) {
-  let A = null, my = 0, raf = 0, sau = null; const D = { tranh: 1, P: {}, ex: [], fx: [], at: [0, 0], view: { H: 1 }, main: null, t: 0, gen: 0 }, N = CANH.speak[ctx.lv] || {};
+  let A = null, my = 0, raf = 0, sau = null; const D = { tranh: 1, P: {}, ex: [], fx: [], at: [0, 0], view: { H: 1 }, main: null, t: 0, gen: 0 }, CT = CANH[ctx.epId] || {}, N = CT.speak?.[ctx.lv] || {};
   const nhip = n => { if (!ctx.alive) return; raf = requestAnimationFrame(nhip); D.t = n / 1000; D.onbeat?.(); }; raf = requestAnimationFrame(nhip);
   D.scene = async (set, who, o = {}) => {
-    const id = ++my, [a, b] = o.view === 'call' ? [who === 'giongkid' ? 'gb' : 'gl'] : D.sing ? ['ha'] : N[o.still] || ['qu']; sau = b; if (b) nap(b);
-    A = await song(host, a, { vua: o.view === 'call' || D.sing, rong: D.sing && .64 }); if (id !== my || !ctx.alive) return; D.main = vai(A); D.name = who; if (o.view === 'call') { const mieng = who === 'giongkid' ? .64 : .59; A.len = f => { const r = !matchMedia('(min-width:560px) and (max-height:500px)').matches && D.room?.(); return r ? mieng - r.b / r.h * f : 0; }; } /* kéo tranh lên cho khung câu hỏi không che miệng */ veil.classList.remove('on');
+    const id = ++my, [a, b] = o.view === 'call' ? [CT.goi[who][0]] : D.sing ? ['ha'] : N[o.still] || ['qu']; sau = b; if (b) nap(b);
+    A = await song(host, a, { vua: o.view === 'call' || D.sing, rong: D.sing && .64 }); if (id !== my || !ctx.alive) return; D.main = vai(A); D.name = who; if (o.view === 'call') { const mieng = CT.goi[who][1]; A.len = f => { const r = !matchMedia('(min-width:560px) and (max-height:500px)').matches && D.room?.(); return r ? mieng - r.b / r.h * f : 0; }; } /* kéo tranh lên cho khung câu hỏi không che miệng */ veil.classList.remove('on');
   };
   D.frame = D.pop = () => { }; D.add = async () => null; D.hold = () => { }; D.spark = () => burstAt(host, 22, ['#ffe07a', '#ffc02e', '#fff'], 190);
   D.xay = async () => { if (!A) return; if (sau) { const s = sau; sau = null; await A.doi(s); } else D.main.action('cheer'); D.spark(); sfx('sparkle', .5); await wait(900); };

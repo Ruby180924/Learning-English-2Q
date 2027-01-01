@@ -3,7 +3,8 @@
 Sửa trang, khung, chỗ đặt bóng thoại ở TRANG rồi chạy lại: python3 truyen/dung.py (mức Starter, ep01/) hoặc python3 truyen/dung.py b (mức Intermediate, ep01b/)"""
 import json, os, subprocess, sys
 G = os.path.dirname(os.path.abspath(__file__)); D = lambda p: json.load(open(os.path.join(G, '..', p), encoding='utf-8'))
-LV = 'b' if 'b' in sys.argv[1:] else 'a'; RA = {'a': 'ep01', 'b': 'ep01b'}[LV]; K, T = D({'a': 'content/ep01a.json', 'b': 'content/ep01.json'}[LV]), D(f'audio/ep01/{LV}.json')
+LV = 'b' if 'b' in sys.argv[1:] else 'a'; TAP = next((x for x in sys.argv[1:] if x in '2345678'), '1'); EP = 'ep0' + TAP      # tập 2 trở đi: python3 truyen/dung.py 2 [b], trang xếp ở trang02.py, trang03.py…
+RA = EP + {'a': '', 'b': 'b'}[LV]; K, T = D(f'content/{EP}{LV if LV == "a" else ""}.json'), D(f'audio/{EP}/{LV}.json')
 B = [(b, t) for s, ts in zip(K['scenes'], T['s']) for b, t in zip(s['beats'], ts['b'])]; T0 = 0
 # trang = [khung]; khung = (nhịp, hình, hạt bay, hướng máy [phóng đầu, phóng cuối, x, y], bóng (x %, y % (âm: tính từ đáy), rộng %, đuôi))
 TRANG = [
@@ -68,16 +69,17 @@ TRANG_B = [
 ]
 RONG = {'58p': '58', '18p': '18', '36p': '36', '27p': '27', 'ep01/hinh/36p': 'ep01/hinh/36'}
 if LV == 'b': TRANG = TRANG_B      # khung cả trang dùng tranh đứng, màn rộng dùng tranh ngang
-def khung(n, tranh, hat, may, bong, chu=None, lech=None):      # chu: từ bay trong tranh (chữ, x %, y %, cỡ em), vì tranh vẽ không có chữ
+if TAP != '1': sys.path.insert(0, G); M = __import__('trang0' + TAP); TRANG = M.TRANG_B if LV == 'b' else M.TRANG; RONG.update(M.RONG)
+def khung(n, tranh, hat, may, bong, chu=None, lech=None):      # n: nhịp, hoặc (nhịp đầu, nhịp cuối) khi một tranh dùng cho mấy nhịp liền; chu: từ bay trong tranh (chữ, x %, y %, cỡ em), vì tranh vẽ không có chữ
     if n is None: return dict(tranh=tranh, rong=RONG.get(tranh, ''), hat=hat, may=may)
-    b, t = B[n]; k = dict(tranh=tranh, rong=RONG.get(tranh, ''), hat=hat, may=may, t=round(t['t'] - T0, 2), e=round(t['e'] - T0, 2), vai=b['w'])
+    n, cuoi = n if isinstance(n, tuple) else (n, n); b, t = B[n]; k = dict(tranh=tranh, rong=RONG.get(tranh, ''), hat=hat, may=may, t=round(t['t'] - T0, 2), e=round(B[cuoi][1]['e'] - T0, 2), vai=b['w'])
     if chu: k['chu'] = chu
     if lech: k['lech'] = lech      # tranh ngang nằm trọn trang đứng: chỗ cần thấy, phần trăm từ trái
     c = b.get(LV)
     if c: k.update(en=c[0], vi=c[1], q=round(t['q'] - T0, 2), w=t['w'], bong=bong)
     return k
-json.dump(dict(ten=K['title'], tieng=f'{RA}/tieng.mp3', bia='bia' if LV == 'a' else 'ep01/hinh/bia', trang=[[khung(*k) for k in p] for p in TRANG]), open(os.path.join(G, RA + '/truyen.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+json.dump(dict(ten=K['title'], tieng=f'{RA}/tieng.mp3', bia='bia' if LV == 'a' else EP + '/hinh/bia', trang=[[khung(*k) for k in p] for p in TRANG]), open(os.path.join(G, RA + '/truyen.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(len(TRANG), 'trang')
-CUOI = max(B[k[0]][1]['e'] for p in TRANG for k in p if k[0] is not None)      # tiếng cắt tới hết nhịp cuối cùng đã có tranh, nhỏ dần nửa giây cuối
-if LV == 'b': sys.exit()      # trong app dùng thẳng audio/ep01/b.mp3
-subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', f'{G}/../audio/ep01/{LV}.mp3', '-t', f'{CUOI + .1:.2f}', '-af', f'afade=t=out:st={CUOI - .5:.2f}:d=0.6', '-b:a', '96k', f'{G}/{RA}/tieng.mp3'], check=True); print('tiếng', CUOI, 'giây')
+CUOI = max(B[k[0][1] if isinstance(k[0], tuple) else k[0]][1]['e'] for p in TRANG for k in p if k[0] is not None)      # tiếng cắt tới hết nhịp cuối cùng đã có tranh, nhỏ dần nửa giây cuối
+if LV == 'b': sys.exit()      # trong app dùng thẳng audio/<tập>/b.mp3
+subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', f'{G}/../audio/{EP}/{LV}.mp3', '-t', f'{CUOI + .1:.2f}', '-af', f'afade=t=out:st={CUOI - .5:.2f}:d=0.6', '-b:a', '96k', f'{G}/{RA}/tieng.mp3'], check=True); print('tiếng', CUOI, 'giây')

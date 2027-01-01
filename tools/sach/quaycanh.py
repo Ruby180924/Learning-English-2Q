@@ -126,7 +126,17 @@ def quayb(a):
     ten,k,n=a;im=k.endswith(' im');b=dict([b for s in json.load(open(R+'audio/ep01/b.json'))['s'] for b in s['b']][n])
     if im: b['m']=''
     os.makedirs(R+'truyen/ep01b/hinh',exist_ok=True);quay(k.split()[0],R+'truyen/ep01b/hinh/'+ten,b)
-if __name__=='__main__' and sys.argv[1:2]==['b']:             # python3 quaycanh.py b [nhịp...]: phim mức Intermediate
+# tập 2 trở đi: quay02.py, quay03.py… mỗi tệp có C (mã '2-09': như bảng C ở trên, thêm n = nhịp nếu khác số trong mã)
+def tap(t):                                                  # python3 quaycanh.py 2 [mã...]: phim câm của tập 2, tự bỏ qua hình chưa có
+    global C,TL,RA
+    C=__import__(f'quay0{t}').C;TL=[b for s in json.load(open(R+f'audio/ep0{t}/a.json'))['s'] for b in s['b']];RA=R+f'truyen/ep0{t}/hinh/';os.makedirs(RA,exist_ok=True)
+def quayt(a):
+    t,k=a;tap(t);quay(k,RA+k[2:],TL[C[k].get('n',int(k[2:4]))])
+co=lambda k,c:all(os.path.exists(f'{S}/tuthe/{x}{c.get("src",k)}.webp') for x in ['d']+['p']*('p' in c)+['v']*bool(c.get('mat')))
+if __name__=='__main__' and sys.argv[1:2] and sys.argv[1] in '2345678':
+    t=sys.argv[1];tap(t);K=[k for k in C if (not sys.argv[2:] or k[2:] in sys.argv[2:]) and co(k,C[k])];print(len(K),'cảnh, thiếu hình:',[k for k in C if not co(k,C[k])])
+    with ProcessPoolExecutor(4) as x:list(x.map(quayt,[(t,k) for k in K]))
+elif __name__=='__main__' and sys.argv[1:2]==['b']:             # python3 quaycanh.py b [nhịp...]: phim mức Intermediate
     L=[(f'{i:02d}',k,i) for i,k in enumerate(B2) if k]+[(t,k,n) for t,(k,n) in DUNG.items()];L=[x for x in L if not sys.argv[2:] or x[0] in sys.argv[2:]]
     with ProcessPoolExecutor(4) as x:list(x.map(quayb,L))
 elif __name__=='__main__':

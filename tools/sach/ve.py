@@ -44,10 +44,26 @@ SH['18p']=SH['18'];SH['36p']=SH['36'];DD={'18p','36p','bia','47p','58p'}
 from canh01 import CANH,V2,P2,MAUPHU,DOT
 SH.update({k:c[1] for k,c in CANH.items()});V.update(V2);P.update(P2);HET=[]                       # HET: ChatGPT báo hết lượt thì dừng cả mẻ
 import bai01;DOT.update(bai01.DOT)
+for f in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),'bai0[2-9].py')): m=__import__(os.path.basename(f)[:-3]);DOT.update(m.DOT);bai01.S.update(m.S);bai01.M.update(m.M)
+# tập 2 trở đi: canh02.py, canh03.py… mỗi tệp có CANH (mã '2-00': (bối cảnh, lời tả, hình kèm, 'doc' nếu hình đứng)), V, P, MAU (bảng nhân vật), DOT
+TAP={}
+for f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),'canh0[2-9].py'))):
+    m=__import__(os.path.basename(f)[:-3]);TAP[m.TAP]=m;DOT.update(m.DOT);V.update(m.V);P.update(m.P)
+def tap(kieu,i):              # lời tả cho hình gốc của tập 2 trở đi
+    m=TAP[i[0]]
+    if i[2:]=='mau': return m.MAU[0],[f'{S}/dmau.png']+[f'{S}/{x}.png' for x in m.MAU[1]]
+    k=m.CANH[i] if kieu=='d' else (lambda q:(q[1],q[2],q[3],*(['doc'] if q[0]=='d' else [])))(bai01.M[i]); doc='doc' in k[3:]; them=k[2].split(); anh=[f'{S}/dmau.png']+[f'{S}/d{x}.png' for x in them]
+    ten=['the main cast sheet']+['the supporting cast sheet' if x=='phu' else m.TENMAU if x.endswith('mau') else 'an EARLIER FRAME of the same film (keep its set, props, light and costumes consistent, but make the new composition described in SCENE)' for x in them]
+    return f'''Create ONE image, {'portrait 1024x1536' if doc else 'landscape 1536x1024'}. Attached pictures, in order: {'; '.join(f'{n+1}) {t}' for n,t in enumerate(ten))}. Characters must be recognisably the same people as on the cast sheets: faces, hair, clothes, colours, body proportions.
+{STY['d']}
+{k[0]}
+SCENE: {k[1]}
+Draw only the characters named in SCENE. {'' if doc else 'Cinematic widescreen composition, keep all heads fully inside the frame and away from the top and bottom 12 percent.'} Skin keeps its natural warm tone in any light. Every hand has five natural fingers. Full-bleed picture: no frame, no border, no panels, no speech bubbles, no text or letters anywhere.''',anh
 def mot(a):
     kieu,i=a; ra=f'{S}/{kieu}{i}.png'
     if os.path.exists(ra) or HET: return
-    if kieu=='b' and i in bai01.S:
+    if i[1:2]=='-' and kieu in 'db' and i not in bai01.S: de,anh=tap(kieu,i)
+    elif kieu=='b' and i in bai01.S:
         q=bai01.S[i]; anh=[f'{S}/{q[0][1:]}.png' if q[0][0]=='>' else f'{S}/b{q[0]}.png']; de=('EDIT the attached picture. '+bai01.VI+q[2]+' No text.') if q[1]=='1' else f'''Here is one frame of a 3D animated film. Draw {'a LATER moment of' if q[1]=='2' else 'the frame half a second LATER in'} the same shot: identical camera, framing, set, characters, clothes and style, same size and orientation. The only change: {q[-1]}. Everything else stays in the same place. No text.'''
     elif kieu=='b':
         k=bai01.M[i]; doc=k[0]=='d'; them=k[3].split(); anh=[f'{S}/dmau.png']+[f'{S}/dphu.png' if x=='phu' else f'{S}/{x}.png' for x in them]

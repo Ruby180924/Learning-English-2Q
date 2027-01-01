@@ -73,19 +73,26 @@ TU={k:(v if v[0]=='c' and v[1:].isdigit() else 'tu-'+v) for k,v in TU.items()};T
 CANH=dict(grammar=dict(a=[['c12'],['c32'],['c21'],['c49']],b=[['c27','c30'],['c31','c32'],['c33','c36'],['c36','c39']]),
  speak=dict(a={20:['c20','c21'],27:['c27','c30'],32:['c32','g_giong_run'],48:['c48','c49']},b={12:['c20','c21'],17:['c27','c30'],24:['c48','c49'],27:['c58','c59']}))
 if 'g_giong' in T: T['g_giong_run']=dict(goc='giong-run',than=[.5,.5,.24,.5],cat=[.5,.5])
+TU,CANH={'ep01':TU},{'ep01':{**CANH,'goi':{'giongkid':['gb',.64],'giong':['gl',.59]}}}     # goi: người gọi hình, tranh, mép dưới miệng (tỉ lệ chiều cao) để khung câu hỏi không che
+# tập 2 trở đi: xep02.py, xep03.py… có hàm xep(them,xuat,T,TU,CANH). Tên tranh riêng bắt đầu bằng số tập ('2-ga'). Quy, bài hát, trận Hush, màn khen dùng chung của tập 1
+import glob
+for f in sorted(glob.glob(S+'/xep0[2-9].py')):
+    m=__import__(os.path.basename(f)[:-3]);m.xep(them,xuat,T,TU,CANH)
 with ThreadPoolExecutor(4) as e: list(e.map(lambda f:f(),VIEC))
 gon=lambda o:round(o,3) if isinstance(o,float) else {k:gon(v) for k,v in o.items()} if isinstance(o,dict) else [gon(v) for v in o] if isinstance(o,(list,tuple)) else o
 j=lambda o:json.dumps(gon(o),ensure_ascii=False,separators=(',',':'))
 open(R+'js/tranh-bai.js','w').write('''// Tệp này do tools/sach/bai.py ghi ra, sửa ở đó rồi chạy lại. Tranh của các phần học, cách dùng ở js/tranh-song.js
-const TAP = { ep01: 1 }; // tập đã vẽ đủ tranh bài học. Tập khác vẫn dùng hình 3D
+const TAP = '''+j({k:1 for k in CANH})+'''; // tập đã vẽ đủ tranh bài học. Tập khác vẫn dùng hình 3D
 export const coTranh = ep => !!TAP[ep];
 export const HINH = {
 '''+',\n'.join(f'  {json.dumps(k)}: {j(v)}' for k,v in T.items())+'''
 };
-// từ mới theo tên vật 3D cũ
+// từ mới của từng tập, theo tên vật 3D cũ
 const TU = '''+j(TU)+''';
-export const tranhTu = m => TU[m] || 'qu';
+export const tranhTu = (m, ep) => TU[ep]?.[m] || 'qu';
 export const CANH = '''+j(CANH)+''';
 ''')
 print(len(T),'tranh',len(VIEC),'tệp mới',sum(os.path.getsize(RA+f) for f in os.listdir(RA))//1024,'KB')
-json.dump({'ep01':sorted(f[:-5] for f in os.listdir(RA) if f.endswith('.webp'))},open(R+'content/tranh-bai.json','w'),separators=(',',':'))   # để sw.js giữ sẵn tranh bài học khi mất mạng
+import re
+L=sorted(f[:-5] for f in os.listdir(RA) if f.endswith('.webp'));CHUNG=re.compile(r'(qu|ha|kh|hu|hu2|hu3|quan|quee)(-|$)')
+json.dump({e:[f for f in L if (not f[1:2]=='-' if e=='ep01' else f.startswith(e[3]+'-') or CHUNG.match(f))] for e in CANH},open(R+'content/tranh-bai.json','w'),separators=(',',':'))   # để sw.js giữ sẵn tranh bài học khi mất mạng

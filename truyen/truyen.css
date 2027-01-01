@@ -63,6 +63,7 @@
 @media(orientation:portrait){#phim{aspect-ratio:3/2;width:min(100cqw - 16px,(100cqh - 16px)*1.5)}#cu{object-fit:contain!important}}
 /* từ tiếng Anh bay trong tranh */
 .chu{position:absolute;translate:-50% -50%;font:800 1em/1 'Baloo 2',sans-serif;color:#f4ffe6;text-shadow:0 0 .12em #1f7a12,0 0 .3em #3fd81f,0 0 .6em #6bff3a;pointer-events:none;transition:opacity .6s;animation:bay 1.8s ease-in-out infinite alternate}.cho .chu{opacity:0}
+.chu:has(u){color:#fff;text-shadow:0 0 .1em #16324a,0 .06em .25em #0b1c2ccc;white-space:nowrap;animation:none}.chu u{display:inline-block;min-width:1.5em;height:.95em;margin:0 .1em;vertical-align:-.12em;border:.09em dashed #ffe07a;border-radius:.25em;text-decoration:none;box-sizing:border-box}.chu u:not(:empty){border:0;min-width:0;height:auto;margin:0;vertical-align:baseline;color:#ffe07a}
 @keyframes bay{to{transform:translateY(-.14em) scale(1.06)}}@media(prefers-reduced-motion:reduce){.chu{animation:none}}
 #mang{font-size:calc(min(100cqw - 24px,(100cqh - 16px)*16/9)/23)}
 /* nằm trong màn Xem phim của app: app đã có thanh trên, chỉ giữ sách và một hàng nút */

@@ -1,5 +1,5 @@
 // Tệp này do tools/sach/bai.py ghi ra, sửa ở đó rồi chạy lại. Tranh của các phần học, cách dùng ở js/tranh-song.js
-const TAP = { ep01: 1 }; // tập đã vẽ đủ tranh bài học. Tập khác vẫn dùng hình 3D
+const TAP = {"ep01":1}; // tập đã vẽ đủ tranh bài học. Tập khác vẫn dùng hình 3D
 export const coTranh = ep => !!TAP[ep];
 export const HINH = {
   "tu-trong": {"lap":[1.5,0.55],"gio":[[0.06,0.08,0.14,0.14,4,3,0.5,4],[0.94,0.08,0.14,0.14,4,3,0.45,4]],"than":[0.5,0.3,0.2,0.25],"the":{"lap":"tu-trong-lap"}},
@@ -44,7 +44,7 @@ export const HINH = {
   "g_horse": {"goc":"ngua-dung","the":{"walk":"ngua-walk","run":"ngua-run","jump":"ngua-jump","fly":"ngua-fly","sleep":"ngua-sleep","eat":"ngua-eat","dance":"ngua-dance"},"than":[0.5,0.5,0.24,0.5],"cat":[0.5,0.5]},
   "g_giong_run": {"goc":"giong-run","than":[0.5,0.5,0.24,0.5],"cat":[0.5,0.5]}
 };
-// từ mới theo tên vật 3D cũ
-const TU = {"drum":"tu-trong","village":"tu-lang","horse":"tu-ngua","rice":"tu-com","fire":"tu-lua","bamboo":"tu-tre","mountain":"tu-nui","hero2":"tu-anhhung","invader":"tu-giac","blacksmith":"tu-ren","armour":"tu-giap","rod":"tu-roi","hush":"tu-mat","battle":"c49","giong":"tu-anhhung","foe":"tu-giac","smith":"tu-ren"};
-export const tranhTu = m => TU[m] || 'qu';
-export const CANH = {"grammar":{"a":[["c12"],["c32"],["c21"],["c49"]],"b":[["c27","c30"],["c31","c32"],["c33","c36"],["c36","c39"]]},"speak":{"a":{"20":["c20","c21"],"27":["c27","c30"],"32":["c32","g_giong_run"],"48":["c48","c49"]},"b":{"12":["c20","c21"],"17":["c27","c30"],"24":["c48","c49"],"27":["c58","c59"]}}};
+// từ mới của từng tập, theo tên vật 3D cũ
+const TU = {"ep01":{"drum":"tu-trong","village":"tu-lang","horse":"tu-ngua","rice":"tu-com","fire":"tu-lua","bamboo":"tu-tre","mountain":"tu-nui","hero2":"tu-anhhung","invader":"tu-giac","blacksmith":"tu-ren","armour":"tu-giap","rod":"tu-roi","hush":"tu-mat","battle":"c49","giong":"tu-anhhung","foe":"tu-giac","smith":"tu-ren"}};
+export const tranhTu = (m, ep) => TU[ep]?.[m] || 'qu';
+export const CANH = {"ep01":{"grammar":{"a":[["c12"],["c32"],["c21"],["c49"]],"b":[["c27","c30"],["c31","c32"],["c33","c36"],["c36","c39"]]},"speak":{"a":{"20":["c20","c21"],"27":["c27","c30"],"32":["c32","g_giong_run"],"48":["c48","c49"]},"b":{"12":["c20","c21"],"17":["c27","c30"],"24":["c48","c49"],"27":["c58","c59"]}},"goi":{"giongkid":["gb",0.64],"giong":["gl",0.59]}}};
