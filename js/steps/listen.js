@@ -2,6 +2,9 @@
 // Sai lần đầu thì gợi ý rồi chọn lại, sai lần hai mới hiện đáp án; câu nào chưa đúng ngay thì quay lại ở cuối
 import { $, $$, h, ic, esc, still, artOf, epOf, phimOf, shuffle, sfx, wait } from '../ui.js';
 import { T3 } from '../three3d.js';
+import { song, vai } from '../tranh-song.js';
+import { coTranh } from '../tranh-bai.js';
+import { burstAt } from './kit.js';
 import { soundBar, say, hush, level, clipOf, round, praise, hint } from '../speech.js';
 const focus = (ctx, i) => (phimOf(ctx.epId, ctx.lv) || epOf(ctx.epId))?.focus?.[i] ?? 24; // chỗ cần thấy trong ảnh khi điện thoại cắt ảnh thành dải ngang (phần trăm từ trên xuống), ghi ở ô "focus" của danh mục phim
 export async function run(ctx) {
@@ -62,6 +65,6 @@ const KIND = {
 };
 // Quy trong ô cửa mặt trống: tia trống dài ngắn theo tiếng nói thật
 async function quy(ctx, host, r) {
-  host.innerHTML = `<div class="k-dwin"><svg viewBox="0 0 200 200" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<g transform="rotate(${(i * 360 / 14).toFixed(2)} 100 100)"><path d="M100 1 115 38h-30z"/></g>`).join('')}</svg><div class="view3d"></div></div>`; const w = $('.k-dwin', host); let A = null, k = 0, raf; const f = () => { if (!w.isConnected) return; raf = requestAnimationFrame(f); k += (level() - k) * .4; w.style.setProperty('--k', k.toFixed(3)); if (A) { A.talk = k > .05 ? Math.min(1, k * 1.15) : 0; } }; f(); ctx.onleave(() => cancelAnimationFrame(raf)); if (!T3.init()) { $('.view3d', host).innerHTML = `<img src="${artOf('quy')}" alt="">`; return { act() { }, spark() { } }; }
+  host.innerHTML = `<div class="k-dwin"><svg viewBox="0 0 200 200" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<g transform="rotate(${(i * 360 / 14).toFixed(2)} 100 100)"><path d="M100 1 115 38h-30z"/></g>`).join('')}</svg><div class="view3d"></div></div>`; const w = $('.k-dwin', host); let A = null, k = 0, raf; const f = () => { if (!w.isConnected) return; raf = requestAnimationFrame(f); k += (level() - k) * .4; w.style.setProperty('--k', k.toFixed(3)); if (A) { A.talk = k > .05 ? Math.min(1, k * 1.15) : 0; } }; f(); ctx.onleave(() => cancelAnimationFrame(raf)); if (coTranh(ctx.epId)) { const T = await song($('.view3d', host), 'qu', { gan: 1.25, cat: [.5, .5] }), V = vai(T); V.action('wave'); setTimeout(() => V.act === 'wave' && V.action('idle'), 1500); return { act: a => V.action(a), spark: () => burstAt(w, 22, ['#ffe07a', '#ffc02e', '#fff'], 150) }; } if (!T3.init()) { $('.view3d', host).innerHTML = `<img src="${artOf('quy')}" alt="">`; return { act() { }, spark() { } }; }
   T3.clear(); T3.mount($('.view3d', host)); const g = await T3.show('quy', { act: 'wave', spin: false, bg: '#c9eefb', bg2: '#eefaff', cam: [0, .60, 1.86, 0, .50, 0, 27] }); A = g?.userData.actor; const rim = T3.S.set?.g?.children[1]; if (rim && r.on) { rim.visible = false; r.onend(() => rim.visible = true); } const { FX } = await import('../stage/fx.js'); return { act: a => A?.action(a), spark: () => { FX.spark(T3.S.fx, [0, .9, .5], 26, '#ffe07a', 1.5); } };
 }

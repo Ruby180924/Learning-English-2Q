@@ -43,10 +43,22 @@ P={'10':"the mother's hand now gently strokes the boy's head and her face tilts 
 SH['18p']=SH['18'];SH['36p']=SH['36'];DD={'18p','36p','bia','47p','58p'}
 from canh01 import CANH,V2,P2,MAUPHU,DOT
 SH.update({k:c[1] for k,c in CANH.items()});V.update(V2);P.update(P2);HET=[]                       # HET: ChatGPT báo hết lượt thì dừng cả mẻ
+import bai01;DOT.update(bai01.DOT)
 def mot(a):
     kieu,i=a; ra=f'{S}/{kieu}{i}.png'
     if os.path.exists(ra) or HET: return
-    if kieu=='v':
+    if kieu=='b' and i in bai01.S:
+        q=bai01.S[i]; anh=[f'{S}/{q[0][1:]}.png' if q[0][0]=='>' else f'{S}/b{q[0]}.png']; de=('EDIT the attached picture. '+bai01.VI+q[2]+' No text.') if q[1]=='1' else f'''Here is one frame of a 3D animated film. Draw {'a LATER moment of' if q[1]=='2' else 'the frame half a second LATER in'} the same shot: identical camera, framing, set, characters, clothes and style, same size and orientation. The only change: {q[-1]}. Everything else stays in the same place. No text.'''
+    elif kieu=='b':
+        k=bai01.M[i]; doc=k[0]=='d'; them=k[3].split(); anh=[f'{S}/dmau.png']+[f'{S}/dphu.png' if x=='phu' else f'{S}/{x}.png' for x in them]
+        de=f"""Create ONE image, {'portrait 1024x1536' if doc else 'landscape 1536x1024'}. Use the attached character sheet for faces, hair, clothes and colours, they must be recognisably the same people.
+{STY['d']}
+{k[1]}
+SCENE: {k[2]}
+Draw only the characters named in SCENE. Every hand has five natural fingers. Full-bleed picture: no frame, no border, no speech bubbles, no text or letters anywhere."""
+        if 'phu' in them: de+=' The second attached picture is the cast sheet for the supporting roles.'
+        if any(x!='phu' for x in them): de+=' The last attached picture is an earlier frame of the same film: keep props, light and costumes consistent with it, but make the new composition described in SCENE.'
+    elif kieu=='v':
         nguon=f'{S}/d{i}.png'; de=f'''EDIT the attached picture. Output exactly the same picture, same size and orientation, same framing, same pixels, same positions, same light: nothing may move or change except the following. 1) Every person's eyes are gently closed, as in the middle of a natural blink. 2) {V[i]} No other change.'''; anh=[nguon]
     elif i=='22' and kieu=='d':
         de='''EDIT the first attached picture: replace ONLY the young warrior in iron armour walking out of the gate on the right by the royal ENVOY, the sixth character of the second attached picture: man in his forties with moustache and goatee, golden headband with brown feathers, dark red robe with bronze drum motifs, round bronze breastplate, no weapon, no staff, walking out with a grave nod. Everything else stays exactly the same: camera, framing, all other people, set, light, size.'''; anh=[f'{S}/bo/d22s.png',f'{S}/dmau.png']

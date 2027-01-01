@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Ghép kịch bản và mốc tiếng đã có của tập 1 thành truyện tranh lật trang: ra ep01/truyen.json.
-Sửa trang, khung, chỗ đặt bóng thoại ở TRANG rồi chạy lại: python3 truyen/dung.py"""
-import json, os, subprocess
+Sửa trang, khung, chỗ đặt bóng thoại ở TRANG rồi chạy lại: python3 truyen/dung.py (mức Starter, ep01/) hoặc python3 truyen/dung.py b (mức Intermediate, ep01b/)"""
+import json, os, subprocess, sys
 G = os.path.dirname(os.path.abspath(__file__)); D = lambda p: json.load(open(os.path.join(G, '..', p), encoding='utf-8'))
-K, T = D('content/ep01a.json'), D('audio/ep01/a.json')
+LV = 'b' if 'b' in sys.argv[1:] else 'a'; RA = {'a': 'ep01', 'b': 'ep01b'}[LV]; K, T = D({'a': 'content/ep01a.json', 'b': 'content/ep01.json'}[LV]), D(f'audio/ep01/{LV}.json')
 B = [(b, t) for s, ts in zip(K['scenes'], T['s']) for b, t in zip(s['beats'], ts['b'])]; T0 = 0
 # trang = [khung]; khung = (nhịp, hình, hạt bay, hướng máy [phóng đầu, phóng cuối, x, y], bóng (x %, y % (âm: tính từ đáy), rộng %, đuôi))
 TRANG = [
@@ -45,14 +45,39 @@ TRANG = [
  [(65, '65', 'bui', [1.0, 1.08, 0, 0], None), (66, '66', 'sang', [1.0, 1.05, 0, 0], (56, -3, 43, 'tl'))],
  [(67, '67', 'mua', [1.0, 1.05, 0, 0], None), (68, '68', 'mua', [1.0, 1.06, 0, 0], (48, -3, 51, 'tl'))],
 ]
-RONG = {'58p': '58', '18p': '18', '36p': '36'}      # khung cả trang dùng tranh đứng, màn rộng dùng tranh ngang
-def khung(n, tranh, hat, may, bong, chu=None):      # chu: từ bay trong tranh (chữ, x %, y %, cỡ em), vì tranh vẽ không có chữ
+M1, M2 = [1.0, 1.07, 0, 0], [1.0, 1.1, 0, 0]
+TRANG_B = [
+ [(0, '00', 'bui', M2, (3, -4, 94, '')), (1, '01', 'bui', M1, (16, -3, 81, 'tl'))],
+ [(2, '02', 'bui', M1, (3, -3, 82, 'tph')), (3, '03', 'bui', M1, (3, -3, 94, 'tl'))],
+ [(4, '04', 'sang', M1, (3, -3, 94, 'tl')), (5, '05', 'sang', M1, (36, -3, 62, 'tl'))],
+ [(6, '06', 'la', M2, (3, 4, 66, '')), (7, '07', 'bui', M1, (3, -4, 94, ''))],
+ [(8, '08', 'la', M1, (3, -4, 94, '')), (9, '09', 'bui', M2, (4, -4, 84, 'tl'))],
+ [(10, '10', 'bui', [1.08, 1.0, 0, 0], (16, -3, 81, 'tph')), (11, '11', '', [1.0, 1.15, 0, 0], (3, -3, 94, ''))],
+ [(12, '12', 'bui', M1, (3, -3, 88, 'tl')), (13, '13', 'sang', M1, (52, 4, 44, 'bl'))],
+ [(14, '14', 'lua', M1, (2, 2, 96, '')), (15, '15', 'lua', M1, (2, 3, 40, 'bl'))],
+ [(16, '16', 'bui', M1, (2, -2, 96, '')), (17, '17', 'bui', M1, (3, 3, 50, 'bl'))],
+ [(18, '18', 'la', M1, (2, -2.5, 68, 'tph')), (19, '19', 'bui', M1, (2, -3, 64, ''))],
+ [(20, '20', 'bui', M1, (35, -2.5, 63, 'tl')), (21, 'ep01/hinh/36', 'lua', M1, (3, -3, 94, ''))],
+ [(22, '22', 'lua', M1, (28, -3, 69, 'tl')), (23, '23', 'lua', M1, (3, -3, 94, ''))],
+ [(24, '24', 'la', M1, (3, 2.5, 48, 'br'), None, 82)],
+ [(25, '25', 'la', M1, (3, -3, 94, '')), (26, '26', 'sang', M1, (3, -3, 94, ''))],
+ [(27, '27p', 'sang', M1, (16, -2.5, 81, 'tl'))],
+ [(28, '28', 'sang', M2, (3, -3, 94, '')), (29, '29', 'sang', M1, (3, -3, 94, ''))],
+ [(30, '30', 'la', M1, (3, -3, 78, 'tl')), (31, '31', 'la', M1, (18, -3, 79, 'tph'))],
+ [(32, '32', 'bui', M1, (3, -3, 94, 'tl')), (33, '33', 'mua', M1, (26, -2, 72, 'tph'))],
+]
+RONG = {'58p': '58', '18p': '18', '36p': '36', '27p': '27', 'ep01/hinh/36p': 'ep01/hinh/36'}
+if LV == 'b': TRANG = TRANG_B      # khung cả trang dùng tranh đứng, màn rộng dùng tranh ngang
+def khung(n, tranh, hat, may, bong, chu=None, lech=None):      # chu: từ bay trong tranh (chữ, x %, y %, cỡ em), vì tranh vẽ không có chữ
     if n is None: return dict(tranh=tranh, rong=RONG.get(tranh, ''), hat=hat, may=may)
     b, t = B[n]; k = dict(tranh=tranh, rong=RONG.get(tranh, ''), hat=hat, may=may, t=round(t['t'] - T0, 2), e=round(t['e'] - T0, 2), vai=b['w'])
     if chu: k['chu'] = chu
-    if b.get('a'): k.update(en=b['a'][0], vi=b['a'][1], q=round(t['q'] - T0, 2), w=t['w'], bong=bong)
+    if lech: k['lech'] = lech      # tranh ngang nằm trọn trang đứng: chỗ cần thấy, phần trăm từ trái
+    c = b.get(LV)
+    if c: k.update(en=c[0], vi=c[1], q=round(t['q'] - T0, 2), w=t['w'], bong=bong)
     return k
-json.dump(dict(ten=K['title'], tieng='ep01/tieng.mp3', bia='bia', trang=[[khung(*k) for k in p] for p in TRANG]), open(os.path.join(G, 'ep01/truyen.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+json.dump(dict(ten=K['title'], tieng=f'{RA}/tieng.mp3', bia='bia' if LV == 'a' else 'ep01/hinh/bia', trang=[[khung(*k) for k in p] for p in TRANG]), open(os.path.join(G, RA + '/truyen.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(len(TRANG), 'trang')
 CUOI = max(B[k[0]][1]['e'] for p in TRANG for k in p if k[0] is not None)      # tiếng cắt tới hết nhịp cuối cùng đã có tranh, nhỏ dần nửa giây cuối
-subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', G + '/../audio/ep01/a.mp3', '-t', f'{CUOI + .1:.2f}', '-af', f'afade=t=out:st={CUOI - .5:.2f}:d=0.6', '-b:a', '96k', G + '/ep01/tieng.mp3'], check=True); print('tiếng', CUOI, 'giây')
+if LV == 'b': sys.exit()      # trong app dùng thẳng audio/ep01/b.mp3
+subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', f'{G}/../audio/ep01/{LV}.mp3', '-t', f'{CUOI + .1:.2f}', '-af', f'afade=t=out:st={CUOI - .5:.2f}:d=0.6', '-b:a', '96k', f'{G}/{RA}/tieng.mp3'], check=True); print('tiếng', CUOI, 'giây')

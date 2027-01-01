@@ -12,7 +12,7 @@
 //     for (const k of await caches.keys()) if (k.startsWith('2q-')) await caches.delete(k);
 //     await self.registration.unregister(); for (const c of await self.clients.matchAll()) c.navigate(c.url);
 //   })()));
-const CODE = '2q-code-18', MEDIA = '2q-media-13', SLOW = 4000;
+const CODE = '2q-code-19', MEDIA = '2q-media-14', SLOW = 4000;
 const ROOT = new URL('./', self.location).href, at = p => new URL(p, ROOT).href;
 const STEPS = ['watch', 'words', 'listen', 'sound', 'speak', 'read', 'grammar', 'write', 'quiz'].map(s => `js/steps/${s}.js`); // app.js mở các tệp này theo tên ghép
 const COMMON = ['props', 'quan', 'queenie', 'quy', 'hush', 'buffalo', 'king', 'horse', 'giong', 'giongkid', 'foe', 'smith']; // nhân vật dùng ở Sổ từ, Đấu trường, tủ đồ, thẻ từ của mọi phim (T3.build)
@@ -38,7 +38,7 @@ const busy = {}; async function film(id) {
   try {
     const lv = e.levels || (cat.levels || []).map(l => l.id), rieng = lv.map(l => e.phim?.[l]?.id).filter(Boolean), [ep, , ...them] = await Promise.all([json(`content/${e.id}.json`), json(`content/${e.id}.lesson.json`), ...rieng.map(f => json(`content/${f}.json`))]), c = await caches.open(MEDIA); // rieng: mức có phim riêng
     const P = [[ep, e.stills || 'img/' + e.id], ...them.map((x, i) => [x, 'img/' + rieng[i]])], m = new Set(P.flatMap(([x]) => x.scenes.flatMap(s => Object.entries(s.cast || {}).map(([k, c]) => c.m || k)))), anh = P.flatMap(([x, thu]) => Array.from({ length: x.scenes.reduce((s, z) => s + z.beats.length, 0) }, (_, i) => `${thu}/${String(i).padStart(2, '0')}.webp`));
-    const L = [...lv.flatMap(l => [`${l}.json`, `${l}.mp3`, `${l}-v.mp3`]), 'dict.json', 'words.mp3', 'extra.mp3'].map(f => `audio/${e.id}/${f}`).concat(anh, [...new Set([...COMMON, ...m])].map(k => `models/${k}.json`), e.cover || []); for (const x of Object.values(e.phim || {})) if (x.sach) { const R = await json(`truyen/${x.sach}/truyen.json`); L.push(...[...new Set(['bia', ...R.trang.flat().flatMap(k => [k.tranh, k.rong])])].filter(Boolean).map(k => `truyen/${x.sach}/hinh/${k}.webp`)); }
+    const L = [...lv.flatMap(l => [`${l}.json`, `${l}.mp3`, `${l}-v.mp3`]), 'dict.json', 'words.mp3', 'extra.mp3'].map(f => `audio/${e.id}/${f}`).concat(anh, [...new Set([...COMMON, ...m])].map(k => `models/${k}.json`), e.cover || []); for (const x of Object.values(e.phim || {})) if (x.sach) { const R = await json(`truyen/${x.sach}/truyen.json`); L.push(...[...new Set([R.bia || 'bia', ...R.trang.flat().flatMap(k => [k.tranh, k.rong])])].filter(Boolean).map(k => `truyen/${k.includes('/') ? k : `${x.sach}/hinh/${k}`}.webp`)); }
     while (L.length) await Promise.allSettled(L.splice(0, 3).map(async p => { if (await c.match(at(p))) return; const r = await fetch(at(p)); if (r.status === 200) await c.put(at(p), r); }));
   } finally { delete busy[e.id]; }
 }

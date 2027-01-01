@@ -1,6 +1,8 @@
 // Thử thách: Hush giữ các chữ của câu chuyện. Mỗi câu đúng gọi được một chữ về, Hush nhỏ lại và sáng dần
 import { $, $$, h, esc, sfx, artOf, wait } from '../ui.js';
 import { T3 } from '../three3d.js';
+import { song } from '../tranh-song.js';
+import { coTranh, tranhTu } from '../tranh-bai.js';
 import { FX } from '../stage/fx.js';
 import * as KM from '../khoa-man.js';
 import { runSet, stage3d, world, camOf, park, burst, burstAt, fly, warm, calm, pick } from './kit.js';
@@ -27,6 +29,10 @@ export async function run(ctx) {
   await new Promise(r => ctx.cta('Nhận sao', r, { c: '' })); if (!ctx.alive) return; park(); ctx.done(kq.sao, 30);
 }
 async function boss(ctx, V) {
+  if (coTranh(ctx.epId)) { // tranh: Hush to và tối, mỗi chữ về thì nhỏ lại và sáng dần
+    const T = await song(V, 'hu', { cat: [.55, .4] }), o = h('<div class="bo-tv"></div>'); V.append(o); let k = 0, now = 'hu'; const sang = async t => { if (now === t) return; now = t; await T.doi(t); };
+    return { on: true, at: () => ({ x: V.clientWidth * .55, y: V.clientHeight * .32 }), hit(v) { k = v; if (now === 'hu') T.the('giat', .9, 'rung'); else T.rung(); if (k >= .5) setTimeout(() => ctx.alive && sang('hu2'), 950); }, miss() { T.dong('mung', .8); }, win() { sang('hu3'); }, prop(m) { o.replaceChildren(); o.classList.toggle('on', !!m); if (m) song(o, tranhTu(m)).catch(() => { }); } };
+  }
   const no = { on: false, at: () => ({ x: V.clientWidth / 2, y: V.clientHeight / 2 }), hit() { }, miss() { }, win() { }, prop() { } }; if (!stage3d(V)) return no; await world('peak', ctx); if (!ctx.alive) return no;
   const cam = camOf(V, { h: 2.5, w: 3.05, y: .98, up: .05 }), g = await T3.show('hush', { spin: false, cam }); if (!g || !ctx.alive) return no; const H = g.userData.actor, base = g.userData.tick, S = T3.S; H.position.set(.42, .1, -.45);
   const me = await T3.hero('hero'), quy = await S.actor('bo_quy', { m: 'quy', seed: 2 }); if (!ctx.alive) return no; me.position.set(-.9, .02, .5); me.rotation.y = .8; me.scale.setScalar(.95); quy.position.set(-.42, .02, .95); quy.rotation.y = .55; quy.scale.setScalar(.72); g.add(me, quy); me.action('point', { snap: 1 }); quy.action('scared', { snap: 1 });

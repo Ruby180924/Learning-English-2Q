@@ -26,9 +26,9 @@ Gói ChatGPT Plus có giới hạn lượt vẽ: đo ngày 01/01/2027: khoảng 
 - `css/sach.css` nạp sau cùng, đổi màu và vật liệu toàn app: bàn gỗ, giấy ngà, viền mực. Sửa màu chung ở đây.
 - `js/sach.js`: bảng `TRANH` cho biết tập nào đã có tranh mới (`img/sach/<tập>-<cảnh>.webp`) và cảnh nào đại diện cho từng phần học. Tập chưa có thì tự lấy ảnh cũ.
 - Hành trình: trang trái là tranh lớn, trang phải là chín phần học xếp như một trang truyện chín khung, phần chưa mở là nét chì. Kệ sách ở dưới thay bản đồ đảo 3D.
-- Sổ từ và cổng Đấu trường không dựng cảnh 3D nữa. Còn hình 3D cũ: phim, hình trong các bài học, trong trận đấu, tủ đồ nhân vật, tập 2 đến 5.
+- Sổ từ và cổng Đấu trường không dựng cảnh 3D nữa. Còn hình 3D cũ: trận đấu, tủ đồ nhân vật, tập 2 đến 5.
 - Ảnh từng câu của mức Beginner (`img/ep01a/`) cắt từ tranh mới, nên bài Nghe, Đọc, Thử thách đổi theo. Bài Đọc dùng phim câm của đúng cảnh làm tranh động.
-- Còn hình 3D cũ ở tập 1: Từ mới, Phát âm, Nói, Ngữ pháp, Viết, màn khen cuối bài, mức Intermediate.
+- Tập 1 đã có tranh mới ở mọi phần học, cả hai mức. Xem mục "Tranh sống trong bài học".
 
 ## Sách lật trong màn Xem phim
 
@@ -37,3 +37,10 @@ Gói ChatGPT Plus có giới hạn lượt vẽ: đo ngày 01/01/2027: khoảng 
 - Trong app: chạm một từ để xem nghĩa, chạm phần còn lại của bóng thoại để nghe lại. Nút đầu hàng đổi giữa sách và từng cảnh.
 - Mất mạng: máy chỉ giữ tranh tĩnh (12 MB) và tiếng. Phim câm 45 MB phải có mạng mới tải, không có thì sách hiện tranh tĩnh.
 - Đổi tệp trong `truyen/<tập>/hinh/` thì tăng số MEDIA ở `sw.js`.
+
+## Tranh sống trong bài học
+
+- `js/tranh-song.js` trộn hình gốc, hình nhắm mắt đổi miệng và hình đổi tư thế bằng WebGL, nên tranh chớp mắt, nhép theo giọng, đung đưa. Máy không có WebGL hoặc bật giảm chuyển động thì hiện ảnh tĩnh.
+- Tập có trong `js/tranh-bai.js` (hàm `coTranh`) dùng tranh, tập khác vẫn dựng nhân vật 3D. Tệp này tự sinh, không sửa tay.
+- Thêm tranh: tả hình ở `tools/sach/bai01.py`, vẽ bằng `tools/sach/ve.py bai1 bai2 bai3 bai4`, khai chỗ mắt, miệng ở `tools/sach/bai.py` rồi chạy nó. Hình chưa vẽ thì tự bỏ qua, vẽ xong chạy lại. Xong tăng MEDIA ở `sw.js`.
+- Sách mức Intermediate: `python3 tools/sach/quaycanh.py b` ra `truyen/ep01b/hinh/`, `python3 truyen/dung.py b` ra `truyen/ep01b/truyen.json`. Tiếng dùng thẳng `audio/ep01/b.mp3`. Tranh có dấu `/` là lấy từ thư mục khác trong `truyen/`.

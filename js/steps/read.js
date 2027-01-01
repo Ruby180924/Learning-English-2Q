@@ -53,7 +53,7 @@ function alive3d(ctx, app, host, pic) {
 }
 // Tập đã vẽ tranh mới: tranh sống là phim câm của đúng cảnh đó trong truyen/, hết cảnh thì dừng ở hình cuối
 function tranhDong(ctx, tap, host, pic) {
-  const v = h('<video class="bk-v" muted playsinline aria-hidden="true"></video>'); v.muted = true; host.append(v); let R = null, t = 0; const nap = async i => { R ||= await fetch(url(`truyen/${tap}/truyen.json`)).then(r => r.json()); const q = ctx.beats[i].t, k = R.trang.flat().find(k => Math.abs(k.t - q) < .06); if (!k) throw Error('Chưa có cảnh ' + i); const s = url(`truyen/${tap}/hinh/${k.rong || k.tranh}.mp4`); if (v.dataset.s !== s) { v.dataset.s = s; v.src = s; } };
+  const v = h('<video class="bk-v" muted playsinline aria-hidden="true"></video>'); v.muted = true; host.append(v); let R = null, t = 0; const nap = async i => { R ||= await fetch(url(`truyen/${tap}/truyen.json`)).then(r => r.json()); const q = ctx.beats[i].t, k = R.trang.flat().find(k => Math.abs(k.t - q) < .06); if (!k) throw Error('Chưa có cảnh ' + i); const s = (x => url(`truyen/${x.includes('/') ? x : `${tap}/hinh/${x}`}.mp4`))(k.rong || k.tranh); if (v.dataset.s !== s) { v.dataset.s = s; v.src = s; } };
   const prep = i => { t++; pic.classList.remove('live'); return nap(i).catch(x => console.warn('Tranh động chưa tải được', x)); };
   const play = async i => { const my = ++t; try { await nap(i); if (my !== t || !ctx.alive || calm()) return; v.currentTime = 0; await v.play(); if (my === t) pic.classList.add('live'); } catch { } };
   ctx.onleave(() => { v.pause(); v.removeAttribute('src'); }); return { prep, play, hide() { t++; pic.classList.remove('live', 'zoom'); v.pause(); }, async show(i) { await prep(i); play(i); } };

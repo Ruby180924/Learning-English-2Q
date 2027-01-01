@@ -40,7 +40,7 @@ export const doneOf = (ep = epNow(), lv = lvOf(ep)) => me.done[ep + lv] || {}, d
 export const topicOf = id => CAT.topics.find(t => t.id === epOf(id)?.topic), epNo = e => `Tập ${e.no} · ${CAT.topics.find(t => t.id === e.topic)?.vi || ''}`;
 // một mức có thể có phim riêng: ô phim trong danh mục, ví dụ {"a": {"id": "ep01a"}} là content/ep01a.json, ảnh từng nhịp ở img/ep01a. Bài học và tiếng vẫn theo mã tập
 export const phimOf = (ep, lv) => epOf(ep)?.phim?.[lv] || null;
-export const still = (i, ep = dict.ep || epNow(), lv) => url(`${phimOf(ep, lv) ? 'img/' + phimOf(ep, lv).id : epOf(ep)?.stills || 'img/' + ep}/${String(i).padStart(2, '0')}.webp`), cover = e => e?.cover ? url(e.cover) : e?.id ? still(0, e.id) : '', artOf = k => CAT.art[k] ? url(CAT.art[k]) : '';
+export const still = (i, ep = dict.ep || epNow(), lv) => url(`${phimOf(ep, lv)?.id ? 'img/' + phimOf(ep, lv).id : epOf(ep)?.stills || 'img/' + ep}/${String(i).padStart(2, '0')}.webp`), cover = e => e?.cover ? url(e.cover) : e?.id ? still(0, e.id) : '', artOf = k => CAT.art[k] ? url(CAT.art[k]) : '';
 // me.week là 7 ngày gần nhất (ô theo thứ): sang ngày mới thì xoá dấu của đúng thứ đó tuần trước
 export const today = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 export function newDay() { const t = today(); if (me.wd === t) return; const n = me.wd ? Math.min(7, Math.round((new Date(t + 'T00:00') - new Date(me.wd + 'T00:00')) / 864e5)) : 0; for (let i = 0; i < n; i++) { const d = new Date(); d.setDate(d.getDate() - i); me.week[(d.getDay() + 6) % 7] = 0; } me.wd = t; save(); }

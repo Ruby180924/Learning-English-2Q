@@ -1,6 +1,8 @@
 // Viết: đánh vần vài từ, rồi viết câu của em trong cuốn vở. Quy xem bài bằng quy tắc có sẵn, không cần mạng
 import { $, $$, ic, esc, sfx, sayX, speak, stopSound, store, me, wait, readyEps, wide } from '../ui.js';
 import { T3 } from '../three3d.js';
+import { song, vai } from '../tranh-song.js';
+import { coTranh } from '../tranh-bai.js';
 import { runSet, park, stage3d, camOf, SIZE, burstAt, warm, calm } from './kit.js';
 
 // ---- Quy xem bài
@@ -55,7 +57,7 @@ export async function run(ctx) {
   const kept = all0[key] || (all0[lv]?.ep === epId ? all0[lv] : null), /* bản cũ chỉ ghi theo mức */ G = goalsOf(F); let tries = 0, passed = false, at = 0, issues = [];
   el.innerHTML = `<div class="wr"><div class="wr-ask"><div class="view3d wr-c"></div><p>${esc(F.ask)}</p></div><div class="wr-book"><span class="wr-tab">Vở của ${esc(me.name)}</span><div class="wr-page"><div class="wr-hl" aria-hidden="true" lang="en"></div><textarea lang="en" maxlength="700" spellcheck="false" autocapitalize="none" autocorrect="off" autocomplete="off" aria-label="Bài tôi viết" placeholder="${esc(F.starters[0])}…"></textarea></div><div class="wr-seal" aria-hidden="true"></div></div><ul class="wr-goals">${G.map(g => `<li><i>${ic('check')}</i><span>${esc(g.t)}</span><em></em></li>`).join('')}</ul><div class="wr-bank" lang="en"><div class="wr-st">${F.starters.map(s => `<button class="wrt st" data-s="${esc(s)}">${esc(s.trim())}</button>`).join('')}${up ? PN : ''}</div><div class="wr-wd${teen ? '' : ' two'}">${words.map(w => `<button class="wrt" data-w="${esc(w)}">${esc(w)}${!teen && (F.mean?.[w] || MEAN[w]) ? `<small lang="vi">${esc(F.mean?.[w] || MEAN[w])}</small>` : ''}</button>`).join('')}${up ? '' : PN}</div></div><div class="wr-fix" hidden></div></div>`;
   const root = $('.wr', el), T = $('textarea', el), HL = $('.wr-hl', el), GL = $$('.wr-goals li', el), fix = $('.wr-fix', el), C = $('.wr-c', el); let A = null, tm = 0; const coach = (a, ms = 0) => { if (!A) return; A.action(a, { restart: 1 }); clearTimeout(tm); if (ms) tm = setTimeout(() => A.action('idle'), ms); }; ctx.onleave(() => { clearTimeout(tm); stopSound(); T3.mode = ''; });
-  if (stage3d(C)) T3.show('quy', { spin: false, bg: '#ffc02e', bg2: '#ffe08a', cam: camOf(C, { ...SIZE.quy, h: 1.12, w: 1.12 }) }).then(g => { A = g?.userData.actor; coach('wave', 1600); }); else C.classList.add('off');
+  if (coTranh(epId)) song(C, 'qu', { gan: 2.1, cat: [.5, .24] }).then(t => { A = vai(t); coach('wave', 1600); }); else if (stage3d(C)) T3.show('quy', { spin: false, bg: '#ffc02e', bg2: '#ffe08a', cam: camOf(C, { ...SIZE.quy, h: 1.12, w: 1.12 }) }).then(g => { A = g?.userData.actor; coach('wave', 1600); }); else C.classList.add('off');
   const was = GL.map(() => false), paint = () => { // tô chỗ cần sửa, cập nhật các việc cần có
     const t = T.value; let o = '', p = 0; for (const e of issues) if (e.a >= 0 && e.z > e.a) { o += esc(t.slice(p, e.a)) + `<mark>${esc(t.slice(e.a, e.z))}</mark>`; p = e.z; } HL.innerHTML = o + esc(t.slice(p)) + '\n'; HL.scrollTop = T.scrollTop; T.style.height = ''; T.style.height = Math.max(T.scrollHeight, T.parentNode.clientHeight - 2) + 'px';
     G.forEach((g, i) => { const [n, m] = g.n(t), ok = n >= m; $('em', GL[i]).textContent = m > 1 ? `${Math.min(n, m)}/${m}` : ''; if (ok !== was[i]) { was[i] = ok; GL[i].classList.toggle('ok', ok); if (ok && t.length > 3) sfx('coin', .3); } }); };

@@ -69,3 +69,16 @@ body{background:var(--go) #3a2214;color:var(--ink)}.boot{background:none;color:#
 /* Xem phim dạng sách lật, tranh động ở bài Đọc */
 .doc-sach .l-body{max-width:none!important;padding:0!important}.o-sach{flex:1;width:100%;min-height:0}.bk-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @media(max-height:480px){.doc-sach .l-top{padding-block:4px}}
+/* tranh biết cử động trong các phần học (js/tranh-song.js) */
+.tb{position:absolute;inset:0;overflow:hidden;border-radius:inherit;animation:tb-v .35s ease-out both}.tb.di{animation:tb-r .36s ease-in both}.tb img,.tb canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.tb.vua .tb-n{filter:blur(22px) brightness(.82);transform:scale(1.15)}
+@keyframes tb-v{from{opacity:0}}@keyframes tb-r{to{opacity:0}}
+.bo-tv{position:absolute;right:12px;bottom:12px;width:min(34%,190px);aspect-ratio:1.25;border-radius:8px;border:4px solid #fff8e4;box-shadow:0 8px 20px #0007;rotate:3deg;scale:0;transition:scale .3s cubic-bezier(.3,1.5,.5,1);overflow:hidden;background:#fff8e4}.bo-tv.on{scale:1}
+@media (prefers-reduced-motion:reduce){.tb,.tb.di{animation:none}}
+/* Từ mới có tranh: máy tính đặt tranh bên trái, chữ bên phải như hai trang sách, để tranh không bị cắt thành dải */
+@media (min-width:900px) and (min-height:501px){.wtranh{flex-direction:row!important;align-items:center;justify-content:center;gap:44px}.wtranh .wstage{flex:none;width:min(640px,50vw);height:auto;aspect-ratio:1.28;max-height:66vh}.wtranh .wtx{flex:none;width:min(430px,36vw);gap:16px}.wtranh .opts.two{grid-template-columns:1fr}}
+/* trò ghép câu có tranh: ô tranh đúng khổ ngang của tranh để thấy trọn nhân vật */
+@media (min-width:860px) and (min-height:501px){.gr:has(.fg) .gr-v:has(.tb){align-self:center;aspect-ratio:1.45;height:auto}}
+/* gọi hình trên điện thoại xoay ngang: người gọi bên trái, câu hỏi và nút bên phải */
+@media (min-width:560px) and (max-height:500px){.sp[data-m=call]:has(.tb) .sp-stage{right:56%}.sp[data-m=call]:has(.tb) :is(.cl-dock,.cl-ring){position:absolute;right:0;bottom:0;width:56%;box-sizing:border-box}.sp[data-m=call]:has(.tb) .cl-ring{top:0;align-items:center;padding:0}.sp[data-m=call]:has(.tb) .cl-me{top:auto;right:auto;left:14px;bottom:14px;width:58px;height:70px;border-radius:16px}.sp[data-m=call]:has(.tb) .cl-me span{display:none}.sp[data-m=call]:has(.tb) .cl-note{margin-left:0;max-width:200px;border-radius:14px}.sp[data-m=call]:has(.tb) .cl-top{width:44%;padding-right:0!important;box-sizing:border-box}}
+/* bóng thoại của trò ghép câu nằm dưới, không che mặt nhân vật */
+.gr-v:has(.tb) .fg-say{top:auto;bottom:14px}.gr-v:has(.tb) .fg-say::after{bottom:auto;top:-9px}

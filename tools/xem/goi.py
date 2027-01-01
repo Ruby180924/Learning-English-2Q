@@ -27,6 +27,6 @@ await import('./js/app.js');
 </script>""")
 open(RA + '/index.html', 'w', encoding='utf-8').write(html)
 for p in ['img/sach/ep01-ngang.webp', 'img/sach/ep01-bia.webp', 'content/catalog.json', 'content/class.json', 'content/khung.json'] + [f'content/{e}{x}.json' for e in ('ep01', 'ep02') for x in ('', '.lesson', '.words', 'a')]: chep(p)
-for m in ('fonts/*.woff2', 'models/*.json', 'audio/fx/*', 'audio/ep01/*', 'audio/ep02/*', 'truyen/truyen.css', 'truyen/ep01/truyen.json', 'truyen/ep01/hinh/*'):
+for m in ('fonts/*.woff2', 'models/*.json', 'audio/fx/*', 'audio/ep01/*', 'audio/ep02/*', 'truyen/truyen.css', 'truyen/ep01/truyen.json', 'truyen/ep01/hinh/*', 'truyen/ep01b/truyen.json', 'truyen/ep01b/hinh/*'):
     for f in glob.glob(f'{G}/{m}'): chep(os.path.relpath(f, G))
 L = sorted(os.path.relpath(os.path.join(d, f), RA) for d, _, F in os.walk(RA) for f in F); print(len(L), 'tệp', round(sum(os.path.getsize(os.path.join(RA, f)) for f in L) / 1e6, 1), 'MB'); print('\n'.join(L))

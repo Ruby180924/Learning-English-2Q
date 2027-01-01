@@ -2,6 +2,8 @@
 // Sai lần đầu thì Quy gợi ý, sai lần hai thì hiện đáp án kèm lời giải.
 import { $, $$, h, ic, esc, sfx, sayWord, sayX, sayBeat, shuffle, norm, wait, still, artOf, dict } from '../ui.js';
 import { T3 } from '../three3d.js';
+import { song, vai } from '../tranh-song.js';
+import { coTranh, tranhTu } from '../tranh-bai.js';
 export const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
 const VN = /[ăâđêôơưàáạảãằắặẳẵầấậẩẫèéẹẻẽềếệểễìíịỉĩòóọỏõồốộổỗờớợởỡùúụủũừứựửữỳýỵỷỹ]/i, lang = t => VN.test(t) ? 'vi' : 'en';
 export const pick = a => a[Math.random() * a.length | 0];
@@ -19,6 +21,7 @@ export function camOf(el, { h = 1.4, w = 1.3, y = .56, up = .32, x = 0, f = 17 }
 export const SIZE = { giongkid: { h: 1.32, w: 1.25, y: .5 }, baby: { h: 1.0, w: 1.05, y: .38 }, giong: { h: 1.75, w: 1.5, y: .74 }, quy: { h: 1.25, w: 1.3, y: .47 }, horse: { h: 1.55, w: 1.75, y: .6 }, sontinh: { h: 1.75, w: 1.5, y: .74 }, thuytinh: { h: 1.8, w: 1.5, y: .76 }, minuong: { h: 1.65, w: 1.35, y: .66 }, elephant: { h: 1.65, w: 1.95, y: .6 }, horse9: { h: 1.55, w: 1.75, y: .6 }, rooster: { h: 1.45, w: 1.45, y: .54 }, hero: { h: 1.4, w: 1.3, y: .54 }, rod: { h: 1.35, w: 1.3, y: .6 } };
 // Bạn đồng hành 3D: đứng cạnh câu hỏi, vui khi đúng, nghĩ cùng khi sai
 export async function buddy(el, who = 'quy', o = {}) {
+  if (coTranh(dict.ep)) { let t = 0; const T = await song(el, 'qu'), A = vai(T), act = (a, ms = 1800) => { A.action(a); clearTimeout(t); t = setTimeout(() => A.action('idle'), ms); }; return { A, act, ok() { act('cheer', 2200); }, no() { act('think', 2600); } }; }
   if (!stage3d(el)) { el.classList.add('flat'); return { ok() { }, no() { }, act() { } }; }
   const g = await T3.show(who, { spin: false, cam: camOf(el, SIZE[who] || {}), ...(T3.mode === 'show' ? {} : { bg: '#ffc02e', bg2: '#ffe08a' }), ...o }), A = g?.userData.actor; let t = 0; if (!A) return { ok() { }, no() { }, act() { } };
   const back = (ms, f) => { clearTimeout(t); t = setTimeout(f, ms); };
@@ -129,7 +132,7 @@ async function build(q) {
 async function spell(q) {
   const { it, ctx, box, o } = q, w = it.w.toLowerCase(), N = w.length, ab = 'aeiourstlnmdbg', more = shuffle([...ab].filter(c => !w.includes(c))).slice(0, ctx.teen ? 3 : 2), own = it.m && !o.show; let mix; do mix = shuffle([...w, ...more]); while (mix.slice(0, N).join('') === w);
   q.add(`${own ? '<div class="view3d dq-3d"></div>' : ''}<div class="dq-sp"><h2 class="dq-t sm">${esc(it.vi)}</h2><div class="dq-ear row"><button class="btn sky" data-s>${ic('sound')}Nghe từ</button><button class="btn paper round sm" data-l aria-label="Nghe chậm">${ic('slow')}</button></div><div class="dq-cells" style="--n:${N}" lang="en">${[...w].map(() => '<span class="dq-c"></span>').join('')}</div><div class="dq-abc" lang="en" style="--n:${mix.length}">${mix.map(c => `<span class="dz-hm"><button class="tile ch">${c}</button></span>`).join('')}</div>${matchMedia('(hover:hover) and (pointer:fine)').matches ? `<p class="dq-kb">Gõ bàn phím cũng được</p>` : ''}</div>`);
-  const wide = /^(village|rice|bamboo|mountain|tent)$/.test(it.m); if (own && stage3d($('.dq-3d', box))) T3.show(it.m, { bg: '#43aee0', bg2: '#bfe8f7', ry: .2, spin: wide || /^(drum|house|rod|gong|cloud|horse)$/.test(it.m), cam: camOf($('.dq-3d', box), { h: 1.7, w: wide ? 2.5 : 2.0, y: .58, up: .5 }) }); else if (own) $('.dq-3d', box).remove(); else o.show?.(it.m);
+  const wide = /^(village|rice|bamboo|mountain|tent)$/.test(it.m); if (own && coTranh(dict.ep)) song($('.dq-3d', box), tranhTu(it.m)).catch(() => { }); else if (own && stage3d($('.dq-3d', box))) T3.show(it.m, { bg: '#43aee0', bg2: '#bfe8f7', ry: .2, spin: wide || /^(drum|house|rod|gong|cloud|horse)$/.test(it.m), cam: camOf($('.dq-3d', box), { h: 1.7, w: wide ? 2.5 : 2.0, y: .58, up: .5 }) }); else if (own) $('.dq-3d', box).remove(); else o.show?.(it.m);
   const C = $$('.dq-c', box), T = $$('.ch', box).map((el, i) => ({ el, c: mix[i], home: el.parentNode })), S = Array(N).fill(null), lock = Array(N).fill(false); let over = false; const say = r => sayWord(w, { rate: r }).catch(() => { }); say(1); $('[data-s]', box).onclick = () => say(1); $('[data-l]', box).onclick = () => say(.7);
   let end2; const out = new Promise(r => end2 = r); const draw = from => flip(T.map(t => t.el), () => { T.forEach(t => { const i = S.indexOf(t), to = i < 0 ? t.home : C[i]; if (t.el.parentNode !== to) to.append(t.el); t.el.classList.toggle('good', i >= 0 && lock[i]); if (i < 0) t.el.classList.remove('bad'); }); C.forEach((c, i) => c.classList.toggle('next', i === S.indexOf(null))); }, from);
   const set = (t, i = S.indexOf(null)) => { if (i < 0 || lock[i]) return; const old = S.indexOf(t), was = S[i]; if (old >= 0) S[old] = was && was !== t ? was : null; S[i] = t; sfx('tap'); draw(); if (!S.includes(null)) { over = true; setTimeout(check, 330); } };

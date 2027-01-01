@@ -67,12 +67,26 @@ C={
 '68':dict(ho=1,mieng=(.602,.4,.025,.035),mat=[(.595,.33,.055,.035),(.315,.405,.055,.035)],dau=(.57,.33,.1,.15),gio=[(.13,.55,.09,.14,2,6,.4,0)]),
 '36':dict(p=pp(1.6),lap=1.6*3),'36p':dict(p=pp(1.6),lap=1.6*3),'bia':dict(p=pp(3.0),lap=3.0),
 }
+# cảnh vẽ thêm cho bài học và phim mức Intermediate; m01, m30 có hai người nói nên mỗi người một dòng
+C.update({
+'m01':dict(mieng=(.315,.465,.035,.045),mat=[(.315,.4,.07,.04),(.745,.435,.065,.04)],dau=(.28,.3,.13,.22)),
+'m01q':dict(src='m01',mieng=(.76,.49,.032,.042),mat=[(.315,.4,.07,.04),(.745,.435,.065,.04)],dau=(.76,.35,.12,.24)),
+'m15':dict(mieng=(.222,.435,.02,.025),mat=[(.205,.405,.03,.022)],dau=(.19,.42,.07,.1),gio=[(.6,.07,.14,.08,5,4,.5,4),(.95,.4,.06,.25,4,6,.5,4),(.5,.6,.06,.08,2,3,1.7,5)]),
+'m20':dict(ho=1,mieng=(.592,.527,.028,.035),mat=[(.45,.38,.06,.04),(.645,.41,.05,.04)],dau=(.72,.35,.18,.3),gio=[(.92,.5,.06,.12,3,3,.8,3)]),
+'m22':dict(mieng=(.475,.365,.06,.065),mat=[(.462,.285,.065,.045),(.19,.315,.04,.03),(.755,.37,.045,.035)],dau=(.45,.3,.12,.16),gio=[(.37,.08,.09,.07,5,5,1.6,4),(.5,.6,.17,.4,4,9,2.3,0),(.17,.5,.1,.25,4,8,2.6,0),(.79,.5,.12,.25,4,8,2.5,0),(.7,.24,.12,.06,4,4,1.8,5)]),
+'m30':dict(mieng=(.39,.447,.035,.035),mat=[(.365,.36,.085,.05),(.68,.36,.075,.045)],dau=(.31,.3,.13,.24),gio=[(.3,.95,.14,.2,4,2,.6,0),(.7,.95,.14,.2,-4,2,.6,0),(.93,.1,.1,.12,5,4,.5,4)]),
+'m30q':dict(src='m30',mieng=(.66,.437,.038,.035),mat=[(.365,.36,.085,.05),(.68,.36,.075,.045)],dau=(.7,.3,.14,.26),gio=[(.3,.95,.14,.2,4,2,.6,0),(.7,.95,.14,.2,-4,2,.6,0),(.93,.1,.1,.12,5,4,.5,4)]),
+'m33':dict(ho=1,mieng=(.77,.58,.045,.055),mat=[(.3,.395,.055,.035),(.585,.33,.055,.035)],dau=(.75,.57,.08,.12),gio=[(.13,.55,.09,.14,2,6,.4,0)]),
+'qu':dict(mieng=(.5,.295,.065,.07),mat=[(.5,.185,.125,.055)],dau=(.5,.2,.14,.18)),
+})
+# phim mức Intermediate: mỗi nhịp dùng cảnh nào, im: người trong cảnh không nói ở nhịp đó
+B2=['00','m01','m01q','01','07','08','10','11','12 im','14','16','17','20','19','23','m15','30','27','28','31','m20',None,'m22','39','48','49','52','58','57','63','m30','m30q','qu','m33'];DUNG={'27p':('58p',27)}
 def mem(h,w,e):
     X,Y=np.meshgrid(np.arange(w),np.arange(h));d=((X/w-e[0])/e[2])**2+((Y/h-e[1])/e[3])**2
     return np.clip((1.25-d)/.6,0,1).astype(np.float32)[...,None]
-def quay(k):
-    cv2.setNumThreads(1);c=C[k];n=int(k[:2]) if k!='bia' else 0;g=cv2.imread(f'{S}/tuthe/d{k}.webp');doc_=g.shape[0]>g.shape[1];W,H=(832,1248) if doc_ else (1152,768);a=cv2.resize(g,(W,H),interpolation=cv2.INTER_AREA)
-    b=TL[n] if 'lap' not in c else None;D=c.get('lap') or b['e']-b['t'];P=Noi(a,doc(f'{S}/tuthe/p{k}.webp',(W,H))) if 'p' in c else None
+def quay(k,ra=None,b=None):
+    cv2.setNumThreads(1);c=C[k];n=int(k[:2]) if k[:2].isdigit() else 0;ten=k;k=c.get('src',k);g=cv2.imread(f'{S}/tuthe/d{k}.webp');doc_=g.shape[0]>g.shape[1];W,H=(832,1248) if doc_ else (1152,768);a=cv2.resize(g,(W,H),interpolation=cv2.INTER_AREA)
+    b=b or (TL[n] if 'lap' not in c else None);O=ra or f'{RA}{ten}';D=c.get('lap') or b['e']-b['t'];P=Noi(a,doc(f'{S}/tuthe/p{k}.webp',(W,H))) if 'p' in c else None
     V=None;f=f'{S}/tuthe/v{k}.webp'
     if os.path.exists(f) and c.get('mat'):
         N=Noi(a,doc(f,(W,H)));V=[N.o(i/8).astype(np.float32) for i in range(9)];mm=mem(H,W,c['mieng']) if c.get('mieng') else None;mt=[mem(H,W,e) for e in c['mat']]
@@ -81,7 +95,7 @@ def quay(k):
     X,Y=np.meshgrid(np.arange(W,dtype=np.float32),np.arange(H,dtype=np.float32));gs=lambda e:np.exp(-(((X/W-e[0])/e[2])**2+((Y/H-e[1])/e[3])**2)).astype(np.float32)
     gi=[(gs(x),x) for x in c.get('gio',[])];dau=gs(c['dau']) if c.get('dau') else None
     nhay=c.get('blink') or [x for x in (.55,2.7,4.6,6.9) if x<D-.4];poster=.0
-    pr=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-preset','slow','-crf','28','-pix_fmt','yuv420p','-g','24','-movflags','+faststart',f'{RA}{k}.mp4'],stdin=subprocess.PIPE);e=0.;nd=0.
+    pr=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-preset','slow','-crf','28','-pix_fmt','yuv420p','-g','24','-movflags','+faststart',f'{O}.mp4'],stdin=subprocess.PIPE);e=0.;nd=0.
     for i in range(round(D*FPS)):
         t=i/FPS;F=a
         if P is not None:
@@ -105,9 +119,16 @@ def quay(k):
             if dau is not None:dx+=dau*(3*sin(1.7*t)+4*nd);dy+=dau*(2*sin(2.3*t+1)+9*nd)
             F=cv2.remap(F,X-dx,Y-dy,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
         F=np.clip(F,0,255).astype(np.uint8)
-        if i==0:cv2.imwrite(f'{RA}{k}.webp',F,[cv2.IMWRITE_WEBP_QUALITY,84])
+        if i==0:cv2.imwrite(f'{O}.webp',F,[cv2.IMWRITE_WEBP_QUALITY,84])
         pr.stdin.write(F.tobytes())
-    pr.stdin.close();pr.wait();print(k,round(D,1),'giây',os.path.getsize(f'{RA}{k}.mp4')//1024,'KB','V' if V else '',flush=True)
-if __name__=='__main__':
+    pr.stdin.close();pr.wait();print(ten,round(D,1),'giây',os.path.getsize(f'{O}.mp4')//1024,'KB','V' if V else '',flush=True)
+def quayb(a):
+    ten,k,n=a;im=k.endswith(' im');b=dict([b for s in json.load(open(R+'audio/ep01/b.json'))['s'] for b in s['b']][n])
+    if im: b['m']=''
+    os.makedirs(R+'truyen/ep01b/hinh',exist_ok=True);quay(k.split()[0],R+'truyen/ep01b/hinh/'+ten,b)
+if __name__=='__main__' and sys.argv[1:2]==['b']:             # python3 quaycanh.py b [nhịp...]: phim mức Intermediate
+    L=[(f'{i:02d}',k,i) for i,k in enumerate(B2) if k]+[(t,k,n) for t,(k,n) in DUNG.items()];L=[x for x in L if not sys.argv[2:] or x[0] in sys.argv[2:]]
+    with ProcessPoolExecutor(4) as x:list(x.map(quayb,L))
+elif __name__=='__main__':
     K=sys.argv[1:] or list(C);K=[k for k in K if os.path.exists(f'{S}/tuthe/d{k}.webp') and ('p' not in C[k] or os.path.exists(f'{S}/tuthe/p{k}.webp')) and (not C[k].get('mat') or os.path.exists(f'{S}/tuthe/v{k}.webp'))];print(K)
     with ProcessPoolExecutor(4) as x:list(x.map(quay,K))

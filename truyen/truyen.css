@@ -26,7 +26,7 @@
 .bt.nar{background:#ffe9ad;border-radius:.2em;box-shadow:.16em .16em 0 #1d130c40}
 .bt svg{position:absolute;width:1.5em;height:1.1em;overflow:visible}.bt svg path{fill:#fffdf7;stroke:#1d130c;stroke-width:2;stroke-linejoin:round}
 .bt.bl svg{left:1.3em;top:calc(100% - .06em)}.bt.br svg{right:1.3em;top:calc(100% - .06em);transform:scaleX(-1)}.bt.b svg{left:50%;top:calc(100% - .06em)}.bt.tph svg{right:1.3em;bottom:calc(100% - .06em);transform:scale(-1)}.bt.tl svg{left:1.3em;bottom:calc(100% - .06em);transform:scaleY(-1)}
-.bia .lop,.to .lop{object-position:50% 0;background-position:50% 0;transform-origin:50% 0}.to .bt{font-size:1.5em;text-align:center}
+.bia .lop,.to .lop{object-position:var(--lech,50%) 0;background-position:var(--lech,50%) 0;transform-origin:var(--lech,50%) 0}.to .bt{font-size:1.5em;text-align:center}
 /* bìa */
 .bia h1{position:absolute;inset:auto 0 0;margin:0;padding:2.6em 2.9em .8em .7em;font:800 2.3em/1 'Baloo 2',sans-serif;color:#fff6dd;background:linear-gradient(#0000,#1a0d06d9 62%);text-wrap:balance}
 .bia h1 small{display:block;font:800 .42em/1.3 Nunito,sans-serif;color:#ffd98a;margin-top:.35em}
