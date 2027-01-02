@@ -89,7 +89,7 @@ def quay(k,ra=None,b=None):
     b=b or (TL[n] if 'lap' not in c else None);O=ra or f'{RA}{ten}';D=c.get('lap') or b['e']-b['t'];P=Noi(a,doc(f'{S}/tuthe/p{k}.webp',(W,H))) if 'p' in c else None
     V=None;f=f'{S}/tuthe/v{k}.webp'
     if os.path.exists(f) and (c.get('mat') or c.get('mieng')):
-        N=Noi(a,doc(f,(W,H)));V=[N.o(i/8).astype(np.float32) for i in range(9)];mm=mem(H,W,c['mieng']) if c.get('mieng') else None;mt=[mem(H,W,e) for e in c.get('mat',[])]
+        N=Noi(a,doc(f,(W,H)));V=[N.o(i/8).astype(np.float32) for i in range(9)];mm=np.maximum.reduce([mem(H,W,e) for e in (c['mieng'] if isinstance(c['mieng'],list) else [c['mieng']])]) if c.get('mieng') else None;mt=[mem(H,W,e) for e in c.get('mat',[])]
     vu=None
     if 'vung' in c: vu=np.clip((c['vung']-np.arange(W)/W)/.06+.5,0,1).astype(np.float32)[None,:,None]
     X,Y=np.meshgrid(np.arange(W,dtype=np.float32),np.arange(H,dtype=np.float32));gs=lambda e:np.exp(-(((X/W-e[0])/e[2])**2+((Y/H-e[1])/e[3])**2)).astype(np.float32)
