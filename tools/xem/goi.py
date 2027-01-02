@@ -26,6 +26,12 @@ open(RA + '/index.html', 'w', encoding='utf-8').write(html)
 for p in ['content/catalog.json', 'content/class.json', 'content/khung.json', 'content/tranh-bai.json'] + [f'content/{e}{x}.json' for e in ('ep01', 'ep02') for x in ('', '.lesson', '.words', 'a')]: chep(p)
 for m in ('fonts/*.woff2', 'models/*.json', 'audio/fx/*', 'audio/ep01/*', 'audio/ep02/*', 'truyen/truyen.css', 'truyen/ep01/truyen.json', 'truyen/ep01/hinh/*.webp', 'truyen/ep01/hinh/n/*', 'truyen/ep01/hinh/*.mp4', 'truyen/ep01b/truyen.json', 'truyen/ep01b/hinh/*.webp', 'truyen/ep01b/hinh/n/*', 'truyen/ep01b/hinh/*.mp4', 'truyen/ep02/truyen.json', 'truyen/ep02/hinh/*.webp', 'truyen/ep02/hinh/n/*', 'truyen/ep02/hinh/*.mp4', 'truyen/ep02b/truyen.json', 'truyen/ep02b/hinh/*.webp', 'truyen/ep02b/hinh/n/*', 'truyen/ep02b/hinh/*.mp4'):
     for f in glob.glob(f'{G}/{m}'): chep(os.path.relpath(f, G))
+# mỗi bản tối đa 256 MB: phim từ sách ep01b trở đi nén lại cho nhẹ, chỉ ở bản xem thử
+from concurrent.futures import ThreadPoolExecutor
+def nen(f):
+    t = f + '.t.mp4'; subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', f, '-vf', 'scale=960:-2', '-c:v', 'libx264', '-preset', 'slow', '-crf', '27', '-pix_fmt', 'yuv420p', '-an', '-threads', '1', '-movflags', '+faststart', t], check=True)
+    os.replace(t, f) if os.path.getsize(t) < os.path.getsize(f) else os.remove(t)
+with ThreadPoolExecutor(os.cpu_count()) as e: list(e.map(nen, [f for x in ('ep01b', 'ep02', 'ep02b') for f in glob.glob(f'{RA}/truyen/{x}/hinh/*.mp4')]))
 # ảnh nhỏ gộp gói, theo thứ tự trang. Để rời: phim, ảnh to của sách, ảnh gọi thẳng từ CSS
 ROI = re.compile(r'img/(sach/(san/|nguoi/(?!.*-m\.)|ep0\d-(ngang|bia)|quy|hush|mieng)|icon)|.*\.mp4$'); nhom, B, so, DAU = {}, {}, 0, b'2Q goi anh v1\n\0\0'   # phần đầu tệp, để máy chủ không nhận nhầm gói là một tấm ảnh
 for p in sorted(os.path.relpath(f, RA) for f in glob.glob(RA + '/img/**/*.*', recursive=True) + glob.glob(RA + '/truyen/*/hinh/n/*')):
@@ -45,4 +51,4 @@ for d in sorted(glob.glob(RA + '/truyen/*/hinh')):      # phim câm: hai cảnh 
 ma = open(os.path.join(G, 'tools/xem/goi-anh.js'), encoding='utf-8').read(); t = open(RA + '/index.html', encoding='utf-8').read(); m = '<script type="module" src="js/app.js"></script>'; assert m in t
 open(RA + '/index.html', 'w', encoding='utf-8').write(t.replace(m, '<script>{const __BANG=' + json.dumps(B, separators=(',', ':')) + ';\n' + ma + '}</script>' + m))
 L = sorted(os.path.relpath(os.path.join(d, f), RA) for d, _, F in os.walk(RA) for f in F); print(len(L), 'tệp', round(sum(os.path.getsize(os.path.join(RA, f)) for f in L) / 1e6, 1), 'MB'); print('\n'.join(L))
-assert len(L) <= 512, 'quá 512 tệp'
+assert len(L) <= 512, 'quá 512 tệp'; assert sum(os.path.getsize(os.path.join(RA, f)) for f in L) < 262e6, 'quá 256 MB'
