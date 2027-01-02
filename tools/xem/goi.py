@@ -26,15 +26,15 @@ for p in ['content/catalog.json', 'content/class.json', 'content/khung.json', 'c
 for m in ('fonts/*.woff2', 'models/*.json', 'audio/fx/*', 'audio/ep01/*', 'audio/ep02/*', 'truyen/truyen.css', 'truyen/ep01/truyen.json', 'truyen/ep01/hinh/*.webp', 'truyen/ep01/hinh/n/*', 'truyen/ep01/hinh/*.mp4', 'truyen/ep01b/truyen.json', 'truyen/ep01b/hinh/*.webp', 'truyen/ep01b/hinh/n/*', 'truyen/ep01b/hinh/*.mp4', 'truyen/ep02/truyen.json', 'truyen/ep02/hinh/*.webp', 'truyen/ep02/hinh/n/*', 'truyen/ep02/hinh/*.mp4'):
     for f in glob.glob(f'{G}/{m}'): chep(os.path.relpath(f, G))
 # ảnh nhỏ gộp gói, theo thứ tự trang. Để rời: phim, ảnh to của sách, ảnh gọi thẳng từ CSS
-ROI = re.compile(r'img/(sach/(san/|nguoi/(?!.*-m\.)|ep0\d-(ngang|bia)|quy|hush)|icon)|.*\.mp4$'); nhom, B, so = {}, {}, 0
+ROI = re.compile(r'img/(sach/(san/|nguoi/(?!.*-m\.)|ep0\d-(ngang|bia)|quy|hush)|icon)|.*\.mp4$'); nhom, B, so, DAU = {}, {}, 0, b'2Q goi anh v1\n\0\0'   # phần đầu tệp, để máy chủ không nhận nhầm gói là một tấm ảnh
 for p in sorted(os.path.relpath(f, RA) for f in glob.glob(RA + '/img/**/*.*', recursive=True) + glob.glob(RA + '/truyen/*/hinh/n/*')):
     if not ROI.match(p): d = os.path.dirname(p); nhom.setdefault('nha' if d in ('img', 'img/ep03', 'img/ep04', 'img/ep05') or p in bia or re.match(r'img/sach/ep01-', p) else d, []).append(p)
 os.makedirs(RA + '/goi', exist_ok=True)
 for d, ds in nhom.items():
-    ds.sort(key=lambda p: ('/n/' in p and not p.endswith(('bia.webp', 'ngang.webp')), p)); b = b''; dau = 1
+    ds.sort(key=lambda p: ('/n/' in p and not p.endswith(('bia.webp', 'ngang.webp')), p)); b = DAU; dau = 1
     for i, p in enumerate(ds):
         x = open(os.path.join(RA, p), 'rb').read(); B[p] = [so, len(b), len(x)]; b += x; os.remove(os.path.join(RA, p))
-        if i == len(ds) - 1 or len(b) > (5e5 if dau else 13e5): open(f'{RA}/goi/{so}.bin', 'wb').write(b); so += 1; b = b''; dau = 0
+        if i == len(ds) - 1 or len(b) > (5e5 if dau else 13e5): open(f'{RA}/goi/{so}.bin', 'wb').write(b); so += 1; b = DAU; dau = 0
 ma = open(os.path.join(G, 'tools/xem/goi-anh.js'), encoding='utf-8').read(); t = open(RA + '/index.html', encoding='utf-8').read(); m = '<script type="module" src="js/app.js"></script>'; assert m in t
 open(RA + '/index.html', 'w', encoding='utf-8').write(t.replace(m, '<script>{const __BANG=' + json.dumps(B, separators=(',', ':')) + ';\n' + ma + '}</script>' + m))
 L = sorted(os.path.relpath(os.path.join(d, f), RA) for d, _, F in os.walk(RA) for f in F); print(len(L), 'tệp', round(sum(os.path.getsize(os.path.join(RA, f)) for f in L) / 1e6, 1), 'MB'); print('\n'.join(L))
