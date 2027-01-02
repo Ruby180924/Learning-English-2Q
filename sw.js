@@ -16,7 +16,7 @@ const CODE = '2q-code-23', MEDIA = '2q-media-18', SLOW = 4000;
 const ROOT = new URL('./', self.location).href, at = p => new URL(p, ROOT).href;
 const STEPS = ['watch', 'words', 'listen', 'sound', 'speak', 'read', 'grammar', 'write', 'quiz'].map(s => `js/steps/${s}.js`); // app.js mở các tệp này theo tên ghép
 const COMMON = ['props', 'quan', 'queenie', 'quy', 'hush', 'buffalo', 'king', 'horse', 'giong', 'giongkid', 'foe', 'smith']; // nhân vật 3D cho phần học của tập chưa vẽ tranh mới
-const SAN = ['san/troi', 'san/nui', 'san/may', 'san/dong', 'san/co', 'san/trong', 'san/nha', 'nguoi/quy-sleep', 'nguoi/gb-dung', ...['dung', 'mung', 'nghi', 'chao', 'jump', 'buon'].flatMap(d => ['quan', 'quee', 'quy'].flatMap(a => a === 'quy' ? [`nguoi/${a}-${d}`] : [`nguoi/${a}-${d}`, `nguoi/${a}-${d}-m`]))].map(x => `img/sach/${x}.webp`); // Đấu trường, tủ đồ, màn nghỉ (js/san.js, js/nguoi.js)
+const SAN = ['san/troi', 'san/nui', 'san/may', 'san/dong', 'san/co', 'san/trong', 'san/nha', 'nguoi/quy-sleep', 'nguoi/gb-dung', ...['band', 'non', 'wrap', 'crown', 'helmet'].map(m => 'nguoi/mu-' + m), 'mieng-nen', 'mieng-ham', 'mieng-tren', 'mieng-duoi', ...['dung', 'mung', 'nghi', 'chao', 'jump', 'buon'].flatMap(d => ['quan', 'quee', 'quy'].flatMap(a => a === 'quy' ? [`nguoi/${a}-${d}`] : [`nguoi/${a}-${d}`, `nguoi/${a}-${d}-m`]))].map(x => `img/sach/${x}.webp`); // Đấu trường, tủ đồ, màn nghỉ (js/san.js, js/nguoi.js)
 const isMedia = u => /^(audio|models|img|fonts|truyen\/\w+\/hinh)\//.test(u.href.slice(ROOT.length)), boQua = u => /^truyen\/.+\.(mp4|mp3)$/.test(u.href.slice(ROOT.length)); // phim câm của sách lật nặng 45 MB: chỉ lưu tranh tĩnh, mất mạng vẫn đọc được sách
 
 // lần đầu: đọc index.html rồi lần theo các dòng import để lưu đủ mã, không phải kê tay từng tệp

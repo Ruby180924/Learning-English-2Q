@@ -10,8 +10,19 @@ const mau = (ai, look) => Object.fromEntries(['shirt', 'hair', 'shoes'].map(k =>
 const KHO = new Map(), nho = (k, f, n = 60) => { if (!KHO.has(k)) { KHO.set(k, f().catch(e => { KHO.delete(k); throw e; })); if (KHO.size > n) KHO.delete(KHO.keys().next().value); } return KHO.get(k); };
 const anh = t => nho(t, () => new Promise((r, j) => { const i = new Image(); i.onload = () => r(i); i.onerror = () => j(Error('thiếu hình ' + t)); i.src = url(`img/sach/nguoi/${t}.webp`); }));
 const giay = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
-/** Hình một dáng đã tô màu trang phục. Trả về canvas dùng chung, đừng vẽ đè lên. */
+// mũ: chỗ đội trên đầu từng dáng [giữa trán x, mép mũ y, bề ngang đầu, độ nghiêng]; từng mũ [rộng so với đầu, mép trán nằm ở bao nhiêu phần chiều cao mũ, lệch ngang]
+const DAT = { 'quan-dung': [102, 84, 168, 0], 'quan-mung': [160, 76, 166, -3], 'quan-nghi': [106, 84, 172, -10], 'quan-chao': [158, 82, 172, 2], 'quan-jump': [222, 82, 180, -5], 'quan-buon': [116, 114, 184, 0], 'quee-dung': [90, 84, 152, -5], 'quee-mung': [170, 82, 158, -2], 'quee-nghi': [132, 84, 166, -10], 'quee-chao': [131, 86, 168, -5], 'quee-jump': [242, 84, 164, 6], 'quee-buon': [104, 120, 176, -4] };
+const MU = { band: [1.06, .62, .02], non: [1.5, .93, 0], wrap: [1.1, .9, 0], crown: [1, .98, 0], helmet: [1.14, .62, 0] }, PAD = 110; // chừa thêm PAD điểm ảnh ở trên và hai bên cho mũ
+const coMu = (ai, d, l) => MU[l?.hat] && DAT[`${ai}-${d}`];
+/** Hình một dáng đã tô màu trang phục, có mũ thì khung rộng thêm PAD ở trên và hai bên. Trả về canvas dùng chung, đừng vẽ đè lên. */
 export const hinh = (hero, dang, look) => {
+  const ai = AI(hero), g = coMu(ai, dang, look); if (!g) return than(hero, dang, look);
+  return nho(`mu ${ai}-${dang} ${look.hat} ${JSON.stringify(mau(ai, look))}`, async () => {
+    const [a, m] = await Promise.all([than(hero, dang, look), anh('mu-' + look.hat)]), c = giay(a.width + 2 * PAD, a.height + PAD), x = c.getContext('2d'), [k, y, lech] = MU[look.hat], w = g[2] * k, h = w * m.naturalHeight / m.naturalWidth;
+    x.drawImage(a, PAD, PAD); x.translate(PAD + g[0], PAD + g[1]); x.rotate(g[3] * Math.PI / 180); if (look.hat === 'band') x.scale(-1, 1); x.drawImage(m, -w / 2 + lech * w, -h * y, w, h); return c; // đuôi khăn lật ra phía sau tai, không che mắt
+  });
+};
+const than = (hero, dang, look) => {
   const ai = AI(hero), t = `${ai}-${dang}`, M = mau(ai, look), ds = Object.entries(M);
   return nho(t + JSON.stringify(M), async () => {
     const [a, m] = await Promise.all([anh(t), ds.length ? anh(t + '-m') : null]), W = a.naturalWidth, H = a.naturalHeight, c = giay(W, H), x = c.getContext('2d', { willReadFrequently: !!m }); x.drawImage(a, 0, 0); if (!m) return c;
@@ -24,11 +35,11 @@ export const hinh = (hero, dang, look) => {
   });
 };
 /** Đầu nhân vật cho thẻ tên, bảng điểm: chuỗi HTML, tự vẽ khi được đưa vào trang */
-export const dau = (look, hero, vui) => `<nv-dau class="hd" data-h="${AI(hero)}" data-l="${Object.entries(mau(AI(hero), look)).map(([k, v]) => k + v).join()}"${vui ? ' data-v' : ''} aria-hidden="true"></nv-dau>`;
+export const dau = (look, hero, vui) => `<nv-dau class="hd" data-h="${AI(hero)}" data-l="${Object.entries(mau(AI(hero), look)).map(([k, v]) => k + v).join()}"${MU[look?.hat] ? ` data-mu="${look.hat}"` : ''}${vui ? ' data-v' : ''} aria-hidden="true"></nv-dau>`;
 customElements.get('nv-dau') || customElements.define('nv-dau', class extends HTMLElement {
   async connectedCallback() {
-    if (this.firstChild) return; const ai = this.dataset.h, d = 'v' in this.dataset && ai !== 'gb' ? 'mung' : 'dung', look = Object.fromEntries((this.dataset.l || '').split(',').filter(Boolean).map(s => s.split(/(?=#)/))), c = giay(200, 228); this.append(c);
-    const s = await hinh(ai === 'quee' ? 'queenie' : ai, d, look).catch(() => null), [x, w] = DAU[`${ai}-${d}`]; if (s) c.getContext('2d').drawImage(s, x, 0, w, w * 1.14, 0, 0, 200, 228);
+    if (this.firstChild) return; const ai = this.dataset.h, d = 'v' in this.dataset && ai !== 'gb' ? 'mung' : 'dung', look = Object.fromEntries((this.dataset.l || '').split(',').filter(Boolean).map(s => s.split(/(?=#)/))), c = giay(200, 228), mu = this.dataset.mu; if (mu) look.hat = mu; this.append(c);
+    const s = await hinh(ai === 'quee' ? 'queenie' : ai, d, look).catch(() => null), [x, w] = DAU[`${ai}-${d}`]; if (!s) return; const M = coMu(ai, d, look), r = M ? w * 1.34 : w; c.getContext('2d').drawImage(s, M ? x + PAD - (r - w) / 2 : x, M ? PAD - w * .36 : 0, r, r * 1.14, 0, 0, 200, 228);
   }
 });
 // việc nhân vật 3D trước đây làm được, nay ứng với dáng nào và cử động nào
@@ -39,8 +50,8 @@ export function nguoi({ hero = 'quan', look = {} } = {}, viec = 'idle') {
   const N = {
     el, look, viec: '', async action(v, s) {
       clearTimeout(het); const [d, cu] = VIEC[v] || VIEC.idle, lan = ++my, co = CO[`${ai}-${d}`] ? d : 'dung'; N.viec = v; if (s || v === 'jump') het = setTimeout(() => N.action('idle'), (s || 1.5) * 1000);
-      const c = await hinh(hero, co, N.look).catch(() => null); if (!c || lan !== my) return N; const [w, h, cao, nang] = CO[`${ai}-${co}`];
-      if (dang !== co || !than.lastChild) { dang = co; const k = giay(w, h); k.getContext('2d').drawImage(c, 0, 0); k.style.cssText = `height:${cao * 100}%;bottom:${nang * 100}%`; const cu2 = [...than.children]; than.append(k); cu2.forEach(x => { x.classList.add('di'); setTimeout(() => x.remove(), 170); }); }
+      const c = await hinh(hero, co, N.look).catch(() => null); if (!c || lan !== my) return N; const [, h, cao, nang] = CO[`${ai}-${co}`];
+      if (dang !== co || !than.lastChild) { dang = co; const k = giay(c.width, c.height); k.getContext('2d').drawImage(c, 0, 0); k.style.cssText = `height:${cao * c.height / h * 100}%;bottom:${nang * 100}%`; const cu2 = [...than.children]; than.append(k); cu2.forEach(x => { x.classList.add('di'); setTimeout(() => x.remove(), 170); }); }
       than.className = 'nv-t'; void than.offsetWidth; than.className = 'nv-t nv-' + cu; return N;
     },
     async mac(l) { N.look = l; dang = ''; return N.action(N.viec === 'jump' ? 'idle' : N.viec); }, tat() { clearTimeout(het); my++; el.remove(); }

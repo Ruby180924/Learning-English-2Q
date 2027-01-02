@@ -22,8 +22,8 @@ def xep(them,xuat,T,TU,CANH):
     canh('b33',1,'ep02b/hinh/33',cat=[.4,.4])
     for k in ('2-c01','2-c09','2-c18','2-c48','2-c31','2-c60'):
         if k in T: T[k].setdefault('than',[.5,.5,.3,.4])
-    them('2-gq','b2-gq',900,'b2-gqv',{'chao':'b2-gqp','mung':'b2-gqp'},mieng=[[.5,.53,.17,.08]],mat=[[.5,.42,.28,.07]],dau=[[.5,.44,.34,.24]],gio=[[.1,.5,.16,.2,5,4,.6,4],[.9,.5,.16,.2,-5,4,.55,4]],than=[.5,.55,.35,.35],cat=[.5,.45])
-    them('2-gt','b2-gt',900,'b2-gtv',{'chao':'b2-gtp','mung':'b2-gtp'},mieng=[[.5,.5,.1,.05]],mat=[[.5,.42,.2,.04]],dau=[[.5,.4,.26,.2]],gio=[[.5,.16,.26,.12,6,5,.7,4],[.2,.7,.14,.2,4,3,.5,4]],than=[.5,.5,.35,.35],cat=[.5,.42])
+    them('2-gq','b2-gq',900,'b2-gqv',{'chao':'b2-gqp','mung':'b2-gqp'},mieng=[[.515,.56,.15,.05]],mat=[[.355,.51,.1,.06],[.625,.475,.085,.06]],dau=[[.48,.5,.28,.14]],gio=[[.1,.5,.16,.2,5,4,.6,4],[.9,.5,.16,.2,-5,4,.55,4]],than=[.5,.55,.35,.35],cat=[.5,.45])
+    them('2-gt','b2-gt',900,'b2-gtv',{'chao':'b2-gtp','mung':'b2-gtp'},mieng=[[.515,.475,.09,.035]],mat=[[.435,.385,.075,.04],[.59,.382,.065,.04]],dau=[[.5,.4,.26,.2]],gio=[[.5,.16,.26,.12,6,5,.7,4],[.2,.7,.14,.2,4,3,.5,4]],than=[.5,.5,.35,.35],cat=[.5,.42])
     if 'g_quan' in T: T['g_quan_run']=dict(goc='quan-run',than=[.5,.5,.24,.5],cat=[.5,.5])
     tm=dict(rain='2-tu-mua',minuong='2-tu-congchua',mountain='2-c40',wave='2-c35',elephant='2-c20',rooster='2-tu-ga',boat='2-tu-thuyen',wall='2-tu-tuong',storm='2-c03',dawn='2-c20',flood='2-c36',thunder='2-tu-sam',dike='2-c63',king='2-c22',queenie='2-c04',quan='g_quan_run',sontinh='2-c40',thuytinh='2-c35')
     thieu=[v for v in tm.values() if v not in T]

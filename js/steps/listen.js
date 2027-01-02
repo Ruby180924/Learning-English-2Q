@@ -26,7 +26,7 @@ const pick = (ctx, r, S, right, replay, onno) => new Promise(res => {
 const KIND = {
   // nghe một câu trong phim, chọn cảnh có câu đó
   async pic(ctx, it, again, r) {
-    const { el, lv, beats: B } = ctx, b = B[it.b], bar = soundBar({ beat: b, lv }), O = shuffle(it.o); el.innerHTML = `${head('Nghe rồi chọn cảnh', '', again)}<div class="ls-bar"></div><div class="ls-pics">${O.map((x, j) => `<button class="k-shot" data-j="${j}" style="--i:${j};--y:${focus(ctx, x)}%" aria-label="Cảnh ${j + 1}"><img src="${still(x, ctx.epId, lv)}" alt="" draggable="false"><b class="k-mk"></b></button>`).join('')}</div>`; $('.ls-bar', el).append(bar.el); const S = $$('.k-shot', el), X = b => $('.k-mk', b).innerHTML = ic('x'); r.after(380, () => bar.go());
+    const { el, lv, beats: B } = ctx, b = B[it.b], bar = soundBar({ beat: b, lv }), O = shuffle(it.o); el.innerHTML = `${head('Cảnh trong đoạn nghe', '', again)}<div class="ls-bar"></div><div class="ls-pics">${O.map((x, j) => `<button class="k-shot" data-j="${j}" style="--i:${j};--y:${focus(ctx, x)}%" aria-label="Cảnh ${j + 1}"><img src="${still(x, ctx.epId, lv)}" alt="" draggable="false"><b class="k-mk"></b></button>`).join('')}</div>`; $('.ls-bar', el).append(bar.el); const S = $$('.k-shot', el), X = b => $('.k-mk', b).innerHTML = ic('x'); r.after(380, () => bar.go());
     const a = await pick(ctx, r, S, O.indexOf(it.b), () => bar.go(.75), X); S.forEach((s, k) => { s.disabled = true; const w = O[k] === it.b; s.classList.add(w ? 'ok' : k === a.k ? 'no' : 'k-dim'); if (w) $('.k-mk', s).innerHTML = ic('check'); else if (k === a.k) X(s); }); a.ok ? r.after(250, () => praise(ctx)) : r.after(500, () => bar.go());
     await ctx.verdict(a.ok, `<span lang="en">${esc(b.en)}</span>`, esc(b.vi)); return a.first;
   },

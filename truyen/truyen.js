@@ -38,7 +38,7 @@ function bay() {      // bày lại sách theo khổ màn hình
   const w = ban.clientWidth - 20, h = ban.clientHeight - 24; doi = w / h > 1.05 ? 1 : 0; H = Math.min(h, (doi ? w / 2 : w) * 1.4); W = Math.floor(H / 1.4); H = Math.floor(W * 1.4);
   sach.style.cssText = `width:${doi ? 2 * W : W}px;height:${H}px;font-size:${W / 23}px`; if (!el.length) el = Array.from({ length: N + 2 }, (_, i) => trang(i)); cho = Math.min(cho, lanCuoi()); hien(cho);
 }
-function lech(c) { sach.classList.toggle('bia1', !!doi && c === 0); sach.style.translate = doi ? (c === 0 ? -W / 2 : c === lanCuoi() && (N + 2) % 2 === 0 ? W / 2 : 0) + 'px 0' : '0 0'; }
+function lech(c) { G.classList.toggle('obia', c === 0); sach.classList.toggle('bia1', !!doi && c === 0); sach.style.translate = doi ? (c === 0 ? -W / 2 : c === lanCuoi() && (N + 2) % 2 === 0 ? W / 2 : 0) + 'px 0' : '0 0'; }
 // Thứ tự tải: tranh của trang đang mở, tranh hai trang kế, phim câm đang cần, rồi mới tới phần còn lại. Lật sang trang khác thì xếp lại hàng, việc chưa bắt đầu bị bỏ.
 const ANH = {}, KHO = {}, CO = new Set(); let hang = [], ban__ = 0;      // CO: tranh rõ đã tải xong
 const gan = (v, k) => { v.dataset.ro = 1; v.style.backgroundImage = `url('${nhe_(k)}')`; };

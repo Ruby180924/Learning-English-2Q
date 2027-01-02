@@ -70,3 +70,4 @@
 .nhung #kieu{display:none}#doi{display:none}.nhung #doi{display:block}#doi .a{display:none}[data-kieu=moi] #doi .a{display:inline}[data-kieu=moi] #doi .b{display:none}
 .nhung{background:none;padding:0}.nhung #dk{padding:6px 12px 8px}.nhung .bt>i{cursor:help}
 @media(max-height:480px){.nhung #dk{position:absolute;right:max(6px,env(safe-area-inset-right));top:50%;translate:0 -50%;flex-direction:column;gap:6px;padding:0;z-index:6}.nhung #dk button{width:40px;height:40px}.nhung #phat{width:48px!important;height:48px!important}.nhung #ban{margin-right:58px}.nhung #tua{height:16px;margin-top:0}#goc{position:relative}}
+.nhung.obia:not(.chay) :is(#dk,#tua){visibility:hidden}/* ở bìa chỉ có một nút phát, nằm trên bìa */

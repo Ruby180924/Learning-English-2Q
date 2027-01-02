@@ -52,6 +52,14 @@ Gói ChatGPT Plus có giới hạn lượt vẽ: đo ngày 01/01/2027: khoảng 
 - Tab Mũ trong tủ đồ đang ẩn (`MU_TRANH` ở `js/screens/avatar.js`) vì chưa có tranh mũ.
 - Thêm hình vào hai thư mục này thì thêm tên vào `SAN` ở `sw.js` để mất mạng vẫn có.
 
+## Phần học nằm trên trang sách
+Bố cục do ChatGPT đề xuất (02/01/2027). `css/trang.css`, nạp sau cùng; `lesson()` trong `js/app.js` gắn lớp `.trang` cho mọi phần trừ Xem phim và Đọc.
+- Máy tính: trang trái là tranh, trang phải là bài, nút ở chân trang phải. Điện thoại dọc: một trang, tranh trên bài dưới. Điện thoại ngang: nút và lời chấm nằm ở chân trang tranh để không che bài.
+- Khối chọn, thanh nghe, ô chữ: nền giấy, viền mực (`--muc`), không dùng khối trắng nổi có bóng màu.
+- Dạng bài mới: thử ba khổ 1280x720, 390x780, 844x390, xem lời chấm có che lựa chọn không.
+- Phát âm: hình khoang miệng `img/sach/mieng-*.webp` (`tools/sach/verieng.py mieng` rồi `mieng.py`): nền, hàm dưới, hai môi; lưỡi và luồng hơi vẽ bằng SVG nên vẫn cử động. Toạ độ giữ đúng hình vector cũ.
+- Mũ trong tủ đồ: `verieng.py mu` rồi `mu.py`; chỗ đội ở bảng `DAT`, `MU` trong `js/nguoi.js`.
+
 ## Tải nhanh
 
 - Sau mỗi lần `truyen/dung.py`, `quaycanh.py` hoặc `bai.py` đổi tranh: chạy `python3 tools/sach/nhe.py`. Nó làm bản ảnh nhẹ `truyen/<tập>/hinh/n/`, tranh mờ hiện ngay lúc chờ (ô `mo` trong `truyen.json`, tệp `js/tranh-mo.js`).
