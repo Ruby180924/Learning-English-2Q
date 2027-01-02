@@ -24,6 +24,7 @@ for p in M.TRANG:
     for k in p:
         for b in (range(k[0][0],k[0][1]+1) if isinstance(k[0],tuple) else [k[0]]): nhip[b]=k[1]
 T=lambda k:f'{S}/tuthe/d{t}-{k}.webp';W=[(T(M.RONG.get(k,k)),f'{R}img/ep0{t}a/{b:02d}.webp',DOC.get(k,40),(640,400),80) for b,k in nhip.items()]
+W+=[(T(x.split()[0]),f'{R}img/ep0{t}b/{i:02d}.webp',DOC.get(x.split()[0],40),(640,400),80) for i,x in enumerate(getattr(Q,'B',[]))]      # ảnh từng câu mức Intermediate
 js=re.search(rf"ep0{t}: \{{([^}}]*)\}}",open(R+'js/sach.js').read())
 if js: W+=[(T(k),f'{R}img/sach/ep0{t}-{k}.webp',None,(540,360),84) for k in set(re.findall(r"'(\d\d\w*)'",js[1]))]
 W+=[(T('ngang'),f'{R}img/sach/ep0{t}-ngang.webp',None,(1152,768),84),(T('bia'),f'{R}img/sach/ep0{t}-bia.webp',None,(832,1248),84)]
