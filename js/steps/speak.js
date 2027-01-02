@@ -1,16 +1,12 @@
 // Nói: vào vai nhân vật trong chính cảnh phim, gọi hình với nhân vật (lời soạn sẵn), rồi hát theo nhịp trống
-import * as THREE from '../vendor/three.module.min.js';
 import { $, $$, h, ic, esc, me, sfx, wait, audioOn, norm, still, url } from '../ui.js';
-import { T3 } from '../three3d.js';
+import { T3, THREE, FX, props, prop, HOLD, drum } from '../three3d.js';
 import { song, nap, vai } from '../tranh-song.js';
 import { burstAt } from './kit.js';
 import { coTranh, CANH } from '../tranh-bai.js';
-import { FX } from '../stage/fx.js';
-import { props, prop } from '../stage/pack.js';
-import { HOLD } from '../stage/film.js';
-import { drum } from '../stage/drum.js';
 import { say, play, hush, level, playing, micLevel, clipOf, wordTimes, turn, drumMic, face, STATE, ear, listen, record, stopListening, praise } from '../speech.js';
-const TALL = { giongkid: 1.0, giong: 1.4, quan: 1.1, queenie: 1.1, quy: .95, mother: 1.2, farmer: 1.2, envoy: 1.15, king: 1.4, smith: 1.2, foe: 1.1, hush: .8, sontinh: 1.42, thuytinh: 1.46, minuong: 1.25, antiem: 1.36, leloi: 1.4, vualoi: 1.45, kimquy: 1.3, fisher: 1.3 }, V = new THREE.Vector3(), Q = new THREE.Quaternion();
+const TALL = { giongkid: 1.0, giong: 1.4, quan: 1.1, queenie: 1.1, quy: .95, mother: 1.2, farmer: 1.2, envoy: 1.15, king: 1.4, smith: 1.2, foe: 1.1, hush: .8, sontinh: 1.42, thuytinh: 1.46, minuong: 1.25, antiem: 1.36, leloi: 1.4, vualoi: 1.45, kimquy: 1.3, fisher: 1.3 };
+let V, Q; // điểm và hướng tạm của cảnh 3D
 const phone = '<path d="M7.200 3.500 9.800 4c.6.1 1 .6 1.100 1.200l.4 2.600c.1.600-.1 1.100-.600 1.500L9 10.500c1 2 2.500 3.500 4.500 4.500l1.200-1.700c.4-.5.9-.7 1.500-.6l2.600.4c.600.1 1.100.5 1.200 1.100l.5 2.600c.1.900-.5 1.700-1.400 1.700C10.700 18.500 5.500 13.300 5.500 4.900c0-.9.800-1.500 1.700-1.400z"/>', phoneIc = (r = 0) => `<svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="transform:rotate(${r}deg)">${phone}</svg>`;
 const kb = '<svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5 5.500h14A2.500 2.500 0 0 1 21.500 8v8a2.500 2.500 0 0 1-2.500 2.500H5A2.500 2.500 0 0 1 2.500 16V8A2.500 2.500 0 0 1 5 5.500zM6 9v2h2V9zm4 0v2h2V9zm4 0v2h2V9zM7.500 13.500v2h9v-2z"/></svg>';
 
@@ -32,7 +28,7 @@ function daoDien(ctx, host, veil) {
 function director(ctx, host, veil) {
   const D = { P: {}, ex: [], main: null, fx: [], cam: null, to: null, t: 0, mood: null }; let my = 0; D.gen = 0;
   D.scene = async (set, who, o = {}) => {
-    if (!T3.init()) { host.innerHTML = `<img class="sp-img" src="${still(o.still ?? 0, ctx.epId, ctx.lv)}" alt="">`; return; } const id = ++my; veil.classList.add('on'); await wait(veil._first ? 230 : 0); veil._first = 1; if (id !== my || !ctx.alive) return; T3.clear(); T3.mount(host); T3.mode = 'speak'; const S = T3.S, [, pk] = await Promise.all([S.use(set), props()]); D.pk = pk; const A = await S.actor('sk_' + who, { m: who, seed: 2 }); if (id !== my || !ctx.alive) return; for (const k in D.P) D.P[k].removeFromParent(); D.ex.forEach(e => e.removeFromParent()); D.P = {}; D.ex = []; D.fx = []; D.run = null; D.gen++; D.main = A; D.name = who; const z = o.z ?? (set === 'peak' ? .75 : .95), x = o.x ?? 0; D.at = [x, z]; A.position.set(x, S.set.H?.(x, z) || 0, z); A.rotation.set(0, 0, 0); A.scale.setScalar(1); A.slots.handR.clear(); A.slots.handL.clear(); A.action('idle', { snap: 1 }).face('open', 'smile'); S.scene.add(A); D.P[who] = A; if (o.hold) D.hold(A, o.hold);
+    V ||= THREE && new THREE.Vector3(); Q ||= THREE && new THREE.Quaternion(); if (!T3.init()) { host.innerHTML = `<img class="sp-img" src="${still(o.still ?? 0, ctx.epId, ctx.lv)}" alt="">`; return; } const id = ++my; veil.classList.add('on'); await wait(veil._first ? 230 : 0); veil._first = 1; if (id !== my || !ctx.alive) return; T3.clear(); T3.mount(host); T3.mode = 'speak'; const S = T3.S, [, pk] = await Promise.all([S.use(set), props()]); D.pk = pk; const A = await S.actor('sk_' + who, { m: who, seed: 2 }); if (id !== my || !ctx.alive) return; for (const k in D.P) D.P[k].removeFromParent(); D.ex.forEach(e => e.removeFromParent()); D.P = {}; D.ex = []; D.fx = []; D.run = null; D.gen++; D.main = A; D.name = who; const z = o.z ?? (set === 'peak' ? .75 : .95), x = o.x ?? 0; D.at = [x, z]; A.position.set(x, S.set.H?.(x, z) || 0, z); A.rotation.set(0, 0, 0); A.scale.setScalar(1); A.slots.handR.clear(); A.slots.handL.clear(); A.action('idle', { snap: 1 }).face('open', 'smile'); S.scene.add(A); D.P[who] = A; if (o.hold) D.hold(A, o.hold);
     D.cam = null; D.frame(o.view || 'mid'); S.onframe = dt => tick(dt); S.run(); S.frame(1 / 30); veil.classList.remove('on');
   };
   D.hold = (A, k) => { const c = HOLD[k]; if (!c) return; const q = prop(D.pk, k, { s: c[3], p: c[2] }); q.rotation.set(...c[1]); A.slots['hand' + c[0]].add(q); };

@@ -1,5 +1,6 @@
 // Giờ học của em: đếm phút học, giới hạn mỗi ngày, giờ nghỉ, màn nghỉ và tấm "Giờ học" mở từ Cài đặt.
 import { $, $$, ic, me, store, sfx, sheet } from './ui.js';
+import { nguoi } from './nguoi.js';
 
 const DEF = { max: 0, quiet: { on: false, from: '20:30', to: '06:00' } }; // max: số phút học mỗi ngày, 0 là không giới hạn
 export const limits = () => { const l = store.get('limits', {}); return { ...DEF, ...l, quiet: { ...DEF.quiet, ...l.quiet } }; };
@@ -15,9 +16,8 @@ export function rest(now = new Date()) {
   if (L.max && used >= L.max) return { why: 'max', title: 'Hôm nay đủ rồi', text: `Đã học ${Math.round(used)} phút. Mai bạn học tiếp.` }; return null;
 }
 export async function nap(setView, T3, stop) {
-  const q = stop.why === 'quiet', bg = q ? '#2c2453' : '#ffc02e', e = await setView(`<div class="nap ${q ? 'night' : ''}" style="--b:${bg}"><div class="p3d"></div>${q ? '<div class="zz" aria-hidden="true"><b>z</b><b>z</b><b>z</b></div>' : ''}<div class="ntx"><h1>${stop.title}</h1><p>${stop.text}</p><a class="btn big paper" href="#home">Hành trình</a></div></div>`, 'nap-scr');
-  if (!T3.init()) return; T3.mount($('.p3d', e)); T3.S.run(); const A = (await T3.show('quy', { spin: false, bg, act: q ? 'sit' : 'wave', cam: innerWidth > innerHeight ? [-.95, .85, 3.9, -.95, .62, 0, 27] : [0, 1.0, 4.1, 0, .62, 0, 21] }))?.userData.actor;
-  if (!q || !A) return; if (e.isConnected) { A.face('shut', 'tiny'); A.look.set(.1, .26); addEventListener('hashchange', () => { A.face('open', 'smile'); A.look.set(0, 0); }, { once: true }); }
+  const q = stop.why === 'quiet'; T3.hide(); const e = await setView(`<div class="nap ${q ? 'night' : ''}"><div class="nap-n"></div><div class="nap-q">${q ? '<div class="zz" aria-hidden="true"><b>z</b><b>z</b><b>z</b></div>' : ''}</div><div class="ntx"><h1>${stop.title}</h1><p>${stop.text}</p><a class="btn big paper" href="#home">Hành trình</a></div></div>`, 'nap-scr');
+  $('.nap-q', e).prepend(nguoi({ hero: 'quy' }, q ? 'sleep' : 'wave').el);
 }
 
 // ---- tấm "Giờ học": chọn là lưu ngay

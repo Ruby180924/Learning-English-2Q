@@ -2,7 +2,7 @@
 import { store, url, h, $, toast, sfx, esc, ic, sheet, epOf, epNow } from '../../ui.js';
 import { STEPS } from '../../app.js';
 import { works } from '../../mywork.js';
-import { KID } from './pics-class.js';
+import { dau } from '../../nguoi.js';
 import { EXAMPLES } from './specs.js';
 export const SK = [['listen', 'Nghe', 'ear', 'phần Nghe'], ['speak', 'Nói', 'mic', 'phần Nói'], ['read', 'Đọc', 'book', 'phần Đọc'], ['write', 'Viết', 'pen', 'phần Viết'], ['grammar', 'Ngữ pháp', 'blocks', 'Ngữ pháp'], ['words', 'Từ mới', 'cards', 'Từ mới']];
 export const skName = k => SK.find(s => s[0] === k)?.[1] || k;
@@ -24,8 +24,8 @@ export async function klass() {
 const offDays = d => { let n = 0; for (let i = d.length - 1; i >= 0 && !d[i]; i--) n++; return n === d.length ? 0 : n; };
 export const mean = a => { const b = a.filter(v => v != null); return b.length ? Math.round(b.reduce((x, y) => x + y, 0) / b.length) : null; };
 export const need = p => p.avg == null ? 999 : p.avg - (p.off >= 4 ? 14 : 0);
-export const kid = p => KID[p.id] || KID[p.hero] || KID.quan;
-export const ava = (p, cls = '') => `<span class="ava ${cls}" style="--c:${p.look?.shirt || '#43aee0'}"><img src="${kid(p)}" alt="" draggable="false"></span>`;
+export const kid = p => dau(p.look, p.hero); // đầu nhân vật, là thẻ chứ không phải đường dẫn hình
+export const ava = (p, cls = '') => `<span class="ava ${cls}" style="--c:${p.look?.shirt || '#43aee0'}">${kid(p)}</span>`;
 export function addPupil(nick, hero, lv) { const a = store.get('tpupils', []), C = { quan: '#43aee0', queenie: '#ff8fae', quy: '#5fb944', giongkid: '#e94b3c' }; const p = { id: 'n' + Date.now().toString(36), nick, hero, look: { shirt: C[hero] }, lv, days: Array(14).fill(0), skills: Object.fromEntries(SK.map(s => [s[0], null])), hist: {}, stars: 0, last: 'Chưa học', missed: [], writing: '', note: '' }; a.push(p); store.set('tpupils', a); return p; }
 export const dropPupil = id => { const a = store.get('tpupils', []), i = a.findIndex(p => p.id === id), [p] = i < 0 ? [] : a.splice(i, 1); store.set('tpupils', a); return () => { if (!p) return; const b = store.get('tpupils', []); b.splice(i, 0, p); store.set('tpupils', b); }; };
 export const isMine = p => p.id[0] === 'n';

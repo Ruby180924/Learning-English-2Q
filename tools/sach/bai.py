@@ -95,4 +95,5 @@ export const CANH = '''+j(CANH)+''';
 print(len(T),'tranh',len(VIEC),'tệp mới',sum(os.path.getsize(RA+f) for f in os.listdir(RA))//1024,'KB')
 import re
 L=sorted(f[:-5] for f in os.listdir(RA) if f.endswith('.webp'));CHUNG=re.compile(r'(qu|ha|kh|hu|hu2|hu3|quan|quee)(-|$)')
-json.dump({e:[f for f in L if (not f[1:2]=='-' if e=='ep01' else f.startswith(e[3]+'-') or CHUNG.match(f))] for e in CANH},open(R+'content/tranh-bai.json','w'),separators=(',',':'))   # để sw.js giữ sẵn tranh bài học khi mất mạng
+GOC=sorted(set(re.findall(r'"goc":"(truyen/[^"]+)"',open(R+'js/tranh-bai.js').read())))   # tranh lấy thẳng từ sách
+json.dump({e:[f for f in L if (not f[1:2]=='-' if e=='ep01' else f.startswith(e[3]+'-') or CHUNG.match(f))]+[g for g in GOC if g.startswith('truyen/'+e)] for e in CANH},open(R+'content/tranh-bai.json','w'),separators=(',',':'))   # để sw.js giữ sẵn tranh bài học khi mất mạng

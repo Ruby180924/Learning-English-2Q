@@ -4,6 +4,7 @@
 import { url } from './ui.js';
 import { level } from './speech.js';
 import { HINH } from './tranh-bai.js';
+import { MO } from './tranh-mo.js'; // tranh mờ hiện ngay trong lúc tranh rõ đang tải
 const TINH = () => matchMedia('(prefers-reduced-motion:reduce)').matches, NM = 4, NG = 6, NK = 3;
 const duong = t => url(t.includes('/') ? t : `img/sach/bai/${t}.webp`);
 const VS = 'attribute vec2 p;varying vec2 s;void main(){s=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
@@ -28,7 +29,7 @@ const DONG = {
  *  Trả về { el, the(tư thế | null, giây), dong(kiểu cử động, giây), doi(tên), noi, tat() } */
 export async function song(host, ten, o = {}) {
   const e = document.createElement('div'); e.className = 'tb' + (o.vua ? ' vua' : ''); let H = HINH[ten], tat = 0, raf; if (!H) throw new Error('chưa có tranh ' + ten); const goc = H.goc || ten;
-  e.innerHTML = `<img class="tb-n" src="${duong(goc)}" alt="">`; const cu = [...host.querySelectorAll(':scope>.tb')]; host.prepend(e); cu.forEach(x => { e.before(x); x.classList.add('di'); setTimeout(() => x.remove(), 380); }); const nen = e.firstChild, cat = () => o.cat || H.cat || [.5, .45]; nen.style.objectPosition = cat().map(x => x * 100 + '%').join(' ');
+  e.innerHTML = `<img class="tb-n" src="${duong(goc)}" alt=""${MO[goc] ? ` style="background:url(data:image/webp;base64,${MO[goc]}) 50% 50%/cover"` : ''}>`; const cu = [...host.querySelectorAll(':scope>.tb')]; host.prepend(e); cu.forEach(x => { e.before(x); x.classList.add('di'); setTimeout(() => x.remove(), 380); }); const nen = e.firstChild, cat = () => o.cat || H.cat || [.5, .45]; nen.style.objectPosition = cat().map(x => x * 100 + '%').join(' ');
   const c = document.createElement('canvas'), gl = TINH() ? null : c.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: true }); let cur = null, sau = null, D = null, t0 = performance.now(), het = 0, chuKy = 0;
   if (!gl) return { el: e, the(p, ms) { clearTimeout(het); nen.src = duong(p ? H.the?.[p] || p : goc); if (p && ms) het = setTimeout(() => nen.src = duong(goc), ms * 1000); return this; }, dong() { return this; }, async doi(t) { H = HINH[t]; nen.src = duong(H.goc || t); return this; }, noi: null, nhip() { }, tat() { clearTimeout(het); e.remove(); } };
   const sh = (k, s) => { const x = gl.createShader(k); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; }, pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); gl.useProgram(pr);

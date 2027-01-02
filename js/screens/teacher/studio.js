@@ -1,7 +1,6 @@
 // Phòng soạn phim: bên trái là lời thoại, bên phải là sân khấu 3D chạy thật. Sửa gì thấy ngay.
 import { $, $$, h, ic, esc, sfx, toast, store, speak, stopSound, audioOn, epOf, epNow, readyEps, levels } from '../../ui.js';
-import { SETLIST, CASTLIST, ACTLIST, CAMLIST, lineTime } from '../../stage/quick.js';
-import { isBeastName } from '../../stage/beast.js';
+import { SETLIST, CASTLIST, ACTLIST, CAMLIST, lineTime, isBeastName } from '../../stage/quick.js';
 import { FACE, POSE, SETPIC } from './pics-film.js';
 import { ART } from './pics-class.js';
 import { Player } from './player.js';

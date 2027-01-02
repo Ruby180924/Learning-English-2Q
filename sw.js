@@ -12,10 +12,11 @@
 //     for (const k of await caches.keys()) if (k.startsWith('2q-')) await caches.delete(k);
 //     await self.registration.unregister(); for (const c of await self.clients.matchAll()) c.navigate(c.url);
 //   })()));
-const CODE = '2q-code-22', MEDIA = '2q-media-17', SLOW = 4000;
+const CODE = '2q-code-23', MEDIA = '2q-media-18', SLOW = 4000;
 const ROOT = new URL('./', self.location).href, at = p => new URL(p, ROOT).href;
 const STEPS = ['watch', 'words', 'listen', 'sound', 'speak', 'read', 'grammar', 'write', 'quiz'].map(s => `js/steps/${s}.js`); // app.js mở các tệp này theo tên ghép
-const COMMON = ['props', 'quan', 'queenie', 'quy', 'hush', 'buffalo', 'king', 'horse', 'giong', 'giongkid', 'foe', 'smith']; // nhân vật dùng ở Sổ từ, Đấu trường, tủ đồ, thẻ từ của mọi phim (T3.build)
+const COMMON = ['props', 'quan', 'queenie', 'quy', 'hush', 'buffalo', 'king', 'horse', 'giong', 'giongkid', 'foe', 'smith']; // nhân vật 3D cho phần học của tập chưa vẽ tranh mới
+const SAN = ['san/troi', 'san/nui', 'san/may', 'san/dong', 'san/co', 'san/trong', 'san/nha', 'nguoi/quy-sleep', 'nguoi/gb-dung', ...['dung', 'mung', 'nghi', 'chao', 'jump', 'buon'].flatMap(d => ['quan', 'quee', 'quy'].flatMap(a => a === 'quy' ? [`nguoi/${a}-${d}`] : [`nguoi/${a}-${d}`, `nguoi/${a}-${d}-m`]))].map(x => `img/sach/${x}.webp`); // Đấu trường, tủ đồ, màn nghỉ (js/san.js, js/nguoi.js)
 const isMedia = u => /^(audio|models|img|fonts|truyen\/\w+\/hinh)\//.test(u.href.slice(ROOT.length)), boQua = u => /^truyen\/.+\.(mp4|mp3)$/.test(u.href.slice(ROOT.length)); // phim câm của sách lật nặng 45 MB: chỉ lưu tranh tĩnh, mất mạng vẫn đọc được sách
 
 // lần đầu: đọc index.html rồi lần theo các dòng import để lưu đủ mã, không phải kê tay từng tệp
@@ -37,10 +38,10 @@ const busy = {}; async function film(id) {
   const cat = await json('content/catalog.json', { cache: 'no-cache' }).catch(() => ({})), all = (Array.isArray(cat.episodes) ? cat.episodes : []).filter(e => e?.ready && e.id), e = id ? all.find(e => e.id === id) : all[0]; if (!e || busy[e.id] || navigator.connection?.saveData && !id) return; busy[e.id] = 1;
   try {
     const lv = e.levels || (cat.levels || []).map(l => l.id), rieng = lv.map(l => e.phim?.[l]?.id).filter(Boolean), [ep, , ...them] = await Promise.all([json(`content/${e.id}.json`), json(`content/${e.id}.lesson.json`), ...rieng.map(f => json(`content/${f}.json`))]), c = await caches.open(MEDIA); // rieng: mức có phim riêng
-    const P = [[ep, e.stills || 'img/' + e.id], ...them.map((x, i) => [x, 'img/' + rieng[i]])], m = new Set(P.flatMap(([x]) => x.scenes.flatMap(s => Object.entries(s.cast || {}).map(([k, c]) => c.m || k)))), anh = P.flatMap(([x, thu]) => Array.from({ length: x.scenes.reduce((s, z) => s + z.beats.length, 0) }, (_, i) => `${thu}/${String(i).padStart(2, '0')}.webp`));
-    const L = [...lv.flatMap(l => [`${l}.json`, `${l}.mp3`, `${l}-v.mp3`]), 'dict.json', 'words.mp3', 'extra.mp3'].map(f => `audio/${e.id}/${f}`).concat(anh, [...new Set([...COMMON, ...m])].map(k => `models/${k}.json`), e.cover || []); for (const x of Object.values(e.phim || {})) if (x.sach) { const R = await json(`truyen/${x.sach}/truyen.json`); L.push(...[...new Set([R.bia || 'bia', ...R.trang.flat().flatMap(k => [k.tranh, k.rong])])].filter(Boolean).map(k => `truyen/${k.includes('/') ? k : `${x.sach}/hinh/${k}`}.webp`)); }
-    for (const t of (await json('content/tranh-bai.json').catch(() => ({})))[e.id] || []) L.push(`img/sach/bai/${t}.webp`); // tranh của các phần học
-    while (L.length) await Promise.allSettled(L.splice(0, 3).map(async p => { if (await c.match(at(p))) return; const r = await fetch(at(p)); if (r.status === 200) await c.put(at(p), r); }));
+    const P = [[ep, e.stills || 'img/' + e.id], ...them.map((x, i) => [x, 'img/' + rieng[i]])], co = await json('content/tranh-bai.json').catch(() => ({})), ve3d = !co[e.id] || lv.some(l => !e.phim?.[l]?.sach) /* tập đã vẽ tranh mới hết thì khỏi lưu mô hình 3D */, m = new Set(!ve3d ? [] : P.flatMap(([x]) => x.scenes.flatMap(s => Object.entries(s.cast || {}).map(([k, c]) => c.m || k)))), anh = P.flatMap(([x, thu]) => Array.from({ length: x.scenes.reduce((s, z) => s + z.beats.length, 0) }, (_, i) => `${thu}/${String(i).padStart(2, '0')}.webp`));
+    const L = [...lv.flatMap(l => [`${l}.json`, `${l}.mp3`, `${l}-v.mp3`]), 'dict.json', 'words.mp3', 'extra.mp3'].map(f => `audio/${e.id}/${f}`).concat(anh, (ve3d ? [...new Set([...COMMON, ...m])] : []).map(k => `models/${k}.json`), e.cover || []); for (const x of Object.values(e.phim || {})) if (x.sach) { const R = await json(`truyen/${x.sach}/truyen.json`); L.push(...[...new Set([R.bia || 'bia', ...R.trang.flat().flatMap(k => [k.tranh, k.rong])])].filter(Boolean).map(k => `truyen/${(k.includes('/') ? k : `${x.sach}/hinh/${k}`).replace('/hinh/', '/hinh/n/')}.webp`)); }
+    for (const t of co[e.id] || []) L.push(t.includes('/') ? t : `img/sach/bai/${t}.webp`); L.unshift(...SAN); // tranh của các phần học và sân đấu, nhân vật (đã có thì bỏ qua)
+    while (L.length) await Promise.allSettled(L.splice(0, 2).map(async p => { if (await c.match(at(p))) return; const r = await fetch(at(p), { priority: 'low' }); if (r.status === 200) await c.put(at(p), r); }));
   } finally { delete busy[e.id]; }
 }
 // cài chỉ lưu mã cho nhanh; phim (vài MB) lưu sau, khi app nhắn: '' là phim đầu tiên, còn lại là phim em vừa mở. Tải dở thì lần sau tải tiếp
@@ -60,7 +61,7 @@ async function part(res, range) {
 }
 async function kept(req, ev) {
   const c = await caches.open(MEDIA), range = req.headers.get('range'), hit = await c.match(req.url, { ignoreSearch: true }); if (hit) return range ? part(hit, range) : hit;
-  if (range) { ev.waitUntil(fetch(req.url).then(r => r.ok && c.put(req.url, r)).catch(() => { })); return fetch(req); } // lần đầu phát ngay từ mạng, lưu bản đủ ở phía sau
+  if (range) return fetch(req); // lần đầu phát ngay từ mạng; bản đủ do film() lưu sau, khi mạng đã rảnh
   const r = await fetch(req); if (r.status === 200) ev.waitUntil(c.put(req.url, r.clone())); return r;
 }
 self.addEventListener('fetch', e => { const u = new URL(e.request.url); if (e.request.method !== 'GET' || !u.href.startsWith(ROOT) || boQua(u)) return; e.respondWith(isMedia(u) ? kept(e.request, e) : fresh(e.request, e)); });

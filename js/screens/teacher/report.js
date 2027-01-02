@@ -2,24 +2,22 @@
 import { $, $$, ic, esc, sfx, toast, store, sayWord, viOf, levels, lvName } from '../../ui.js';
 import { SK, BAND, band, klass, ava, kid, wdOf, stepFor, draftNote, notes, giveNow, undoGive, toastUndo, copyText, SAMPLE, dlg, isMine, setPupil, dropPupil } from './data.js';
 import { noteSheet, cellSheet } from './class.js';
+import { nguoi } from '../../nguoi.js';
 const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), mixc = (a, b, k) => '#' + hex(a).map((v, i) => Math.round(v + (hex(b)[i] - v) * k).toString(16).padStart(2, '0')).join('');
 const PRAISE = ['Ý rất rõ ràng.', 'Bạn dùng từ mới rất hay.', 'Bạn viết đúng ngữ pháp.', 'Bạn viết dài hơn lần trước.'], FIX = ['Sau can, bạn giữ nguyên động từ.', 'Bạn nhớ viết hoa đầu câu.', 'Bạn nhớ chấm cuối câu.', 'Bạn thử viết thêm một câu về gia đình.', 'Bạn đọc to bài viết một lần rồi sửa.'];
 // đường nhỏ bốn mốc: ba tuần trước đến tuần này
 function spark(v) { if (v?.[0] == null) return '<span class="rp-sp none">Chưa có bài nào</span>'; const lo = Math.max(0, Math.min(...v) - 8), hi = Math.min(100, Math.max(...v) + 6), x = i => 6 + i * 36, y = a => 40 - (a - lo) / (hi - lo || 1) * 32, P = v.map((a, i) => `${x(i)} ${y(a).toFixed(1)}`); return `<svg class="rp-sp" viewBox="0 0 120 48" preserveAspectRatio="none" role="img" aria-label="Bốn tuần: ${v.join(', ')}"><path class="a" d="M${P[0]}L${P.slice(1).join('L')}L${x(3)} 48L${x(0)} 48z"/><path class="l" d="M${P[0]}L${P.slice(1).join('L')}" vector-effect="non-scaling-stroke"/></svg>`; }
 export const tableText = D => [['Số', 'Biệt danh', 'Mức', ...SK.map(s => s[1]), 'Trung bình', 'Phút (7 ngày)', 'Sao', 'Lần học gần nhất'].join('\t'), ...D.pupils.map(p => [p.no, p.nick, lvName(p.lv), ...SK.map(s => p.skills[s[0]] ?? ''), p.avg ?? '', p.week, p.stars, p.last].join('\t'))].join('\n');
 export async function open(c) {
-  const D = await klass(); if (!c.alive) return; const m = c.main, T3 = c.T3; let p = D.by[c.q.get('p')] || D.by[store.get('trp', '')] || D.pupils[0], actor = null, job = 0;
+  const D = await klass(); if (!c.alive) return; const m = c.main; let p = D.by[c.q.get('p')] || D.by[store.get('trp', '')] || D.pupils[0], actor = null;
   m.innerHTML = `<div class="rp-l"><button class="rp-cp" data-copy>${ic('cards')}<span>Chép bảng lớp</span></button><div class="rp-ls" role="tablist" aria-label="Học viên">${D.pupils.map(q => `<button role="tab" data-p="${q.id}">${ava(q)}<span>${esc(q.nick)}</span></button>`).join('')}</div></div><div class="rp-m"><section class="rp-h"><div class="rp-3d"></div><div class="rp-t"></div></section><div class="rp-b"></div></div>`;
   $('[data-copy]', m).onclick = async () => { const t = tableText(D); if (await copyText(t)) { sfx('ok'); return toast(`Đã chép ${D.pupils.length} dòng. Mở bảng tính rồi dán.`, 3200); } const s = dlg(`<h2 class="sh-t">Bảng điểm cả lớp</h2><p class="muted sh-p">Không thể chép tự động. Chọn toàn bộ nội dung trong khung, chép rồi dán vào bảng tính.</p><textarea class="f" rows="9" readonly style="white-space:pre;font-size:13px"></textarea><button class="btn jade wide" data-x style="margin-top:14px">Xong</button>`), a = $('textarea', s.el); a.value = t; a.focus(); a.select(); };
   $$('[data-p]', m).forEach(b => b.onclick = () => { sfx('tap', .4); p = D.by[b.dataset.p]; store.set('trp', p.id); draw(); if (innerWidth <= 860) m.scrollTo({ top: 0, behavior: 'smooth' }); });
-  // ---- băng đầu trang: nhân vật 3D của em
-  const has = T3.init(); if (has) { T3.clear(); T3.mount($('.rp-3d', m)); T3.mode = 'report'; }
-  const drop = () => { job++; actor?.removeFromParent(); actor = null; };
-  c.onleave(() => { job++; if (!T3.S) return; T3.S.onframe = null; T3.S.cam.clearViewOffset(); actor?.removeFromParent(); const v = document.getElementById('stage3d'); document.getElementById('app').prepend(v); v.style.display = 'none'; T3.S.stop(); });
-  async function star() {
-    const my = ++job, base = p.look?.shirt || '#43aee0', bg = mixc(base, '#1f2f4d', .3); $('.rp-h', m).style.setProperty('--h', bg); if (!has) { $('.rp-3d', m).innerHTML = `<img src="${kid(p)}" alt="">`; return; }
-    const S = T3.S; await S.use('studio'); const L = p.look || {}, A = await S.actor('rp_' + p.id, { m: p.hero, colors: { ...(L.shirt ? { shirt: L.shirt, dress: L.shirt } : {}), ...(L.hair ? { hair: L.hair, buns: L.hair } : {}) } }); if (my !== job || !c.alive) return; actor?.removeFromParent(); actor = A; A.position.set(0, 0, 0); A.rotation.y = -.28; A.scale.setScalar(1.05); const act = p.off >= 4 ? 'sleep' : p.avg == null ? 'wave' : p.avg >= 75 ? 'cheer' : p.avg < 58 ? 'think' : 'wave'; if (act === 'sleep') { A.rotation.y = -1.2; A.position.x = -.42; } A.action(act, { snap: 1 }); S.scene.add(A); S.lightFor({ ...S.set.sky, a: bg, b: bg, c: mixc(base, '#ffffff', .12), glow: 0 });
-    let t = 0; S.onframe = dt => { t += dt; A.update(dt); if (act !== 'sleep' && t > 4) { t = 0; A.action(A.act === act ? 'idle' : act); } const W = S.canvas.clientWidth, H = S.canvas.clientHeight, w = W / H > 3; S.shot(w ? [0, .92, 3.55, 0, .60, 0, 25] : [0, 1.0, 4.4, 0, .36, 0, 27], 1); S.cam.setViewOffset(W, H, -W * (w ? .30 : .26), 0, W, H); }; S.onframe(0); S.run();
+  // ---- băng đầu trang: nhân vật của học viên, dáng theo việc học gần đây
+  const drop = () => { actor?.tat(); actor = null; }; c.onleave(drop);
+  function star() {
+    const base = p.look?.shirt || '#43aee0', bg = mixc(base, '#1f2f4d', .3), o = $('.rp-3d', m); $('.rp-h', m).style.setProperty('--hb', bg); drop(); o.innerHTML = ''; if (p.hero === 'giongkid') { o.innerHTML = kid(p); return; }
+    actor = nguoi({ hero: p.hero, look: p.look }, p.off >= 4 ? 'sad' : p.avg == null ? 'wave' : p.avg >= 75 ? 'cheer' : p.avg < 58 ? 'think' : 'wave'); o.append(actor.el);
   }
   function draw() {
     $$('[data-p]', m).forEach(b => { const on = b.dataset.p === p.id; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); if (on) b.scrollIntoView({ block: 'nearest', inline: 'center' }); }); star(); const N = notes().filter(n => n.pid === p.id), cm = store.get('tcomments', {})[p.id], mx = Math.max(20, ...p.days), act = p.days.filter(Boolean), has1 = p.avg != null, memo = store.get('tmemo', {})[p.id] ?? p.note;
@@ -42,6 +40,6 @@ export async function open(c) {
     const del = $('[data-del]', s.el); if (del) del.onclick = () => { const back = dropPupil(q.id); s.close(); again(); toastUndo(`Đã xóa ${esc(q.nick)} khỏi lớp`, () => { back(); again(q.id); }); };
   }
   // đọc lại lớp rồi vẽ lại cả trang, giữ nguyên em đang xem
-  function again(id) { if (!c.alive) return; store.set('trp', id || D.pupils[0].id); history.replaceState(null, '', '#teacher-report'); c.q.delete('p'); drop(); T3.park(); open(c); }
+  function again(id) { if (!c.alive) return; store.set('trp', id || D.pupils[0].id); history.replaceState(null, '', '#teacher-report'); c.q.delete('p'); drop(); open(c); }
   draw();
 }

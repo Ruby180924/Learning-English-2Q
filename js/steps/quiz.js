@@ -1,9 +1,8 @@
 // Thử thách: Hush giữ các chữ của câu chuyện. Mỗi câu đúng gọi được một chữ về, Hush nhỏ lại và sáng dần
 import { $, $$, h, esc, sfx, artOf, wait } from '../ui.js';
-import { T3 } from '../three3d.js';
+import { T3, FX } from '../three3d.js';
 import { song } from '../tranh-song.js';
 import { coTranh, tranhTu } from '../tranh-bai.js';
-import { FX } from '../stage/fx.js';
 import * as KM from '../khoa-man.js';
 import { runSet, stage3d, world, camOf, park, burst, burstAt, fly, warm, calm, pick } from './kit.js';
 const lp = (a, b, k) => a + (b - a) * k, DARK = [.23, .20, .33], LIGHT = [.96, .97, 1];

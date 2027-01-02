@@ -1,10 +1,8 @@
 // Ngữ pháp: xem nhân vật làm mẫu, tự rèn câu rồi nhân vật làm theo, sau đó làm bài
 import { $, $$, h, ic, esc, sfx, sayX, speak, wait, me } from '../ui.js';
-import { T3 } from '../three3d.js';
+import { T3, FX, props, prop } from '../three3d.js';
 import { song, nap } from '../tranh-song.js';
 import { coTranh, CANH } from '../tranh-bai.js';
-import { FX } from '../stage/fx.js';
-import { props, prop } from '../stage/pack.js';
 import { runSet, stage3d, world, camOf, SIZE, park, burst, burstAt, buddy, lenOf, warm, hint, calm, fly } from './kit.js';
 const S = Math.sin;
 const block = (t, k, x = '') => `<span class="bl ${k}" ${x}><b>${t}</b></span>`;

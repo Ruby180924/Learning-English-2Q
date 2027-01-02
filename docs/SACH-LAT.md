@@ -26,7 +26,7 @@ Gói ChatGPT Plus có giới hạn lượt vẽ: đo ngày 01/01/2027: khoảng 
 - `css/sach.css` nạp sau cùng, đổi màu và vật liệu toàn app: bàn gỗ, giấy ngà, viền mực. Sửa màu chung ở đây.
 - `js/sach.js`: bảng `TRANH` cho biết tập nào đã có tranh mới (`img/sach/<tập>-<cảnh>.webp`) và cảnh nào đại diện cho từng phần học. Tập chưa có thì tự lấy ảnh cũ.
 - Hành trình: trang trái là tranh lớn, trang phải là chín phần học xếp như một trang truyện chín khung, phần chưa mở là nét chì. Kệ sách ở dưới thay bản đồ đảo 3D.
-- Sổ từ và cổng Đấu trường không dựng cảnh 3D nữa. Còn hình 3D cũ: trận đấu, tủ đồ nhân vật, tập 2 đến 5.
+- Sổ từ, Đấu trường, Nhân vật, màn nghỉ, Báo cáo và ảnh đại diện lớp học không dựng cảnh 3D nữa (02/01/2027). Còn hình 3D cũ: Soạn phim của giáo viên, bài học của tập chưa vẽ tranh.
 - Ảnh từng câu của mức Beginner (`img/ep01a/`) cắt từ tranh mới, nên bài Nghe, Đọc, Thử thách đổi theo. Bài Đọc dùng phim câm của đúng cảnh làm tranh động.
 - Tập 1 đã có tranh mới ở mọi phần học, cả hai mức. Xem mục "Tranh sống trong bài học".
 
@@ -44,3 +44,18 @@ Gói ChatGPT Plus có giới hạn lượt vẽ: đo ngày 01/01/2027: khoảng 
 - Tập có trong `js/tranh-bai.js` (hàm `coTranh`) dùng tranh, tập khác vẫn dựng nhân vật 3D. Tệp này tự sinh, không sửa tay.
 - Thêm tranh: tả hình ở `tools/sach/bai01.py`, vẽ bằng `tools/sach/ve.py bai1 bai2 bai3 bai4`, khai chỗ mắt, miệng ở `tools/sach/bai.py` rồi chạy nó. Hình chưa vẽ thì tự bỏ qua, vẽ xong chạy lại. Xong tăng MEDIA ở `sw.js`.
 - Sách mức Intermediate: `python3 tools/sach/quaycanh.py b` ra `truyen/ep01b/hinh/`, `python3 truyen/dung.py b` ra `truyen/ep01b/truyen.json`. Tiếng dùng thẳng `audio/ep01/b.mp3`. Tranh có dấu `/` là lấy từ thư mục khác trong `truyen/`.
+
+## Nhân vật và sân đấu bằng tranh (thay cảnh 3D cũ)
+
+- `js/nguoi.js`: nhân vật cắt rời ở `img/sach/nguoi/<ai>-<dáng>.webp`, kèm mặt nạ `-m.webp` (đỏ: áo, lục: tóc, lam: giày) để đổi màu đồ. `nguoi()` dựng cả người có cử động, `dau()` ra ảnh đại diện. Thêm dáng: `tools/sach/nguoi.py`, chép kích thước in ra vào bảng `CO`.
+- `js/san.js` và `css/san.css`: sân leo núi, bục thắng, phòng chờ, ghép từ các lớp trời, núi, mây, đồng, cỏ ở `img/sach/san/` (làm bằng `tools/sach/san.py`).
+- Tab Mũ trong tủ đồ đang ẩn (`MU_TRANH` ở `js/screens/avatar.js`) vì chưa có tranh mũ.
+- Thêm hình vào hai thư mục này thì thêm tên vào `SAN` ở `sw.js` để mất mạng vẫn có.
+
+## Tải nhanh
+
+- Sau mỗi lần `truyen/dung.py`, `quaycanh.py` hoặc `bai.py` đổi tranh: chạy `python3 tools/sach/nhe.py`. Nó làm bản ảnh nhẹ `truyen/<tập>/hinh/n/`, tranh mờ hiện ngay lúc chờ (ô `mo` trong `truyen.json`, tệp `js/tranh-mo.js`).
+- `truyen.js` tải theo hàng đợi: trang đang đọc trước, trang kế sau, phim câm sau ảnh và tiếng.
+- Bộ dựng 3D nằm ở `js/may3d.js`, chỉ tải khi gọi `can3d()` trong `js/three3d.js`. Đừng nhập thẳng `may3d.js`, `stage/beast.js` hay `vendor/three` từ màn hình thường, sẽ kéo theo cả bộ 3D.
+- Đo ngày 02/01/2027, điện thoại mạng 8 Mbps: bấm mở sách từ 17,2 giây còn 0,8 giây.
+- Bản xem thử (`tools/xem/goi.py`) để ảnh rời từng tệp, không gộp gói nữa.
